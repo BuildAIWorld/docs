@@ -6,7 +6,9 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0001
 
-**In Progress · 第一轮 · 双厅入口、部署核对与公开概览**　[渐进加载与缩放](../../../verification/council/README.md#渐进加载与缩放)、[游戏按钮外观](../../../verification/council/README.md#游戏按钮外观)、[开场与游戏入口](../../../verification/council/README.md#开场与游戏入口)、[沉浸式首页](../../../verification/council/README.md#沉浸式首页)与[双厅入口牌及地貌更新](../../../verification/council/README.md#双厅入口牌与地貌)本地验证通过，待验收。[链上数据口径](../../../requirements/technical/project-console.md#首页事实来源)仅记录。 [五语下拉选择](../../../verification/council/README.md#五语切换)已自检，待验收。　提供两厅选择、公开直达与互相切换。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
+[项目厅顶部导航](../../../verification/council/README.md#项目厅顶部导航)六栏静态版已通过本地回归，待验收。项目厅经首页换厅。DEV 查询仍未接入。
+
+**In Progress · 第一轮 · 双厅入口、部署核对与公开概览**　[渐进加载与缩放](../../../verification/council/README.md#渐进加载与缩放)、[游戏按钮外观](../../../verification/council/README.md#游戏按钮外观)、[开场与游戏入口](../../../verification/council/README.md#开场与游戏入口)、[沉浸式首页](../../../verification/council/README.md#沉浸式首页)与[双厅入口牌及地貌更新](../../../verification/council/README.md#双厅入口牌与地貌)本地验证通过，待验收。[链上数据口径](../../../requirements/technical/project-console.md#首页事实来源)仅记录。 [五语下拉选择](../../../verification/council/README.md#五语切换)已自检，待验收。　提供首页选厅与两厅公开直达。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
 
 ## CO-0002
 

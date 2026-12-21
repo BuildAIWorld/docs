@@ -6,6 +6,10 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## CO-0001 项目厅导航
+
+2026-12-22，待验收。[需求](../requirements/functional/governance/project-console.md#项目厅导航)将项目厅直接换厅改为经首页选择，移除重复标题和正文标签栏以增加阅读空间。公众厅不变。[工程](../development/council/project-council.md#顶部导航)将四个栏目扩为六个并移入页头，保留旧编号，新增可分享的核对项。无需数据迁移，未开放链上操作。[本地验证](../verification/council/README.md#项目厅顶部导航)。
+
 ## OPS-0007 临时公开预览
 
 2026-12-22 · 需求及工程 · 待验收。为在购域名前体验两站，官网原先不可用的双卡改为[公开预览](../requirements/functional/README.md#购域名前的公开预览)，议事厅增加返回官网和预览地图的路径。按仓名发布 /web/ 和 /council/，前者单独构建内置地图，后者保留哈希路由。[同源限制](../requirements/technical/README.md#pages-临时来源)不允许认证和签名。普通游戏构建与数据不变。正式运行前按[域名迁移方案](../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)重新配置并复测。[联合验证](../verification/integration/README.md#ops-0007)

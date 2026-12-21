@@ -99,3 +99,11 @@ macOS、Node.js 24、Chrome，Vite 生产预览 /council/，1280 × 800，禁用
 ## CO-0006 临时公开交付
 
 2026-12-22 · [Council e822a5d](https://github.com/BuildAIWorld/council/commit/e822a5d252511bf2200d15673ff8ff351a937994) · [构建与发布](https://github.com/BuildAIWorld/council/actions/runs/50847705524)。本机 npm run check 的 10 项测试、类型检查、构建、npm run test:browser 的五语十种尺寸、开场、降级与刷新通过。带临时配置的构建和公网 Chrome 复验 1280×800 与 375×812 均通过。首页品牌回官网，游戏预览指向 /web/，两厅 /council/#/forum 与 /council/#/project 可分享、刷新、返回 Council。未见脚本异常或业务接口请求。Vite 提示按需加载的 Three.js 分块较大。未接入钱包、RPC 或链上治理。
+
+## 项目厅顶部导航
+
+2026-12-22，CO-0001 本地静态版通过，待用户验收。[需求](../../requirements/functional/governance/project-console.md#项目厅导航)与[实现](../../development/council/project-council.md#顶部导航)。旧双厅预览中项目厅直切公众厅的路径改为经首页选择，公众厅原入口保留。
+
+- Node 24.18.0，council/src/App.tsx、ProjectCouncil.tsx、projectTopics.ts、i18n.ts、style.css 和 project.css。npm run check 通过 11 项测试、类型检查和构建，首页三维 stage 分包仍有体积警告。
+- npm run test:browser 在本机 Chrome 的 /council/ 子路径通过。test/navigation.test.tsx 验证六个栏目编号与返回入口。test/browser.mjs 覆盖 1440 和 375 宽度、六栏切换、键盘展开、刷新恢复、关联跳转、前进后退、品牌回首页、五语切换。test/loading.mjs 验证两厅均恢复阅读缩放。首页日文 1920 宽度曾出现一次布局断言失败，后续完整回归通过，原因未定位。
+- Hallmark 对项目概览路由、ProjectCouncil.tsx 和 project.css 执行应用渲染检查，0 FAIL、0 REFLEX、0 WARN。修正窄屏标题折行、英文导航截断和中等宽度关联链接换行。当前仅为核对说明，没有连接节点、授权钱包、发布或部署。链上数值、记录筛选和签名流程未验。
