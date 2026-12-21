@@ -2,4 +2,6 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/packages/README.md)
 
+[PKG-0002](../README.md#pkg-0002) 两个共享包首次上架 npm · [公开安装验证](../../../../verification/packages/README.md#pkg-0002)。
+
 [PKG-0001](../README.md#pkg-0001) 首次公开拆仓 · [发布预演与验收](../../../../verification/packages/README.md#pkg-0001)。npm 正式上架另行授权。

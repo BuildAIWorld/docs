@@ -15,3 +15,5 @@
 ## EXP-0003
 
 **Done · 模块化蓝图**　迁出文档目录，编码、还原与异常输入样本通过。[实验范围](../../../experiments/infrastructure/blueprint.md) · [证据](../../../verification/experiments/README.md#exp-0003)
+
+独立仓交接由 [OPS-0002](../devops/README.md#ops-0002) 跟踪。[迁移验证](../../../verification/experiments/README.md#ops-0002)覆盖三个已有实验。

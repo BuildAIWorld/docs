@@ -1,10 +1,16 @@
 # BuildAIWorld 多仓拆分草案
 
+> [OPS-0005 更名](../development/devops/README.md#ops-0005-组织主仓更名)后，草案及历史表中的 workspace 对应当前 my-ai-world 主仓。
+
+> [OPS-0002 交接](../verification/devops/README.md#ops-0002)后已独立六仓。下图无父 Git 的布局为最终目标，当前保留原父工程和 M002 三个模块。
+
+> 素材拆仓以[资源包方案](../development/assets/resource-packs.md#拆仓与程序交付)和[拆仓顺序](../planning/boards/assets/README.md)为准。下文同级目录检出用于还原旧工作区，独立交付前需解除跨仓相对源码依赖。
+
 > **本地布局已更新**　下文十仓统计保留为原提交的只读预演。现行[九个候选边界](../architecture/repositories.md#本地目录与候选仓库)将 frontend 改为 web，backend 并入 world-node。实际拆分时要合并两条历史路径并处理同名文件，不能直接复用旧表。先确认本地布局，再逐仓迁移。
 
 [草稿索引](README.md) · [现行仓库映射](../architecture/repositories.md) · [职责与依赖](../architecture/boundaries.md) · [基础协议交接](../verification/blockchain/handoff.md)
 
-**docs 与 blockchain [已完成首批拆仓](../verification/integration/README.md#首批独立仓)。[共享包](../verification/packages/README.md#pkg-0001)也已独立开源，npm 仅完成预演。下图为最终候选布局，历史预演数字仅对应旧基线。
+**docs 与 blockchain [已完成首批拆仓](../verification/integration/README.md#首批独立仓)。[共享包](../verification/packages/README.md#pkg-0001)已独立开源并[发布到 npm](../verification/packages/README.md#pkg-0002)。下图为最终候选布局，历史预演数字仅对应旧基线。
 
 ## 一台电脑，一个父目录，九个项目仓库
 

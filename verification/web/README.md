@@ -9,3 +9,64 @@
 ## FE-0002
 
 浏览器端构建通过。开发服务器与实验站的边界测试已覆盖新路径，原网页交互及新版链协议适配另验。见[联合核验](../integration/README.md#浏览器与世界节点)。
+
+## FE-0003
+
+src/engine/cottage.ts 复核目录、摘要与本机版本，world.ts 单独替换小屋批次。test/cottage.test.ts 覆盖损坏缓存重取、超限、断网、冲突、降版、切换与取消。原地图手势和会话测试通过。未连接真实钱包或实测移动设备。见[同构建联验](../integration/README.md#m002)。
+
+## FE-0004
+
+resources.ts 从小屋适配分离。web/test/resources.test.ts 用真实两份小屋数据和隔离 HTTP 响应验证同摘要一次读取、增量复用、坏件整组拒绝、长度冲突与取消。 [第二轮联验](../integration/README.md#m002-第二轮)。
+
+首页已接入整组替换。验证首次从旧入口升级、仅取新增内容、重排和删除零下载、坏件整组拒绝、迟到目录及禁止退回旧入口。见[多变体联验](../integration/README.md#m002-第二轮)。
+
+## FE-0005
+
+web/vite.config.ts 生成预压缩副本。src/main.tsx 与 Continent.tsx 按路由加载大陆，保留原入场动画。src/engine/resources.ts 共享复查与取消，collection.ts 和 resourceCache.ts 按场景选择资源，以 IndexedDB 保存当前组公共字节，版本下限单独保留。仅接入原有小屋格式。
+
+web/test/resources.test.ts 覆盖原场景单次复查、按需选件、旧缓存迁移、单件修复、旧内容淘汰、多订阅共用、最后退出取消与迟到结果隔离。生产构建在 Chrome 中复测导航、损坏恢复与限速加载。未实测移动设备、真实钱包、GPU 内存回收或其他媒体格式。见[联合验证](../integration/README.md#m002-第三轮)。
+
+## FE-0006
+
+通用资源读取、组校验和缓存从 engine 移入 src/app 的 sceneResources.ts、sceneCollection.ts 与 sceneResourceCache.ts。sceneTrees.ts 供二维和三维共用。test/trees.test.ts 覆盖同版降级、原图元和库存、隐藏格、地图标注、降版、冲突、坏件与迟到更新。Chrome 复测挂载、换色、同一槽位命中和退出。未做真实链交易、移动端和显存压力测试。见[第四轮联验](../integration/README.md#m002-第四轮)。
+
+## FE-0007
+
+src/app/sceneTrees.ts、sceneCollection.ts 共用缓存和复查，优先新目录并防止自动降版。src/engine/parcelScene.ts 保留内置拾取网格和槽位，换树只更换可见外观。探索使用原始地块坐标，地图与预览按同一 ID 选取。test/trees.test.ts 覆盖增量取件、别名复用、坏件拒绝、版本冲突、迟到更新、隐藏地块与同版回退。浏览器固定输入另测点击、复访和释放。见[第五轮联验](../integration/README.md#m002-第五轮)。
+
+## FE-0008
+
+2026-12-21 · [第六轮](../../planning/milestones/M002-dapp-resources.md#第六轮更新可靠性) · [联验步骤与限制](../integration/README.md#m002-第六轮)
+
+- 在工作区根执行 `node --import tsx --test web/test/{resources,trees,cottage}.test.ts`。src/app/sceneResources.ts、sceneCollection.ts 和 sceneTrees.ts 及 src/engine/cottage.ts 共用有界下载、暂存与订阅切换。新增四项回归，覆盖 16 件乱序、取消与损坏暂存、换版不淘汰原缓存、准备与提交失败后加入新视图及恢复。退出后断网重进不能复用上次活动版本。
+- src/engine 下的 geometry、parcelScene、atlasRelief、expedition、island、world 及 features/genesis/atlasMap 用现有数据复测。同步失败时撤销各视图更换，版本下限仍拒绝降版。离线单测不能证明实际 GPU 状态，另见 Chrome 和 IndexedDB 联验。
+
+## FE-0009
+
+2026-12-21 · src/app 的 useGame.ts 提供 setTreeEnvironment。sceneTrees.ts 选择新版与兼容清单，sceneCollection.ts 保持独立版本下限，sceneResources.ts 复用整组切换。test/trees.test.ts 覆盖环境替换、去重、失败撤销、迟到订阅、退订清空及目录防降版，plots.test.ts 核对资源绘制依赖。正式页面未接入气候数据。见[第七轮本机联验](../integration/README.md#m002-第七轮)。
+
+## FE-0010
+
+2026-12-21 · src/app 中 sceneLandscape.ts 复用组校验与缓存，sceneEnvironment.ts 与 sceneTrees.ts 经 watchScene 共同交付四个三维场景和 atlasMap.ts。test/landscape.test.ts 覆盖角色、缓存、拒绝降版、快照撤销和地图阈值。Chrome 检查切换零请求、原采集槽位与损坏回退。固定输入，未接入真实气候。见[第八轮本机联验](../integration/README.md#m002-第八轮)。
+
+## FE-0011
+
+2026-12-21 · src/app 下 sceneLandscape.ts 分开加载两个地形清单，sceneEnvironment.ts 与 sceneTrees.ts 合并交付最新有效外观和公开快照。test/landscape.test.ts 验证缓存、去重、回放和五视图。Chrome 复测跨视图更新、选中环、采集和上传失败撤销。未接真实气候。见[第九轮本机联验](../integration/README.md#m002-第九轮)。
+
+## FE-0012
+
+2026-12-21 · src/app 的 sceneEnvironment.ts 校验完整环境快照，sceneLandscape.ts 复用分组订阅，sceneTrees.ts 组合水面与已有三组。test/water.test.ts 验证增量缓存、回放、错误快照与撤销。Chrome 联验真实绘图、选格、无采集目标与故障恢复。未连接实际气候源。见[第十轮本机联验](../integration/README.md#m002-第十轮)。
+
+## FE-0013
+
+2026-12-21 · web/test/preview.ts 和 thumbnail.ts 复用正式图元生成无脚本样稿。preview.test.ts 验证产物、兼容版和回退。实测两批样稿、生产首页、五视图密集场景、反复切换与释放。未验证移动真机或线上网络。见[批量更新](../integration/README.md#m002-第十一轮)与[性能复测](../integration/README.md#m002-第十二轮)。
+
+## FE-0014
+
+2026-12-21 · Vite 从安装包挂载图标。92 项测试通过，含模型、代理、交互及更新。1280 和 390 宽离线导航与钱包面板取消通过。未接入真实钱包。[联合证据和限制](../integration/README.md#m003-本地拆仓复验)
+
+2026-12-22 · [web 8db8f1e](https://github.com/BuildAIWorld/web/commit/8db8f1e) 公开 main 从 HTTPS 全新检出，92 项测试及[CI](https://github.com/BuildAIWorld/web/actions/runs/50839865399)通过。[联合交接](../integration/README.md#m003-公开交接复验)
+
+## FE-0015
+
+2026-12-22 · [地图提交](https://github.com/BuildAIWorld/web/commit/49ec0d9ccb4231f625b293aa8d3c9e2eea016c6c) · [检查和发布](https://github.com/BuildAIWorld/web/actions/runs/50847307315)。Node 24.18.0 与 npm 11.16.0 下普通构建、类型检查与 92 项测试通过。专用构建 npm run build:pages 核对入口、资源前缀与大陆代码排除。公网 Chrome 在 1280×800、390×844 验证地图绘制、五语、点击 Vara 后提示和关闭、刷新与官网地址。无站外、API、WebSocket 请求或脚本异常。地图按需加载的 Babylon.js 分块超过 Vite 默认提示阈值。未上线完整游戏、钱包与链服务。

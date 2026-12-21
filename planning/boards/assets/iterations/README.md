@@ -2,4 +2,34 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/assets/README.md)
 
-尚未开始新一轮开发。立项后按轮次记录范围、关联工作项及验收结论。
+[AST-0001](../README.md#ast-0001) · A1 已确认[六项设计边界](../../../../development/assets/README.md#按任务阅读)，补齐[升级与安全流程](../../../../development/assets/resource-lifecycle.md)及[验收计划](../../../../verification/assets/resource-packs.md)。仅完成文档，未实施 A2 至 A6。
+
+[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [AST-0002](../README.md#ast-0002)，已完成首页小屋[本地联验](../../../../verification/integration/README.md#m002)，待用户验收。
+
+[M002 第二轮](../../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [AST-0003](../README.md#ast-0003)　[多变体联验](../../../../verification/assets/README.md#ast-0003)。
+
+[M002 第四轮](../../../milestones/M002-dapp-resources.md#第四轮跨视图素材) · [AST-0004](../README.md#ast-0004)　[库存树木跨视图配色联验](../../../../verification/assets/README.md#ast-0004)。
+
+[M002 第五轮](../../../milestones/M002-dapp-resources.md#第五轮树木造型与品种) · [AST-0005](../README.md#ast-0005)　[树形和品种联验](../../../../verification/assets/README.md#ast-0005)。
+
+2026-12-21 · [AST-0006](../README.md#ast-0006) 配合 Council 的[三维首页](../../../../verification/assets/README.md#ast-0006)，独立于 M002 动态资源流程。
+
+[M002 第七轮](../../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [AST-0007](../README.md#ast-0007)　[季节树形数据与绘制](../../../../verification/assets/README.md#ast-0007)。固定公开输入，未接真实气候。
+
+2026-12-21 · [AST-0006](../README.md#ast-0006) 补充 Council 专用太阳徽标、字标、人物与建筑细节，见[联验](../../../../verification/integration/README.md#议事厅场景)。
+
+2026-12-21 · [AST-0006](../README.md#ast-0006) 更新暖金地块、字标、双厅插画和人物与神殿细节。[发布副本联验](../../../../verification/integration/README.md#议事厅场景)完成，待验收。
+
+2026-12-21 · [M002 第八轮](../../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [AST-0008](../README.md#ast-0008)　[地表与矿石数据及绘制](../../../../verification/assets/README.md#ast-0008)完成本机联验，待验收。
+
+2026-12-21 · [AST-0006](../README.md#ast-0006) 放大 Council 末词并核对独立仓副本，见[字标联验](../../../../verification/assets/README.md#ast-0006)。
+
+2026-12-21 · [M002 第九轮](../../../milestones/M002-dapp-resources.md#第九轮山体与坡面积雪) · [AST-0009](../README.md#ast-0009)　[山体数据与多视图绘制](../../../../verification/assets/README.md#ast-0009)完成本机联验，待验收。
+
+2026-12-21 · [M002 第十轮](../../../milestones/M002-dapp-resources.md#第十轮水域与冰雪覆盖) · [AST-0010](../README.md#ast-0010)　[水体样式与分层绘制](../../../../verification/assets/README.md#ast-0010)完成本机联验，待验收。
+
+2026-12-21 · [M002 第十一至十二轮](../../../milestones/M002-dapp-resources.md#第十一至十二轮收尾) · [AST-0011](../README.md#ast-0011)　[官方成品独立校验与批量换风格](../../../../verification/assets/README.md#ast-0011)本机复测通过，待验收。见[五项核对和限制](../../../../verification/assets/resource-packs.md#m002-逐项核对)。
+
+2026-12-21 · [AST-0012](../README.md#ast-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/assets/README.md#ast-0012)
+
+2026-12-22 · [AST-0012](../README.md#ast-0012) 公开版本 9190f96 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)

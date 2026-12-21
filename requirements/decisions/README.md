@@ -4,6 +4,20 @@
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 
+## 购域名前的 Pages 路径
+
+[临时预览](../functional/README.md#购域名前的公开预览)采用同源的组织站和两个项目站，只展示公开内容。使用 [Pages 临时来源](../technical/README.md#pages-临时来源)，正式登录、签名和游戏后端需完成[独立来源迁移](../../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)。
+
+## 官网与两站
+
+[官网双入口](../functional/README.md#官网双入口)独立于游戏和 Council，两厅选择仍由 Council 负责。[工程方案](../../development/devops/README.md#ops-0003-官网独立初始化)覆盖公开仓库和静态首版，后续已确认[保持组织站上线](../../development/devops/README.md#ops-0004-官网公开发布与玩法黑板)。
+
+## 官方引擎与第三方资源
+
+2026-12-21 · 项目组交付程序与标准，社区、第三方和 AI 按公开接口产出数据。动态资源包不能提供执行能力。维护权、展示权限与链上实例权利分别核对。见[创作体验](../functional/community-assets.md#创作者可以做什么)、[技术边界](../technical/resource-packs.md)和[变更](../../changes/README.md#ast-0001-资源包安全与升级)。
+
+首期开放受限的外观、动画与声音表达，具体媒体按格式逐项验收。程序贡献与资源更新分开。发布授权、内容摘要、安全检查和运行预算独立判断。停用风险素材不改变存证或产权。见[六项设计](../../development/assets/README.md#按任务阅读)。
+
 ## 共享包初次开源
 
 [PKG-0001](../../changes/README.md#pkg-0001-公开共享包与本地文档)采用公开单仓与两个独立版本的 npm 包，保留原名及许可。本地读文档，仓库网页保留跨仓链接。
@@ -102,3 +116,15 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 ## 待评审事项
 
 [历史评审清单](../../notes/open-questions.md)已归入草稿。后续决定记录在对应需求，沿革见[变更记录](../../changes/README.md)。
+
+## M002 外观独立升级
+
+[跨视图与四季目标](../functional/community-assets.md#m002-最终验收目标) · [技术约束](../technical/resource-packs.md#m002-跨视图资源) · [验收](../../verification/assets/resource-packs.md#m002-最终验收)。仅升级表现，不改变世界事实。
+
+[树木季节与林冠积雪](../functional/community-assets.md#m002-树木季节与林冠积雪)只消费宿主公开快照。[季节资源](../technical/resource-packs.md#m002-树木季节与林冠积雪)不计算气候或改变玩法。
+
+[地表和矿石外观](../functional/community-assets.md#m002-地表与矿石外观)使用[同一份只读清单](../technical/resource-packs.md#m002-地表与矿石外观)，不改变世界类型、经济资源或采集。
+
+[山体与坡面积雪](../functional/community-assets.md#m002-山体与坡面积雪)采用[独立山体清单](../technical/resource-packs.md#m002-山体与坡面积雪)，漫游保留原行走与采集平面。
+
+[水域与冰雪](../functional/community-assets.md#m002-水域与冰雪覆盖)依赖[已公开的样式与覆盖量](../technical/resource-packs.md#m002-水域与冰雪覆盖)，冰面不改变通行或其他权限。

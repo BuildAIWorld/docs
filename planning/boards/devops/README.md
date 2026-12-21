@@ -9,3 +9,35 @@
 ## OPS-0001
 
 **Done · 首批独立仓**　[联合方案](../../../development/devops/README.md#两仓独立检出) · [迁移验证](../../../verification/integration/README.md#首批独立仓)。文档和区块链先行，其他模块保持原布局。
+
+## OPS-0002
+
+**Done · 非 DApp 拆仓**　[验收](../../../verification/devops/README.md#ops-0002)。　[实验与编排交接](../../../development/devops/README.md#ops-0002-独立编排与实验)。保持 M002 的三个模块与本地联调入口。
+
+## OPS-0003
+
+**Testing · 官网独立初始化**　[范围](../../../development/devops/README.md#ops-0003-官网独立初始化) · [验证](../../../verification/devops/README.md#ops-0003)。建仓、首屏与首版推送完成，待验收。已撤下首次分支自动部署，后续正式发布见 [OPS-0004](#ops-0004)。
+
+## OPS-0004
+
+**Testing · 官网发布与玩法黑板**　[设计与复测](../../../development/devops/README.md#ops-0004-官网公开发布与玩法黑板) · [证据](../../../verification/devops/README.md#ops-0004)。
+
+## OPS-0005
+
+**Testing · My AI World 主仓更名**　[范围](../../../development/devops/README.md#ops-0005-组织主仓更名) · [本地与远端验证](../../../verification/devops/README.md#ops-0005)。原仓继续联调，三仓拆分另开会话，旧首页公告待单独确认。
+
+## OPS-0006
+
+**Testing · 父仓恢复和联合编排**　[M003 本地方案](../../../development/devops/README.md#ops-0006)
+
+[本地验证](../../../verification/devops/README.md#ops-0006) · 本地验证已完成，后续公开交接见下。
+
+**Testing · 公开交接**　[三仓公开与主仓组合](../../../development/devops/README.md#m003-公开交接)，原仓保留。
+
+2026-12-22 · [my-ai-world c37b3df](https://github.com/BuildAIWorld/my-ai-world/commit/c37b3df) 已公开，[CI](https://github.com/BuildAIWorld/my-ai-world/actions/runs/50840328542) 通过。[交接复验](../../../verification/integration/README.md#m003-公开交接复验) · 待验收。
+
+**Testing · 个人仓已归档，本地切换待验收**　[发布和本地切换](../../../development/devops/README.md#m003-个人仓退役) · [复验及恢复点](../../../verification/devops/README.md#m003-个人仓归档与本地切换)。
+
+## OPS-0007
+
+**Testing · Pages 临时入口与域名迁移**　[公网复测](../../../verification/integration/README.md#ops-0007)已通过，购域名后另行迁移。　[方案](../../../development/devops/README.md#ops-0007-pages-临时入口与域名迁移) · [地图](../web/README.md#fe-0015) · [议事厅](../council/README.md#co-0006)

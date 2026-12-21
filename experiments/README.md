@@ -1,14 +1,14 @@
 # 实验目录
 
-[文档首页](../README.md) · 运行指南（`experiments/README.md`） · [技术边界](../development/experiments/README.md) · [看板](../planning/boards/experiments/README.md) · [复测](../verification/experiments/README.md)
+[文档首页](../README.md) · [运行指南](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [技术边界](../development/experiments/README.md) · [看板](../planning/boards/experiments/README.md) · [复测](../verification/experiments/README.md)
 
-在仓库根执行下表命令。模拟和脚本均保持本地运行。
+在独立 experiments 仓根执行 npm ci，再执行下表命令。模拟和脚本均保持本地运行。
 
 | 编号 | 研究问题 | 复现入口 |
 | --- | --- | --- |
-| [EXP-0001](simulation/world-evolution.md) | 多个聚落如何连成片，填满创世区域后大陆边缘如何形成？ | `npm run experiments:world` |
-| [EXP-0002](infrastructure/neighborhood.md) | 房主离线后，邻居能否提供当前版本并拒绝旧副本？ | `npm run experiments:neighborhood` |
-| [EXP-0003](infrastructure/blueprint.md) | 用模块引用能否复用家具定义并还原房间？ | `npm run experiments:blueprint` |
+| [EXP-0001](simulation/world-evolution.md) | 多个聚落如何连成片，填满创世区域后大陆边缘如何形成？ | `npm run world` |
+| [EXP-0002](infrastructure/neighborhood.md) | 房主离线后，邻居能否提供当前版本并拒绝旧副本？ | `npm run neighborhood` |
+| [EXP-0003](infrastructure/blueprint.md) | 用模块引用能否复用家具定义并还原房间？ | `npm run blueprint` |
 
 ## 从提出问题到评估
 

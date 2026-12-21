@@ -9,3 +9,51 @@
 ## WN-0001
 
 登录、会话、玩家数据与存储测试在合并后的 test 目录执行。迁移时服务未运行，逐文件比对 982 个文件的相对路径、权限和 SHA-256，全部一致。未用真实玩家库做登录验证。见[联合核验](../integration/README.md#浏览器与世界节点)。
+
+## WN-0002
+
+src/api/resources.ts 只读当前目录和匹配摘要，最多并行 16 个请求。test/resources.test.ts 通过真实打包器复测 ETag、304、不可变缓存、目录切换、降版、缺件、坏件、链接、私有文件和 POST 拒绝。未做生产压力测试。见[同构建联验](../integration/README.md#m002)。
+
+## WN-0003
+
+限量读取、ETag 与内容验证已从路由拆到 resourceFiles.ts。原只读接口、路径隔离、缓存与缺件测试通过。 [第二轮联验](../integration/README.md#m002-第二轮)。
+
+index.json 与 cottage.json 并存。实测目录 ETag、损坏清单 503、移除摘要 404、旧入口隔离。见[多变体联验](../integration/README.md#m002-第二轮)。
+
+## WN-0004
+
+world-node/src/api/server.ts 启用静态文件压缩协商与指纹缓存。test/server.test.ts 验证 gzip 解压内容、原类型、Vary、拒绝 gzip 时返回原件、指纹资源长期缓存、无指纹 CSS 与首页和直达路由复查。未配置动态资源时目录响应仍为 no-store。原资源接口回归通过。生产构建配合本地节点实测，未经过 CDN 或线上代理。见[联合验证](../integration/README.md#m002-第三轮)。
+
+## WN-0005
+
+src/api/resources.ts 以固定名称注册三份清单，按清单选择内容校验器。test/resources.test.ts 使用实际打包器复测 304、单调修订、跨用途错误引用、删除旧摘要、坏清单隔离与 POST 拒绝。Chrome 通过编译后的本地节点读取两版配色。未测线上代理、生产发布和并发压力。见[第四轮联验](../integration/README.md#m002-第四轮)。
+
+## WN-0006
+
+src/api/resources.ts 在原有只读入口注册 tree-models.json。test/resources.test.ts 调用真实打包器，验证目录 ETag 与 304、失败不换版、删除摘要、等长损坏、配色与树形相互隔离。未测生产代理与高并发。见[第五轮联验](../integration/README.md#m002-第五轮)。
+
+## WN-0007
+
+2026-12-21 · src/api/resources.ts 登记 tree-models-v2.json。test/resources.test.ts 在临时目录用实际打包器检查新旧并存、错误能力、条件请求、写入拒绝、摘要移除、等长破坏与目录损坏。无新增写入口或气候查询。未部署线上服务。见[第七轮本机联验](../integration/README.md#m002-第七轮)。
+
+## WN-0008
+
+2026-12-21 · src/api/resources.ts 复用受控目录和摘要读取。test/resources.test.ts 用真实打包器复测条件请求、缺项、旧摘要、角色互换和树木目录隔离。节点不维护地块环境，无新写接口。未验证公网部署。见[第八轮本机联验](../integration/README.md#m002-第八轮)。
+
+## WN-0009
+
+2026-12-21 · src/api/resources.ts 添加 mountains.json 和按用途核验的摘要读取。test/resources.test.ts 使用真实打包器复测修订、条件请求、只读、跨用途隔离、损坏与移除。未验证公网部署。见[第九轮本机联验](../integration/README.md#m002-第九轮)。
+
+## WN-0010
+
+2026-12-21 · src/api/resources.ts 新增只读 water.json 和按用途验证的摘要读取。test/resources.test.ts 通过真实打包检查条件请求、只读、版本回退、移除和缺少默认项。未验证公网部署。见[第十轮本机联验](../integration/README.md#m002-第十轮)。
+
+## WN-0011
+
+2026-12-21 · 复用 src/api/resources.ts 和 resourceFiles.ts 现有只读接口，未变更路由。test/resources.test.ts 及真实编译服务复测清单、摘要与修订，前后台全程不重启。只使用本机受控目录，不代表公网部署。见[批量更新](../integration/README.md#m002-第十一轮)与[性能复测](../integration/README.md#m002-第十二轮)。
+
+## WN-0012
+
+2026-12-21 · src/api/resources.ts 从受信包加载校验器。17 项测试通过，含私有存储隔离、登录来源、资源服务和节点内部依赖。[联合证据和限制](../integration/README.md#m003-本地拆仓复验)
+
+2026-12-22 · [world-node 86f37cd](https://github.com/BuildAIWorld/world-node/commit/86f37cd) 公开 main 从 HTTPS 全新检出，17 项测试及[CI](https://github.com/BuildAIWorld/world-node/actions/runs/50839845172)通过。[联合交接](../integration/README.md#m003-公开交接复验)

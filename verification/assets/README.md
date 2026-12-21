@@ -5,3 +5,58 @@
 从工作区根运行 `npm run check` 作为基础检查。专项复测按具体记录执行，标明环境、版本、结果和未验证项。
 
 - [素材、玩家节点与多人同步实现清单](assets.md)
+- [A1.1 至 A1.6 验收用例与设备实测](resource-packs.md) · [M002 本地子集与限制](resource-packs.md#m002-最终验收)
+
+## AST-0002
+
+assets 根提供模型、岛屿、地图、界面和样式入口。schemas/cottage.mjs 统一校验，pack.mjs 生成两版样例。测试覆盖重复键、非法编码、未知能力、数值舍入、材质和尺寸越界。Vite 仍直接挂载官方静态图标，实验与无源码独立构建不在本轮。见[同构建联验](../integration/README.md#m002)。
+
+## AST-0003
+
+严格 JSON 和内容写入已从小屋格式与命令入口分离。原打包、修订冲突和输入限制测试通过。 [第二轮联验](../integration/README.md#m002-第二轮)。
+
+pack-group.mjs 与 collection.mjs 已接通 1 至 16 项稳定 ID 的有序清单，重复 ID、路径形式 ID、未知字段、冲突长度和旧修订均拒绝。见[多变体联验](../integration/README.md#m002-第二轮)。
+
+## AST-0004
+
+system/resources/trees.ts 集中内置配色，schemas/trees.mjs 与 collection.mjs 严格校验官方用途、唯一条目、颜色数量、视图白名单、深度及大小。pack-trees.mjs 生成绿色和金色两版。web/test/trees.test.ts 与 world-node/test/resources.test.ts 通过重复键、越界、错误用途、跨格式引用与修订检查。只覆盖库存树木现有画法，未开放新树种、树形或四季。见[第四轮联验](../integration/README.md#m002-第四轮)。
+
+## AST-0005
+
+assets/schemas/trees.mjs 与 collection.mjs 校验轮廓、ID、范围和能力。pack-models.mjs 和小屋打包器共用 pack-collection.mjs。system/resources/treeModel.ts 从公开坐标和稳定 ID 选择模型。pine.json、maple.json 提供分层样本。web/test/trees.test.ts 复测 1024 个坐标、增删与重排、轮廓缺失、颜色和几何边界。未开放自由网格或季节。见[第五轮联验](../integration/README.md#m002-第五轮)。
+
+## AST-0006
+
+2026-12-21 · 品牌末词在原基线上放大 25%，扩展 viewBox。核对手机与桌面字形、语言选择器间距、游戏原字形和独立仓副本，[联验记录](../integration/README.md#议事厅场景)。待验收。
+
+2026-12-21 · 双厅入口牌与地貌。检查暖金地块和游戏同字形字标、羽笔与圣殿插画、织带和肩甲、神殿柱头与垂幡。四个 SVG 通过 xmllint 解析。五份文件逐字节[联验](../integration/README.md#议事厅场景)，待验收。
+
+2026-12-21 · 沉浸式首页修订。核对两份品牌 SVG 和场景模块的发布副本，原有游戏图标和字标不变。检查衣甲、头饰、手指与柱廊的多尺寸显示。见[联验](../integration/README.md#议事厅场景)。
+
+2026-12-21 · `assets/system/scenes/olympus.ts` 与 Council 发布副本一致，macOS、Node 24，父工程检查和独立场景测试见[联验](../integration/README.md#议事厅场景)。无外部模型加载或组织投稿执行。
+
+## AST-0007
+
+2026-12-21 · schemas/trees.mjs、collection.mjs 与 pack-models.mjs 校验和生成 tree-model/2。system/resources/treeModel.ts、island.ts 使用 maple-seasonal.json 与 pine-seasonal.json 的分层外观。web/test/trees.test.ts 覆盖拒绝非法字段、选种、缺项、落叶、挂雪、融雪、无木与隐藏输入。未覆盖地表积雪或其他树形。见[第七轮本机联验](../integration/README.md#m002-第七轮)。
+
+## AST-0008
+
+2026-12-21 · assets/schemas 的 landscape.mjs、collection.mjs、pack-landscape.mjs 和 system 下的 ground.json、slate.json、ochre.json 接入五种画法。web/test/landscape.test.ts 复核角色、色组、数值、按原坐标选种、整地优先与耗尽。只改平原地表和库存矿石，山水、散石和装饰林未迁移。见[第八轮本机联验](../integration/README.md#m002-第八轮)。
+
+## AST-0009
+
+2026-12-21 · assets/schemas 中的 landscape.mjs、collection.mjs 和 pack-mountains.mjs 校验与打包山体。system/terrain 中 mountains.ts、spire.json、mesa.json 供五视图取样。web/test/landscape.test.ts 对照两个品种、雪线、湿润、稳定选择及整地排除。未涉及导航插画和装饰山脉。见[第九轮本机联验](../integration/README.md#m002-第九轮)。
+
+## AST-0010
+
+2026-12-21 · assets/schemas 的 landscape.mjs、collection.mjs 与 pack-water.mjs 对应水面解码、清单与打包。system/terrain/water.ts 读取五份样本所定义的波纹和色组，五个视图共用水域分层规则。web/test/water.test.ts 对照陆地、未知格、原始坐标、冰雪阈值和消融。背景海与导航装饰未纳入。见[第十轮本机联验](../integration/README.md#m002-第十轮)。
+
+## AST-0011
+
+2026-12-21 · assets/schemas/official.mjs 提供成品校验、摘要复核和本地批量投放。publish.mjs 保留单件入口，在同一写锁内检查所有修订和正文后逐份切换。web/test/preview.test.ts 核对八种清单、链接、错误用途、共享正文、预览变化及冲突。按 assets/schemas/README.md 的示例从空目录复现 14 件成品。未接投稿或跨清单事务。见[批量更新](../integration/README.md#m002-第十一轮)与[性能复测](../integration/README.md#m002-第十二轮)。
+
+## AST-0012
+
+2026-12-21 · 独立构建、2 项测试和二次 npm pack 字节比对通过。受信入口和 schemas 分开导出，静态目录只打包 SVG。A4 远端与发布未授权。[联合证据和限制](../integration/README.md#m003-本地拆仓复验)
+
+2026-12-22 · [assets 9190f96](https://github.com/BuildAIWorld/assets/commit/9190f96) 公开 main 从 HTTPS 全新检出，2 项测试及[CI](https://github.com/BuildAIWorld/assets/actions/runs/50839180582)通过。[联合交接](../integration/README.md#m003-公开交接复验)

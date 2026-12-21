@@ -30,7 +30,7 @@
 
 链包通过 `@myaiworld/vara/wallet` 提供纯浏览器适配器，通过包主入口提供链查询和服务端验签，通过 `/runtime` 提供开发节点启动能力。根目录 `scripts/run.mjs` 组装这些组件。前端和后端各自构建，通过 HTTP 和 WebSocket 通信。只有运行构建版时，根启动器才传入 `WEB_DIST` 让 API 兼任静态文件服务。
 
-后续拆分仓库时，先构建协议包，再构建游戏规则包和各链适配包，分别分发版本化 npm 包。前后端各自安装匹配版本，保留各自的源码、测试、package.json 和 tsconfig.json，分别维护锁文件和 CI。当前内部包尚未发布，可用 `npm pack` 输出本地压缩包，再在独立目录以 `file:` 引用。新增链时在 `blockchain/<网络名>/` 实现相同接口，注册适配器并补充对应网络文案，不复制游戏界面。
+先构建协议包，再构建游戏规则包和各链适配包。`@myaiworld/protocol` 和 `@myaiworld/game-core` 已[公开发布到 npm](../verification/packages/README.md#pkg-0002)，父工程开发时仍链接本地源码。链适配包沿用原有分发方式。拆分后前后端各自安装匹配版本，保留各自的源码、测试、package.json 和 tsconfig.json，分别维护锁文件和 CI。未发布的版本可用 `npm pack` 输出本地压缩包，再在独立目录以 `file:` 引用。新增链时在 `blockchain/<网络名>/` 实现相同接口，注册适配器并补充对应网络文案，不复制游戏界面。
 
 ## 数据隔离
 

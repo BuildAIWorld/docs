@@ -2,4 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/council/README.md)
 
-[第一轮准备](round-01.md)尚未实施。与基础合约四轮独立计数。
+[第一轮](round-01.md)已完成静态导航自检。与基础合约四轮独立计数。
+
+[CO-0009](../README.md#co-0009) · 独立仓及可选检出已[验证](../../../../verification/council/README.md#co-0009)。不计入应用第一轮。
+
+[CO-0006](../README.md#co-0006) 已完成[静态预览发布与直达验证](../../../../verification/council/README.md#co-0006-临时公开交付)，未开放治理操作。

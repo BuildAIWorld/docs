@@ -18,7 +18,7 @@
 
 ## 素材与多人世界
 
-- [素材归属与发布权](functional/community-assets.md) · [节点存储和住宅访问](../notes/node-storage.md)
+- [素材归属与创作](functional/community-assets.md) · [声明式接口约束](technical/resource-packs.md) · [节点存储和住宅访问](../notes/node-storage.md)
 - [实现清单](../verification/assets/assets.md) · [公共素材发布](../development/assets/community-assets.md) · [私人存储与联机选型](../notes/world-services.md)
 
 ## 世界设计

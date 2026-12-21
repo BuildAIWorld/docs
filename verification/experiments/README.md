@@ -21,3 +21,9 @@
 ## EXP-0003
 
 [蓝图样本](../../experiments/infrastructure/blueprint.md)迁移前后均为 214 字节、18 个长方体，输出摘要一致。位置校验和错误输入断言通过。未验证用户作品、合约接入或大型场景。
+
+## OPS-0002
+
+2026-12-21 · [experiments 独立提交](https://github.com/BuildAIWorld/experiments/commit/07f87dd2bd1e3cdef23cb1068e9e9ce87dc9217a)。六次历史变更包含原沙盘与两个演示路径，适配前 17 个文件的树与 3b4ab64 的 experiments 子树一致。两份绘图脚本与 logo.svg 来自该提交，来源与 SHA-256 见[固定清单](https://github.com/BuildAIWorld/experiments/blob/07f87dd2bd1e3cdef23cb1068e9e9ce87dc9217a/art.json)。
+
+从 GitHub 重新检出，以 Node.js 24.18.0、Vite 8.4.4 执行 npm ci --ignore-scripts、npm test 和 npm run build。五项通过，覆盖三个原有实验、输入校验、Vite 服务边界。原父工程命令转发通过。[远端 CI](https://github.com/BuildAIWorld/experiments/actions/runs/50792760505)成功。无视觉复验或正式游戏素材分发验收。

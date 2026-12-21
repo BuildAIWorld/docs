@@ -3,3 +3,27 @@
 [模块看板](../README.md) · [验收记录](../../../../verification/world-node/README.md)
 
 本地整理 · [WN-0001](../README.md#wn-0001)　合并链下服务与节点存储，保留访问隔离。见[联合核验](../../../../verification/integration/README.md#浏览器与世界节点)。
+
+[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [WN-0002](../README.md#wn-0002)，已完成首页小屋[本地联验](../../../../verification/integration/README.md#m002)，待用户验收。
+
+[M002 第二轮](../../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [WN-0003](../README.md#wn-0003)　[多变体联验](../../../../verification/world-node/README.md#wn-0003)。
+
+[M002 第三轮](../../../milestones/M002-dapp-resources.md#第三轮加载性能) · [WN-0004](../README.md#wn-0004)　[构建资源压缩协商与指纹缓存](../../../../verification/world-node/README.md#wn-0004)。
+
+[M002 第四轮](../../../milestones/M002-dapp-resources.md#第四轮跨视图素材) · [WN-0005](../README.md#wn-0005)　[库存树木跨视图配色联验](../../../../verification/world-node/README.md#wn-0005)。
+
+[M002 第五轮](../../../milestones/M002-dapp-resources.md#第五轮树木造型与品种) · [WN-0006](../README.md#wn-0006)　[树形和品种联验](../../../../verification/world-node/README.md#wn-0006)。
+
+[M002 第七轮](../../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [WN-0007](../README.md#wn-0007)　[季节树形只读分发](../../../../verification/world-node/README.md#wn-0007)。固定公开输入，未接真实气候。
+
+2026-12-21 · [M002 第八轮](../../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [WN-0008](../README.md#wn-0008)　[地表与矿石只读分发](../../../../verification/world-node/README.md#wn-0008)完成本机联验，待验收。
+
+2026-12-21 · [M002 第九轮](../../../milestones/M002-dapp-resources.md#第九轮山体与坡面积雪) · [WN-0009](../README.md#wn-0009)　[山体只读分发](../../../../verification/world-node/README.md#wn-0009)完成本机联验，待验收。
+
+2026-12-21 · [M002 第十轮](../../../milestones/M002-dapp-resources.md#第十轮水域与冰雪覆盖) · [WN-0010](../README.md#wn-0010)　[水域只读分发](../../../../verification/world-node/README.md#wn-0010)完成本机联验，待验收。
+
+2026-12-21 · [M002 第十一至十二轮](../../../milestones/M002-dapp-resources.md#第十一至十二轮收尾) · [WN-0011](../README.md#wn-0011)　[固定构建批量更新联验](../../../../verification/world-node/README.md#wn-0011)本机复测通过，待验收。见[五项核对和限制](../../../../verification/assets/resource-packs.md#m002-逐项核对)。
+
+2026-12-21 · [WN-0012](../README.md#wn-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/world-node/README.md#wn-0012)
+
+2026-12-22 · [WN-0012](../README.md#wn-0012) 公开版本 86f37cd 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)

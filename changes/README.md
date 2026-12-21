@@ -6,6 +6,158 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## OPS-0007 临时公开预览
+
+2026-12-22 · 需求及工程 · 待验收。为在购域名前体验两站，官网原先不可用的双卡改为[公开预览](../requirements/functional/README.md#购域名前的公开预览)，议事厅增加返回官网和预览地图的路径。按仓名发布 /web/ 和 /council/，前者单独构建内置地图，后者保留哈希路由。[同源限制](../requirements/technical/README.md#pages-临时来源)不允许认证和签名。普通游戏构建与数据不变。正式运行前按[域名迁移方案](../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)重新配置并复测。[联合验证](../verification/integration/README.md#ops-0007)
+
+## OPS-0005 组织主仓更名
+
+2026-12-21 · 工程变更。为统一项目名称和开发入口，BuildAIWorld/workspace 改为 [BuildAIWorld/my-ai-world](https://github.com/BuildAIWorld/my-ai-world)。已有检出更新目录名和 origin 即可，保留 Git 历史与五仓版本。个人仓同名且仍是游戏启动入口，不能混用远端。主仓已同步，未迁移游戏源码或结束个人仓维护。[方案](../development/devops/README.md#ops-0005-组织主仓更名) · [验证](../verification/devops/README.md#ops-0005)
+
+## OPS-0004 官网公开发布与玩法黑板
+
+2026-12-21 · 需求与技术 · 待验收。接续[独立初始化](#ops-0003-官网独立初始化)，用户改为保持官网上线，并在双卡上方加入[五语玩法黑板](../requirements/functional/README.md#官网玩法黑板)。使用[本地预写文案与静态构建](../requirements/technical/README.md#官网公开发布与轮播)，由 main 检查后发布 dist，避免直接提供 TSX。无数据迁移，游戏与 Council 正式目标仍未配置。[证据](../verification/devops/README.md#ops-0004)
+
+## OPS-0003 官网独立初始化
+
+2026-12-21 · 需求与工程 · 待验收。[官网双入口](../requirements/functional/README.md#官网双入口)从草稿进入静态首版，访客可在游戏与 Council 间选择。两厅选择仍在 Council 内。为独立维护入口，新增[公开仓库](../architecture/repositories.md#官网独立仓)和单独构建，正式链接须配置，无游戏数据迁移。自动部署已撤下。[验证](../verification/devops/README.md#ops-0003)
+
+## M002 官方素材校验与收尾
+
+2026-12-21 · AST-0011、FE-0013、WN-0011。本地工程实现与验证，待验收。
+
+此前按用途直接打包，需启动场景检查结果。为落实[已有独立预览与批量更新需求](../requirements/functional/community-assets.md#m002-最终验收目标)，增加从成品重建静态样稿、按批次摘要确认本地字节和写入前统一预检。继续用原 API、修订与单清单切换规则。原打包命令和客户端无需迁移。未增加线上授权、清单协议或业务输入。[实现依据](../development/assets/resource-lifecycle.md#m002-第十一至十二轮) · [逐项验证](../verification/assets/resource-packs.md#m002-逐项核对)
+
+## M002 第十轮水域与冰雪覆盖
+
+2026-12-21 · AST-0010、WN-0010、FE-0012，本机联验通过，待验收。
+
+- 需求变更　此前水面随 Web 构建发布。为支持同一地块在五个视图同步换水色、水纹、结冰和消融，新增[水域外观与冰雪](../requirements/functional/community-assets.md#m002-水域与冰雪覆盖)。只覆盖已揭晓水格，冻结不改变玩法。
+- 技术变更　新增[独立水域清单](../requirements/technical/resource-packs.md#m002-水域与冰雪覆盖)和 water/1。公开快照可指定 waterStyle、waterIce、iceSnow。不推算水体类型或天气。原有清单无需迁移，旧客户端沿用内置水面。[设计](../development/assets/resource-lifecycle.md#m002-第十轮) · [验证](../verification/integration/README.md#m002-第十轮)
+
+## Council 渐进加载与缩放
+
+2026-12-21 · CO-0001、CO-0006。[本地验证](../verification/council/README.md#渐进加载与缩放)完成，待验收。
+
+**需求。** 为减少慢网等待时的空白，按[首页与世界动态](../requirements/functional/governance/project-console.md#首页与世界动态)先显示星空、品牌和加载反馈，开放页头操作。原本需等待开场的访客可以直接跳过，三维启动超时也可进入两厅。限制页面缩放仅在首页生效，阅读页恢复浏览器默认。
+
+**技术。** [渐进加载方案](../development/council/README.md#渐进加载与缩放)将初始视觉放在 HTML，应用样式随主入口安装，三维代码和着色器单独准备。常规开场取消与三维包并行的后备图下载，保留减少动态和失败分支。静态子路径、授权与数据不变，无需迁移。未发布。
+
+## M002 第九轮山体与坡面积雪
+
+2026-12-21 · AST-0009、WN-0009、FE-0011，本机联验通过，待验收。
+
+- 需求变更　原山地外观随 Web 发布。为支持同一山地跨视图换型、季节配色和局部融雪，新增[山体和独立坡雪](../requirements/functional/community-assets.md#m002-山体与坡面积雪)。仅适用已揭晓且未整地的高程 3、4 地块。漫游保留平面与原采集位置。
+- 技术变更　[独立山体清单](../requirements/technical/resource-packs.md#m002-山体与坡面积雪)使用 mountain/1。新增可选 slopeSnow，外观、版本和环境分开处理。旧客户端仍用内置，无需重新打包平原与矿石。未接气候服务或变更链上数据。[设计](../development/assets/resource-lifecycle.md#m002-第九轮) · [验证](../verification/integration/README.md#m002-第九轮)
+
+## Council 游戏按钮外观
+
+2026-12-21 · CO-0001，延续[开场与游戏入口](#council-开场与游戏入口)。[本地验证通过](../verification/council/README.md#游戏按钮外观)，待验收。
+
+**需求。** 为区分游戏与治理，将[首页](../requirements/functional/governance/project-console.md#首页与世界动态)的扁平手柄按钮改为绿色切角按钮，复用原版游戏地块，增加厚边、悬停与按压反馈。其他控件保持原样。
+
+**技术。** 按[按钮方案](../development/council/README.md#游戏按钮外观)在独立仓分发原版 SVG，CSS 分层绘制按钮，保留减少动态和无地址降级。文案、路由、游戏地址和权限不变，无需迁移。
+
+## Council 开场与游戏入口
+
+2026-12-21 · CO-0001、AST-0006，延续[双厅入口牌与地貌](#council-双厅入口牌与地貌)。[本地验证](../verification/council/README.md#开场与游戏入口)完成，待验收。
+
+**需求。** 为强调议事厅身份并方便玩家进入游戏，[首页](../requirements/functional/governance/project-console.md#首页与世界动态)将 Council 字形放大 25%，新增明确标示游戏的五语入口。首页从近景直出改为先推镜再展示文案和双牌。原水平拖动扩为全方向旋转，球外滚动改为相机回弹，避免露出页面底色。
+
+**技术。** [开场与操控](../development/council/README.md#开场与操控)以三维相机推进、四元数累计旋转和阻尼回弹实现。滚动接管仅限可完整容纳的首页。回访、减少动态和降级跳过运镜。按[游戏链接边界](../requirements/technical/project-console.md#首页游戏链接)配置 VITE_GAME_URL，正式站缺失地址时显示不可用。无需数据迁移，不新增钱包授权或游戏运行依赖。
+
+## M002 第八轮地表与矿石
+
+2026-12-21 · AST-0008、WN-0008、FE-0010，本机联验通过，待验收。
+
+- 需求变更　原平原地表和矿石外观随 Web 更新，二维只画木材。为支持同一地块跨视图换季与更换品种，新增[三类地表、干湿与积雪、岩体与晶体](../requirements/functional/community-assets.md#m002-地表与矿石外观)。地图在详细层显示已公开的剩余矿石。保留采集与整地规则。
+- 技术变更　[独立清单](../requirements/technical/resource-packs.md#m002-地表与矿石外观)共用 catalog/2，分件校验角色。公开环境按原坐标扩展，跨视图一起切换或撤销。旧客户端不读取该清单，未配置保留内置。更新需递增本组修订，不迁移账户、链或钱包数据。[设计](../development/assets/resource-lifecycle.md#m002-第八轮) · [验证](../verification/integration/README.md#m002-第八轮)
+
+## Council 双厅入口牌与地貌
+
+2026-12-21 · CO-0001、AST-0006，延续[沉浸式首页](#council-沉浸式首页)。本地验证通过，[待用户验收](../verification/council/README.md#双厅入口牌与地貌)。
+
+**需求。** 为延续游戏品牌并区分两个入口，[首页](../requirements/functional/governance/project-console.md#首页与世界动态)采用暖金色原地块与 My AI World Council，主标题改为 Our World Council 并同步五语。界面去除立体高光，原有两个按钮换为羽笔和圣殿插画牌，支持悬停、键盘及触控。小屏优先并排，空间不足才显示扁平按钮。星球从大面积橙红调整为蓝海、草地、林带、局部岩区和雪峰。
+
+**技术。** [渲染与布局](../development/council/README.md#沉浸式布局)按湿度、高度、坡度和季节变化表现地貌，细化实时人物及建筑。新增两个本地 SVG 插画副本，导出四份后备图并用 picture 按视口选择。原路由、语言偏好、钱包权限和链上数据范围保持不变，无需迁移。
+
+## Council 沉浸式首页
+
+2026-12-21 · CO-0001、AST-0006。为区分管理台和游戏，按[首页要求](../requirements/functional/governance/project-console.md#首页与世界动态)将游戏品牌和独立导航栏换成金橙色太阳徽标、Council 字标与透明页头。首页保留两厅入口，厅内提供互相切换。钱包图标仅说明可用状态。页面路径、钱包权限与数据来源不变。
+
+[技术方案](../development/council/README.md#沉浸式布局)将固定比例画布改为按视口排布，按投影判断拖动范围，更新四种后备图。移除两条装饰环，细化人物与柱廊，采用原创异星地形着色。无需迁移数据。[本地验证](../verification/council/README.md#沉浸式首页)后待验收。
+
+## Council 三维首页
+
+2026-12-21 · CO-0001、AST-0006，待验收。[联验](../verification/integration/README.md#议事厅场景)。
+
+- 需求由静态双入口改为可暂停、能响应指针和拖动的[三维世界](../requirements/functional/governance/project-console.md#首页与世界动态)，与游戏风格一致。项目与公众说明移入各厅，保留路径、语言和权限。后续世界指标须有同一最终块的[合约证据](../requirements/technical/project-console.md#首页事实来源)，本次未读取。
+- 技术从静态插画改为[按需加载 Three.js](../development/council/README.md#首页动画组件)，以独立关节、浮岛和着色器表现空间和天气。无 WebGL 2 时使用同场景截图，无数据迁移。
+
+## M002 第七轮树木季节
+
+2026-12-21 · AST-0007、FE-0009、WN-0007。为验证同地块跨季识别与独立挂雪，按[已确认范围](../notes/open-questions.md#m002-树木季节与林冠积雪)推进。
+
+- **需求**　静态品种增加[四季与林冠覆盖](../requirements/functional/community-assets.md#m002-树木季节与林冠积雪)，相邻地块可不同。保持原命中与库存，正式气候输入另排。
+- **技术**　用[第二版树形](../requirements/technical/resource-packs.md#m002-树木季节与林冠积雪)声明有限颜色、落叶与雪色。独立清单保留旧版兼容。采用后禁止退回旧目录。升级时保留品种 ID，无链或玩家数据迁移。[本地联验通过](../verification/integration/README.md#m002-第七轮)，待验收。
+
+## M002 第六轮更新可靠性
+
+2026-12-21 · FE-0008 技术修复。针对逐视图应用失败、串行下载超时及复查前淘汰旧组，改为[同步准备与撤销、组内有限并行和复查后替换缓存](../development/assets/resource-lifecycle.md#m002-第六轮)。沿用既有外观规则、版本下限及接口，旧缓存无需迁移。[本地联验通过](../verification/integration/README.md#m002-第六轮)，待验收。
+
+## Council 五语切换
+
+2026-12-21 · CO-0001。为对齐游戏，[双厅界面](../requirements/functional/governance/project-console.md#界面语言)从简体中文扩展到五语和浏览器自动模式。[技术方案](../development/council/README.md#语言解析)用原生下拉框和同源偏好，首次访问可能随浏览器显示其他语言。原链接、栏目编号和权限保持不变，无需迁移。[自检通过](../verification/council/README.md#五语切换)，待验收。
+
+## Council 双厅静态预览
+
+2026-12-21 · CO-0001、CO-0006 技术变更。独立仓从项目说明扩展为 [React 与 Vite 静态应用](../development/council/README.md#独立前端初始化)，便于在无游戏服务和钱包时验证两个入口。独立安装并使用片段路由，无数据迁移或授权变更。[本地自检通过](../verification/council/README.md#双厅静态预览)，待验收，未发布。
+
+## OPS-0002 编排与实验独立仓
+
+2026-12-21 · 工程变更。原 npm 实验工作区迁为独立仓，固定三份授权输入和锁文件，父工程按需检出并转发命令。编排仓从原根提取通用文件，按版本清单管理五个同级仓。M002 保留原父工程和原启动方式，不迁出游戏目录。[技术方案](../development/devops/README.md#ops-0002-独立编排与实验) · [验收通过](../verification/devops/README.md#ops-0002)。
+
+## CO-0009 世界议事厅独立仓
+
+2026-12-21 · 工程变更。为单独开发两厅，原父仓的 council 路径移交 [BuildAIWorld/council](https://github.com/BuildAIWorld/council) 独立维护，本地目录不变。新工作区按需[检出议事厅](../development/devops/README.md#世界议事厅独立检出)，已有目录先核对工作区，不覆盖开发者改动。共享文档、链实现和游戏 CI 权限边界不变。[仓库验收](../verification/council/README.md#co-0009)通过，站点尚未开发。
+
+## M002 DApp 资源独立更新
+
+- **M002 第五轮 · 需求**　从仅换色扩展到[树形与品种](../requirements/functional/community-assets.md#m002-树木造型与品种)，保持跨视图身份与原采集命中。
+- **M002 第五轮 · 技术**　新增[受限树形轮廓](../requirements/technical/resource-packs.md#m002-树木造型与品种)，旧版配色独立兼容。已采用新清单后使用更高修订回退外观，删除新目录不能恢复旧版。[运行方案](../development/assets/resource-lifecycle.md#m002-第五轮) · [本地联验待验收](../verification/integration/README.md#m002-第五轮)。
+
+- **M002 第四轮 · 需求**　首页小屋之外，开放[库存树木跨视图更新配色](../requirements/functional/community-assets.md#m002-树木配色)，避免逐个场景改色。保留原造型、采集与可见性。
+- **M002 第四轮 · 技术**　新增[独立树木清单](../requirements/technical/resource-packs.md#m002-树木配色)与严格颜色格式，隔离版本与缓存。小屋双入口保持兼容。未配置继续内置，旧客户端无需迁移。见[方案](../development/assets/resource-lifecycle.md#m002-第四轮)与[本地联验，待验收](../verification/integration/README.md#m002-第四轮)。
+
+- **M002 第三轮 · 实现**　为减少首页下载，改为[分场景加载与构建预压缩](../development/assets/resource-lifecycle.md#m002-第三轮)，节点协商 gzip 和原件。多件公共缓存从同步 JSON 迁移至 IndexedDB，版本下限与目录协议不变，保留旧缓存兼容。[本地联验待验收](../verification/integration/README.md#m002-第三轮)。
+
+- **M002 第二轮 · 实现**　为同场景提供多种外观，新增 [catalog/2](../development/assets/resource-lifecycle.md#m002-第二轮)，旧版单件入口继续可用。已接受新版的客户端不再自动退回旧清单。仅限本地首页小屋，[联验待验收](../verification/integration/README.md#m002-第二轮)。
+
+- **M002 第二轮 · 需求**　从首页单件演示扩展到[仅维护官方素材数据即可持续升级](../requirements/functional/community-assets.md#m002-最终验收目标)。跨视图身份、多精度与季节覆盖纳入最终验收，不在本轮重制美术。
+- **M002 第二轮 · 技术**　为减少每次新增兼容品种对程序的依赖，确立[多资源共用加载与组合边界](../requirements/technical/resource-packs.md#m002-跨视图资源)。保留首轮入口，分轮记录[验收证据](../verification/assets/resource-packs.md#m002-最终验收)。
+
+- **2026-12-21 · 本地实现**　为让公开外观独立更新，首页小屋从整块大陆网格拆出，支持同源可选清单与受限预览数据。未配置沿用内置。旧客户端无需迁移，节点运行时需保留工作区校验器。未改变权属或链上协议。[本地联验待验收](../verification/integration/README.md#m002)。
+
+- **2026-12-21 · 工程顺序**　为尽早验证游戏内效果，暂缓独立 assets 仓与公开分发，先在现有工作区推进[三端联调](../planning/milestones/M002-dapp-resources.md)。A5 的本地官方资源更新先于 A4，沿用已确认的安全边界。
+- **影响**　不修改链与合约、共享算法包或议事厅。首轮验证以同一份 Web 构建加载两版外观为准，进展见[看板](../planning/README.md)。
+
+## AST-0001 资源包安全与升级
+
+- **2026-12-21 · 需求**　延续[声明式创作](#ast-0001-声明式资源包)，明确[免升级内容及例外](../requirements/functional/community-assets.md#哪些内容能独立更新)。增加有限的外观状态映射、声音与特效表达，区分作者工具、素材投稿和正式程序贡献。
+- **技术**　从禁止脚本细化为[六项边界](../development/assets/README.md#按任务阅读)。覆盖格式子集、可信界面、审核与 AI 权限隔离、设备预算、缓存切换及停用恢复。转换在签署前完成。旧证件和资产保留原引用，危险内容可停止展示。现有程序、链上数据及仓库结构未改动。
+- **验收**　[设计文档已确认](../planning/boards/assets/README.md#ast-0001)，[产品验收用例](../verification/assets/resource-packs.md)待实施。[设备限额、正式授权和恢复门槛](../notes/open-questions.md#资源包首版待评审)待定。
+
+## AST-0001 声明式资源包
+
+- **2026-12-21 · 需求**　从组织投稿禁止脚本扩展到[统一的创作接口](../requirements/functional/community-assets.md#创作者可以做什么)。官方提供建模能力，第三方用数据组合构件，让兼容外观可以独立更新。
+- **技术**　[纯数据边界](../requirements/technical/resource-packs.md)覆盖官方动态包、社区投稿与预览。原有程序化样例保留在受信构建中。[接口方案](../development/assets/resource-packs.md)区分程序、构件版本和作品修订，迁移时保留旧编号与历史证件。
+- **状态**　[设计待评审](../planning/boards/assets/README.md#ast-0001)。仅更新文档，[拆仓、导入、治理与动态更新](../verification/assets/assets.md#资源包验收)尚未验收。
+
+## PKG-0002 共享包首次上架 npm
+
+- **2026-12-21 · 分发**　为方便独立仓安装，`@myaiworld/protocol` 和 `@myaiworld/game-core` 从本地打包验证进入 npm 公开分发，均为 0.2.0。包名、接口、父工程工作区和现有依赖锁定方式不变。
+- **验收**　[公开下载、匿名安装和类型检查](../verification/packages/README.md#pkg-0002)通过。
+
 ## PKG-0001 公开共享包与本地文档
 
 - **需求**　[公共共享包与本地文档](../requirements/technical/architecture.md#公共共享包与本地文档)明确两个共享包分别维护版本，AI 代理按各仓根定位本机文档。
@@ -103,3 +255,19 @@
 ## 第三轮 · 受限治理与工坊继任
 
 - **技术已在隔离 DEV 验证**　新增可选章程、独立质押和产出交接，更新注册构造及授权有效期。旧调用头不能混用，普通世界未获得新权限。见[v25 接口](../development/blockchain/vara/vara-v25-abi.md)和[验收证据](../verification/blockchain/round-3.md)。更早的决定可从[决策记录](../requirements/decisions/README.md)回查。
+
+### 2026-12-21 M003 本地拆仓技术变更
+
+从父工程共享依赖转为三个独立候选与主仓编排，消除越仓源码依赖。仅在隔离副本实施，保留运行入口和数据协议，不建远端。[OPS-0006](../development/devops/README.md#ops-0006)
+
+### 2026-12-21 M003 公开交接
+
+用户确认将三个隔离候选直接作为公开源码仓交付，便于从固定提交复建。取消先私有的建议。npm、私人数据和原仓通知仍不在本次范围。[方案](../development/devops/README.md#m003-公开交接)
+
+### 2026-12-22 M003 公开组合生效
+
+组织主仓已从五仓扩展至八仓，五语说明采用独立安装与启动。公开源码构建两份受信包，构建权限统一，保留旧目录和本地数据。[联合验证与未覆盖项](../verification/integration/README.md#m003-公开交接复验)
+
+### 2026-12-22 个人仓归档与本地目录切换
+
+原个人仓发布五语迁移声明后归档。组织主仓承接游戏介绍和编排，组织 .github 提供主页与仓库清单。父 Git 和旧工具移至隔离恢复点，原环境及本机数据保留。[OPS-0006 验证](../verification/devops/README.md#m003-个人仓归档与本地切换)

@@ -6,6 +6,14 @@
 
 protocol [测试](https://github.com/BuildAIWorld/packages/blob/main/protocol/test/README.md)核对固定编码、边界与还原。game-core [测试](https://github.com/BuildAIWorld/packages/blob/main/game-core/test/README.md)核对离线选路与通行成本。对接链上验证时需使用相同输入逐项对照。
 
+## PKG-0002
+
+2026-12-21，使用免费 npm 组织 `myaiworld`，保留原包名。从[公开源码 a7c9c51](https://github.com/BuildAIWorld/packages/commit/a7c9c511c4d418a4904854bc54530ed16f92bd1f)独立检出，使用 Node 24.18.0 和 npm 11.16.0。14 项测试通过，两个 0.2.0 压缩包各含 9 个文件，离线安装、ESM 调用和 TypeScript 类型检查通过。
+
+- [@myaiworld/protocol@0.2.0](https://www.npmjs.com/package/@myaiworld/protocol/v/0.2.0) 于 10:10:21 UTC 公开，`latest` 指向 0.2.0。匿名下载压缩包的 SHA-512 与本地一致，空缓存独立安装后坐标 `(-27, 90)` 编解码往返通过。
+- [@myaiworld/game-core@0.2.0](https://www.npmjs.com/package/@myaiworld/game-core/v/0.2.0) 的 npm 版本时间为 10:12:36 UTC，`latest` 指向 0.2.0。匿名下载压缩包的 SHA-512 与本地一致。
+- 在工作区外使用空缓存、无登录凭证执行 `npm install --ignore-scripts @myaiworld/game-core@0.2.0`，自动安装 protocol 0.2.0。两项锁文件完整性均与发布包一致。ESM 调用 `frontierOf([worldPoint(worldId(0, 0))])` 返回四个相邻格，TypeScript 严格模式检查通过。未切换 web、world-node 或链仓的依赖来源。
+
 ## PKG-0001
 
 原父工程 d5b17e9 中提取 protocol、game-core 与共享 README，共 10 个有效历史提交。适配前 24 个文件与原目录 Git 树一致，历史排除旧链适配器。发布前检查历史文件、提交身份、路径和打包内容。保留 GPL-3.0-or-later WITH Classpath-exception-2.0。

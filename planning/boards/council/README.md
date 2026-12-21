@@ -1,12 +1,12 @@
 # 世界议事厅看板
 
-[全部看板](../../README.md) · 工程入口（`council/README.md`） · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
+[全部看板](../../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
 
-CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。所有开发项尚未开工。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)须在实施前确认。
+CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。[双厅静态预览](../../../verification/council/README.md#双厅静态预览)待验收。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)须在实施前确认。
 
 ## CO-0001
 
-**Backlog · 第一轮 · 双厅入口、部署核对与公开概览**　提供两厅选择、公开直达与互相切换。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
+**In Progress · 第一轮 · 双厅入口、部署核对与公开概览**　[渐进加载与缩放](../../../verification/council/README.md#渐进加载与缩放)、[游戏按钮外观](../../../verification/council/README.md#游戏按钮外观)、[开场与游戏入口](../../../verification/council/README.md#开场与游戏入口)、[沉浸式首页](../../../verification/council/README.md#沉浸式首页)与[双厅入口牌及地貌更新](../../../verification/council/README.md#双厅入口牌与地貌)本地验证通过，待验收。[链上数据口径](../../../requirements/technical/project-console.md#首页事实来源)仅记录。 [五语下拉选择](../../../verification/council/README.md#五语切换)已自检，待验收。　提供两厅选择、公开直达与互相切换。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
 
 ## CO-0002
 
@@ -26,7 +26,7 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0006
 
-**Backlog · 第一轮 · 独立静态交付**　验证无游戏后端的静态构建、子路径、公开分享、浏览器钱包和 RPC 失效。验收仅限 DEV。主网配置及发布另行批准。
+**In Progress · 第一轮 · 独立静态交付**　[限速和失败分支](../../../verification/council/README.md#渐进加载与缩放)已在本地子路径检查。[公开双厅](../../../verification/council/README.md#co-0006-临时公开交付)已验证，钱包和 RPC 仍未接入。验证无游戏后端的静态构建、子路径、公开分享、浏览器钱包和 RPC 失效。验收仅限 DEV。主网配置及发布另行批准。
 
 ## CO-0007
 
@@ -35,3 +35,7 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 ## CO-0008
 
 **Backlog · 第一轮 · 项目回应与进度追踪**　[项目议事厅](../../../development/council/project-council.md)按已授权职责回应具体建议版本。两厅共享决定、理由、开发排期与交付证据。代表资格和回应门槛待议，不与链上批准混用。
+
+## CO-0009
+
+**Done · 世界议事厅独立仓库**　保留现有历史和本地路径，独立管理 Git 远端与开发约定。按[工作区方案](../../../development/devops/README.md#世界议事厅独立检出)联验。见[拆仓验收](../../../verification/council/README.md#co-0009)。CO-0001 至 CO-0008 仍是独立的应用开发项。

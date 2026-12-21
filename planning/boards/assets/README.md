@@ -2,6 +2,71 @@
 
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/assets/README.md) · [验证](../../../verification/assets/README.md)
 
-已有系统模型和本地迁移验证。新一轮地表与气候素材开发尚未开始。
+已有系统模型和本地迁移验证。库存树木的季节表现见 [AST-0007](#ast-0007)，其他地表与气候覆盖另排。
 
-新一轮开发尚未开始，暂无已排期任务。
+## AST-0001
+
+**Done · 公共资源协议与拆仓设计**　2026-12-21 确认 A1.1 至 A1.6 的设计边界，仅完成文档。见[六项设计索引](../../../development/assets/README.md#按任务阅读)和[未执行的分项验收](../../../verification/assets/resource-packs.md)。[创作规则](../../../requirements/functional/community-assets.md) · [技术边界](../../../requirements/technical/resource-packs.md) · [接口方案](../../../development/assets/resource-packs.md) · [验收条件](../../../verification/assets/assets.md#资源包验收)。该项只包含设计，实施范围见 AST-0002。地表与气候美术独立安排。
+
+## AST-0002
+
+[本地验证待验收](../../../verification/assets/README.md#ast-0002)
+
+**Testing · 系统素材稳定入口与官方资源数据**　[M002 首次交付](../../milestones/M002-dapp-resources.md)。先支持首页小屋，覆盖输入校验、可复现生成、兼容回退与依赖边界。按[接口方案](../../../development/assets/resource-packs.md)和[验收计划](../../../verification/assets/resource-packs.md)实施。
+
+## 建议顺序
+
+| 阶段 | 预期交付 | 依赖 |
+| --- | --- | --- |
+| A1 | 明确维护权、数据接口、失败语义和兼容规则，评审公开示例 | 已记录，参数与字段待实测 |
+| A2 | 为既有 UI 和游戏素材建立独立构建入口，解除 Web 与实验对兄弟仓源码的依赖 | A1 |
+| A3 | 制定首版清单、构件目录、打包校验工具及正反例 | A1，拆仓前与 A2 联验 |
+| A4 | 已授权公开源码仓与 CI，npm 暂缓 | [公开交接](../../../development/devops/README.md#m003-公开交接) |
+| A5 | 官方应用按需加载、增量更新及缓存，先用测试包验收 | A3 与本地只读分发，首轮无须 A4 |
+| A6 | 组织投稿、治理授权、发布归档、链上登记及议事厅预览 | A5 与各相关模块授权 |
+
+[未决事项](../../../notes/open-questions.md#资源包首版待评审)按相应阶段复核。M002 先做 A2、A3 和 A5 的本地链路，后续用途与 A6 另行排期。实施时按[模块职责](../../../architecture/repositories.md#素材独立仓规划)分别建项。
+
+## AST-0003
+
+**Testing · 多资源目录、校验和打包**　[M002 第二轮](../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第二轮)。 [待验收](../../../verification/assets/README.md#ast-0003)
+
+## AST-0004
+
+**Testing · 树木跨视图定义、校验与打包**　[M002 第四轮](../../milestones/M002-dapp-resources.md#第四轮跨视图素材) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第四轮)。 [待验收](../../../verification/assets/README.md#ast-0004)
+
+## AST-0005
+
+**Testing · 树形格式、样本、校验与打包**　[M002 第五轮](../../milestones/M002-dapp-resources.md#第五轮树木造型与品种) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第五轮)。 [待验收](../../../verification/assets/README.md#ast-0005)
+
+## AST-0006
+
+**Testing · Council 品牌、双厅插画、守望者与奥林匹斯场景**　[首页组件](../../../development/council/README.md#首页动画组件)使用可信图元与动作定义，字标以放大的 Council 区分站点，配合 [CO-0001](../council/README.md#co-0001)。[验证记录](../../../verification/assets/README.md#ast-0006)。
+
+## AST-0007
+
+**Testing · 季节树形数据与绘制**　[M002 第七轮](../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第七轮) · [待验收](../../../verification/assets/README.md#ast-0007)
+
+## AST-0008
+
+**Testing · 地表与矿石数据及绘制**　[M002 第八轮](../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第八轮) · [待验收](../../../verification/assets/README.md#ast-0008)
+
+## AST-0009
+
+**Testing · 山体数据与多视图绘制**　[M002 第九轮](../../milestones/M002-dapp-resources.md#第九轮山体与坡面积雪) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第九轮) · [待验收](../../../verification/assets/README.md#ast-0009)
+
+## AST-0010
+
+**Testing · 水体样式与分层绘制**　[M002 第十轮](../../milestones/M002-dapp-resources.md#第十轮水域与冰雪覆盖) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第十轮) · [待验收](../../../verification/assets/README.md#ast-0010)
+
+## AST-0011
+
+**Testing · 官方成品独立校验与批量换风格**　[M002 收尾](../../milestones/M002-dapp-resources.md#第十一至十二轮收尾) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第十一至十二轮) · [待验收](../../../verification/assets/README.md#ast-0011)
+
+## AST-0012
+
+**Testing · 受信入口及校验工具独立交付，仅放行 A4 本地部分**　[M003 本地方案](../../../development/devops/README.md#ops-0006)
+
+[本地验证](../../../verification/assets/README.md#ast-0012) · 本地验证已完成，后续公开交接见下。
+
+2026-12-22 · [assets 9190f96](https://github.com/BuildAIWorld/assets/commit/9190f96) 已公开，[CI](https://github.com/BuildAIWorld/assets/actions/runs/50839180582) 通过。[交接复验](../../../verification/integration/README.md#m003-公开交接复验) · 待验收。

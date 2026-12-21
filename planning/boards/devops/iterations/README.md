@@ -3,3 +3,19 @@
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
 [首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/README.md#首批独立仓)。
+
+[OPS-0002](../README.md#ops-0002) 已拆出编排和实验仓。原父工程保留 M002 联调职责。[复测范围](../../../../verification/devops/README.md#ops-0002)。
+
+[OPS-0003](../README.md#ops-0003) 已推送官网独立首版。[本机与发布边界](../../../../verification/devops/README.md#ops-0003)。实时模拟和正式上线另议。
+
+[OPS-0004](../README.md#ops-0004) 已切换为构建产物上线，增加独立的五语玩法黑板。[公开部署复测](../../../../verification/devops/README.md#ops-0004)。未配置两站正式地址。
+
+[OPS-0005](../README.md#ops-0005) 完成主仓原地改名及五语入口整理。[远端与隔离复测](../../../../verification/devops/README.md#ops-0005)通过，未撤下原游戏工程。
+
+2026-12-21 · [OPS-0006](../README.md#ops-0006) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/devops/README.md#ops-0006)
+
+2026-12-22 · [OPS-0006](../README.md#ops-0006) 公开版本 c37b3df 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
+
+2026-12-22 · [OPS-0006](../README.md#ops-0006) 旧远端归档，父目录改为 11 个同级独立仓。[切换与恢复证据](../../../../verification/devops/README.md#m003-个人仓归档与本地切换) · 待验收。
+
+[OPS-0007](../README.md#ops-0007) 按实际仓名启用临时入口。[联合记录](../../../../verification/devops/README.md#ops-0007)保留购域名前的限制与后续迁移路径。

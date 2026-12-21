@@ -2,6 +2,8 @@
 
 [文档首页](../README.md) · [路线图](roadmap.md) · [未分配工作](backlog.md) · [里程碑](milestones/README.md) · [看板规则](boards/README.md) · [模块映射](../architecture/repositories.md)
 
+**当前 DApp 开发**　[M002 资源独立更新](milestones/M002-dapp-resources.md) · [验收对照](../verification/assets/resource-packs.md#m002-逐项核对) · [素材](boards/assets/README.md#ast-0011) · [世界节点](boards/world-node/README.md#wn-0011) · [Web](boards/web/README.md#fe-0013)
+
 **阶段交接**　[四轮 DEV 复测与接手条件](../verification/blockchain/handoff.md) · [M001 基础世界](milestones/M001-world-foundations.md) · [基础四轮 DEV 记录](boards/blockchain/iterations/README.md#基础世界已完成) · [世界议事厅筹备](boards/council/iterations/round-01.md) · [下一步前端准备](boards/web/README.md#fe-0001)
 
 | 模块 | 工作项 | 候选 | 轮次 | 设计 | 验收 |

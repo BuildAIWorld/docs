@@ -4,6 +4,10 @@
 
 已有共享类型、路径编码与离线算法。新一轮接口同步尚未开工。
 
+## PKG-0002
+
+**Done · 首次公开发布到 npm**　按[公共分发方案](../../../development/packages/README.md#pkg-0001-公共分发)发布 protocol 和 game-core 0.2.0。[匿名安装、完整性及类型核验](../../../verification/packages/README.md#pkg-0002)通过。
+
 ## PKG-0001
 
 **Done · 共享包拆仓与 npm 公共分发准备**　[技术方案](../../../development/packages/README.md#pkg-0001-公共分发) · [验证](../../../verification/packages/README.md)。本轮不执行 npm 发布。
