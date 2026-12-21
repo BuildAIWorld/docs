@@ -36,13 +36,27 @@
 
 ### 官网首屏新构想（部分采纳）
 
-[官网独立初始化](../development/devops/README.md#ops-0003-官网独立初始化)已获授权，包括公开建仓与首版推送。[静态双入口](../requirements/functional/README.md#官网双入口)已采纳。以下为原稿，[玩法黑板与公开发布](../development/devops/README.md#ops-0004-官网公开发布与玩法黑板)另获确认，动态场景与两个正式目标地址仍待确认。
+[官网独立初始化](../development/devops/README.md#ops-0003-官网独立初始化)已获授权，包括公开建仓与首版推送。[静态双入口](../requirements/functional/README.md#官网双入口)已采纳。以下为原稿，[玩法黑板与公开发布](../development/devops/README.md#ops-0004-官网公开发布与玩法黑板)另获确认，[临时入口](../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)已接通，动态场景已确认本地实施，正式域名待确认。
 
 沿用上面的双入口关系。拟使用 GitHub Pages 组织站 `https://buildaiworld.github.io/`，只做一屏。透明页头左侧沿用游戏原版地块图标与 My AI World 字标，右侧沿用游戏的语言下拉，支持跟随浏览器、简体中文、繁體中文、日本語、English 和 한국어。两张卡片分别打开游戏世界地图和 [Council 首页](../requirements/functional/governance/project-console.md#一个平台两个公开入口)。公众议事厅与项目议事厅留在 Council 内选择。两个站点继续允许直达，官网不接钱包。
 
 背景拟用与游戏一致的 Babylon.js 和获准公开的游戏素材，在浏览器里模拟探索、人物漫游、人物互动和建房。建议用同一处河谷串起镜头。高处看迷雾沿地块边缘散开，镜头跟随探路者过桥，在工地与另一位居民碰面、递交木料。木屋从立柱到封顶，傍晚窗灯亮起，镜头升高时能在地图上认出刚落成的小屋。用本地演示数据驱动画面，避免将编排动作当成线上玩家活动或已上线玩法。页头与双卡先可用，弱网、无 WebGL 或减少动态时仍可进入两站。
 
-待确认组织站仓库与两站正式地址、模拟范围和卡片文案。早期提议的文字介绍与开源链接可留在 GitHub 组织简介，首屏用场景介绍世界。发布时核对[站点来源隔离](../development/assets/resource-lifecycle.md#浏览器与静态部署)。本节仅记录讨论，尚未授权建仓、开发或发布。
+### 官网实时河谷演示（已采纳）
+
+用户确认分镜、独立暂停、素材复用与本地实施。[功能](../requirements/functional/README.md#官网实时河谷演示) · [技术](../requirements/technical/README.md#官网场景加载) · [工程](../development/devops/README.md#ops-0008-官网河谷)。初稿授权限本地，后续随[长版演示](../verification/devops/README.md#ops-0011)发布。
+
+### 官网星空与星球开场（已采纳）
+
+星空、星球推进和下方界面淡入已确认本地实施。按最新意见移除道路探索雾团和沿途揭地。见[分镜](../requirements/functional/README.md#官网实时河谷演示)、[加载](../requirements/technical/README.md#官网场景加载)与[实现](../development/devops/README.md#ops-0010-官网星球开场)。
+
+### 探索动画构想（仅记录）
+
+独立设计候选。星球视角先看到一块中心方块，周边是透明、发光的数字方块，随后由中心向外快速铺开，一下显露整个星球，再拉近到地表。待考虑方块与球面的衔接、数字含义、展开速度，以及是否单独用于探索教学。与实际地块解锁规则无关。本轮不制作 Demo，不接入开场，也不在居民前方放探索云雾。
+
+### 官网河谷的一天（已采纳）
+
+用户确认两分钟河谷分镜，允许官网独立建模，优先还原六格参考图中的人物、住宅、交易与雨夜。[功能](../requirements/functional/README.md#官网实时河谷演示) · [加载](../requirements/technical/README.md#官网场景加载) · [实施与验收](../development/devops/README.md#ops-0011-河谷的一天)。后续已获提交与推送授权，见[发布验证](../verification/devops/README.md#ops-0011)。
 
 ### 两个入口的地址（讨论稿）
 

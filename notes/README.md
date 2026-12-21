@@ -10,6 +10,7 @@
 - [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
 - [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)
 
-- [静态官网与入口](open-questions.md#静态官网与入口) · 双入口已采纳，动态场景待定
+- [静态官网与入口](open-questions.md#静态官网与入口) · 双入口已采纳，[实时河谷演示已采纳](open-questions.md#官网实时河谷演示已采纳) · [星空与星球开场已采纳](open-questions.md#官网星空与星球开场已采纳) · [探索动画仅记录](open-questions.md#探索动画构想仅记录)
 
+- [官网河谷的一天](open-questions.md#官网河谷的一天已采纳) · 三种住宅、挂牌成交、夜雨与旗帜彩蛋、分批加载已采纳
 - [公众建议与项目回应](open-questions.md#公众建议与项目回应) · 发布方式、正式回应资格与门槛待定

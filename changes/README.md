@@ -275,3 +275,15 @@
 ### 2026-12-22 个人仓归档与本地目录切换
 
 原个人仓发布五语迁移声明后归档。组织主仓承接游戏介绍和编排，组织 .github 提供主页与仓库清单。父 Git 和旧工具移至隔离恢复点，原环境及本机数据保留。[OPS-0006 验证](../verification/devops/README.md#m003-个人仓归档与本地切换)
+
+## OPS-0008 官网场景
+
+2026-12-22 · 已确认本地实施。[静态背景改为连续河谷演示](../requirements/functional/README.md#官网实时河谷演示)，展示探索和协作。[按需加载与静态回退](../requirements/technical/README.md#官网场景加载)保持入口独立，无数据迁移或发布变更。[方案](../development/devops/README.md#ops-0008-官网河谷)
+
+## OPS-0010 星空与星球开场
+
+2026-12-22 · 用户确认本地实施。为减少首屏传输及近景突变，[河谷演示](#ops-0008-官网场景)改为[星空开场](../requirements/functional/README.md#官网实时河谷演示)，双卡与黑板从立即显示改为随星球淡入，取消地表探索雾团。[加载](../requirements/technical/README.md#官网场景加载)改用内联星空、3 秒等待上限与连续球面投影。无数据迁移、导航或发布变更。[探索动画](../notes/open-questions.md#探索动画构想仅记录)留待讨论。
+
+## OPS-0011 河谷的一天
+
+2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0011)。为呈现建造、价值差异、交易和昼夜变化，[单屋短片](#ops-0010-星空与星球开场)扩展为[三栋住宅和模拟交易](../requirements/functional/README.md#官网实时河谷演示)。用户允许官网独立制作精细模型，改用[分批加载和独立编排](../development/devops/README.md#ops-0011-河谷的一天)，无游戏数据迁移或实际交易。

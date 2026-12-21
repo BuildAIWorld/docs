@@ -41,3 +41,15 @@
 ## OPS-0007
 
 **Testing · Pages 临时入口与域名迁移**　[公网复测](../../../verification/integration/README.md#ops-0007)已通过，购域名后另行迁移。　[方案](../../../development/devops/README.md#ops-0007-pages-临时入口与域名迁移) · [地图](../web/README.md#fe-0015) · [议事厅](../council/README.md#co-0006)
+
+## OPS-0008
+
+**Testing · 官网河谷待验收**　[本地验证](../../../verification/devops/README.md#ops-0008) ·　[实现方案](../../../development/devops/README.md#ops-0008-官网河谷)
+
+## OPS-0010
+
+**Testing · 官网星球开场待验收**　[本地验证](../../../verification/devops/README.md#ops-0010) · 　[方案](../../../development/devops/README.md#ops-0010-官网星球开场)
+
+## OPS-0011
+
+**Testing · 河谷的一天已发布，待验收**　[本地验证](../../../verification/devops/README.md#ops-0011) ·　[方案](../../../development/devops/README.md#ops-0011-河谷的一天)
