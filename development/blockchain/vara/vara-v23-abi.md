@@ -39,14 +39,14 @@
 | 服务或模块 | 唯一职责 | 明确边界 |
 | --- | --- | --- |
 | 出生和控制权 | 成功登记时按居民编号初始化一次位置，维护签名钱包及控制版本 | 出生格永久保留。换钱包不删除位置或行程，不重算出生地 |
-| [WorldMobility](../../../../blockchain/vara/contracts/genesis/src/mobility.rs) | 核验路径、计价、写位置与按版本索引的行程 | 不寻路，不揭晓未知格，不变更地权。步行模式 1 允许通过已知水域、山地和私人地 |
-| [WorldExploration](../../../../blockchain/vara/contracts/genesis/src/frontier.rs) | 校验落脚格与目标集的四邻连通性，冻结登记原文和抵达版本 | 仅使用实际位置或同消息的合法终点。复用[竞探](../../../../blockchain/vara/contracts/genesis/src/exploration.rs)的开放范围、容量、随机源和结算 |
-| [资金账本](../../../../blockchain/vara/contracts/genesis/src/funds.rs) | 同一付款键下分别入账路费和探索预付，核对待付、锁定与退回 | 结算和超时均无权回滚位置。到账以原生付款证据为准 |
+| [WorldMobility](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/mobility.rs) | 核验路径、计价、写位置与按版本索引的行程 | 不寻路，不揭晓未知格，不变更地权。步行模式 1 允许通过已知水域、山地和私人地 |
+| [WorldExploration](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/frontier.rs) | 校验落脚格与目标集的四邻连通性，冻结登记原文和抵达版本 | 仅使用实际位置或同消息的合法终点。复用[竞探](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/exploration.rs)的开放范围、容量、随机源和结算 |
+| [资金账本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/funds.rs) | 同一付款键下分别入账路费和探索预付，核对待付、锁定与退回 | 结算和超时均无权回滚位置。到账以原生付款证据为准 |
 | [WorldClimate](vara-v22-abi.md) | 按世界种子、时钟、高度、坐标和已公开地表重算环境 | 沿用 v22 只读接口。天气、积雪、采伐和地权不改变 v1 路费、出生资格或通行 |
 
 位置与登记共用一个 Genesis 程序和一份账本，先验签名语义，再一次写入，不在中间发跨程序消息。地图游览、路径搜索、人物插值、光照、雨雪和 3D 组件留给客户端。将来拆出环境查询时固定世界、模型版本、取样块及原貌证明，旧调用保留原模型。在经济结算中引用天气须在受理时约定取样高度和可验证输入，禁止采信客户端天气或用事后查询替换结果。
 
-规则分级沿用[合约总览](../../../../blockchain/vara/contracts/README.md)。L0 固定坐标、时钟、原貌、位置连续性和授权边界。L1 只追加出生事实和行程。L2 探索费及窗口按受理版本结算。v1 路费和步态没有调价或切换入口。新交通方式、工程通道或长途远征需另发版本并保留旧算法，替换权威模块走 L3 单向交接。L4 扩展业务可读位置、订单和逐格结果，不能自行写入。普通构建不配置治理方，不开放管理员移动、改价、封存或改天气。
+规则分级沿用[合约总览](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md)。L0 固定坐标、时钟、原貌、位置连续性和授权边界。L1 只追加出生事实和行程。L2 探索费及窗口按受理版本结算。v1 路费和步态没有调价或切换入口。新交通方式、工程通道或长途远征需另发版本并保留旧算法，替换权威模块走 L3 单向交接。L4 扩展业务可读位置、订单和逐格结果，不能自行写入。普通构建不配置治理方，不开放管理员移动、改价、封存或改天气。
 
 ## 消息、报价与回放
 
@@ -82,4 +82,4 @@ node scripts/genesis.mjs --smoke --registry
 node scripts/genesis.mjs --smoke
 ```
 
-普通、治理、工坊三个构建分别过节点上传预检。以节点插桩后的可接受性为硬条件，普通优化文件接近 300000 字节即重新评估拆分。优先移出无状态查询和新业务，禁止为节省体积省略授权或付款检查。链上验收脚本见 [travel-check.mjs](../../../../blockchain/vara/scripts/travel-check.mjs)。
+普通、治理、工坊三个构建分别过节点上传预检。以节点插桩后的可接受性为硬条件，普通优化文件接近 300000 字节即重新评估拆分。优先移出无状态查询和新业务，禁止为节省体积省略授权或付款检查。链上验收脚本见 [travel-check.mjs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/travel-check.mjs)。

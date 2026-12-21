@@ -1,6 +1,6 @@
 # 公共素材发布与建国登记技术方案
 
-2026-12-20 · [系统素材与样例已迁入公共目录](../../../assets/README.md)，组织投稿与链上登记尚未实现 · [归属要求](../../requirements/functional/community-assets.md) · [建国流程](../../notes/founding.md) · [实现现状](../../verification/assets/assets.md)
+2026-12-20 · 系统素材与样例已迁入公共目录（`assets/README.md`），组织投稿与链上登记尚未实现 · [归属要求](../../requirements/functional/community-assets.md) · [建国流程](../../notes/founding.md) · [实现现状](../../verification/assets/assets.md)
 
 ## 目标
 
@@ -12,9 +12,9 @@
 
 ## 已接入的目录与依赖
 
-- [system](../../../assets/system/README.md) 保存开发团队维护的具体造型、绘图程序、特效、模板和站点标志。应用显式导入所需文件。模型通过图元接口输出，前端管理相机、网格、交互与生命周期。实际地貌、储量与归属由游戏规则和链上数据决定。
-- [organizations](../../../assets/organizations/README.md) 仅预留国家、城市和社区入口。Vite 只挂载 `assets/system/static`，开发服务器拒绝直接访问组织目录。现有示例护照仍按旧版签发记录匹配。
-- [schemas](../../../assets/schemas/README.md) 预留开发团队维护的格式规则。当前目录划分不提供 GitHub 写入授权或合并保护。私人内容没有项目仓库路径。
+- system（`assets/system/README.md`） 保存开发团队维护的具体造型、绘图程序、特效、模板和站点标志。应用显式导入所需文件。模型通过图元接口输出，前端管理相机、网格、交互与生命周期。实际地貌、储量与归属由游戏规则和链上数据决定。
+- organizations（`assets/organizations/README.md`） 仅预留国家、城市和社区入口。Vite 只挂载 `assets/system/static`，开发服务器拒绝直接访问组织目录。现有示例护照仍按旧版签发记录匹配。
+- schemas（`assets/schemas/README.md`） 预留开发团队维护的格式规则。当前目录划分不提供 GitHub 写入授权或合并保护。私人内容没有项目仓库路径。
 
 ## 待开发的组织版本包
 
@@ -35,8 +35,8 @@ assets/organizations/
 
 - 建国提案先预留不可复用的编号，成立时沿用或映射到正式国家编号。国名、简称、别名写清单供检索。改名不搬目录。私域指发布权限，公开仓库中的文件仍然公开。
 - 清单列明世界、预留编号、版本、规范版本、资源用途、相对路径、文件摘要、渲染器版本、作者和许可。国旗和护照外观先作必需项候选，其他槽位可选。护照编号、持有人、有效性等由 DApp 读取链上数据后绘制，素材不能覆盖可信字段。
-- 优先支持受限 SVG、Canvas 绘图指令、参数化三维场景与蓝图。作者可用 AI 生成创作代码，导出为可校验的描述文件。生成器由作者在投稿包外另存供复现，钱包页面不导入社区脚本。确需自定义渲染能力时单独评审通用渲染器。参考现有[房屋蓝图](../../../assets/system/buildings/house.ts)。
-- 从[护照素材表](../../../assets/system/templates/passport/artwork.ts)和[样式映射](../../../web/src/features/passport/catalog.ts)开始，将手写国家分支替换为按世界、主体、版本和用途查找资源。旧证件保留原签发版本，缺失时显示占位与链上验证信息。无需每次新增国家都重新打包 DApp。
+- 优先支持受限 SVG、Canvas 绘图指令、参数化三维场景与蓝图。作者可用 AI 生成创作代码，导出为可校验的描述文件。生成器由作者在投稿包外另存供复现，钱包页面不导入社区脚本。确需自定义渲染能力时单独评审通用渲染器。参考现有房屋蓝图（`assets/system/buildings/house.ts`）。
+- 从护照素材表（`assets/system/templates/passport/artwork.ts`）和样式映射（`web/src/features/passport/catalog.ts`）开始，将手写国家分支替换为按世界、主体、版本和用途查找资源。旧证件保留原签发版本，缺失时显示占位与链上验证信息。无需每次新增国家都重新打包 DApp。
 
 ## 待开发的投稿与生效流程
 

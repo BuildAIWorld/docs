@@ -2,9 +2,9 @@
 
 [第三轮受限实现](../../verification/blockchain/round-3.md#第三轮治理与产出继任)使用独立 DEV 章程验证角色交接。本文的正式治理目标仍须评审，测试中的两票门槛和固定质押不作为主网参数。
 
-[基础协议计划](protocol-foundations.md) · [决策记录](../decisions/README.md) · [现有 Vara 合约](../../../blockchain/vara/contracts/genesis/README.md)
+[基础协议计划](protocol-foundations.md) · [决策记录](../decisions/README.md) · [现有 Vara 合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)
 
-**P4.1 为本地模型，P4.2 已接入隔离 DEV v12，P4.3 已在隔离 DEV v13 验证初代授权。** 详见[验收记录](../../verification/blockchain/registry.md)与[变更分级](../../../blockchain/README.md#规则变更分级)。 下面四条已经确认。接口名、技术实现、门槛和具体参数仍待评审。网页连接的 DEV v8 和隔离验证的 v11 都没有启用 P4 写权限。
+**P4.1 为本地模型，P4.2 已接入隔离 DEV v12，P4.3 已在隔离 DEV v13 验证初代授权。** 详见[验收记录](../../verification/blockchain/registry.md)与[变更分级](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#规则变更分级)。 下面四条已经确认。接口名、技术实现、门槛和具体参数仍待评审。网页连接的 DEV v8 和隔离验证的 v11 都没有启用 P4 写权限。
 
 1. 正式大陆治理启动前，只有已启用的独立应急多签可以限时暂停新交易，不能动资产、调价或更换合约。未启用时无人代行，见[单钱包创世与职务变更](#单钱包创世与职务变更)。
 2. 升级优先保留原账本。确需迁移时，按模块或区域停写、核对、单向交接。
@@ -52,7 +52,7 @@
 
 ## 二、世界和资产如何跨版本识别
 
-全域对象保留[早期 SDK 对象键](../../../blockchain/vara/sdk/protocol.ts)，独立发行的物品按[含发行主体的对象键](../../../blockchain/vara/sdk/business.ts)识别。例如某世界的地块 55909 由第 1 代程序交给第 2 代时，格号、起源、产权居民、管辖、原始资源和历史记录都不变。玩家之前签给第 1 代程序的购买请求不能在第 2 代重新执行。
+全域对象保留[早期 SDK 对象键](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/protocol.ts)，独立发行的物品按[含发行主体的对象键](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/business.ts)识别。例如某世界的地块 55909 由第 1 代程序交给第 2 代时，格号、起源、产权居民、管辖、原始资源和历史记录都不变。玩家之前签给第 1 代程序的购买请求不能在第 2 代重新执行。
 
 | 记录 | 建议字段与约束 |
 | --- | --- |
@@ -196,7 +196,7 @@
 | 竞探窗口、优先期 | 8 块、200 块 | 每轮保留封单高度、最早清理高度和中签适用的优先期限，避免中途缩短 |
 | 角色转移有效期 | 600 块，个人保护延迟最高 300 块 | 存入受理高度、最早签收高度、最迟签收边界。新期限须覆盖既有保护延迟并留出签收时间 |
 
-v11 用到期高度减去固定有效期反推发起高度。v12 [交接逻辑](../../../blockchain/vara/contracts/genesis/src/transfers.rs)已在受理时记录最早签收高度。假设在第 100 块发起、有效期 600 块、个人延迟 200 块，最早可签收高度就是 300。即使后来把有效期调到 800 块，也不能让该笔交易提前签收。新订单若与旧守护配置冲突，禁止压缩个人保护期。调价提案不能连带降低守护级别。
+v11 用到期高度减去固定有效期反推发起高度。v12 [交接逻辑](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/transfers.rs)已在受理时记录最早签收高度。假设在第 100 块发起、有效期 600 块、个人延迟 200 块，最早可签收高度就是 300。即使后来把有效期调到 800 块，也不能让该笔交易提前签收。新订单若与旧守护配置冲突，禁止压缩个人保护期。调价提案不能连带降低守护级别。
 
 ## 五、必须迁移已有资产时
 
@@ -225,14 +225,14 @@ v11 用到期高度减去固定有效期反推发起高度。v12 [交接逻辑](
 
 | 步骤 | 交付和通过条件 |
 | --- | --- |
-| P4.1 设计与本地演练 | 本文与 [Rust 场景](../../../blockchain/vara/contracts/genesis/tests/p4/main.rs)。验证调价边界、超时、错版、重复消息、不同世界和区域隔离、无双写 |
+| P4.1 设计与本地演练 | 本文与 [Rust 场景](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/tests/p4/main.rs)。验证调价边界、超时、错版、重复消息、不同世界和区域隔离、无双写 |
 | P4.2 规则账本 | 新 DEV 实例逐笔存快照，出生转发保留原报价。调价跨越转移签收、竞探、超时、退款和优先期，核对实际余额和最终事件 |
 | P4.3 世界登记 | 注册中心与初代账本双向绑定，SDK 从固定起源读取并验证实际代码、权限、区域、代次。旧客户端和伪造入口直接调用均无法绕过 |
 | P4.4 继任演练 | 两代真实程序和注册中心在隔离 DEV 世界交接。演练停机、失序、恢复、逐项资产差异及跨区阻塞。只有全部通过后才评估正式部署 |
 
-[v12 规则账本与订单快照](../../../blockchain/vara/contracts/genesis/README.md#规则账本与订单快照)支持按受理高度生效、原付款人退款、原交接窗口、优先期位图与旧轮次结算。运行 `npm run vara:rules:test` 可在独立 DEV 实例复测。跨版本竞探的部分退款、迟到结算及保护期边界另有 [Rust 合约测试](../../../blockchain/vara/contracts/genesis/src/safety_tests.rs)。演练的时间和金额上下限没有正式授权。普通构建未授予应急与治理权限。
+[v12 规则账本与订单快照](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#规则账本与订单快照)支持按受理高度生效、原付款人退款、原交接窗口、优先期位图与旧轮次结算。运行 `npm run vara:rules:test` 可在独立 DEV 实例复测。跨版本竞探的部分退款、迟到结算及保护期边界另有 [Rust 合约测试](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/safety_tests.rs)。演练的时间和金额上下限没有正式授权。普通构建未授予应急与治理权限。
 
-[生命周期](../../../blockchain/vara/contracts/genesis/src/lifecycle.rs)仍只实现原程序一侧的小世界核算和归档。P4.3 已固定初代授权，规则历史仍由原账本维护。[P4.4 隔离演练](../../development/blockchain/vara/vara-v25-abi.md)仅对已承诺的工坊产出范围接入两代程序。注册中心仍无通用主账本替换入口。现有实例不能靠改写部署文件取得继任权。
+[生命周期](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lifecycle.rs)仍只实现原程序一侧的小世界核算和归档。P4.3 已固定初代授权，规则历史仍由原账本维护。[P4.4 隔离演练](../../development/blockchain/vara/vara-v25-abi.md)仅对已承诺的工坊产出范围接入两代程序。注册中心仍无通用主账本替换入口。现有实例不能靠改写部署文件取得继任权。
 
 在 `blockchain/vara/contracts/genesis` 目录运行 `cargo test --locked --test p4`。测试中的数字、角色、代码 ID 和状态摘要均为示例。测试假设消息发送人和代码已核实，使用单个范围与简化核算，不能证明真实跨程序鉴权、状态可用性或链上余额守恒。
 

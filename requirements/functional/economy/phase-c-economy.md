@@ -1,6 +1,6 @@
 # 阶段 C｜经济结算与系统联调
 
-[需求目录](../../README.md) · [项目首页](../../../../README.md)
+[需求目录](../../README.md) · 项目首页（`README.md`）
 
 在[阶段 A 的房地交付规则](../land/phase-a-world.md#房地一体与交易交付)和[阶段 B 的建造结算](../land/phase-b-building.md#建造报价与结算)基础上，核对完整交易账单，再按[三层架构](../../technical/architecture.md)验证游戏升级与故障恢复。
 

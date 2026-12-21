@@ -1,6 +1,6 @@
 # Vara DEV v13 接口快照
 
-[创世前检查表](../../../verification/blockchain/foundations.md) · [长期接口约定](../foundations.md) · [现有业务语义](../../../../blockchain/vara/contracts/genesis/README.md)
+[创世前检查表](../../../verification/blockchain/foundations.md) · [长期接口约定](../foundations.md) · [现有业务语义](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)
 
 本表仅对应仓库中的三个 DEV v13 程序。保存程序、方法、参数顺序、Rust 返回类型和完整 16 字节调用头，便于逐项比对。参数从各程序的 Rust 定义提取，调用头按 Sails 元数据导出并与 SDK 核对。尚未冻结正式 ABI。网页保留的 v8 实例继续使用它自己的调用头。
 
@@ -11,7 +11,7 @@
 
 ## WorldRegistry · Directory
 
-[合约定义](../../../../blockchain/vara/contracts/world-registry/src/lib.rs) · [调用头](../../../../blockchain/vara/sdk/worldRegistryHeaders.ts) · 含构造共 5 项
+[合约定义](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/worldRegistryHeaders.ts) · 含构造共 5 项
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@
 
 ## Birth · Registry
 
-[合约定义](../../../../blockchain/vara/contracts/birth/src/lib.rs) · [调用头](../../../../blockchain/vara/sdk/birthHeaders.ts) · 含构造共 6 项
+[合约定义](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/birth/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/birthHeaders.ts) · 含构造共 6 项
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |
@@ -36,7 +36,7 @@
 
 ## Genesis · Wilderness
 
-[合约定义](../../../../blockchain/vara/contracts/genesis/src/lib.rs) · [调用头](../../../../blockchain/vara/sdk/genesisHeaders.ts) · 含构造共 58 项
+[合约定义](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesisHeaders.ts) · 含构造共 58 项
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |
@@ -103,7 +103,7 @@
 
 下面是独立编码后逐字节核对的 v13 消息体，不含 16 字节调用头、网络费或消息附款。请求应在前面加上对应程序和方法的调用头。回复按原生路由校验后再取消息体。没有向任何程序实际发送这些样例。它们验证编码，不代表业务一定能成功。
 
-Rust 使用 parity-scale-codec 的 Encode 和 Decode，TypeScript 使用 Polkadot TypeRegistry 与 [SDK 姓名编码](../../../../blockchain/vara/sdk/birth.ts)。每条分别回读至没有剩余字节，再比较两端输出。
+Rust 使用 parity-scale-codec 的 Encode 和 Decode，TypeScript 使用 Polkadot TypeRegistry 与 [SDK 姓名编码](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/birth.ts)。每条分别回读至没有剩余字节，再比较两端输出。
 
 **Birth.Born**　`(1, 55909, "北辰", 19, 1, 1, 101, (0, 1))`，52 字节
 

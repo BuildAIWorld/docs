@@ -1,6 +1,6 @@
 # Vara DEV v16 世界时钟与半球接口
 
-[环境协议](../climate.md) · [合约实现](../../../../blockchain/vara/contracts/world-registry/src/sky.rs) · [验证进度](../../../verification/blockchain/foundations.md)
+[环境协议](../climate.md) · [合约实现](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/sky.rs) · [验证进度](../../../verification/blockchain/foundations.md)
 
 世界注册中心追加只读服务，回复路由为 2。保留 [v13](vara-v13-abi.md)、[v14](vara-v14-abi.md)、[v15](vara-v15-abi.md) 的 88 个调用头和签名。部署版本 16，账本与出生入口的状态版本仍为 12 和 4，世界时钟版本 1。旧注册程序没有本服务，不能通过切换版本号补齐。
 

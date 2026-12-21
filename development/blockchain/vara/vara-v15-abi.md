@@ -1,6 +1,6 @@
 # Vara DEV v15 居民身份协议
 
-[基础协议](../foundations.md) · [合约实现](../../../../blockchain/vara/contracts/genesis/src/identity.rs) · [调用头](../../../../blockchain/vara/sdk/genesisHeaders.ts) · [验证与限制](../../../verification/blockchain/foundations.md)
+[基础协议](../foundations.md) · [合约实现](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/identity.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesisHeaders.ts) · [验证与限制](../../../verification/blockchain/foundations.md)
 
 Genesis 追加第 3 个服务，保留 [v13 主服务](vara-v13-abi.md)与 [v14 目录和出生服务](vara-v14-abi.md)。三个程序共 88 个入口。账本状态版本 12，出生入口状态版本 4。Deployment 15 是整套部署版本，身份服务自身协议版本 1。消息仍带 16 字节头，查询回复路由为 3。旧世界不会自动迁入。
 
@@ -45,4 +45,4 @@ BirthOf 返回原签名人、出生时账本、出生入口、原始记录、模
 0x04040404040404040404040404040404040404040404040404040404040404040303030303030303030303030303030303030303030303030303030303030303010000000000000000000000ffffffffffffffffffffffffffffffff050505050505050505050505050505050505050505050505050505050505050509090909090909090909090909090909090909090909090909090909090909090000000001000000
 ```
 
-[Rust](../../../../blockchain/vara/contracts/genesis/src/identity.rs) 与 [TypeScript](../../../../blockchain/vara/test/resident-identity.test.ts) 各自编码并比对。调用时在第二组前拼接上表的 ConsumeProof 调用头。
+[Rust](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/identity.rs) 与 [TypeScript](https://github.com/BuildAIWorld/blockchain/blob/main/vara/test/resident-identity.test.ts) 各自编码并比对。调用时在第二组前拼接上表的 ConsumeProof 调用头。

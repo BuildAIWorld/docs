@@ -4,11 +4,11 @@
 
 v14 在 Birth 和 Genesis 上各追加一个服务。查询回复路由为 2，原服务仍为 1。构造和旧服务沿用 v13 调用头及消息体，模块版本为 14，账本状态版本 11，出生入口状态版本 4。旧部署继续使用原代码。新世界需绑定三个程序及代码摘要，禁用只凭版本号切换地址。
 
-[构建检查](../../../../blockchain/vara/scripts/abi.mjs)按两份快照比对 Rust 参数、返回签名、Sails 调用头和出生转发目标。接口快照兼作测试数据。后续变更须单独保留旧解码与历史语义，评审后新增快照。此检查不证明业务语义兼容。
+[构建检查](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.mjs)按两份快照比对 Rust 参数、返回签名、Sails 调用头和出生转发目标。接口快照兼作测试数据。后续变更须单独保留旧解码与历史语义，评审后新增快照。此检查不证明业务语义兼容。
 
 ## Birth · Selection
 
-[签名入口](../../../../blockchain/vara/contracts/birth/src/lib.rs) · [调用头](../../../../blockchain/vara/sdk/birthHeaders.ts)
+[签名入口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/birth/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/birthHeaders.ts)
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ v14 在 Birth 和 Genesis 上各追加一个服务。查询回复路由为 2，�
 
 ## Genesis · WorldCatalog
 
-[账本实现](../../../../blockchain/vara/contracts/genesis/src/catalog.rs) · [调用头](../../../../blockchain/vara/sdk/genesisHeaders.ts) · [SDK 查询](../../../../blockchain/vara/sdk/catalog.ts)
+[账本实现](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/catalog.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesisHeaders.ts) · [SDK 查询](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/catalog.ts)
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |

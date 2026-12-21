@@ -1,8 +1,8 @@
 # Vara 开发与切网步骤
 
-[合约重构与交付顺序](vara-contracts.md) · [无主之地接口](../../../../blockchain/vara/contracts/genesis/README.md)
+[合约重构与交付顺序](vara-contracts.md) · [无主之地接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)
 
-[返回项目首页](../../../../README.md) · [配置示例](../../../../.env.example) · [网络与创世哈希](../../../../blockchain/vara/sdk/config.ts)
+返回项目首页（`README.md`） · 配置示例（`.env.example`） · [网络与创世哈希](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/config.ts)
 
 日常开发使用 dev。功能在本机验证通过后，用 test 执行公共网络联调。完成测试后才进入 main 发布阶段。三个环境的账户余额、合约地址、区块和交易记录分别管理。相同的钱包地址可以出现在不同网络，切换环境不会迁移资产。
 
@@ -25,11 +25,11 @@ npm run dev
 3. 修改代码后运行 `npm run check`。该命令和 `npm test` 保持离线，便于 CI 运行。需要验证真实本地签名和出块时，执行下一节的测试。
 4. 按 Ctrl+C 停止。脚本只关闭自己启动的节点。要让节点跨多次前后端重启持续出块，可先在独立终端执行 `npm run vara:node`，再从另一个终端启动项目。最后在节点终端按 Ctrl+C。
 
-[节点脚本](../../../../blockchain/vara/node/gear.mjs)把 Gear 的数据目录固定为 `blockchain/vara/.local/data/`，使用回环地址、安全 RPC 方法、禁用遥测和自动发现。HTTP 和 WebSocket 共用 9944 端口。节点数据库和密钥与应用源码隔离，整个 `blockchain/vara/.local/` 不进入 Git 或前端构建。若需备份，先停止节点再复制数据目录。需要全新链时先移走数据目录并妥善保存，下次启动会重新创世。开发节点使用公开开发账户，仅供本机测试。
+[节点脚本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/node/gear.mjs)把 Gear 的数据目录固定为 `blockchain/vara/.local/data/`，使用回环地址、安全 RPC 方法、禁用遥测和自动发现。HTTP 和 WebSocket 共用 9944 端口。节点数据库和密钥与应用源码隔离，整个 `blockchain/vara/.local/` 不进入 Git 或前端构建。若需备份，先停止节点再复制数据目录。需要全新链时先移走数据目录并妥善保存，下次启动会重新创世。开发节点使用公开开发账户，仅供本机测试。
 
 ## 无主之地创世测试
 
-当前 `/vara` 使用配对部署的[创世合约](../../../../blockchain/vara/contracts/genesis/src/lib.rs)与[出生合约](../../../../blockchain/vara/contracts/birth/src/lib.rs)。旧版国家、护照和采集程序继续保留在原地址，后文旧版操作可从 `/vara/aurora` 和 `/vara/solara` 进入。两个版本的产权和库存互不导入。
+当前 `/vara` 使用配对部署的[创世合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lib.rs)与[出生合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/birth/src/lib.rs)。旧版国家、护照和采集程序继续保留在原地址，后文旧版操作可从 `/vara/aurora` 和 `/vara/solara` 进入。两个版本的产权和库存互不导入。
 
 在本机 DEV 节点运行期间，首次部署使用以下命令。需要 Rust 和 wasm32v1-none，准备方式见下文。已有同一程序时直接复用。修改 Wasm 后地址会变化，切换地址前先保留原部署记录。
 
@@ -49,11 +49,11 @@ npm run vara:genesis
 
 在根目录运行 `npm run vara:protocol:test` 构建合约并在本地链用随机盐创建独立 v23 实例，验证分账、转移、更换控制人后的版本检查、采集、整备和探索结算。不会改写当前部署地址。测试使用公开 DEV 签名人，测试分成会进入同链项目账户，期间避免并行收支。
 
-运行 `npm run vara:lifecycle:test` 可单独构建并验证 [v20 生命周期与转移保护](../../../../blockchain/vara/contracts/genesis/README.md#合约生命周期与玩家保护)。使用本机 DEV 节点、公开开发账户和测试币，给专用安全钱包补足两笔操作的 gas 预留和手续费。该命令与其他创世回归共用签名人及收款账户，请按顺序运行，避免影响交易序号和余额断言。
+运行 `npm run vara:lifecycle:test` 可单独构建并验证 [v20 生命周期与转移保护](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#合约生命周期与玩家保护)。使用本机 DEV 节点、公开开发账户和测试币，给专用安全钱包补足两笔操作的 gas 预留和手续费。该命令与其他创世回归共用签名人及收款账户，请按顺序运行，避免影响交易序号和余额断言。
 
 运行 `npm run vara:assets:test` 在隔离演练实例核对首售到账、防重复发送、产权版本、工程托管、房地交割、拆除返料及停写后的守恒快照。构建使用锁定版本的 Binaryen 生成 `world_genesis.opt.wasm`，部署和代码哈希均使用该文件。
 
-运行 `npm run vara:rules:test` 验证 v20 隔离演练世界的生效边界、在途托管与退款。详见[规则账本与订单快照](../../../../blockchain/vara/contracts/genesis/README.md#规则账本与订单快照)。
+运行 `npm run vara:rules:test` 验证 v20 隔离演练世界的生效边界、在途托管与退款。详见[规则账本与订单快照](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#规则账本与订单快照)。
 
 在仓库根目录运行 `npm run registry:test -w @myaiworld/vara` 验证 [初代授权](../../../verification/blockchain/registry.md)和 [v18 区块时钟](vara-v18-clock.md)。会检查未授权、历史与未来高度、赤道两侧和重复授权后的时钟，并按最终块核对出生受理高度与现实时间戳。此测试共用 DEV 签名人和项目收款地址，需与以上链上回归串行执行。失败时先核对三个程序的部署清单、代码与初始化状态。仅允许补发既定的确认和授权，不得改写地址绕过校验。
 
@@ -67,7 +67,7 @@ npm run vara:genesis
 
 运行 `npm run workshop:test -w @myaiworld/vara` 在独立演练世界完成[准入、预留、工坊回执和居民换钥](vara-v20-abi.md)。程序使用公开本地账户，拒绝迁移和覆盖默认部署。
 
-v23 沿用[固定格号与分批开放](../../../../blockchain/vara/contracts/genesis/README.md)。SDK 按同一最终高度分页读取全部已揭晓格，大规模视口加载仍待实现。[v19 原始地表](vara-v19-abi.md)由绝对坐标和固定种子决定。注册回归还会验证分区、跨格边界、四格揭晓和储量。DEV 未实现隐藏种子或正式抗操控随机源。
+v23 沿用[固定格号与分批开放](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)。SDK 按同一最终高度分页读取全部已揭晓格，大规模视口加载仍待实现。[v19 原始地表](vara-v19-abi.md)由绝对坐标和固定种子决定。注册回归还会验证分区、跨格边界、四格揭晓和储量。DEV 未实现隐藏种子或正式抗操控随机源。
 
 ## 3. 可选的本地签名验证
 
@@ -98,7 +98,7 @@ npm run vara:local
 
 ## 5. 本机护照合约
 
-日常运行已有部署只需要 Node 和本机链。新建链或修改合约时，准备稳定版 Rust、Cargo 与 `wasm32v1-none` 目标。本机验证使用 Rust 1.100.1。通过 rustup 安装时可执行 `rustup target add wasm32v1-none`。构建脚本优先使用项目内可选的 `blockchain/vara/.local/cargo` 和 `.local/rustup`，也支持系统 PATH 中的 Cargo。依赖版本由 [Cargo.lock](../../../../blockchain/vara/contracts/Cargo.lock) 锁定。
+日常运行已有部署只需要 Node 和本机链。新建链或修改合约时，准备稳定版 Rust、Cargo 与 `wasm32v1-none` 目标。本机验证使用 Rust 1.100.1。通过 rustup 安装时可执行 `rustup target add wasm32v1-none`。构建脚本优先使用项目内可选的 `blockchain/vara/.local/cargo` 和 `.local/rustup`，也支持系统 PATH 中的 Cargo。依赖版本由 [Cargo.lock](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/Cargo.lock) 锁定。
 
 在仓库根目录运行 `npm run dev`，保持节点在线。另开一个终端执行以下命令，确认该终端使用默认 dev 配置。
 
@@ -111,13 +111,13 @@ npm run vara:passport
 
 前端使用 [本机开发地址](http://127.0.0.1:5173/) 和支持消息及交易签名的 Vara 钱包。账户不足时，运行 `npm run vara:fund -- <钱包公开地址>`，把占位符替换成地址。每次增加 50 TVARA。部署、回归与补款均使用内置开发账户，均不读取个人助记词，也不支持公共网络。
 
-在“国家护照”中先确认资料公开，再核对每本 10 TVARA、8 与 2 的分成和预计网络费。余额还要覆盖燃料预留及最低保留余额。拒签不发交易。已广播的交易不会因关闭页面而取消，返回后应先重新查验。若未读到合约，检查浏览器地址、节点、本机部署和 [SDK 程序地址](../../../../blockchain/vara/sdk/deployment.ts) 是否一致。更多细节见[合约说明](../../../../blockchain/vara/contracts/README.md)。
+在“国家护照”中先确认资料公开，再核对每本 10 TVARA、8 与 2 的分成和预计网络费。余额还要覆盖燃料预留及最低保留余额。拒签不发交易。已广播的交易不会因关闭页面而取消，返回后应先重新查验。若未读到合约，检查浏览器地址、节点、本机部署和 [SDK 程序地址](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/deployment.ts) 是否一致。更多细节见[合约说明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md)。
 
 ### 核对护照和兼容性
 
 选择橘猫（代号 16），填写一个角色姓名和一句公开留言。付款前检查预览没有正式编号、确认标记和凭证入口，签发后检查资料页、个人中心和重新登录后的头像一致。确认新护照自动翻开，留言与署名显示在证件下方。关闭后再次查看应先看到封面。点击或左右滑动合上、翻开，检查旋转与翻开同步、上下内页接缝对齐、地址与哈希没有重叠。检查“链上已确认”状态，点击“查看链上凭证”，再点击“查看护照”，确认翻开状态保留。核对签发区块与可查到的交易，验证所有复制按钮和地址完整性。再签发另一国的护照，核对两本的签发国和封面不同，出生地和生日一致。
 
-已有初代 DEV 合约时，部署脚本保留原签发地址，避免切断土地和库存关系。该版本通过 [SDK 兼容编码](../../../../blockchain/vara/sdk/passportCodes.ts)支持新头像，页面留言上限为 150 字符。全新开发链部署的合约直接记录头像代号，留言上限为 160 字符。无需为了更新美术资源重置节点。
+已有初代 DEV 合约时，部署脚本保留原签发地址，避免切断土地和库存关系。该版本通过 [SDK 兼容编码](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportCodes.ts)支持新头像，页面留言上限为 150 字符。全新开发链部署的合约直接记录头像代号，留言上限为 160 字符。无需为了更新美术资源重置节点。
 
 ## 6. 本机土地探索
 
@@ -125,7 +125,7 @@ npm run vara:passport
 
 `npm run vara:land` 用两名临时开发玩家实测跨国拒绝、同格竞争、确权、分账和退款。需要 Aurora 空闲，至少有三个可选格。**每次成功会在持久化的本机地图永久揭晓三格**，并留下临时账户的记录。请勿在回归期间同时向三个收款账户转账或提交其他探索申请。该命令不属于日常离线测试。
 
-若延迟任务未执行，超过封单高度 12 个区块后可用 `npm run vara:expire -- aurora <轮次>` 触发全额退款。Solara 使用 `solara`。工具和合约都会检查轮次及截止高度，已结算轮次不可重放。详见[本机地图参数和验证边界](../../../../blockchain/vara/contracts/land/README.md)。
+若延迟任务未执行，超过封单高度 12 个区块后可用 `npm run vara:expire -- aurora <轮次>` 触发全额退款。Solara 使用 `solara`。工具和合约都会检查轮次及截止高度，已结算轮次不可重放。详见[本机地图参数和验证边界](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/land/README.md)。
 
 ## 7. 本机资源采集
 
@@ -136,6 +136,6 @@ npm run vara:passport
 3. 两个账户同时核对最后一单位，先结算者取得资源。每次成功采集或修改权限都会增加地块版本，旧请求失效。拒签、超时或竞争失败后先核对库存和余量，再重新报价。
 4. Aurora 有含资源的公共地块后，可执行 `npm run vara:gather`。脚本使用开发账户 Alice 和独立的新采集实例，实际执行一次采集、重放同一请求并检查 Solara 库存。每次运行会在本机链上保留一个测试实例，不改应用绑定的库存，也不揭晓新地。
 
-[采集合约](../../../../blockchain/vara/contracts/gather/src/lib.rs)绑定指定土地程序，异步查询已揭晓地块后，在同一次执行中核对版本和权限、扣减余量并分配库存。[SDK](../../../../blockchain/vara/sdk/gather.ts)在同一最终区块读取两个合约，按地块、版本、动作和数量核对当前账户最近的成功记录。每个国家独立记账。游客可以进入国家浏览地图，页面内发起采集需要持有本国护照，合约本身允许任意账户采公共地及获准开放的私地。
+[采集合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/gather/src/lib.rs)绑定指定土地程序，异步查询已揭晓地块后，在同一次执行中核对版本和权限、扣减余量并分配库存。[SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/gather.ts)在同一最终区块读取两个合约，按地块、版本、动作和数量核对当前账户最近的成功记录。每个国家独立记账。游客可以进入国家浏览地图，页面内发起采集需要持有本国护照，合约本身允许任意账户采公共地及获准开放的私地。
 
 这些是本机开发参数。当前土地不可转让，私地发现者即地主。启用过户前需同步更新权属校验。更换采集合约字节码会产生新地址和独立库存，尚无迁移功能。公开网络前还需评估采集动作凭证、频率限制、整张地图查询开销与库存迁移。

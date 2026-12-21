@@ -1,6 +1,6 @@
 # Web 前端开发指南
 
-[技术方案](../README.md) · [源码说明](../../../web/README.md) · [看板](../../planning/boards/web/README.md) · [验证](../../verification/web/README.md)
+[技术方案](../README.md) · 源码说明（`web/README.md`） · [看板](../../planning/boards/web/README.md) · [验证](../../verification/web/README.md)
 
 核对链版本和可见地块快照后渲染。界面状态不能授予资产或交易权限。系统模型由素材模块维护。
 
@@ -8,7 +8,7 @@
 
 已有世界首页、Vara 地图、角色和钱包交互。新版合约对齐尚未开工，排在基础协议评审之后。
 
-[应用入口](../../../web/src/README.md) · [引擎](../../../web/src/engine/README.md) · [测试](../../../web/test/README.md)
+应用入口（`web/src/README.md`） · 引擎（`web/src/engine/README.md`） · 测试（`web/test/README.md`）
 
 ## 对接前核对
 

@@ -80,7 +80,7 @@ v25 是接口修订号。普通世界仍报告 v23 / schema 17，首代创世、
 
 ## 部署与信任边界
 
-[治理需求](../../../requirements/technical/world-registry.md) · [前版清单](vara-v24-abi.md) · [程序](../../../../blockchain/vara/contracts/world-registry/src/governance.rs) · [演练](../../../../blockchain/vara/scripts/succession-check.mjs)
+[治理需求](../../../requirements/technical/world-registry.md) · [前版清单](vara-v24-abi.md) · [程序](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/governance.rs) · [演练](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/succession-check.mjs)
 
 - 世界盐改用 Blake2b-256 对 SCALE 编码的 (固定字节串 `MAW/World/v2`, nonce, network, codes, project, roles, bootstrap, charter) 取摘要。根程序校验自身程序地址。初代账本和出生入口沿用同一盐。构造头本身不表示参数兼容。旧版仅留历史说明。
 - 普通部署的 charter 为空，只认创世清单。仅 `--smoke --governance` 注入演练章程，按顺序固定创始人、两席委员会、工坊代码和质押程序代码。必须同时关闭旧治理和应急入口并使用空清单。部署者、财务账户、提案者没有默认批准权。不得把演练章程用于公开网络。
@@ -101,7 +101,7 @@ v25 是接口修订号。普通世界仍报告 v23 / schema 17，首代创世、
 
 ## P4.4 工坊交接
 
-- [旧工坊](../../../../blockchain/vara/contracts/workshop/src/succession.rs)的 predecessor 为零。下一代从同一审核代码部署，predecessor 必须是原程序。目标地址由该代码和 Blake2b-256(SCALE(固定字节串 `MAW/Production/v1`, 原程序, 决议摘要)) 推导。两代程序 ID 不同，演练不授权替换任意代码。
+- [旧工坊](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/workshop/src/succession.rs)的 predecessor 为零。下一代从同一审核代码部署，predecessor 必须是原程序。目标地址由该代码和 Blake2b-256(SCALE(固定字节串 `MAW/Production/v1`, 原程序, 决议摘要)) 推导。两代程序 ID 不同，演练不授权替换任意代码。
 - 执行高度记为 H。H + 6 块（约 18 秒）停写，H + 40 块（约 2 分钟）截止，封存窗口共 34 块（约 102 秒）。旧端重新检查每次异步回复，停写期间不受理制作和新产出。托管订单在原账本继续清退。已撤销、预留为零、已签发数与旧端缓存完全一致才可导出。回复丢失时可以先在原端按已结算订单恢复工具，必要时等待未封存交接取消。
 - 按序号导出工具、受益居民、起算高度、最后一期、总次数、每期历史和按居民的余额。最多两件工具，每件最多 32 次，每期 10 块（约 30 秒）。目标独立验证规范编码、归属、期次与逐人总额，重新计算含根、主账本、发行号、前任、计划、周期和上限的摘要。新端只保留待激活副本。
 - 旧端收到准确回复且仍在有效区间才不可逆封存。此后仅可重发同一凭证。注册中心接收原端证明，先登记，再通知新端。旧端 Relay 可重试。截止时尚未封存则由原端确认取消并恢复写入。根永不只凭超时推断取消，避免迟到的封存回执造成双写。RelayPlan 可重发未送达的计划。
@@ -110,7 +110,7 @@ v25 是接口修订号。普通世界仍报告 v23 / schema 17，首代创世、
 ## 签名前核验与后续联调
 
 - 从可信部署清单读取链、注册中心、创世账本、代码摘要和章程。按序号从 1 开始查 Review.Preimage，返回提案摘要及签署原文。Latest 返回数量和最新摘要。不要只向玩家展示最新一条或只展示摘要。审核人变更后仍可重建旧提案。Nomination 是提名人选和排他截止高度，须另外核对是否过期。
-- 原文为 SCALE 顺序编码。域为不含长度前缀的 ASCII `MAW/Gov/v1`。之后依次为 (链创世哈希、初代账本、根程序)、u64 序号、u8 动作、清单摘要、候选八元组、(u32 接口版本 1、u32 状态版本 1)、技术审核人、u32 技术代次、u8 治理阶段、u32 提出高度、u32 失效高度、u32 公示块数、u32 最大递送块数。候选八元组为代码、盐、程序、版本、成本、额度和两个初始假值。先核对字段及实际构建，再对原文算 Blake2b-256。示例见[独立复算脚本](../../../../blockchain/vara/scripts/governance-check.mjs)。
+- 原文为 SCALE 顺序编码。域为不含长度前缀的 ASCII `MAW/Gov/v1`。之后依次为 (链创世哈希、初代账本、根程序)、u64 序号、u8 动作、清单摘要、候选八元组、(u32 接口版本 1、u32 状态版本 1)、技术审核人、u32 技术代次、u8 治理阶段、u32 提出高度、u32 失效高度、u32 公示块数、u32 最大递送块数。候选八元组为代码、盐、程序、版本、成本、额度和两个初始假值。先核对字段及实际构建，再对原文算 Blake2b-256。示例见[独立复算脚本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/governance-check.mjs)。
 - 授权实际生效看原账本 Trade.Issuer。旧版调用头不能用于新版 Trade。前一轮已进入递送期后，提前排队的续期提案失效。区分提名、双方批准、公示、根决议、账本生效和撤销。合约签发凭证、持有人、未结订单与衍生产出分别查询。发生钱包更换后每次以当前控制版签名。
 - 后端按同一最终块核对工坊代码、发行号、旧端 State、注册中心 Writer 和目标 State。显示“等待封存”“已封存，等待登记”“已登记，等待启用”时不推算可花余额。新端只有在登记摘要、前任、目标、封存高度均吻合且已启用时才是当前产出来源。原签发记录永远查原程序和原序号。
 - 在资产页保留质押付款地址、锁定截止和取回状态。到期不等于已到账。居民换钱包时明确提醒原地址仍需保留。链下可以显示倒计时、代理说明和投票预览，不能改变投票资格、承诺期限、权属或结果。网页及后台尚未接入本次演练。

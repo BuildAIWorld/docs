@@ -2,4 +2,4 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
-尚未开始新一轮开发。立项后按轮次记录范围、关联工作项及验收结论。
+[首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/README.md#首批独立仓)。

@@ -2,7 +2,7 @@
 
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/docs/README.md) · [验证](../../../verification/docs/README.md)
 
-已有文档和工程检查。本次整理模块入口，独立仓库的创建与发布尚未开始。
+文档仓独立维护，GitHub Actions 核对内部链接。
 
 ## DOC-0001
 
@@ -11,3 +11,5 @@
 ## DOC-0002
 
 **Done · 链实现与源码说明边界**　[规则](../../../architecture/boundaries.md#链实现与文档归属) · [变更](../../../changes/README.md#doc-0002-链实现与说明文档归属) · [静态检查](../../../verification/docs/README.md#链实现与源码说明边界)。
+
+[OPS-0001](../devops/README.md#ops-0001) 负责本仓与区块链独立检出。文档内部检查见[自动化说明](../../../.github/README.md)。

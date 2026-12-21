@@ -15,19 +15,19 @@
 
 ## 先确认运行的是哪个世界
 
-- **接口**用 [v26 快照及接入清单](../../development/blockchain/vara/vara-v26-abi.md#上层业务接入清单)。主账本 release 部署标记为 **23**，存储 schema 为 **17**。五个程序的文件、长度与代码摘要见[候选清单](../../../blockchain/vara/scripts/foundations.json)及[核对记录](round-4.md#bc-0407-候选构建)。代码摘要不能代替实例地址。
-- **网页默认值**在本次核对的 [genesisDeployment.ts](../../../blockchain/vara/sdk/genesisDeployment.ts) 中仍为 **8**，没有 registryPin。未核实正在运行的网页或节点。禁止直接套用临时链地址、向旧世界发送新格式交易或仅改版本号接入。
+- **接口**用 [v26 快照及接入清单](../../development/blockchain/vara/vara-v26-abi.md#上层业务接入清单)。主账本 release 部署标记为 **23**，存储 schema 为 **17**。五个程序的文件、长度与代码摘要见[候选清单](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/foundations.json)及[核对记录](round-4.md#bc-0407-候选构建)。代码摘要不能代替实例地址。
+- **网页默认值**在本次核对的 [genesisDeployment.ts](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/sdk/genesisDeployment.ts) 中仍为 **8**，没有 registryPin。未核实正在运行的网页或节点。禁止直接套用临时链地址、向旧世界发送新格式交易或仅改版本号接入。
 - **每次联调**记录链创世哈希、世界绑定、最终块、程序地址及代码摘要、部署和 schema，核对有效清单、章程与岗位代次。无法确认时停用相应写入。单人启动与预设委员会是两个独立场景，空席没有代行人。
 
 ## 收尾复测
 
-本机 macOS，Node 24.18.0、Rust 1.100.1、Binaryen 132.0.0。按[构建说明](../../../blockchain/vara/README.md#构建与接口检查)使用已有第三方依赖和离线 Cargo 缓存。临时目录只复制 Vara 受版本管理和待纳入的源码，排除 docs、应用目录、旧构建、节点数据及密钥。单独提供本机构建的 `@myaiworld/protocol@0.2.0` 包描述与 dist，另设空 Cargo 输出目录。复测的是同机不同路径，尚无另一台机器或独立团队复核。
+本机 macOS，Node 24.18.0、Rust 1.100.1、Binaryen 132.0.0。按[构建说明](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/README.md#构建与接口检查)使用已有第三方依赖和离线 Cargo 缓存。临时目录只复制 Vara 受版本管理和待纳入的源码，排除 docs、应用目录、旧构建、节点数据及密钥。单独提供本机构建的 `@myaiworld/protocol@0.2.0` 包描述与 dist，另设空 Cargo 输出目录。复测的是同机不同路径，尚无另一台机器或独立团队复核。
 
 | 检查 | 结果 |
 | --- | --- |
 | 工作区 `npm run check` | 类型检查、网页构建和 142 项测试通过。包含下列 70 项 Vara 测试，不重复累计 |
-| `npm run check:docs` | 11 份表格快照、176 行方法记录（含历史版本）、7 组 SCALE 样例与[本地锁](../../../blockchain/vara/scripts/abi.lock)一致。临时副本显式指定 DOC 路径也通过，缺文档和修改参数均拒绝 |
-| 独立副本 `npm run build` 对应的 TypeScript 强制构建与[模块测试](../../../blockchain/vara/test/README.md) | SDK 编译通过，70 项通过，未读取外部文档作为测试输入 |
+| `npm run check:docs` | 11 份表格快照、176 行方法记录（含历史版本）、7 组 SCALE 样例与[本地锁](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/abi.lock)一致。临时副本显式指定 DOC 路径也通过，缺文档和修改参数均拒绝 |
+| 独立副本 `npm run build` 对应的 TypeScript 强制构建与[模块测试](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/test/README.md) | SDK 编译通过，70 项通过，未读取外部文档作为测试输入 |
 | 合仓与独立副本 `npm run check:foundations` | Rust 常规测试 122 项通过，五个 Wasm 的长度与摘要均与第四轮一致。副本中人为修改 SDK 调用头文件，检查失败且保留差异。投票质押程序无独立 Rust 单测 |
 | 在副本的 contracts/genesis 执行 `CARGO_PROFILE_RELEASE_STRIP=none cargo test --locked --offline --release --lib -- --include-ignored` | 87 项通过，含常规主账本的 86 项和单独的大样本地形验证。仅关闭本机测试二进制剥离 |
 | 在副本的 contracts/extension 执行 `cargo test --locked --offline` | 独立扩展 12 项通过，不计入五个候选程序 |

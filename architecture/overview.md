@@ -1,6 +1,6 @@
 # 工程边界与玩家流程
 
-[项目首页](../../README.md) · [本机开发链](../development/blockchain/vara/vara.md) · [产品架构](../requirements/technical/architecture.md)
+项目首页（`README.md`） · [本机开发链](../development/blockchain/vara/vara.md) · [产品架构](../requirements/technical/architecture.md)
 
 本页保留已有 DEV 流程和当时的交付范围。后续轮次见[模块看板](../planning/README.md)，已验证环境见[验收记录](../verification/README.md)。
 
@@ -21,14 +21,14 @@
 
 | 工作区 | 职责 | 可依赖的内部包 |
 | --- | --- | --- |
-| [packages/protocol](../../packages/protocol) | 共享数据类型、钱包与验签接口、登录消息格式 | 无 |
-| [packages/game-core](../../packages/game-core) | 探索边界、沙盘计费与结构描述，不依赖渲染引擎 | @myaiworld/protocol |
-| [experiments](../../experiments/README.md) | 独立沙盘、邻里与蓝图实验，不进入正式构建 | 仅使用获准的系统绘图与标志，可按需引入公开接口 |
-| [blockchain/vara](../../blockchain/vara) | Vara 节点和配置、RPC、钱包插件、验签、链上测试、[合约目录](../../blockchain/vara/contracts) | @myaiworld/protocol |
-| [world-node](../../world-node) | 签名登录、会话存储、大陆配置、WebSocket、账户原件与公共缓存 | 协议包、游戏规则包及 [network.ts](../../world-node/src/api/network.ts) 选用的链服务端入口 |
-| [web](../../web) | 全大陆共用的界面、多语言、三维场景和登录交互 | 协议包、游戏规则包及 [networks.ts](../../web/src/networks.ts) 注册的浏览器钱包入口 |
+| `packages/protocol` | 共享数据类型、钱包与验签接口、登录消息格式 | 无 |
+| `packages/game-core` | 探索边界、沙盘计费与结构描述，不依赖渲染引擎 | @myaiworld/protocol |
+| experiments（`experiments/README.md`） | 独立沙盘、邻里与蓝图实验，不进入正式构建 | 仅使用获准的系统绘图与标志，可按需引入公开接口 |
+| [blockchain/vara](https://github.com/BuildAIWorld/blockchain/tree/main/vara) | Vara 节点和配置、RPC、钱包插件、验签、链上测试、[合约目录](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts) | @myaiworld/protocol |
+| `world-node` | 签名登录、会话存储、大陆配置、WebSocket、账户原件与公共缓存 | 协议包、游戏规则包及 network.ts（`world-node/src/api/network.ts`） 选用的链服务端入口 |
+| `web` | 全大陆共用的界面、多语言、三维场景和登录交互 | 协议包、游戏规则包及 networks.ts（`web/src/networks.ts`） 注册的浏览器钱包入口 |
 
-链包通过 `@myaiworld/vara/wallet` 提供纯浏览器适配器，通过包主入口提供链查询和服务端验签，通过 `/runtime` 提供开发节点启动能力。根目录 [scripts/run.mjs](../../scripts/run.mjs) 组装这些组件。前端和后端各自构建，通过 HTTP 和 WebSocket 通信。只有运行构建版时，根启动器才传入 `WEB_DIST` 让 API 兼任静态文件服务。
+链包通过 `@myaiworld/vara/wallet` 提供纯浏览器适配器，通过包主入口提供链查询和服务端验签，通过 `/runtime` 提供开发节点启动能力。根目录 `scripts/run.mjs` 组装这些组件。前端和后端各自构建，通过 HTTP 和 WebSocket 通信。只有运行构建版时，根启动器才传入 `WEB_DIST` 让 API 兼任静态文件服务。
 
 后续拆分仓库时，先构建协议包，再构建游戏规则包和各链适配包，分别分发版本化 npm 包。前后端各自安装匹配版本，保留各自的源码、测试、package.json 和 tsconfig.json，分别维护锁文件和 CI。当前内部包尚未发布，可用 `npm pack` 输出本地压缩包，再在独立目录以 `file:` 引用。新增链时在 `blockchain/<网络名>/` 实现相同接口，注册适配器并补充对应网络文案，不复制游戏界面。
 
@@ -58,31 +58,31 @@
 
 下文涉及两国导航、护照和国别土地的数据流仅供旧版回归。
 
-1. 打开 `/`，确认右上角只有带国旗的语言菜单，浏览器尚未查询会话、连接链节点或游戏 WebSocket。分别访问 `/vara/aurora` 和 `/vara/solara` 验证旧地图。大陆模型只用于导航。[应用入口](../../web/src/main.tsx) 通过场景接口分别注入世界地图和国家地图。
-2. 游客通过 [Vara 只读适配器](../../blockchain/vara/sdk/atlas.ts) 获取国家、创世格与已确认地块。该接口不提供报价或签名。账户恢复后按国家核对护照，持照玩家再使用带交易功能的土地客户端。
+1. 打开 `/`，确认右上角只有带国旗的语言菜单，浏览器尚未查询会话、连接链节点或游戏 WebSocket。分别访问 `/vara/aurora` 和 `/vara/solara` 验证旧地图。大陆模型只用于导航。应用入口（`web/src/main.tsx`） 通过场景接口分别注入世界地图和国家地图。
+2. 游客通过 [Vara 只读适配器](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/atlas.ts) 获取国家、创世格与已确认地块。该接口不提供报价或签名。账户恢复后按国家核对护照，持照玩家再使用带交易功能的土地客户端。
 3. 用同一地块链接分别以游客和地主身份访问，地形及余量应一致，操作权限应不同。刷新后保持位置。切换钱包、退出登录或会话失效后，旧护照与个人库存应消失。未签名的选格和交易报价不恢复。
 4. 在大陆个人中心核对可用余额、钱包地址和各国护照，在国家个人中心核对本国护照、土地和库存。点击左上角标志返回世界，确认页面连接释放，再次进入大陆后恢复有效会话。
 5. 生产静态服务对浏览器访问的 `/vara` 路径返回应用入口，API 和静态资源未命中时仍应返回 404。独立托管前端时需配置等效的 HTML 回退。
 
 ## 旧版国家与护照验收
 
-1. 浏览器在 [features/passport](../../web/src/features/passport) 内完成资料填写、公开确认和付款预览。[UI](../../web/src/ui) 通过 [应用层](../../web/src/app) 切换国家，[三维引擎](../../web/src/engine) 只接收公开场景数据。
-2. [Vara SDK](../../blockchain/vara/sdk/passport.ts) 按需加载，核验本机链身份，以同一最终区块读取两国和护照，报价使用原生币最小单位。登录会话恢复后，可直接查看已有护照，支付时重新授权相同公钥的钱包。
+1. 浏览器在 features/passport（`web/src/features/passport`） 内完成资料填写、公开确认和付款预览。UI（`web/src/ui`） 通过 应用层（`web/src/app`） 切换国家，三维引擎（`web/src/engine`） 只接收公开场景数据。
+2. [Vara SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passport.ts) 按需加载，核验本机链身份，以同一最终区块读取两国和护照，报价使用原生币最小单位。登录会话恢复后，可直接查看已有护照，支付时重新授权相同公钥的钱包。
 3. 只有点击签名付款才请求交易签名。消息入队后继续读取最终确认状态，核对护照资料和序号对应的持有人。超时、拒签或断线时先刷新查验，避免重复提交。后端不保存、颁发或撤销护照。
-4. 大陆页和国家个人中心点选护照均只查看证件，关闭后保留当前位置。大陆页点击“进入国家”后清空之前的选格。进入本机链上地图后，[土地合约](../../blockchain/vara/contracts/land/README.md)向签发合约核验消息发送者的本国护照。导航记录和后端会话均不能授权过户或探索。
+4. 大陆页和国家个人中心点选护照均只查看证件，关闭后保留当前位置。大陆页点击“进入国家”后清空之前的选格。进入本机链上地图后，[土地合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/land/README.md)向签发合约核验消息发送者的本国护照。导航记录和后端会话均不能授权过户或探索。
 
 
 ## 扩展头像与护照
 
-- [头像与版式目录](../../web/src/features/passport/catalog.ts)将链上头像代号映射到动物，将网络和签发国代号映射到版式，并核对国家标识。新增动物使用未分配的代号，同步补齐五种语言的名称。代号 0、1、2、3 已分别分配给猫、鸟、鱼、兔。鱼退出新选项后仍可显示，未知代号显示通用图标。
-- 在[护照模板目录](../../assets/system/templates/passport/README.md)维护旧版样例，由[资源映射](../../assets/system/templates/passport/artwork.ts)装载。版式由封面、内页风景和印章组成。未来正式国家按[公共素材发布方案](../development/assets/community-assets.md)登记，不占用样例目录。未知版式退回文字封面。仅改插画、布局或列表顺序时无需更改链上记录或后端。
-- [护照组件](../../web/src/features/passport/PassportBook.tsx)管理开合状态和凭证入口。[装订与动画](../../web/src/features/passport/binding.css)通过同一进度控制证件旋转和上页翻折，合上时反向播放。[封面](../../web/src/features/passport/PassportCover.tsx)响应点击、键盘和滑动，[资料页](../../web/src/features/passport/PassportPages.tsx)渲染预览和已签发记录。首次切换到[链上凭证](../../web/src/features/passport/PassportProof.tsx)才查询历史区块。链特有的[代号编解码和指纹](../../blockchain/vara/sdk/passportCodes.ts)及[交易查询](../../blockchain/vara/sdk/passportReceipt.ts)由 Vara SDK 负责。
+- 头像与版式目录（`web/src/features/passport/catalog.ts`）将链上头像代号映射到动物，将网络和签发国代号映射到版式，并核对国家标识。新增动物使用未分配的代号，同步补齐五种语言的名称。代号 0、1、2、3 已分别分配给猫、鸟、鱼、兔。鱼退出新选项后仍可显示，未知代号显示通用图标。
+- 在护照模板目录（`assets/system/templates/passport/README.md`）维护旧版样例，由资源映射（`assets/system/templates/passport/artwork.ts`）装载。版式由封面、内页风景和印章组成。未来正式国家按[公共素材发布方案](../development/assets/community-assets.md)登记，不占用样例目录。未知版式退回文字封面。仅改插画、布局或列表顺序时无需更改链上记录或后端。
+- 护照组件（`web/src/features/passport/PassportBook.tsx`）管理开合状态和凭证入口。装订与动画（`web/src/features/passport/binding.css`）通过同一进度控制证件旋转和上页翻折，合上时反向播放。封面（`web/src/features/passport/PassportCover.tsx`）响应点击、键盘和滑动，资料页（`web/src/features/passport/PassportPages.tsx`）渲染预览和已签发记录。首次切换到链上凭证（`web/src/features/passport/PassportProof.tsx`）才查询历史区块。链特有的[代号编解码和指纹](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportCodes.ts)及[交易查询](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportReceipt.ts)由 Vara SDK 负责。
 
 ## 旧版国别土地探索的数据流
 
-- [土地 SDK](../../blockchain/vara/sdk/land.ts) 先验证本机网络、程序地址与护照，再按最终区块读取地块、当前轮次和本人的登记与最近结算。后端的 `GET /api/atlas` 仅提供网络配置。
-- [游戏规则](../../packages/game-core/src/index.ts) 以已知格计算可选边界。[探索界面](../../web/src/features/land) 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
-- [场景](../../assets/system/scenes/island.ts) 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
+- [土地 SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/land.ts) 先验证本机网络、程序地址与护照，再按最终区块读取地块、当前轮次和本人的登记与最近结算。后端的 `GET /api/atlas` 仅提供网络配置。
+- 游戏规则（`packages/game-core/src/index.ts`） 以已知格计算可选边界。探索界面（`web/src/features/land`） 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
+- 场景（`assets/system/scenes/island.ts`） 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
 
 ## 地块经营阶段目标
 
@@ -97,4 +97,4 @@
 - 在陆地点击空地或用 WASD、方向键移动，拖动环视，滚轮或双指缩放。水域只供俯瞰。点击已揭晓邻地或用方向按钮切换，角色活动范围限于当前格。
 - 只有同一非空产权人共边连接的格子才累计面积。视口加载当前格与周围最多八格。边界的视觉合并不改变链上格号或产权。
 - 在公共地或自有地点击树、矿石，核对报价并签名。收到链上快照后再减少模型数量。拒签或失败不会提前扣减。符合条件的自有地可消耗 2 木材及 1 矿石完成开荒。
-- [场景接口](../../web/src/app/sceneParcel.ts)只传入公开地形、资源及连片关系。[资源布局](../../web/src/engine/parcelLayout.ts)根据坐标和初始储量生成。合约只记录每格余量，单个模型的位置在重新进入后可能重排。角色位置也不写链。
+- 场景接口（`web/src/app/sceneParcel.ts`）只传入公开地形、资源及连片关系。资源布局（`web/src/engine/parcelLayout.ts`）根据坐标和初始储量生成。合约只记录每格余量，单个模型的位置在重新进入后可能重排。角色位置也不写链。

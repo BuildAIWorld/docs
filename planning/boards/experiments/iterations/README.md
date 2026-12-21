@@ -1,6 +1,6 @@
 # 实验迭代
 
-[看板](../README.md) · [运行说明](../../../../../experiments/README.md) · [验收记录](../../../../verification/experiments/README.md)
+[看板](../README.md) · 运行说明（`experiments/README.md`） · [验收记录](../../../../verification/experiments/README.md)
 
 ## 第一次整理 · 独立实验工作区
 

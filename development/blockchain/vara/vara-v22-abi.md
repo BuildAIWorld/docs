@@ -10,9 +10,9 @@
 
 ## 范围与版本
 
-[代码](../../../../blockchain/vara/contracts/genesis/src/climate.rs) · [查询适配](../../../../blockchain/vara/sdk/climate.ts) · [验收](../../../verification/blockchain/foundations.md#v22-气候与覆盖) · [后续渲染](../../../requirements/functional/world/climate.md#后续前端与-3d-素材)
+[代码](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/climate.rs) · [查询适配](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/climate.ts) · [验收](../../../verification/blockchain/foundations.md#v22-气候与覆盖) · [后续渲染](../../../requirements/functional/world/climate.md#后续前端与-3d-素材)
 
-此页固定 v22 快照。[v23](vara-v23-abi.md) 保留本服务。沿用 v20 的账本 schema 14、出生 schema 4、[原始地表 v2](vara-v19-abi.md)和[时钟 v3](vara-v18-clock.md)。第六个服务只读，三个新增调用头见上表。注册中心和账本共用[天文计算](../../../../blockchain/vara/contracts/solar.rs)。账本无需定时唤醒、遍历世界或存储逐块天气。没有天气管理员、修改地表或经济结算入口。
+此页固定 v22 快照。[v23](vara-v23-abi.md) 保留本服务。沿用 v20 的账本 schema 14、出生 schema 4、[原始地表 v2](vara-v19-abi.md)和[时钟 v3](vara-v18-clock.md)。第六个服务只读，三个新增调用头见上表。注册中心和账本共用[天文计算](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/solar.rs)。账本无需定时唤醒、遍历世界或存储逐块天气。没有天气管理员、修改地表或经济结算入口。
 
 | 查询 | 约束与输出顺序 |
 | --- | --- |

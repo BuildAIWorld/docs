@@ -23,4 +23,4 @@
 
 验收从不含 docs、运行时密钥和旧构建产物的临时源码副本开始。使用项目工具链、已锁定依赖和 protocol 分发包，核对五个程序、单独的扩展演练、SDK 与测试。记录构建差异及不能单独交付的依赖，不据此宣布已发布或完成实际拆仓。
 
-在工作区根运行 `npm run check:docs -w @myaiworld/vara` 比对[本地锁](../../../../blockchain/vara/scripts/abi.lock)，再运行 `npm run check:foundations -w @myaiworld/vara` 核对[候选清单](../../../../blockchain/vara/scripts/foundations.json)。见[脚本说明](../../../../blockchain/vara/scripts/README.md#接口与候选构建校验)与[四轮交接单](../../../verification/blockchain/handoff.md)。
+在工作区根运行 `npm run check:docs -w @myaiworld/vara` 比对[本地锁](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.lock)，再运行 `npm run check:foundations -w @myaiworld/vara` 核对[候选清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/foundations.json)。见[脚本说明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/README.md#接口与候选构建校验)与[四轮交接单](../../../verification/blockchain/handoff.md)。

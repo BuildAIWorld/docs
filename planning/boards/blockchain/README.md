@@ -49,3 +49,5 @@
 **Deferred**　委员会组建、失联恢复、游戏应急岗首次组建按[待议边界](../../../notes/open-questions.md#单席换任与应急边界)保留。既有权力不足时不增设兜底管理员。
 
 **Blocked · 主网**　[七项发布门槛](../../../verification/blockchain/round-4.md#bc-0408-冻结评审)须逐项提交证据、单独授权发布。
+
+链仓独立安装、SDK 测试和 Wasm 复验归[OPS-0001](../devops/README.md#ops-0001)。

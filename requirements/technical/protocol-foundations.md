@@ -2,7 +2,7 @@
 
 [需求目录](../README.md) · [大陆规则](../functional/world/continent.md) · [Vara 实施记录](../../development/blockchain/vara/vara-contracts.md)
 
-**优先完成基础合约及其接口。** 依照[创世前检查表](../../verification/blockchain/foundations.md)决定冻结顺序。P1–P11 是工作划分，不能据此认定前一阶段已达到正式发布条件。先确定[长期接口设计](../../development/blockchain/foundations.md)，最新创世准入、分区读取、工具产出和链外对齐见[收尾接口](../../development/blockchain/vara/vara-v24-abi.md)。以[v13 快照](../../development/blockchain/vara/vara-v13-abi.md)、[v14 追加接口](../../development/blockchain/vara/vara-v14-abi.md)和 [v15 居民身份](../../development/blockchain/vara/vara-v15-abi.md)追溯设计来源。DEV 无旧部署兼容承诺，主网发布边界见[链上规则](../../../blockchain/README.md#发布与兼容边界)。P5 的作用域与跨区裁决、P6 的地理与时钟解释需要在正式交接前确定。业务玩法可后续逐项接入。
+**优先完成基础合约及其接口。** 依照[创世前检查表](../../verification/blockchain/foundations.md)决定冻结顺序。P1–P11 是工作划分，不能据此认定前一阶段已达到正式发布条件。先确定[长期接口设计](../../development/blockchain/foundations.md)，最新创世准入、分区读取、工具产出和链外对齐见[收尾接口](../../development/blockchain/vara/vara-v24-abi.md)。以[v13 快照](../../development/blockchain/vara/vara-v13-abi.md)、[v14 追加接口](../../development/blockchain/vara/vara-v14-abi.md)和 [v15 居民身份](../../development/blockchain/vara/vara-v15-abi.md)追溯设计来源。DEV 无旧部署兼容承诺，主网发布边界见[链上规则](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#发布与兼容边界)。P5 的作用域与跨区裁决、P6 的地理与时钟解释需要在正式交接前确定。业务玩法可后续逐项接入。
 
 本计划在建国前先解决不可逆的数据和权限边界。它与玩法验收 A、B、C 并行。以下为目标和验收条件，不代表已部署功能。居民双签交接、地块固定编号、项目收款 Pure Proxy 与独立安全多签均须保留。以[前两轮复核](../../verification/blockchain/rounds-1-2.md)区分当前普通构建和独立演练。
 
@@ -23,7 +23,7 @@
 
 ## 一 · 永久身份与协议
 
-[基础协议接口](../../../blockchain/vara/contracts/genesis/README.md)实现第一阶段的协议基础。旧网页部署不作为新创世的兼容基线。普通构建的目录与经济规则固定为版本 1。按[链上规则变更分级](../../../blockchain/README.md#规则变更分级)评审创世后的变更权限，[Vara 落地清单](../../../blockchain/vara/contracts/README.md#创世规则分级)逐条区分已实现、仅演练和未接入。
+[基础协议接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)实现第一阶段的协议基础。旧网页部署不作为新创世的兼容基线。普通构建的目录与经济规则固定为版本 1。按[链上规则变更分级](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#规则变更分级)评审创世后的变更权限，[Vara 落地清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#创世规则分级)逐条区分已实现、仅演练和未接入。
 
 - 世界身份绑定链创世哈希和固定世界起源，独立于可替换的业务合约。居民、地块和其他资产采用世界内分类型永久编号。资产查询保留发现者、产权人的居民编号，钱包仅代表当时的控制权。
 - 保留出生签名人、原始消息、时间、位置和签发程序。每个居民有自己的控制权版本，签收成功时递增。授权、委托、报价等必须绑定版本，转出再转回也不能恢复旧授权。
@@ -35,7 +35,7 @@
 
 ## 二 · 合约安全与生命周期
 
-[DEV v11 进度](../../../blockchain/vara/contracts/genesis/README.md#合约生命周期与玩家保护)已覆盖合约登记、可选转移保护和资金否决独立值守。暂停、公告、停写、结清和归档只在演练实例开放。正式治理、接管资产的写入权以及失联恢复仍未启用。
+[DEV v11 进度](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#合约生命周期与玩家保护)已覆盖合约登记、可选转移保护和资金否决独立值守。暂停、公告、停写、结清和归档只在演练实例开放。正式治理、接管资产的写入权以及失联恢复仍未启用。
 
 - 世界登记记录模块、地址、代码哈希、接口与状态版本、权限、前后继及生效高度。优先保持核心账本，业务模块只取得必要权限。
 - 正式治理启用前禁止废止旧版。治理通过并公示后，旧合约自身停止接单，结清在途业务、固定最终高度和状态摘要，核验资产与供应守恒，唯一写入权交接后旧版永久可查。无法停写时禁止复制可花费资产。DEV 直接新创世，禁止将历史快照当作正式的交接证明。
@@ -46,7 +46,7 @@
 
 ## 三 · 资产与资金
 
-[DEV v11 进度](../../../blockchain/vara/contracts/genesis/README.md#资产与资金)已加入资金订单与最终事件核对、有限资源守恒和独立产权字段。模拟管辖、房地交割、工程托管和回收仅用于演练。正式跨国交易与征税仍需国家、货币和市场规则。原生币锁存单独记账，已验证销毁为零。
+[DEV v11 进度](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#资产与资金)已加入资金订单与最终事件核对、有限资源守恒和独立产权字段。模拟管辖、房地交割、工程托管和回收仅用于演练。正式跨国交易与征税仍需国家、货币和市场规则。原生币锁存单独记账，已验证销毁为零。
 
 - 订单号关联业务结果、应付款、消息、到账、重试和退款。区分限时冻结、托管、无提取入口的锁存和已验证的原生销毁。禁止重复付款，无需统一托管所有资产。
 - 每种资源登记编号、类型、单位及发行或再生约束。有限资源按未分配、地下、库存、托管、制成品和不可回收消耗核算，不能由开荒次数反推全部消耗。
@@ -110,7 +110,7 @@ AI 只在限定动作、资产、时限、预算内操作，授权可撤销且�
 
 ## 通用实体与资源扩展
 
-按[智能合约设计原则](../../../blockchain/README.md#智能合约设计原则)执行。正式创世前要验证在不重置世界、不修改出生和土地合约的前提下，获准的业务能追加类型、签发实例、生产和消费资源。以下是目标能力，具体验收进度见[通用扩展验收清单](../../verification/blockchain/foundations.md#通用扩展验收清单)。
+按[智能合约设计原则](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#智能合约设计原则)执行。正式创世前要验证在不重置世界、不修改出生和土地合约的前提下，获准的业务能追加类型、签发实例、生产和消费资源。以下是目标能力，具体验收进度见[通用扩展验收清单](../../verification/blockchain/foundations.md#通用扩展验收清单)。
 
 | 需求 | 验收条件 |
 | --- | --- |

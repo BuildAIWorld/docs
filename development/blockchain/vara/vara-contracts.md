@@ -1,6 +1,6 @@
 # Vara 合约重构与交付顺序
 
-2026-12-19 · [需求目录](../../../requirements/README.md) · [合约源码目录](../../../../blockchain/vara/contracts/README.md) · [当前接口](../../../../blockchain/vara/contracts/genesis/README.md) · [开发链操作](vara.md)
+2026-12-19 · [需求目录](../../../requirements/README.md) · [合约源码目录](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md) · [当前接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) · [开发链操作](vara.md)
 
 **先交付一个没有国家也能完整运行的大陆。** 玩家在已探索的平地出生，探索、决定是否买地、采集和开荒。居民随后可以共同建国。建国仅改变获准纳入的格子的行政管辖，不重新创世、不重发资源、不替换私人产权人。
 
@@ -8,7 +8,7 @@
 
 ## 基础协议收尾顺序
 
-后续按[智能合约设计原则](../../../../blockchain/README.md#智能合约设计原则)拆分职责。以下轮次表示开发顺序，P 编号沿用[基础协议计划](../../../requirements/technical/protocol-foundations.md)。已有实现、演练结果与未通过的条件以[验收清单](../../../verification/blockchain/foundations.md#通用扩展验收清单)为准。
+后续按[智能合约设计原则](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#智能合约设计原则)拆分职责。以下轮次表示开发顺序，P 编号沿用[基础协议计划](../../../requirements/technical/protocol-foundations.md)。已有实现、演练结果与未通过的条件以[验收清单](../../../verification/blockchain/foundations.md#通用扩展验收清单)为准。
 
 | 顺序 | 交付范围 | 进入下一步的依据 |
 | --- | --- | --- |
@@ -42,9 +42,9 @@
 
 ## DEV v13 历史基线
 
-第四阶段在 v12 引入规则历史和订单快照，v13 新增 [world-registry](../../../../blockchain/vara/contracts/world-registry/README.md)。[初代授权流程](../../../../blockchain/vara/contracts/genesis/README.md#初代授权流程)固定世界起源、初代账本和出生入口。按[合约分级](../../../../blockchain/vara/contracts/README.md#创世规则分级)评审变更。正式治理、跨程序交接和分区扩容仍未接入，详见[验证记录](../../../verification/blockchain/registry.md)。
+第四阶段在 v12 引入规则历史和订单快照，v13 新增 [world-registry](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/README.md)。[初代授权流程](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#初代授权流程)固定世界起源、初代账本和出生入口。按[合约分级](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#创世规则分级)评审变更。正式治理、跨程序交接和分区扩容仍未接入，详见[验证记录](../../../verification/blockchain/registry.md)。
 
-第三阶段已加入付款订单、到账核验、产权版本和资源流向。工程与房地交割只开放隔离演练。详见[资产与资金](../../../../blockchain/vara/contracts/genesis/README.md#资产与资金)。
+第三阶段已加入付款订单、到账核验、产权版本和资源流向。工程与房地交割只开放隔离演练。详见[资产与资金](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#资产与资金)。
 
 第二阶段已加入固定模块登记、可选安全钱包、转移延迟和配置否决。限时暂停与停写归档只在独立测试构建演练。现有实例没有获得新增权限，正式表决及继任账本的接管尚未启用。
 
@@ -54,24 +54,24 @@
 
 出生仅限已揭晓平地，无产权和成交时间限制。每个钱包只能登记一次，出生地永久固定。居民登记、地块资格和权限在创世合约原子生效。定位点无行政含义。任何距离限制和连续选格均留待下一轮讨论。
 
-当前源码和接口以 [v13 说明](../../../../blockchain/vara/contracts/genesis/README.md) 为准。创世时按 4 列 × 3 行均匀布置 12 个随机中心，108 格全部待售，中心编号仅作定位。已拆分网格、竞探、产权、资源、开荒、回执模块，新增全局格号、区块掩码与自动扩区、原始资源及总量查询、个人请求号与结果查询。首版整备暂用 2 木材、1 矿石，无原生币工序费。旧程序不能自动升级，v13 使用新地址。正式可验证地貌、视口分片、原生币合约销毁、回执归档、建国与治理仍待实现。
+当前源码和接口以 [v13 说明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) 为准。创世时按 4 列 × 3 行均匀布置 12 个随机中心，108 格全部待售，中心编号仅作定位。已拆分网格、竞探、产权、资源、开荒、回执模块，新增全局格号、区块掩码与自动扩区、原始资源及总量查询、个人请求号与结果查询。首版整备暂用 2 木材、1 矿石，无原生币工序费。旧程序不能自动升级，v13 使用新地址。正式可验证地貌、视口分片、原生币合约销毁、回执归档、建国与治理仍待实现。
 
 ### 居民身份与国籍
 
-参考 [Vara VNFT](https://github.com/gear-foundation/standards) 的唯一代币和所有权模型。DEV 在创世程序内维护受限 NFT，不提供通用授权、市场代售或单方推送接口。出生入口只负责转发登记，世界程序在同一状态中校验资格、铸造并维护唯一持有人。每笔资产写入都要匹配当前签名人和指定居民编号。见[交接接口](../../../../blockchain/vara/contracts/genesis/README.md#居民-nft-与双签交接)。
+参考 [Vara VNFT](https://github.com/gear-foundation/standards) 的唯一代币和所有权模型。DEV 在创世程序内维护受限 NFT，不提供通用授权、市场代售或单方推送接口。出生入口只负责转发登记，世界程序在同一状态中校验资格、铸造并维护唯一持有人。每笔资产写入都要匹配当前签名人和指定居民编号。见[交接接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#居民-nft-与双签交接)。
 
 后续护照以 (世界身份, 居民编号) 作为主体，按 (国家, 主体) 索引当前有效护照，按 (国家, 签发序号) 保存签发和注销历史。读取时跟随居民当前持有人，不复制钱包地址作永久授权。未建国阶段没有有效签发人，不向新大陆导入演示护照。未来治理在投票快照与执行时均需复核主体与控制权，按主体去重。新增授权必须绑定控制权版本，换手后失效。
 
 ## 重构前基线与取舍
 
-以下路径相对于 [blockchain/vara](../../../../blockchain/vara)。
+以下路径相对于 [blockchain/vara](https://github.com/BuildAIWorld/blockchain/tree/main/vara)。
 
 | 程序 | 现有职责 | 处理 |
 | --- | --- | --- |
-| [contracts/genesis](../../../../blockchain/vara/contracts/genesis) | 当前 /vara。一个 Wilderness 服务承载矩阵、探索、首售、采集与库存 | 作为重构基线，保留现有接口回归样本 |
-| [contracts/src/lib.rs](../../../../blockchain/vara/contracts/src/lib.rs) | 旧 world-passport 固定 Aurora、Solara，护照款 80/20 | 仅供旧页面。新国由签约产生，签发收入全部进本国国库 |
-| [contracts/land](../../../../blockchain/vara/contracts/land) | 旧版每国独立小图，按护照准入，竞探与确权耦合 | 保留历史查询和测试。可借鉴争抢测试，禁用旧格号推导新产权 |
-| [contracts/gather](../../../../blockchain/vara/contracts/gather) | 旧版读取国别土地、授权采集、分成与独立库存 | 可复用分成场景。禁止向新世界重复记账 |
+| [contracts/genesis](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts/genesis) | 当前 /vara。一个 Wilderness 服务承载矩阵、探索、首售、采集与库存 | 作为重构基线，保留现有接口回归样本 |
+| [contracts/src/lib.rs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/src/lib.rs) | 旧 world-passport 固定 Aurora、Solara，护照款 80/20 | 仅供旧页面。新国由签约产生，签发收入全部进本国国库 |
+| [contracts/land](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts/land) | 旧版每国独立小图，按护照准入，竞探与确权耦合 | 保留历史查询和测试。可借鉴争抢测试，禁用旧格号推导新产权 |
+| [contracts/gather](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts/gather) | 旧版读取国别土地、授权采集、分成与独立库存 | 可复用分成场景。禁止向新世界重复记账 |
 
 旧入口 /vara/aurora 和 /vara/solara 的资产与新大陆隔离。现阶段保留旧代码与地址，前端隐藏入口也无法停掉旧链上写入。新玩家路径不调用旧三程序。代码层仍有共用工具，后续将 SDK 中的通用编码、金额、坐标工具从 registry.ts、land.ts 拆出，单独测试。
 
@@ -85,7 +85,7 @@
 
 ## 第一阶段文件计划
 
-建议继续使用 `contracts/genesis`，先拆 Rust 模块，编译成一个世界程序。地块检查、资源扣减、产权变更和应付记账应在一次本地状态变更内完成。向外部账户付款的结果另行追踪。先保留 [lib.rs](../../../../blockchain/vara/contracts/genesis/src/lib.rs) 服务入口，将 [map.rs](../../../../blockchain/vara/contracts/genesis/src/map.rs) 的职责按下表移出，迁完删除旧实现。下表保留目标拆分方案，实际已落地文件见上方 v2 说明。
+建议继续使用 `contracts/genesis`，先拆 Rust 模块，编译成一个世界程序。地块检查、资源扣减、产权变更和应付记账应在一次本地状态变更内完成。向外部账户付款的结果另行追踪。先保留 [lib.rs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lib.rs) 服务入口，将 [map.rs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/map.rs) 的职责按下表移出，迁完删除旧实现。下表保留目标拆分方案，实际已落地文件见上方 v2 说明。
 
 | 建议路径（相对 contracts/genesis/src） | 唯一写入职责与拟议接口 |
 | --- | --- |
@@ -99,7 +99,7 @@
 | settlement.rs、receipts.rs | 收款、退款、应付、锁存及凭证。Receipt、RoundResult 支持断线恢复和按格核账 |
 | tests/ 及 tests/mod.rs | 从 map.rs 迁出单测，加入跨区、竞争、余额守恒、重放、升级与权限回归 |
 
-继续使用 Cargo.toml、Cargo.lock、examples/headers.rs。仅在第二个程序确实需要共享类型时再提取 `contracts/world-types` 纯类型库，不部署该库。服务变更同步更新 [构建](../../../../blockchain/vara/scripts/contract.mjs)、[部署和回归](../../../../blockchain/vara/scripts/genesis.mjs)、[SDK](../../../../blockchain/vara/sdk/genesis.ts) 与 [页面](../../../../web/src/features/genesis/Wilderness.tsx)。生成文件由脚本维护。
+继续使用 Cargo.toml、Cargo.lock、examples/headers.rs。仅在第二个程序确实需要共享类型时再提取 `contracts/world-types` 纯类型库，不部署该库。服务变更同步更新 [构建](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/contract.mjs)、[部署和回归](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/genesis.mjs)、[SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesis.ts) 与 页面（`web/src/features/genesis/Wilderness.tsx`）。生成文件由脚本维护。
 
 ## 创世与土地账本
 

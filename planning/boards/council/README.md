@@ -1,6 +1,6 @@
 # 世界议事厅看板
 
-[全部看板](../../README.md) · [工程入口](../../../../council/README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
+[全部看板](../../README.md) · 工程入口（`council/README.md`） · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
 
 CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。所有开发项尚未开工。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)须在实施前确认。
 

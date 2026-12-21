@@ -1,6 +1,6 @@
 # 实验模块开发指南
 
-[实验索引](../../experiments/README.md) · [源码与命令](../../../experiments/README.md) · [看板](../../planning/boards/experiments/README.md) · [复测](../../verification/experiments/README.md)
+[实验索引](../../experiments/README.md) · 源码与命令（`experiments/README.md`） · [看板](../../planning/boards/experiments/README.md) · [复测](../../verification/experiments/README.md)
 
 ## 运行和依赖
 

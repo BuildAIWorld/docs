@@ -1,6 +1,6 @@
 # EXP-0001 大陆推演
 
-[看板](../../planning/boards/experiments/README.md#exp-0001) · [运行与源码](../../../experiments/simulation/world-evolution/README.md) · [验证记录](../../verification/experiments/README.md#exp-0001)
+[看板](../../planning/boards/experiments/README.md#exp-0001) · 运行与源码（`experiments/simulation/world-evolution/README.md`） · [验证记录](../../verification/experiments/README.md#exp-0001)
 
 **假设**　从多个聚落沿共边前沿扩散，填满初始区域后解除边界限制，可以让探索路径影响外围轮廓。
 
@@ -18,6 +18,6 @@
 
 运行 `npm run experiments:world`。初始展示“向外开拓”，点“创世”重新开始。四个阶段分别重置到 108、38,000、107,000 和 131,072 格。可自动播放、暂停、拖动、缩放及点击地块。比较同一阶段自动生长与手动引导的外缘，复测时保持操作顺序一致。
 
-[原有用例](../../../experiments/simulation/world-evolution/world.test.js)验证填满前不能向外引导，填满后向东扩张 2,048 格能到达指定东侧样本，西侧对照仍未揭晓。该用例检查连通与容量，不验证公平性、链上随机性或真实世界规模。
+原有用例（`experiments/simulation/world-evolution/world.test.js`）验证填满前不能向外引导，填满后向东扩张 2,048 格能到达指定东侧样本，西侧对照仍未揭晓。该用例检查连通与容量，不验证公平性、链上随机性或真实世界规模。
 
 **采纳边界**　保留为视觉与规则研究样本。正式大陆范围和探索约束分别查阅[大陆需求](../../requirements/functional/world/continent.md)及[通勤和探索](../../requirements/functional/land/frontier.md)。本次迁移不采纳模拟上限或种子。

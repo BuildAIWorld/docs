@@ -6,10 +6,14 @@
 
 ## 实现与依赖
 
-已有文档和工程检查。本次整理模块入口，独立仓库的创建与发布尚未开始。
+文档仓独立维护，GitHub Actions 核对内部链接。
 
-[协作约定](../../../AGENTS.md) · [文档模板](../../templates/README.md) · [仓库映射](../../architecture/repositories.md)
+协作约定（`AGENTS.md`） · [文档模板](../../templates/README.md) · [仓库映射](../../architecture/repositories.md)
 
 ## 对接前核对
 
 [文档检查证据](../../verification/docs/README.md#模块化整理) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+
+独立仓以本仓为相对路径根，工作区本地路径从共同父目录起算。每次推送和拉取请求检查内部链接、标题锚点与目录说明。见[联合方案](../devops/README.md#两仓独立检出)。
+
+未拆出的代码模块在文中按共同工作区相对路径标注。两仓互链使用 BuildAIWorld 下的地址，私有仓需有组织访问权限。

@@ -1,6 +1,6 @@
 # EXP-0002 邻里副本
 
-[看板](../../planning/boards/experiments/README.md#exp-0002) · [运行与源码](../../../experiments/infrastructure/neighborhood/README.md) · [验证记录](../../verification/experiments/README.md#exp-0002)
+[看板](../../planning/boards/experiments/README.md#exp-0002) · 运行与源码（`experiments/infrastructure/neighborhood/README.md`） · [验证记录](../../verification/experiments/README.md#exp-0002)
 
 **假设**　读取时先取当前版本的摘要，可以从邻居恢复房主离线后的内容，并排除旧副本和错误数据。
 

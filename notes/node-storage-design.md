@@ -4,13 +4,13 @@
 
 **技术草案 v0.3 · 待确认**　[需求 R1–R6](node-storage.md) · [工程边界](../architecture/overview.md) · [邻里模拟](../experiments/infrastructure/neighborhood.md)
 
-界面、场景与演示蓝图已拆分。玩家节点存储目前仅有独立模块和测试，未连接登录、自动保存或 P2P。现有模拟只覆盖内存中的半径、版本和摘要检查。前端 [island.ts](../../web/src/engine/island.ts) 已经用顶点、索引和顶点色构建几何，现有演示未验证真实城镇规模或写实画质。
+界面、场景与演示蓝图已拆分。玩家节点存储目前仅有独立模块和测试，未连接登录、自动保存或 P2P。现有模拟只覆盖内存中的半径、版本和摘要检查。前端 island.ts（`web/src/engine/island.ts`） 已经用顶点、索引和顶点色构建几何，现有演示未验证真实城镇规模或写实画质。
 
 ## 1. 应用界面、结构解释和三维绘制
 
-[入口](../../web/src/main.tsx)按需加载场景。[应用控制器](../../web/src/app/useGame.ts)通过[场景接口](../../web/src/app/scene.ts)传递公开地块、区域和选地回调。[页面](../../web/src/ui/App.tsx)负责布局，钱包和护照控件位于 [features](../../web/src/features)。[官方场景](../../assets/system/scenes/island.ts)的[示例住宅](../../assets/system/buildings/house.ts)经共享解释器展开，再由[外观目录](../../assets/system/materials/surfaces.ts)解析颜色。
+入口（`web/src/main.tsx`）按需加载场景。应用控制器（`web/src/app/useGame.ts`）通过场景接口（`web/src/app/scene.ts`）传递公开地块、区域和选地回调。页面（`web/src/ui/App.tsx`）负责布局，钱包和护照控件位于 features（`web/src/features`）。官方场景（`assets/system/scenes/island.ts`）的示例住宅（`assets/system/buildings/house.ts`）经共享解释器展开，再由外观目录（`assets/system/materials/surfaces.ts`）解析颜色。
 
-[账户原件](../../world-node/src/accounts/originals.ts)和[公共缓存](../../world-node/src/public/cache.ts)分别持有文件操作权限。调用方需提供已验证身份和独立的账户数据密钥。当前没有密钥托管或恢复流程。公共缓存只校验内容和给定摘要，调用方仍需确认发布权限及摘要来源。后端登录数据库不存放这些文件。
+账户原件（`world-node/src/accounts/originals.ts`）和公共缓存（`world-node/src/public/cache.ts`）分别持有文件操作权限。调用方需提供已验证身份和独立的账户数据密钥。当前没有密钥托管或恢复流程。公共缓存只校验内容和给定摘要，调用方仍需确认发布权限及摘要来源。后端登录数据库不存放这些文件。
 
 ### 1.1 参考设计与采用范围
 
@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | 官方界面 | web/src/ui，复用 React、CSS、SVG 和现有 i18n | 加载进度、国家列表、护照视图数据、对话框和操作按钮。只依赖普通数据与操作回调，不读取 Babylon 网格或材质 |
 | 应用协调 | web/src/main.tsx 及页面控制器 | 订阅加载、选地、身份和交易状态，驱动界面与场景。钱包签名和链查询继续通过适配器完成 |
-| 结构解释 | [packages/game-core/src/blueprints](../../packages/game-core/src/blueprints/structure.ts) | 当前 tiers/1 以千分之一预览格为单位，parseBlueprint 校验部件，expandBlueprint 展开位置、尺寸和表面标识。锚点和碰撞代理待开发。浏览器与本地后端可复算，无 DOM、React 或 Babylon 依赖 |
+| 结构解释 | packages/game-core/src/blueprints（`packages/game-core/src/blueprints/structure.ts`） | 当前 tiers/1 以千分之一预览格为单位，parseBlueprint 校验部件，expandBlueprint 展开位置、尺寸和表面标识。锚点和碰撞代理待开发。浏览器与本地后端可复算，无 DOM、React 或 Babylon 依赖 |
 | 官方三维表现 | assets/system 中的公共造型与 web/src/engine 中的 Babylon.js 适配器 | 将结构输出、兼容表现代码和画质档位转为网格、材质、灯光与动画。输出拾取 ID 和进度事件，不接触账户私钥、付款或 UI 模板 |
 | 用户蓝图 | 账户原件 R4 和经授权发布的 R2、R3 | 仅保存声明式组合、用户选择和版本化结构引用。禁止写入 CSS、React 组件、着色器源码或引擎对象 |
 

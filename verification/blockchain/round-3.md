@@ -4,7 +4,7 @@
 
 ## 第三轮治理与产出继任
 
-[创世与治理原则](../../requirements/technical/world-registry.md) · [v25 接口及联调清单](../../development/blockchain/vara/vara-v25-abi.md) · [合约分级](../../../blockchain/README.md)
+[创世与治理原则](../../requirements/technical/world-registry.md) · [v25 接口及联调清单](../../development/blockchain/vara/vara-v25-abi.md) · [合约分级](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md)
 
 ### 本轮边界
 
@@ -23,7 +23,7 @@
 ### 构建与回归
 
 - 普通构建通过创世账本 83 项、P4 模型 11 项、注册中心 13 项、工坊 5 项、出生 2 项。rehearsal 和 workshop 两种隔离构建各通过账本 66 项和 P4 模型 11 项。原貌大样本测试在优化构建中单独通过。仓库 `npm run check` 通过 135 项测试。
-- 使用 [Gear 上传预检](../../../blockchain/vara/scripts/check-world-wasm.mjs)核对普通、rehearsal、workshop 三份创世程序。优化后分别为 303383、305759、304964 字节，构造调用均通过节点模拟。后续扩展优先使用独立程序，发布评审需重新测量最终构建的大小和执行成本。
+- 使用 [Gear 上传预检](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/check-world-wasm.mjs)核对普通、rehearsal、workshop 三份创世程序。优化后分别为 303383、305759、304964 字节，构造调用均通过节点模拟。后续扩展优先使用独立程序，发布评审需重新测量最终构建的大小和执行成本。
 
 ### 本次隔离实测
 
@@ -35,8 +35,8 @@
 
 ### 复测与发布前检查
 
-本地节点上按顺序执行 `npm run governance:test -w @myaiworld/vara`。它会构建新实例，并通过[准入](../../../blockchain/vara/scripts/governance-check.mjs)和[继任](../../../blockchain/vara/scripts/succession-check.mjs)脚本核对状态。演练路径使用本地公开测试密钥，只允许 Development 网络。可另在 blockchain/vara 运行 `node scripts/genesis.mjs --smoke --governance --withdraw`，等待两份质押到期并检查[原付款账户余额](../../../blockchain/vara/scripts/bond-check.mjs)。时间按本机每块约 3 秒估算，300 块约 15 分钟，锁定期与交接演练重叠。
+本地节点上按顺序执行 `npm run governance:test -w @myaiworld/vara`。它会构建新实例，并通过[准入](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/governance-check.mjs)和[继任](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/succession-check.mjs)脚本核对状态。演练路径使用本地公开测试密钥，只允许 Development 网络。可另在 blockchain/vara 运行 `node scripts/genesis.mjs --smoke --governance --withdraw`，等待两份质押到期并检查[原付款账户余额](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/bond-check.mjs)。时间按本机每块约 3 秒估算，300 块约 15 分钟，锁定期与交接演练重叠。
 
-- [注册中心单测](../../../blockchain/vara/contracts/world-registry/src/governance.rs)覆盖摘要变更、过期、签收、预签堆积、零参与、控制版错误、同一居民重复、跨轮失效和旧阶段权限。技术签名不能替代居民票。没有人提交代码时，需求只能留在待实现列表。
-- [工坊单测](../../../blockchain/vara/contracts/workshop/src/succession.rs)覆盖相同总量下的余额互换、重复或改写领取历史、截止块、迟到确认、激活乱序、重复和旧程序不可恢复。未模拟公共网络长时间分区、永久数据损毁或任意代码之间的数据转换。
+- [注册中心单测](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/world-registry/src/governance.rs)覆盖摘要变更、过期、签收、预签堆积、零参与、控制版错误、同一居民重复、跨轮失效和旧阶段权限。技术签名不能替代居民票。没有人提交代码时，需求只能留在待实现列表。
+- [工坊单测](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/workshop/src/succession.rs)覆盖相同总量下的余额互换、重复或改写领取历史、截止块、迟到确认、激活乱序、重复和旧程序不可恢复。未模拟公共网络长时间分区、永久数据损毁或任意代码之间的数据转换。
 - **发布阻断。** 两席、两票、公开测试钱包及固定锁期仅用于验证流程。仍需确定创世公示的资格、独立性、活跃度、参与率、质押、失联恢复和多签轮换规则。尚未实现通用治理提案、任意新程序准入、跨 Region 多写入方、主账本继任和大规模分批核对。封存后目标永久失效尚无恢复机制。不可把工坊样例用于迁移原生资金。

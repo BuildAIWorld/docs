@@ -2,7 +2,7 @@
 
 **第四轮目标**　[单钱包创世与职务变更](../../../requirements/technical/world-registry.md#单钱包创世与职务变更)允许初始财务为 1/1。原有部署的两组 2/3 和六把开发密钥只描述 DEV 实例。[第四轮隔离验证](../../../verification/blockchain/round-4.md#bc-0401-原生代理)确认无需新人签收即可扩员和换人，符合现行要求。按原生流程移除财务否决组符合现行规则。财务组可按原生规则改变后续延迟。工具默认保留延迟并阻止复用有待办记录的组。
 
-**已接入本地 DEV v8。** [Genesis](../../../../blockchain/vara/contracts/genesis/src/lib.rs) 构造时将 `developer` 固定为本链的 Pure Proxy 收款地址 P。出生、签收角色转移和无主之地首售各自的项目分成进入 P。旧实例仍按原地址支付，已收款余额未迁移。锁存款、居民资产和未来国家国库不在授权范围内。
+**已接入本地 DEV v8。** [Genesis](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lib.rs) 构造时将 `developer` 固定为本链的 Pure Proxy 收款地址 P。出生、签收角色转移和无主之地首售各自的项目分成进入 P。旧实例仍按原地址支付，已收款余额未迁移。锁存款、居民资产和未来国家国库不在授权范围内。
 
 ## 第四轮职权交接设计
 
@@ -75,7 +75,7 @@
 | 财务否决组 G（下文简称安全组） | 另三把开发密钥组成 2/3 多签，CancelProxy，延迟 0 块（无需等待） | 对未执行公告行使否决权，不能支出 P 的资金 |
 | 中继者 | 无代理权限 | 公告到期后代付网络费并提交与公告哈希匹配的原文 |
 
-[部署工具](../../../../blockchain/vara/scripts/genesis.mjs) 检查开发链创世哈希和网络类型。首次部署时，M 通过 `multisig.asMulti` 创建自带延迟的 P，再公告添加 G。等公告成熟并执行后，根据原始创建者、区块、交易序号和代理参数重算 P，并核对链上只有表中两条代理且六个成员不同。任一校验失败都会停止部署。没有零延迟 Any 或部署者后门。SDK 打开世界时核对合约收款地址。
+[部署工具](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/genesis.mjs) 检查开发链创世哈希和网络类型。首次部署时，M 通过 `multisig.asMulti` 创建自带延迟的 P，再公告添加 G。等公告成熟并执行后，根据原始创建者、区块、交易序号和代理参数重算 P，并核对链上只有表中两条代理且六个成员不同。任一校验失败都会停止部署。没有零延迟 Any 或部署者后门。SDK 打开世界时核对合约收款地址。
 
 **所有脚本仅限本地测试。** 签名人从公开 DEV 测试路径派生，任何人都可以模拟任一成员。Alice 为测试账户提供押金和手续费并代发成熟调用。切勿向这些地址转入真实资产。运行时负责授权与延迟，命令行对可构造调用的限制只方便操作。掌握财务门槛的人仍可通过原生工具公告任意 Any 调用，包括更换安全组或新增代理。
 
@@ -128,7 +128,7 @@ npm run vara:project -- status
 1. 发现泄漏时，先核对所有待批准记录和已发布公告。停用受影响设备，及时否决危险公告。整组换钥前清理旧组的其他公告和未完成签名，避免遗留押金。
 2. 用 `plan rotate finance` 或 `plan rotate veto` 替换前面命令的 `plan pay …`，在 `approve` 和 `execute` 中也同步替换 `pay …` 为同一 `rotate …`。两种换钥均由财务组签名并等待 30 块，现有安全组可以否决。DEV 使用下一组公开测试地址。
 3. `utility.batchAll` 先加新组，再删旧组，保留原代理类型和延迟。检查 P 的可用资金能覆盖临时增设代理的押金。确认内层执行成功，核对新权限、余额和剩余公告。受理失败或超时后，先查最终状态，切勿盲目重发。
-4. [部署清单](../../../../blockchain/vara/sdk/genesisDeployment.ts) 保存世界地址、P 和创建位置。`blockchain/vara/.local/project-*.json` 仅缓存公开的创建进度和换钥代数。已启用实例缺失缓存时会比对链上代理并搜索第 0 至 63 代，更高代数需恢复公开记录。未知代理、异常延迟或额外代理会阻断工具操作。此时应立即使用独立的原生客户端检查并处理链上授权。
+4. [部署清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesisDeployment.ts) 保存世界地址、P 和创建位置。`blockchain/vara/.local/project-*.json` 仅缓存公开的创建进度和换钥代数。已启用实例缺失缓存时会比对链上代理并搜索第 0 至 63 代，更高代数需恢复公开记录。未知代理、异常延迟或额外代理会阻断工具操作。此时应立即使用独立的原生客户端检查并处理链上授权。
 
 ## 回归与上线边界
 

@@ -1,6 +1,6 @@
 # P6 · Vara 地表环境协议草案
 
-[产品约束与地表目录](../../requirements/functional/world/climate.md) · [连续地形方案](frontier.md) · [规则分级](../../../blockchain/README.md#规则变更分级) · [当前进度](../../verification/blockchain/frontier.md#地表与气候)
+[产品约束与地表目录](../../requirements/functional/world/climate.md) · [连续地形方案](frontier.md) · [规则分级](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#规则变更分级) · [当前进度](../../verification/blockchain/frontier.md#地表与气候)
 
 **[DEV v18](vara/vara-v18-clock.md) 已实现半球、昼夜、四季和历史回放。[DEV v22](vara/vara-v22-abi.md) 已实现只读气候、天气和短期覆盖。下文其余内容是正式世界的设计目标。** 本文约定合约应能验证什么，不选择引擎和素材。接口名、采样尺度、单位精度、数值与随机来源须经测试后冻结。未授予任何账户修改天气、地貌或资产的权限。
 
@@ -19,9 +19,9 @@
 
 ## 2. 坐标、纬度和海拔
 
-使用[现有格号与有符号坐标](../../../blockchain/vara/contracts/coordinates.rs)。默认北向上，X 正向为东，Z 正向为南。以世界原点和绝对坐标采样，地块中心使用整数坐标。边界采样按统一半格单位换算。禁止使用当前可见矩形、已探索半径、最近发源地或生成顺序归一化。
+使用[现有格号与有符号坐标](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/coordinates.rs)。默认北向上，X 正向为东，Z 正向为南。以世界原点和绝对坐标采样，地块中心使用整数坐标。边界采样按统一半格单位换算。禁止使用当前可见矩形、已探索半径、最近发源地或生成顺序归一化。
 
-**沿用 v16 游戏坐标。** 与账本共用[规范格号](../../../blockchain/vara/contracts/coordinates.rs)。用绝对行列计算微度，方向只标南北东西，不记录现实行政区或时区。每格仍为 16 米，游戏角度仅供环境采样与方向展示。
+**沿用 v16 游戏坐标。** 与账本共用[规范格号](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/coordinates.rs)。用绝对行列计算微度，方向只标南北东西，不记录现实行政区或时区。每格仍为 16 米，游戏角度仅供环境采样与方向展示。
 
 ```text
 lat = clamp(floorDiv((81920 − z) × 1000000, 2048), −10000000, 80000000)

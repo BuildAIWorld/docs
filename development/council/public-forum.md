@@ -17,7 +17,7 @@
 
 ## 为什么不能直接复用治理提案
 
-当前 [Governance.Propose](../../../blockchain/vara/contracts/world-registry/src/governance.rs) 需要特定阶段的提案资格，动作服务于预留业务准入、撤销和既有工坊继任。它既不收公众建议正文，也不提供所有普通钱包的自由提交通道。禁止为开放反馈放宽现有合约验权。
+当前 [Governance.Propose](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/governance.rs) 需要特定阶段的提案资格，动作服务于预留业务准入、撤销和既有工坊继任。它既不收公众建议正文，也不提供所有普通钱包的自由提交通道。禁止为开放反馈放宽现有合约验权。
 
 建议在实现前比较独立建议登记模块与可公开验证的外部发布渠道。检查费用、正文可读性、分页发现、内容处置、历史保存、无账号读取和故障时重试。讨论区可以作为补充链接。选择尚未确定，平台继续遵循无自建后台、无代签原则。
 

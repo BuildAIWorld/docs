@@ -4,17 +4,17 @@
 
 ## 已有合约行为
 
-[网格](../../../blockchain/vara/contracts/genesis/src/grid.rs)限制首期全部 65,536 格揭晓后才能向外围扩散。[竞探](../../../blockchain/vara/contracts/genesis/src/exploration.rs)按共边判断可探索性，容量末轮按随机输入分配剩余名额。外框只用于定位，不会自动补齐。[v23 到场规则](../../development/blockchain/vara/vara-v23-abi.md)要求全批目标与居民当前位置或本次抵达格组成四邻连通图。见[最新回归](rounds-1-2.md)和[接口](../../development/blockchain/vara/vara-v24-abi.md)。旧客户端入口在新实例拒绝并退附款。
+[网格](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/grid.rs)限制首期全部 65,536 格揭晓后才能向外围扩散。[竞探](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/exploration.rs)按共边判断可探索性，容量末轮按随机输入分配剩余名额。外框只用于定位，不会自动补齐。[v23 到场规则](../../development/blockchain/vara/vara-v23-abi.md)要求全批目标与居民当前位置或本次抵达格组成四邻连通图。见[最新回归](rounds-1-2.md)和[接口](../../development/blockchain/vara/vara-v24-abi.md)。旧客户端入口在新实例拒绝并退附款。
 
 ## 已完成的独立算法
 
-[链外规划模块](../../../packages/game-core/src/frontier.ts)按已知格进入费用和链上开放前沿求最低路费，支持指定终点、同批共同出发格、手选路线复算。[路径协议](../../../packages/protocol/src/route.ts)负责最终路径的两位方向编码与回放。第一版统一使用 Dijkstra，旧海拔试验费表仅用于离线验证。金额拆分用于预测回执，不产生扣款或链级销毁。
+链外规划模块（`packages/game-core/src/frontier.ts`）按已知格进入费用和链上开放前沿求最低路费，支持指定终点、同批共同出发格、手选路线复算。路径协议（`packages/protocol/src/route.ts`）负责最终路径的两位方向编码与回放。第一版统一使用 Dijkstra，旧海拔试验费表仅用于离线验证。金额拆分用于预测回执，不产生扣款或链级销毁。
 
-[单测](../../../packages/game-core/test/frontier.test.ts)覆盖 512 种小图权重组合、绕行、重复进入、断开区域、首期接缝、登记被拒和超时。[协议测试](../../../packages/protocol/test/route.test.ts)覆盖字节顺序、越界和非法编码。链上回归用同一方向编码和回放，不将离线估价当作合约承诺。
+单测（`packages/game-core/test/frontier.test.ts`）覆盖 512 种小图权重组合、绕行、重复进入、断开区域、首期接缝、登记被拒和超时。协议测试（`packages/protocol/test/route.test.ts`）覆盖字节顺序、越界和非法编码。链上回归用同一方向编码和回放，不将离线估价当作合约承诺。
 
 ## 地表与气候
 
-**[DEV v18 已实现加速时钟与日照](../../development/blockchain/vara/vara-v18-clock.md)。** 注册中心可由公开坐标与区块高度重算昼夜、当地季节和日长。[DEV v19 原始地表](../../development/blockchain/vara/vara-v19-abi.md)使用共享角点、海平面和高差判定，旧字段 1、2 代表干燥平坦的低地和高原。[DEV v22](../../development/blockchain/vara/vara-v22-abi.md) 可读公开区域天气和已揭晓格的局地气温、雨雪、积雪、湿润、地冻和水面结冰。现有[坐标编码](../../../blockchain/vara/contracts/coordinates.rs)保留首期格号，允许扩展到有符号外围坐标。
+**[DEV v18 已实现加速时钟与日照](../../development/blockchain/vara/vara-v18-clock.md)。** 注册中心可由公开坐标与区块高度重算昼夜、当地季节和日长。[DEV v19 原始地表](../../development/blockchain/vara/vara-v19-abi.md)使用共享角点、海平面和高差判定，旧字段 1、2 代表干燥平坦的低地和高原。[DEV v22](../../development/blockchain/vara/vara-v22-abi.md) 可读公开区域天气和已揭晓格的局地气温、雨雪、积雪、湿润、地冻和水面结冰。现有[坐标编码](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/coordinates.rs)保留首期格号，允许扩展到有符号外围坐标。
 
 [P6 需求](../../requirements/functional/world/climate.md)及[合约草案](../../development/blockchain/climate.md)已列出分层、时钟和验收条件。[空间测试](foundations.md#v19-空间与原始地表)覆盖共边、起点筛选和天然资源预算。[气候验收](foundations.md#v22-气候与覆盖)记录模拟与临时链验证范围。起点经济公平性和正式链成本尚未验证。文档算例不构成经济授权。
 
@@ -26,15 +26,15 @@
 | --- | --- |
 | B0 状态归属 | [服务与权限](../../development/blockchain/vara/vara-v23-abi.md#状态归属和程序边界)把受理、移动、竞探、环境与资金分开。世界内位置和登记由同一程序在一条消息内处理 |
 | B1 位置 | 出生时版本 0。130 次往返跨三个索引页，重放旧付款键始终只记一次。交接不重置位置，检查点拒绝被篡改的行程和控制版本 |
-| B2 逐步验路 | [单测](../../../blockchain/vara/contracts/genesis/src/travel_tests.rs)覆盖首期接缝、256 次不重复进入、重复往返、未知中转、边缘越界、非零尾位、步数和金额错误。[费表阈值](../../../blockchain/vara/contracts/genesis/src/mobility.rs)独立验证水陆、岸带和森林优先次序 |
+| B2 逐步验路 | [单测](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/travel_tests.rs)覆盖首期接缝、256 次不重复进入、重复往返、未知中转、边缘越界、非零尾位、步数和金额错误。[费表阈值](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/mobility.rs)独立验证水陆、岸带和森林优先次序 |
 | B3 组合登记 | 受理时冻结出发地和版本。争抢、轮次过期、目标重复、暂停、超时、改价测试分别核对行程与资金。测试在第 2 块安排第 14 块改价，相隔 12 块（约 36 秒），已受理订单保留旧价。旧报价在生效高度拒绝 |
-| B4 隔离回归 | [原生签名脚本](../../../blockchain/vara/scripts/travel-check.mjs)覆盖旧 Register 失效、历史快照、并发旧位置、重复 nonce、组合退款到账和满轮延迟结算。脚本仅用 DEV 密钥，未接浏览器钱包 |
+| B4 隔离回归 | [原生签名脚本](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/travel-check.mjs)覆盖旧 Register 失效、历史快照、并发旧位置、重复 nonce、组合退款到账和满轮延迟结算。脚本仅用 DEV 密钥，未接浏览器钱包 |
 
 首轮 8 人竞争 4 格，探索预付 0.08 TVARA，实收及退回各 0.04 TVARA。登记后再移动，原轮仍按抵达快照结算。第二轮 8 个不同边界各揭晓 1 格，第三轮从新位置各揭晓 3 格。已知格数 108 → 112 → 120 → 144。每轮默认登记期 8 块（约 24 秒），超时可清退的边界为开轮后 16 块（约 48 秒）。通勤没有另计等待时间。
 
 ### 临时链计量
 
-[注册回归](../../../blockchain/vara/scripts/genesis.mjs)使用[核对过代码哈希的 v23 账本](foundations.md#v23-位置与边界探索)。世界程序 `0x292294e1a7a3cccd3d05883f0cf4de6e028ecf9c92c93c24e1aec24221315bbd` 只用于临时链。以下为 Gear 在各次提交前给出的单条消息 min_limit，开轮包含预约延迟结算。每个用例均有随后真实提交的终态核对。
+[注册回归](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/genesis.mjs)使用[核对过代码哈希的 v23 账本](foundations.md#v23-位置与边界探索)。世界程序 `0x292294e1a7a3cccd3d05883f0cf4de6e028ecf9c92c93c24e1aec24221315bbd` 只用于临时链。以下为 Gear 在各次提交前给出的单条消息 min_limit，开轮包含预约延迟结算。每个用例均有随后真实提交的终态核对。
 
 | 输入 | 预估最低 gas |
 | --- | ---: |

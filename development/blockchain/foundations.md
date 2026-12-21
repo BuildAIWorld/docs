@@ -1,6 +1,6 @@
 # 基础合约及长期接口
 
-[创世前检查表](../../verification/blockchain/foundations.md) · [v13 已有 69 项接口](vara/vara-v13-abi.md) · [v14 新增 10 项接口](vara/vara-v14-abi.md) · [v15 新增 9 项接口](vara/vara-v15-abi.md) · [v16 新增 2 项接口](vara/vara-v16-abi.md) · [v17 加速时钟](vara/vara-v17-clock.md) · [v18 纯区块时钟](vara/vara-v18-clock.md) · [v19 分区与原始地表](vara/vara-v19-abi.md) · [v20 业务程序与发行](vara/vara-v20-abi.md) · [变更分级](../../../blockchain/README.md) · [P4 交接要求](../../requirements/technical/world-registry.md)
+[创世前检查表](../../verification/blockchain/foundations.md) · [v13 已有 69 项接口](vara/vara-v13-abi.md) · [v14 新增 10 项接口](vara/vara-v14-abi.md) · [v15 新增 9 项接口](vara/vara-v15-abi.md) · [v16 新增 2 项接口](vara/vara-v16-abi.md) · [v17 加速时钟](vara/vara-v17-clock.md) · [v18 纯区块时钟](vara/vara-v18-clock.md) · [v19 分区与原始地表](vara/vara-v19-abi.md) · [v20 业务程序与发行](vara/vara-v20-abi.md) · [变更分级](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) · [P4 交接要求](../../requirements/technical/world-registry.md)
 
 **这是正式世界的接口设计基线，尚未发布。** 本文定义谁裁决一笔变更、调用需要携带哪些证据、哪些权利必须跨版本保留。下文方法为逻辑接口，具体可调用的 v13 至 v20 名称、类型和调用头以快照为准。正式 ABI 的二进制编码、上限与可复现构建通过验收后才能冻结。
 
@@ -97,7 +97,7 @@
 
 #### 通用实体与资源的账本边界
 
-依照[合约划分原则](../../../blockchain/README.md#何时新增合约)，将目录、实例、余额、经营许可分别核验。以下是目标模型，不承诺新的 SCALE 字段顺序。[v21 演练](vara/vara-v21-abi.md#库存与来源核算)覆盖单分区、单输入配方和两类持有主体。
+依照[合约划分原则](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#何时新增合约)，将目录、实例、余额、经营许可分别核验。以下是目标模型，不承诺新的 SCALE 字段顺序。[v21 演练](vara/vara-v21-abi.md#库存与来源核算)覆盖单分区、单输入配方和两类持有主体。
 
 | 权威记录 | 最少需要区分的内容 | 防止越权或重复结算 |
 | --- | --- | --- |

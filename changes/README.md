@@ -14,13 +14,13 @@
 
 ## DOC-0002 链实现与说明文档归属
 
-- **规范**　[模块边界](../architecture/boundaries.md#链实现与文档归属)与[开发约定](../../AGENTS.md#职责边界)明确游戏、治理、财务的链实现同归 blockchain。调用方只使用公开接口。
+- **规范**　[模块边界](../architecture/boundaries.md#链实现与文档归属)与开发约定（`AGENTS.md`）明确游戏、治理、财务的链实现同归 blockchain。调用方只使用公开接口。
 - **迁移**　源码 README 中的开发过程说明归回 docs。五种语言的[计划功能原文](../notes/feature-outlook.md)集中保留，议事厅两入口和职责沿用[独立方案](../development/council/README.md)。源码保留当前技术、命令、接口与规范。
 - **影响**　仅调整文档和导航，未变更程序、部署或业务规则。见[核对范围](../verification/docs/README.md#链实现与源码说明边界)。
 
 ## M001 四轮开发交接
 
-- **技术**　按[拆分交接约定](../architecture/repositories.md#拆分交接)，将合约构建和固定向量的输入从 DOC 源文件移至 BC 的 [abi.lock](../../blockchain/vara/scripts/abi.lock)。合仓单独核对文档。新增只读 SDK 校验与五个程序的[构建清单](../../blockchain/vara/scripts/foundations.json)，避免独立开发时遗漏差异。
+- **技术**　按[拆分交接约定](../architecture/repositories.md#拆分交接)，将合约构建和固定向量的输入从 DOC 源文件移至 BC 的 [abi.lock](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.lock)。合仓单独核对文档。新增只读 SDK 校验与五个程序的[构建清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/foundations.json)，避免独立开发时遗漏差异。
 - **影响**　接口、规则、Wasm 摘要和默认部署未变。BC 源码交付须包含锁、清单及检查脚本。独立复核 DOC 时显式指定快照目录。
 - **状态**　隔离 DEV [交接检查](../verification/blockchain/handoff.md)通过。未拆仓、上线或启用新权限。上层模块分别安排。
 
@@ -34,7 +34,7 @@
 
 - 功能。由开发脚本和分散查询扩展到[公开观测及按岗行权](../requirements/functional/governance/project-console.md)的独立平台规划。访客免登录，初期创始人一人多岗、分别签名，后续按链上授权增加参与者。
 - 技术。按[静态直连要求](../requirements/technical/project-console.md)保持平台无后端。游戏世界与项目治理同属基础协议，明确[现有程序与后续解耦边界](../development/blockchain/contract-domains.md)。不新增管理员权限，不改变 ABI、部署、账本或第四轮结论。
-- 新增[世界议事厅工程入口](../../council/README.md)与 [CO 看板](../planning/boards/council/README.md)，预留独立仓库。平台尚未实现或部署。[官网](../notes/open-questions.md#静态官网与入口)另行规划。
+- 新增世界议事厅工程入口（`council/README.md`）与 [CO 看板](../planning/boards/council/README.md)，预留独立仓库。平台尚未实现或部署。[官网](../notes/open-questions.md#静态官网与入口)另行规划。
 
 ## M001 第四轮交付
 
@@ -63,7 +63,7 @@
 
 ## 第四轮准备 · 独立实验工作区
 
-- **工程边界**　大陆推演从正式前端目录迁出。邻里与蓝图的可执行样本从笔记迁出，保留原讨论和实验输入。三者由[实验工作区](../../experiments/README.md)独立维护。受信任的绘图和品牌素材继续由系统素材库维护。
+- **工程边界**　大陆推演从正式前端目录迁出。邻里与蓝图的可执行样本从笔记迁出，保留原讨论和实验输入。三者由实验工作区（`experiments/README.md`）独立维护。受信任的绘图和品牌素材继续由系统素材库维护。
 - **运行变化**　旧沙盘书签改用独立本机端口 5174。离线脚本通过根目录 npm 命令调用，更新工作区锁文件。正式前端开发服务限制对实验目录的访问。没有链上数据、规则或合约迁移。
 - **范围**　[迁移清单](../planning/boards/experiments/README.md) · [技术边界](../development/experiments/README.md) · [本地复测](../verification/experiments/README.md)。采纳为正式功能需单独确认。
 
@@ -76,12 +76,12 @@
 ## 第四轮准备 · 文档确认与目录授权
 
 - **协作规则已更新**　为避免实现偏离已确认需求，每项代码改动都要有可定位的文档依据。新增或改变功能须先与用户确认文档，开发中超出已确认范围须重新对齐。
-- **目录管理**　创建项目目录前须取得用户授权。用户可明确指定免询范围。上级 README 可以覆盖小目录的说明，建目录仍需遵守[文档先行与目录授权](../../AGENTS.md#文档先行与目录授权)。不涉及代码或数据迁移。
+- **目录管理**　创建项目目录前须取得用户授权。用户可明确指定免询范围。上级 README 可以覆盖小目录的说明，建目录仍需遵守文档先行与目录授权（`AGENTS.md`）。不涉及代码或数据迁移。
 
 ## 第四轮准备 · 文档流程
 
 - **需求**　区分功能与技术约束，未确认讨论、当前实现和已验收证据分别维护。历史验收可从[归档](../verification/README.md)追溯。
-- **技术**　迁移需求和验收页面，更新仓库内引用。外部旧书签请从[主题导航](../README.md#按主题查找)重新定位。文档目录保留各自的 README，小型代码目录可以由上级[明确说明职责](../../scripts/README.md)。无运行时协议变化。[本地验证](../verification/docs/README.md#文档迁移与目录检查)已通过。
+- **技术**　迁移需求和验收页面，更新仓库内引用。外部旧书签请从[主题导航](../README.md#按主题查找)重新定位。文档目录保留各自的 README，小型代码目录可以由上级明确说明职责（`scripts/README.md`）。无运行时协议变化。[本地验证](../verification/docs/README.md#文档迁移与目录检查)已通过。
 
 ## 第四轮准备 · 单钱包创世
 
@@ -91,3 +91,9 @@
 ## 第三轮 · 受限治理与工坊继任
 
 - **技术已在隔离 DEV 验证**　新增可选章程、独立质押和产出交接，更新注册构造及授权有效期。旧调用头不能混用，普通世界未获得新权限。见[v25 接口](../development/blockchain/vara/vara-v25-abi.md)和[验收证据](../verification/blockchain/round-3.md)。更早的决定可从[决策记录](../requirements/decisions/README.md)回查。
+
+## OPS-0001 文档与区块链首批拆仓
+
+- **技术**　[原单仓预演](../notes/repository-split.md)中的文档与区块链按[独立仓方案](../architecture/repositories.md#本地目录与候选仓库)分别提取，保留路径历史与授权边界。只在原父工作区记录版本，不改游戏规则和资产。
+- **迁移**　基线 81632d086cff034dab05a90b2ad9091c44bda26a。原程序、合约构建和私有运行数据位置不变。每仓独立提交，原远端不随之更新。联合工作区的 CI 读取私有仓需要额外的只读权限。未拆模块按工作区相对路径标注。
+- **验收**　[历史、构建及交接](../verification/integration/README.md#首批独立仓)。可见性默认为私有，公开发布另行确认。

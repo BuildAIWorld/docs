@@ -2,7 +2,7 @@
 
 本文保留 v17 历史公式。新世界使用 [v18 纯区块时钟](vara-v18-clock.md)，下方交易期限对照仍适用。
 
-[环境协议](../climate.md) · [v16 消息格式](vara-v16-abi.md) · [合约](../../../../blockchain/vara/contracts/world-registry/src/sky.rs) · [回归记录](../../../verification/blockchain/foundations.md)
+[环境协议](../climate.md) · [v16 消息格式](vara-v16-abi.md) · [合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/sky.rs) · [回归记录](../../../verification/blockchain/foundations.md)
 
 ## 玩家节奏
 
@@ -49,17 +49,17 @@ T = T0 + floor((H − H0) × 86400000 / 560)
 
 | 用途 | 区块数 | 预计现实用时 | 起算和截止 |
 | --- | ---: | ---: | --- |
-| [竞探登记](../../../../blockchain/vara/contracts/genesis/src/rules.rs) | 8 | 24 秒 | 首笔受理开轮。到截止高度不再登记 |
-| [竞探结算与超时](../../../../blockchain/vara/contracts/genesis/src/lib.rs) | 再 8，合计 16 | 再 24 秒，合计 48 秒 | 后一窗口内可结算。到第二窗口终点仍未结算才可请求超时退款 |
-| [探索者优先购买](../../../../blockchain/vara/contracts/genesis/src/exploration.rs) | 200 | 10 分钟 | 实际揭晓时起算。到期解除优先限制 |
-| [付费报价](../../../../blockchain/vara/sdk/genesis.ts) | 默认 120 | 6 分钟 | SDK 生成报价时计算截止高度，合约受理时复核。规则切换等条件可提前使报价失效 |
-| [一次性控制证明](../../../../blockchain/vara/contracts/genesis/src/identity.rs) | 1–120 | 3 秒至 6 分钟 | 批准时检查剩余期限，到期禁止消费 |
-| [居民交接](../../../../blockchain/vara/contracts/genesis/src/transfers.rs) | 600 | 30 分钟 | 提案受理后开始。若有保护等待，签收等待包含在有效期内 |
-| [保护设置](../../../../blockchain/vara/contracts/genesis/src/security.rs) | 启用时 1–300，变更确认窗口 600 | 3 秒至 15 分钟，确认窗口 30 分钟 | 变更先等旧配置的延迟，再进入确认窗口。未设保护时无需等待 |
-| [工程与挂牌交割演练](../../../../blockchain/vara/contracts/genesis/src/assets.rs) | 100 | 5 分钟 | 订单有效期，到期可清理 |
-| [规则与继任公告演练](../../../../blockchain/vara/contracts/genesis/src/lifecycle.rs) | 公告 12，继任停写窗口 1200 | 36 秒，停写窗口 1 小时 | 规则至少提前公告，继任另有停写核对窗口 |
+| [竞探登记](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/rules.rs) | 8 | 24 秒 | 首笔受理开轮。到截止高度不再登记 |
+| [竞探结算与超时](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lib.rs) | 再 8，合计 16 | 再 24 秒，合计 48 秒 | 后一窗口内可结算。到第二窗口终点仍未结算才可请求超时退款 |
+| [探索者优先购买](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/exploration.rs) | 200 | 10 分钟 | 实际揭晓时起算。到期解除优先限制 |
+| [付费报价](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/genesis.ts) | 默认 120 | 6 分钟 | SDK 生成报价时计算截止高度，合约受理时复核。规则切换等条件可提前使报价失效 |
+| [一次性控制证明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/identity.rs) | 1–120 | 3 秒至 6 分钟 | 批准时检查剩余期限，到期禁止消费 |
+| [居民交接](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/transfers.rs) | 600 | 30 分钟 | 提案受理后开始。若有保护等待，签收等待包含在有效期内 |
+| [保护设置](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/security.rs) | 启用时 1–300，变更确认窗口 600 | 3 秒至 15 分钟，确认窗口 30 分钟 | 变更先等旧配置的延迟，再进入确认窗口。未设保护时无需等待 |
+| [工程与挂牌交割演练](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/assets.rs) | 100 | 5 分钟 | 订单有效期，到期可清理 |
+| [规则与继任公告演练](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/lifecycle.rs) | 公告 12，继任停写窗口 1200 | 36 秒，停写窗口 1 小时 | 规则至少提前公告，继任另有停写核对窗口 |
 | 应急暂停演练 | 1–120，结束后冷却 120 | 3 秒至 6 分钟，冷却 6 分钟 | 同一模块冷却期内不能再次暂停 |
-| [项目财务 Pure Proxy](../../../../blockchain/vara/scripts/project-control.mjs) | 30 个原生链块 | 1 分 30 秒 | 从原生链公告高度计算，按原生运行时核对 |
+| [项目财务 Pure Proxy](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/project-control.mjs) | 30 个原生链块 | 1 分 30 秒 | 从原生链公告高度计算，按原生运行时核对 |
 
 演练治理的范围为竞探 4–32 块（约 12–96 秒）、优先购买 50–1000 块（约 2 分 30 秒至 50 分钟）、交接 600–2400 块（约 30 分钟至 2 小时）。已受理订单按原规则。到期意味着满足相应条件，实际执行、退款到账与最终确认还需等待消息处理。
 
@@ -68,4 +68,4 @@ T = T0 + floor((H − H0) × 86400000 / 560)
 - **历史**保留执行高度、消息与可核实的区块证据。按同一最终块读取 Gear 高度与原生链高度。发生时间取所在块的[链上毫秒时间戳](https://docs.rs/gstd/2.2.1/gstd/exec/fn.block_timestamp.html)，由链上[时间戳机制](https://docs.rs/pallet-timestamp/latest/pallet_timestamp/)约束。跨程序消息的发起块、受理块及到账块可能不同。区块数据不可用时不能用平均间隔反推精确日期。
 - **未来**用同类高度计算剩余块数，再乘以该网络的目标间隔估算。示例为“截止 Gear #34200 · 还剩 200 块 · 约 10 分钟”。到期按合约受理高度判断，链上状态未更新时不可根据设备时间提前显示成功。
 - **环境**使用首次授权块的时间戳确定初始昼夜与季节，之后只按 Gear 高度差推进。SkyAt 返回的毫秒数不能当作现实日期。现实时间可用于登录挑战、会话、缓存与动画，这些链外计时独立于合约。
-- **历史兼容**旧[护照程序](../../../../blockchain/vara/contracts/src/lib.rs)仅保存签发时间戳，[回执查询](../../../../blockchain/vara/sdk/passportReceipt.ts)据此定位原生块。新证件必须另存受理高度和消息标识，出生事实只从居民账本读取。
+- **历史兼容**旧[护照程序](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/src/lib.rs)仅保存签发时间戳，[回执查询](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportReceipt.ts)据此定位原生块。新证件必须另存受理高度和消息标识，出生事实只从居民账本读取。

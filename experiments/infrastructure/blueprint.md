@@ -1,6 +1,6 @@
 # EXP-0003 模块化蓝图
 
-[看板](../../planning/boards/experiments/README.md#exp-0003) · [运行与源码](../../../experiments/infrastructure/blueprint/README.md) · [验证记录](../../verification/experiments/README.md#exp-0003)
+[看板](../../planning/boards/experiments/README.md#exp-0003) · 运行与源码（`experiments/infrastructure/blueprint/README.md`） · [验证记录](../../verification/experiments/README.md#exp-0003)
 
 **假设**　两张相同的桌子可以复用一份几何定义，并在不依赖模型文件的条件下还原房间。
 

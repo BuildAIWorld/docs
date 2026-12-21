@@ -6,21 +6,23 @@
 
 ## 文档迁移与目录检查
 
-第四轮准备期间完成[文档分类与协作规则](../../../AGENTS.md#文档随工作推进)调整。已核对仓库内路径和标题锚点。Node.js 24 下运行 `npm run check` 通过 137 项测试，含[上级说明与独立指南的回归](../../../scripts/check-directories.test.mjs)。运行 `node scripts/check-directories.mjs` 通过目录检查。[庄园示例](../../development/packages/estate-example.md#可复核的最小检查)迁移后 8 项断言通过。此次验证限于文档与工程工具，第四轮合约仍待开发。
+第四轮准备期间完成文档分类与协作规则（`AGENTS.md`）调整。已核对仓库内路径和标题锚点。Node.js 24 下运行 `npm run check` 通过 137 项测试，含上级说明与独立指南的回归（`scripts/check-directories.test.mjs`）。运行 `node scripts/check-directories.mjs` 通过目录检查。[庄园示例](../../development/packages/estate-example.md#可复核的最小检查)迁移后 8 项断言通过。此次验证限于文档与工程工具，第四轮合约仍待开发。
 
 ## 模块化整理
 
 [DOC-0001](../../planning/boards/docs/README.md#doc-0001) · [迁移范围](../../changes/README.md#第四轮准备--按模块拆分规划与验收)
 
 - 在当前工作区确认八个模块均有看板、待办池、迭代、开发指南和验证入口。逐项核对文档目录说明、站内文件、标题锚点、图片及旧路径引用。运行 `node scripts/check-directories.mjs` 和 `git diff --check`。
-- Node.js 24.18.0 执行 `npm run check`，构建和 137 项测试通过，包含 [ABI 快照比对](../../../blockchain/vara/test/abi.test.mjs)。迁移后[庄园示例](../../development/packages/estate-example.md#可复核的最小检查)的 8 项断言通过。
+- Node.js 24.18.0 执行 `npm run check`，构建和 137 项测试通过，包含 [ABI 快照比对](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/test/abi.test.mjs)。迁移后[庄园示例](../../development/packages/estate-example.md#可复核的最小检查)的 8 项断言通过。
 - 在 blockchain/vara 运行 `cargo test --locked --offline --manifest-path contracts/genesis/Cargo.toml`，83 项单元测试、11 项集成测试通过。默认忽略 1 项大规模地形采样，未改采样算法。此次仅调整文档读取路径，未重新部署或执行第四轮合约验收。
 - 文档仍在当前仓库。独立检出、跨仓构建、外部链接可用性与前端联调尚未验证。
 
 ## 链实现与源码说明边界
 
-[DOC-0002](../../planning/boards/docs/README.md#doc-0002) 核对受 Git 跟踪及未忽略的新增源码。Rust 源文件及 Cargo.toml 均在 blockchain。项目岗位与治理在 [world-registry](../../../blockchain/vara/contracts/world-registry/src/governance.rs)，[原生财务工具](../../../blockchain/vara/scripts/project.mjs)、[钱包适配](../../../blockchain/vara/sdk/wallet.ts)和合约均在同一链模块。council 仅含工程说明。
+[DOC-0002](../../planning/boards/docs/README.md#doc-0002) 核对受 Git 跟踪及未忽略的新增源码。Rust 源文件及 Cargo.toml 均在 blockchain。项目岗位与治理在 [world-registry](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/world-registry/src/governance.rs)，[原生财务工具](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/project.mjs)、[钱包适配](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/sdk/wallet.ts)和合约均在同一链模块。council 仅含工程说明。
 
-检查源码和包依赖中的链 SDK、RPC、签名调用、调用头与合约文件。游戏端与服务端分别经 [钱包入口](../../../web/src/networks.ts)和[网络入口](../../../world-node/src/api/network.ts)消费链 SDK。根脚本编排命令，环境示例提供配置，protocol 定义通用接口。Vara SDK 仍依赖共享包，部分开发命令引用合仓路径。独立分发与 CI 见[拆仓条件](../../architecture/repositories.md#拆分交接)。
+检查源码和包依赖中的链 SDK、RPC、签名调用、调用头与合约文件。游戏端与服务端分别经 钱包入口（`web/src/networks.ts`）和网络入口（`world-node/src/api/network.ts`）消费链 SDK。根脚本编排命令，环境示例提供配置，protocol 定义通用接口。Vara SDK 仍依赖共享包，部分开发命令引用合仓路径。独立分发与 CI 见[拆仓条件](../../architecture/repositories.md#拆分交接)。
 
 逐语言比对计划功能迁移前后的正文，核对本地链接、标题锚点、目录职责和 Git 空白检查。仅文档及静态检查，没有重新部署、重跑链上场景或验证独立发布。
+
+独立仓在根执行 python3 .github/check-links.py。迁移证据见[首批独立仓](../integration/README.md#首批独立仓)。

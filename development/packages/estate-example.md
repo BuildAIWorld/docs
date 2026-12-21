@@ -1,6 +1,6 @@
 # 庄园示例｜建造代码与几何检查
 
-[需求目录](../../requirements/README.md) · [项目首页](../../../README.md)
+[需求目录](../../requirements/README.md) · 项目首页（`README.md`）
 
 对应[阶段 B 的庄园需求与组件目录](../../requirements/functional/land/phase-b-building.md)。本页只验证示例数据和几何约束。
 

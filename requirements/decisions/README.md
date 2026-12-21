@@ -1,6 +1,6 @@
 # 需求决策记录
 
-[需求目录](../README.md) · [项目首页](../../../README.md)
+[需求目录](../README.md) · 项目首页（`README.md`）
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 

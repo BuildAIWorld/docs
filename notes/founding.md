@@ -60,6 +60,6 @@
 
 ## 开发验证与决策顺序
 
-当前[护照合约](../../blockchain/vara/contracts/src/lib.rs)和[地图](../../blockchain/vara/contracts/land/src/map.rs)使用固定国家及局部地图。重构应先验证统一国家登记和大陆坐标，再接护照、土地、采集、国库与 SDK。程序之间用同一申请编号，异步重试不得重复创建国家。开发环境保留两种启动场景，空大陆手动建国，以及测试账户通过完整流程建立 Aurora 与 Solara。两者使用同一规则。
+当前[护照合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/src/lib.rs)和[地图](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/land/src/map.rs)使用固定国家及局部地图。重构应先验证统一国家登记和大陆坐标，再接护照、土地、采集、国库与 SDK。程序之间用同一申请编号，异步重试不得重复创建国家。开发环境保留两种启动场景，空大陆手动建国，以及测试账户通过完整流程建立 Aurora 与 Solara。两者使用同一规则。
 
 冻结前须演练零国家登录、签约撤回与重放、重复身份、同营地冲突、到期退款、异步部分成功与恢复、发起人失联、跨国争格、供应守恒、旧版本停写和历史读取。先确定首发有无预置国家、谁能签约、担保方式和创始人权限，再确定费用、期限与 DAO 启动条件。方案获批后才进入代码重构及本地开发链重置。

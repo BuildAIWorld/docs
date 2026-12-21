@@ -1,6 +1,6 @@
 # Vara v21 · 实体、资源与批准凭据演练
 
-[收尾顺序](vara-contracts.md#基础协议收尾顺序) · [长期接口](../foundations.md#通用实体与资源的账本边界) · [源码](../../../../blockchain/vara/contracts/extension/README.md) · [验证记录](../../../verification/blockchain/foundations.md#通用扩展验收清单)
+[收尾顺序](vara-contracts.md#基础协议收尾顺序) · [长期接口](../foundations.md#通用实体与资源的账本边界) · [源码](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/extension/README.md) · [验证记录](../../../verification/blockchain/foundations.md#通用扩展验收清单)
 
 **仅供第二轮补充的独立 DEV 世界。** 每次部署有独立起源和测试库存，不读写 v8、v20 或前端部署清单。此处所有编号、数量、角色和时间均为测试样例。原有工坊的签名、发行号和订单不能转入本程序。
 
@@ -8,7 +8,7 @@
 
 在仓库根目录启动本机 Vara DEV 节点后运行 `npm run extension:test -w @myaiworld/vara`。脚本只连接 127.0.0.1 的开发链，核验链类型与创世哈希，使用公开 DEV 测试账户。测试余额不足时从 DEV Alice 给缺额的测试账户补测试币。使用随机盐创建新实例，每次重跑都会消耗测试手续费并留下独立测试数据。
 
-在 [extension](../../../../blockchain/vara/contracts/extension/README.md) 目录使用项目 Rust 工具链执行 `cargo test --locked`、`cargo build --locked --target wasm32v1-none --release` 和 `cargo run --locked --example headers`。最后一条从 Sails 元数据读取构造入口及服务调用头。参数采用 SCALE，枚举顺序及完整字段以 [approval.rs](../../../../blockchain/vara/contracts/extension/src/approval.rs) 和 [ledger.rs](../../../../blockchain/vara/contracts/extension/src/ledger.rs) 为准。
+在 [extension](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/extension/README.md) 目录使用项目 Rust 工具链执行 `cargo test --locked`、`cargo build --locked --target wasm32v1-none --release` 和 `cargo run --locked --example headers`。最后一条从 Sails 元数据读取构造入口及服务调用头。参数采用 SCALE，枚举顺序及完整字段以 [approval.rs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/extension/src/approval.rs) 和 [ledger.rs](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/extension/src/ledger.rs) 为准。
 
 | 入口 | 约束与可验证结果 |
 | --- | --- |

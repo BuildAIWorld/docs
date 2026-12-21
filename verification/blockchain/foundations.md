@@ -1,6 +1,6 @@
 # 正式创世前还缺什么
 
-[接口基线](../../development/blockchain/foundations.md) · [Vara v13 接口快照](../../development/blockchain/vara/vara-v13-abi.md) · [长期计划](../../requirements/technical/protocol-foundations.md) · [变更等级](../../../blockchain/README.md#规则变更分级)
+[接口基线](../../development/blockchain/foundations.md) · [Vara v13 接口快照](../../development/blockchain/vara/vara-v13-abi.md) · [长期计划](../../requirements/technical/protocol-foundations.md) · [变更等级](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md#规则变更分级)
 
 **基础合约尚未达到正式创世条件。** 已有部署、演练程序和离线模型分别记录。以下顺序按一旦写入真实资产后返工的代价排列。先确定长期权利和接口，再扩展动物、建筑、车辆、国家和天气玩法。P 编号沿用原计划。
 
@@ -20,18 +20,18 @@
 
 ## 现有证据
 
-- 网页默认 [DEV v8 清单](../../../blockchain/vara/sdk/genesisDeployment.ts)与独立 DEV v14、v15 世界资产隔离。v13 源码包含注册中心、世界账本、出生入口。核对三个程序共 69 个调用头（含 3 个构造），与仓库 SDK 同版导出一致。构造、写操作和查询的完整参数见[快照](../../development/blockchain/vara/vara-v13-abi.md)。
+- 网页默认 [DEV v8 清单](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/sdk/genesisDeployment.ts)与独立 DEV v14、v15 世界资产隔离。v13 源码包含注册中心、世界账本、出生入口。核对三个程序共 69 个调用头（含 3 个构造），与仓库 SDK 同版导出一致。构造、写操作和查询的完整参数见[快照](../../development/blockchain/vara/vara-v13-abi.md)。
 - [五条 v13 消息样例](../../development/blockchain/vara/vara-v13-abi.md#scale-消息样例)已用 Rust 与 TypeScript 独立编码、回读并比对字节。覆盖中文姓名、零号地块、u128 最大值、授权和可空回执。其余消息还需完整向量。
 - [v14 新增 10 个入口](../../development/blockchain/vara/vara-v14-abi.md)。构建时逐项检查 69 个旧入口与 10 个新入口的签名和调用头。隔离世界已验证[人物 25、版本追溯与退款](registry.md#v14-人物目录上链演练)。
 - 本轮离线复核三个程序的 Rust 测试。注册中心 1 项、出生入口 2 项、账本 45 项、P4 模型 11 项，共 59 项通过。Vara 目录 TypeScript 构建和 49 项适配测试通过。测试不能替代两代真实程序的交接、上线权限核验或资产审计。既有本机链上验证见 [P4.3 记录](registry.md)。
-- [v13 逻辑](../../../blockchain/vara/contracts/genesis/README.md)已包含居民控制权、原始出生存证、买地与探索、采集、整备、回执、资金分账、版本核验。规则变更和停写归档仅限演练。项目财务的 [Pure Proxy 与多签](../../development/blockchain/vara/vara-project-control.md)只使用 DEV 配置，独立财务否决与游戏应急暂停是两项权限。
+- [v13 逻辑](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/README.md)已包含居民控制权、原始出生存证、买地与探索、采集、整备、回执、资金分账、版本核验。规则变更和停写归档仅限演练。项目财务的 [Pure Proxy 与多签](../../development/blockchain/vara/vara-project-control.md)只使用 DEV 配置，独立财务否决与游戏应急暂停是两项权限。
 
 ## v22 气候与覆盖
 
 - [服务与数值约定](../../development/blockchain/vara/vara-v22-abi.md)已接入普通新创世。注册中心和账本共用同一套坐标、太阳与年内相位。世界时钟仍为 v3，按 Gear 高度推进。没有写入天气历史、经济扣费或修改永久原貌的入口。默认网页部署仍为 v8。
-- [Rust 测试](../../../blockchain/vara/contracts/genesis/src/climate.rs)验证南北季节反相、海拔降温、水面温差、跨赤道雨季、跨分区云层、雨雪阈值、积雪与融雪、地冻、水体分类、极大高度回算、可见性和状态不变。16 组固定种子 × 12 个发源地 × 4383 个期首，共 841536 次采样，合计覆盖六种天气。每组覆盖一个游戏年，首次跨年为 204536 块（按每块约 3 秒计，约 7 天 2 小时 27 分钟）。该测试使用合成气象种子，不能证明各发源地经济公平。
-- [链适配测试](../../../blockchain/vara/test/climate.test.ts)验证第六路、固定块哈希、负温、附加标志、覆盖字段、空结果、错误高度与不兼容版本。v21 保留给独立实体实验程序。构建核对原有服务和新增三个调用头。
-- [临时链回归](../../../blockchain/vara/scripts/genesis.mjs)验证授权起点、历史天色、出生、首售与四格探索。揭晓前可以读区域天气，局地环境为空。揭晓后可以读取局地环境，按原块哈希回读仍为空，原发源地结果及历史区域天气保持一致。两项资源预算均守恒。
+- [Rust 测试](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/climate.rs)验证南北季节反相、海拔降温、水面温差、跨赤道雨季、跨分区云层、雨雪阈值、积雪与融雪、地冻、水体分类、极大高度回算、可见性和状态不变。16 组固定种子 × 12 个发源地 × 4383 个期首，共 841536 次采样，合计覆盖六种天气。每组覆盖一个游戏年，首次跨年为 204536 块（按每块约 3 秒计，约 7 天 2 小时 27 分钟）。该测试使用合成气象种子，不能证明各发源地经济公平。
+- [链适配测试](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/test/climate.test.ts)验证第六路、固定块哈希、负温、附加标志、覆盖字段、空结果、错误高度与不兼容版本。v21 保留给独立实体实验程序。构建核对原有服务和新增三个调用头。
+- [临时链回归](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/genesis.mjs)验证授权起点、历史天色、出生、首售与四格探索。揭晓前可以读区域天气，局地环境为空。揭晓后可以读取局地环境，按原块哈希回读仍为空，原发源地结果及历史区域天气保持一致。两项资源预算均守恒。
 - 2026-12-20 临时 DEV 的普通版程序哈希为 `0x52bf16bb46ccf307f8f5924dd6e5d52e71fd00b29ae000e2fb20ca0b2e27903a`，与最终优化文件一致。普通版、旧快照导入、生命周期演练、工坊演练分别为 302278、301649、304650、302876 字节，均通过本机节点上传预检。实际创世联测使用普通版，临时链销毁后不应复用实例地址。
 - 该世界 H0 为 307。高度 318（经过 11 块，约 33 秒）在同一最终块用 gear_calculateGasForHandle 模拟调用，气候清单、格 11556 的区域天气和局地环境、未揭晓格 11559 的局地环境分别需 1125872345、1134057312、1195349972、1138436437 gas。此时仅回算第一期。这是本机执行估计，普通只读查询无需发送交易。
 - 同一实例在高度 353（H0 + 46，约 2 分 18 秒）仍属第 0 期，354（H0 + 47，约 2 分 21 秒）进入第 1 期。格 11556 的局地温度从 4.1 °C 变为 6.6 °C，回查第 0 期的区域天气和原快照局地结果保持一致。高度 354 的局地查询估计为 1349970845 gas。
@@ -41,19 +41,19 @@
 
 - [接口](../../development/blockchain/vara/vara-v23-abi.md)在普通新实例追加两项服务和九个调用头。出生、位置、控制权历史和原始地表各有独立职责。链外回放只消费已签路径。默认网页清单仍为 v8。
 - [B0 至 B4 验收](frontier.md#v23-合约验收)覆盖组合登记两段费用、重复提交、四邻、阈值、位置版本、争抢、交接和到期恢复。[原貌抽样](frontier.md#原貌抽样)覆盖 32 个种子、512 个窗口。v23 不改 v22 的时钟、半球、天气或原貌。
-- 普通版账本 75 项、P4 离线模型 11 项、注册中心 8 项、出生 2 项、工坊 1 项通过。另用优化构建单独运行大样本测试。隔离的 legacy、rehearsal、workshop 各 64 项账本与 11 项模型测试通过。独立扩展账本 11 项通过。链适配 64 项通过，包含[回包隔离与分段对账](../../../blockchain/vara/test/travel.test.ts)。
+- 普通版账本 75 项、P4 离线模型 11 项、注册中心 8 项、出生 2 项、工坊 1 项通过。另用优化构建单独运行大样本测试。隔离的 legacy、rehearsal、workshop 各 64 项账本与 11 项模型测试通过。独立扩展账本 11 项通过。链适配 64 项通过，包含[回包隔离与分段对账](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/test/travel.test.ts)。
 - 普通、导入、治理、工坊优化程序分别为 291081、277715、305265、303495 字节，均通过本地 Gear 上传预检。普通程序哈希为 `0xe69e31f44ac4c8669feb56286ac11704c6324f29c58a955b170b49d2b1f8cc58`。部署程序与本地 Wasm 按代码哈希核对。测试环境数据随临时链关闭清除。
 - [第三轮](../../development/blockchain/vara/vara-contracts.md#基础协议收尾顺序)在工坊产出上验证治理启动和单向交接，尚未迁移主账本。历史位置全量核验仅用于小规模测试，需给正式迁移设计分批核验。既有待销毁余额不得冒充链上销毁凭证。正式创世仍须解决地表校准、随机源和大规模成本。
 
 ## 通用扩展验收清单
 
-按[设计原则](../../../blockchain/README.md#智能合约设计原则)与[Vara 实施顺序](../../development/blockchain/vara/vara-contracts.md#基础协议收尾顺序)推进。[v21 独立扩展账本](../../../blockchain/vara/contracts/extension/README.md)保留 v20 的边界，另建隔离实例。下列结果来自 [Rust 状态转换测试](../../../blockchain/vara/contracts/extension/src/tests.rs)与[本机链演练](../../../blockchain/vara/scripts/extension.mjs)。第三轮另在[独立工坊](round-3.md#第三轮治理与产出继任)验证治理启动和产出交接。下表中的通用扩展程序仍使用隔离角色。
+按[设计原则](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md#智能合约设计原则)与[Vara 实施顺序](../../development/blockchain/vara/vara-contracts.md#基础协议收尾顺序)推进。[v21 独立扩展账本](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/extension/README.md)保留 v20 的边界，另建隔离实例。下列结果来自 [Rust 状态转换测试](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/extension/src/tests.rs)与[本机链演练](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/extension.mjs)。第三轮另在[独立工坊](round-3.md#第三轮治理与产出继任)验证治理启动和产出交接。下表中的通用扩展程序仍使用隔离角色。
 
 | 已核对的 v20 边界 | 第二轮补充的验证范围 |
 | --- | --- |
-| [Stock](../../../blockchain/vara/contracts/genesis/src/assets.rs) 固定木材、矿石两项 | 给同一测试世界追加第三种资源并结算，旧余额、单位、预算和已签发记录保持不变 |
-| [准入](../../../blockchain/vara/contracts/world-registry/src/admission.rs)限制同一程序地址只登记一次，[授权条款](../../../blockchain/vara/contracts/genesis/src/trade.rs)只含一个目录版本、一组投入和一个上限 | 同一 DEV 发行地址使用两种配方，撤销其中一项不影响另一项。多个发行者的待结订单争用同一上限 |
-| [工坊](../../../blockchain/vara/contracts/workshop/src/lib.rs)按订单记录居民归属，未实现通用组织持有和物品单独过户 | 区分个体与余额。验证换钥、组织换届与独立过户，拒绝旧控制人和跨主体同号冒用 |
+| [Stock](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/assets.rs) 固定木材、矿石两项 | 给同一测试世界追加第三种资源并结算，旧余额、单位、预算和已签发记录保持不变 |
+| [准入](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/world-registry/src/admission.rs)限制同一程序地址只登记一次，[授权条款](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/genesis/src/trade.rs)只含一个目录版本、一组投入和一个上限 | 同一 DEV 发行地址使用两种配方，撤销其中一项不影响另一项。多个发行者的待结订单争用同一上限 |
+| [工坊](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/workshop/src/lib.rs)按订单记录居民归属，未实现通用组织持有和物品单独过户 | 区分个体与余额。验证换钥、组织换届与独立过户，拒绝旧控制人和跨主体同号冒用 |
 | 已验证木材预留、消耗和释放，生产来源与跨业务回收尚未通用化 | 用模拟捕获、周期产出和加工证明重试不增发、不重复回收、不补回天然矿藏 |
 | 普通版无动态准入，DEV 演练使用模拟治理 | 测试世界仅允许两个固定来源共同追加类型、批准或撤销指定配方。正式创世清单、代码来源证明和阶段切换尚未实现 |
 
@@ -69,7 +69,7 @@
 
 ## 双轨治理验收
 
-**[v25 隔离章程](../../development/blockchain/vara/vara-v25-abi.md)增加真实换签、质押与投票、双轨批准及产出继任。正式治理仍未启用。** v20 [准入代码](../../../blockchain/vara/contracts/world-registry/src/admission.rs)在隔离演练中只核对一个治理调用方。普通版没有动态授权。v21 使用独立的 DEV 实例，验收顺序见[开发计划](../../development/blockchain/vara/vara-contracts.md#基础协议收尾顺序)。
+**[v25 隔离章程](../../development/blockchain/vara/vara-v25-abi.md)增加真实换签、质押与投票、双轨批准及产出继任。正式治理仍未启用。** v20 [准入代码](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/world-registry/src/admission.rs)在隔离演练中只核对一个治理调用方。普通版没有动态授权。v21 使用独立的 DEV 实例，验收顺序见[开发计划](../../development/blockchain/vara/vara-contracts.md#基础协议收尾顺序)。
 
 | 轮次 | 必须验证的场景 |
 | --- | --- |
@@ -81,7 +81,7 @@
 
 ## v20 独立工坊
 
-[准入、订单和 ABI](../../development/blockchain/vara/vara-v20-abi.md) · [居民资产要求](../../requirements/technical/protocol-foundations.md#独立业务准入与居民资产) · [独立程序](../../../blockchain/vara/contracts/workshop/README.md)
+[准入、订单和 ABI](../../development/blockchain/vara/vara-v20-abi.md) · [居民资产要求](../../requirements/technical/protocol-foundations.md#独立业务准入与居民资产) · [独立程序](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/contracts/workshop/README.md)
 
 - 在本机 Vara DEV 使用随机盐创建隔离世界。世界账本 `0xe11b30bfb62bad79592671ca554d6a6ed4d9ee9ed63dda2049fb24f8a53155df`，独立工坊 `0x257a732ea1bb508e206d56f6757224b92f0549822f21deed74d57c855ca5a1b4`。从节点程序存储核对根、出生、工坊和账本的四份代码摘要，与最终本机构建一致。初代授权高度 34704，首次签发高度 34732，相隔 28 个 Gear 块（约 84 秒，包含多次测试操作与等待最终确认）。
 - 目录第 10 类、类型 1、第 1 版，发行号 1 限 2 件，每件消耗 2 木材。普通钱包提名、伪造程序绑定、直接安装、冒名消费、他人提前退款均未生效。采集 4 木材后重复预留只托管 2，重复制作只消费 2。第二单撤销后退回 2，最终可用 2、托管 0、消耗 2。只有订单 1 对应物品。

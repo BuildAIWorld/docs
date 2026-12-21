@@ -1,6 +1,6 @@
 # 世界议事厅开发方案
 
-[工程入口](../../../council/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
+工程入口（`council/README.md`） · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
 计划供独立静态站使用。以下是待实现的浏览器流程。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
 

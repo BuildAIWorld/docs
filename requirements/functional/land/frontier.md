@@ -1,6 +1,6 @@
 # 无主之地 · 通勤、边界探索与连续地形
 
-2026-12-20 · [DEV v23](../../../development/blockchain/vara/vara-v23-abi.md) 实现链上位置、通勤和连续探索登记。仅隔离测试，客户端待接入。[需求目录](../../README.md) · [现有合约](../../../../blockchain/vara/contracts/genesis/README.md) · [竞探与购买](exploration.md) · [土地网格](land-grid.md)
+2026-12-20 · [DEV v23](../../../development/blockchain/vara/vara-v23-abi.md) 实现链上位置、通勤和连续探索登记。仅隔离测试，客户端待接入。[需求目录](../../README.md) · [现有合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) · [竞探与购买](exploration.md) · [土地网格](land-grid.md)
 
 本轮只覆盖无主之地。下一版探索入口、批量范围与地形生成以本文为设计基线。保留已有竞探、优先购买及资源总账。购地、采集、开荒的到场要求不变。行政归属留待另案。[技术方案与验收](../../../development/blockchain/frontier.md) · [实现进度](../../../verification/blockchain/frontier.md)
 

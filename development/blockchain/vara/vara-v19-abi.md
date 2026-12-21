@@ -17,13 +17,13 @@
 
 [空间需求](../../../requirements/functional/land/land-grid.md) · [确认的物理边界](../../../requirements/technical/protocol-foundations.md#地表原件与自然储量) · [测试证据](../../../verification/blockchain/foundations.md#v19-空间与原始地表)
 
-部署 19，账本 schema 13、出生入口 schema 4，坐标编码 1、地表算法 2、[时钟 3](vara-v18-clock.md)。沿用原 90 个入口，三个新增只读入口由[构建脚本](../../../../blockchain/vara/scripts/abi.mjs)逐项核对。旧世界使用各自的清单和程序。禁止将旧海拔档位换算为物理高度。
+部署 19，账本 schema 13、出生入口 schema 4，坐标编码 1、地表算法 2、[时钟 3](vara-v18-clock.md)。沿用原 90 个入口，三个新增只读入口由[构建脚本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.mjs)逐项核对。旧世界使用各自的清单和程序。禁止将旧海拔档位换算为物理高度。
 
 ### 分区
 
-[注册中心](../../../../blockchain/vara/contracts/world-registry/src/spatial.rs)的第 3 个服务，回复路由 3。GridManifest 依次返回世界（网络哈希、账本起源）、分区算法版本 1、坐标下上界（两端包含）、Chunk 边长 64 格、Region 边长 1024 格、当前全域写入范围 0。账本 Manifest 另含格宽 16 米、首期边长 256 格和容量 39,765,626,880 格，含可探索水面。
+[注册中心](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/spatial.rs)的第 3 个服务，回复路由 3。GridManifest 依次返回世界（网络哈希、账本起源）、分区算法版本 1、坐标下上界（两端包含）、Chunk 边长 64 格、Region 边长 1024 格、当前全域写入范围 0。账本 Manifest 另含格宽 16 米、首期边长 256 格和容量 39,765,626,880 格，含可探索水面。
 
-Locate 按[规范格号](../../../../blockchain/vara/contracts/coordinates.rs)反解，越界与首期的外围别名返回空。结果依次为坐标、Chunk 坐标、局部偏移和非零 Region 编号。以整数向下取整和欧几里得余数处理负坐标。
+Locate 按[规范格号](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/coordinates.rs)反解，越界与首期的外围别名返回空。结果依次为坐标、Chunk 坐标、局部偏移和非零 Region 编号。以整数向下取整和欧几里得余数处理负坐标。
 
 ```text
 chunk  = (floor(x/64), floor(z/64))
@@ -35,7 +35,7 @@ region = 1 + (floor(z/1024)+512) × 1024 + floor(x/1024)+512
 
 ### 地表
 
-[账本](../../../../blockchain/vara/contracts/genesis/src/terrain.rs)第 4 个服务，回复路由 4。SurfaceAt 仅在已揭晓格返回地表。未揭晓、非法格号及没有真实高程的早期 DEV 导入原格返回空。由 [Vara 适配器](../../../../blockchain/vara/sdk/surface.ts)按同一最终块与 Page、Title 联查。
+[账本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/terrain.rs)第 4 个服务，回复路由 4。SurfaceAt 仅在已揭晓格返回地表。未揭晓、非法格号及没有真实高程的早期 DEV 导入原格返回空。由 [Vara 适配器](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/surface.ts)按同一最终块与 Page、Title 联查。
 
 | 返回字段 | 含义 |
 | --- | --- |
@@ -53,5 +53,5 @@ DEV 把 16 米格内高差不超过 12 分米且全干的陆地认作平坦。�
 
 - 12 个发源地按 4 列 3 行分布，切比雪夫距离至少 52 格。世界创建时最多筛选 128 个整图种子，先排除不适合的候选，再逐格验收。每处 3 × 3 范围全为干燥可售陆地，中心、四邻及至少一个角可出生。超出预算则创世失败，禁止局部抬高海床或保留半成品。
 - 创世 108 格保留起步物资下限，每格木材 4、矿石 1，全部从总预算扣除。其余格允许零产量。地表决定适宜度，轮次输入调节局部丰度。水面无天然木材，部分水域允许矿带。按揭晓顺序分配有限储量，同轮按格号升序扣减，容量尾轮先按既有随机排名选出格子。木材上限为 636,250,030,080 单位，矿石 318,125,015,040 单位。历史初始量与剩余量分开，天然矿石无刷新入口。
-- [竞探结算](../../../../blockchain/vara/contracts/genesis/src/exploration.rs)仍按原受理条件执行。首笔受理后 8 个 Gear 块（约 24 秒）封单，每轮最多 8 人各 4 格。地形不会随参与人、邻居或轮次变化，实际储量、首售抽签和赢家允许随轮次变化。
+- [竞探结算](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/exploration.rs)仍按原受理条件执行。首笔受理后 8 个 Gear 块（约 24 秒）封单，每轮最多 8 人各 4 格。地形不会随参与人、邻居或轮次变化，实际储量、首售抽签和赢家允许随轮次变化。
 - **公开网络限制**　DEV 的 Territory 仍公开种子，玩家可以离线预估地势与矿带。只读接口不返回未揭晓结果。正式世界须另验隐藏输入与揭晓证明、随机来源、创世最坏燃料和大规模存储成本。本版不承诺隐藏地形或不可预测性。

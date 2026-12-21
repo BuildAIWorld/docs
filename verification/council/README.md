@@ -1,6 +1,6 @@
 # 世界议事厅验收计划
 
-[验证索引](../README.md) · [工程](../../../council/README.md) · [看板](../../planning/boards/council/README.md) · [开发方案](../../development/council/README.md)
+[验证索引](../README.md) · 工程（`council/README.md`） · [看板](../../planning/boards/council/README.md) · [开发方案](../../development/council/README.md)
 
 **尚未开发与验证。** [第四轮](../blockchain/round-4.md)仅证明部分链端能力。以下是未来 CO 的验收条件。每次记录构建版本、网络、程序摘要、钱包类型、最终块与公开凭证。不得上传助记词、会话材料或私人钱包文件。
 

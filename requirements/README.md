@@ -1,6 +1,6 @@
 # MyAIWorld｜需求目录
 
-[文档总导航](../README.md) · [返回项目首页](../../README.md)
+[文档总导航](../README.md) · 返回项目首页（`README.md`）
 
 [功能需求](functional/README.md) · [技术需求](technical/README.md) · [已确认决策](decisions/README.md) · [待评审问题](../notes/open-questions.md) · [变更记录](../changes/README.md)
 

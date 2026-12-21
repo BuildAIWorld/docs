@@ -1,15 +1,21 @@
 # 工程运维开发指南
 
-[技术方案](../README.md) · [源码说明](../../../scripts/README.md) · [工作流](../../../.github/workflows/README.md) · [看板](../../planning/boards/devops/README.md) · [验证](../../verification/devops/README.md)
+[技术方案](../README.md) · 源码说明（`scripts/README.md`） · 工作流（`.github/workflows/README.md`） · [看板](../../planning/boards/devops/README.md) · [验证](../../verification/devops/README.md)
 
 协调根脚本与 CI，单链部署保留在对应链模块内。构建本身不授权发布。
 
 ## 实现与依赖
 
-已有启动编排、目录职责检查与 CI 配置。独立仓库流水线尚未开工。
+已有启动编排、目录职责检查与 CI 配置。文档与链仓分别维护本仓检查。
 
-[工作区命令](../../../package.json) · [CI](../../../.github/workflows/ci.yml) · [启动入口](../../../scripts/run.mjs)
+工作区命令（`package.json`） · CI（`.github/workflows/ci.yml`） · 启动入口（`scripts/run.mjs`）
 
 ## 对接前核对
 
-[检查脚本说明](../../../scripts/README.md#目录职责检查) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+检查脚本说明（`scripts/README.md`） · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+
+## 两仓独立检出
+
+按[仓库交接](../../architecture/repositories.md#拆分交接)先归档本地基线和映射，再过滤历史。docs、blockchain 为同级独立仓。父项目按路径忽略二者，通过固定版本清单记录配套提交，不建立子模块。检出后分别在两个目录使用 git。根目录检查器分别枚举三仓，根 CI 需要对两个私有仓有只读权限，禁止把凭证写入检出结果。
+
+文档内相对引用由文档 CI 校验。跨仓引用指向已确认的 GitHub 仓库，验收引用固定提交。尚未发布的本地模块使用工作区相对路径标注，不能把未推送的内容链接到旧个人远端。链仓独立锁定 npm 工作区，使用从原仓基线打包的 protocol 0.2.0 分发件及完整性锁，源码仍由 packages 维护。独立 CI 验证 SDK 和离线用例。文档快照及五个 Wasm 另行复核。不得发布、部署或重建任何链实例。

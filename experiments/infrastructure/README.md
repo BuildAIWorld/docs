@@ -1,6 +1,6 @@
 # 基础设施实验
 
-[实验目录](../README.md) · [实现](../../../experiments/infrastructure/README.md)
+[实验目录](../README.md) · 实现（`experiments/infrastructure/README.md`）
 
 离线检验数据格式和节点行为，标明模拟与真实网络的差距。
 

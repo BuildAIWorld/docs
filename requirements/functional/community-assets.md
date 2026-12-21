@@ -1,6 +1,6 @@
 # 素材归属、可见性与发布权
 
-2026-12-20 · 归属边界已确认，[系统素材](../../../assets/README.md)已接入，社区投稿待开发。[文档导航](../../README.md) · [实现现状](../../verification/assets/assets.md) · [公共发布方案](../../development/assets/community-assets.md) · [私人存储选型](../../notes/world-services.md)
+2026-12-20 · 归属边界已确认，系统素材（`assets/README.md`）已接入，社区投稿待开发。[文档导航](../../README.md) · [实现现状](../../verification/assets/assets.md) · [公共发布方案](../../development/assets/community-assets.md) · [私人存储选型](../../notes/world-services.md)
 
 ## 已确认的产品规则
 
