@@ -23,3 +23,7 @@
 从原工作区 81632d0 的 24 个主线提交提取文档和区块链。文档排除已转入实验的两个旧脚本，链仓追溯 packages/chain。过滤后两边分别有 18、15 个有效提交，153、211 个文件，适配前 Git 树与原子目录完全一致。单独保存了原仓 bundle 及新旧提交对照，不随仓分发。
 
 隔离检出使用 Node.js 24.18.0、固定 protocol 0.2.0 分发包及本机 Cargo 缓存。链仓独立 npm ci、SDK 编译及 70 项测试通过。独立输出目录重新运行 check:foundations，122 项 Rust 测试通过，1 项按原标记忽略，五个程序的字节长度和摘要与[原始基线](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/scripts/foundations.json)一致。未读写真实钱包或启动、部署、重置链。此项验证不代表主网放行。
+
+在 GitHub 创建两个私有仓并重新克隆，逐仓验证 main 与本地提交一致、对象完整。首批 [DOC 检查](https://github.com/BuildAIWorld/docs/actions/runs/50771523038)和 [BC 检查](https://github.com/BuildAIWorld/blockchain/actions/runs/50771556648)均通过。重新检出后 2,155 个内部与两仓互链目标通过，SDK 的 70 个用例通过，文档与 ABI 一致。切换后父工作区联合 npm run check 通过 143 项（含上述 70 项），另核对 167 个目录说明。
+
+父仓保持原远端，联合工作流在本地配置。若发布父工程，可信主分支的联合 CI 需要配置 BUILDAIWORLD_READ_TOKEN，仅授权两个私有仓的内容读取。新仓自己的 CI 无需该令牌。

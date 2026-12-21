@@ -17,6 +17,8 @@
 ```text
 docs/
 ├── README.md                  总导航与主题索引
+├── AGENTS.md                  独立文档仓开发约定
+├── .github/                   文档链接检查与持续集成
 ├── notes/                     草稿、讨论和待确认问题
 ├── experiments/               可复现实验、参数、观察与采纳边界
 ├── requirements/              已确认规则与决策依据

@@ -8,4 +8,4 @@
 
 ## OPS-0001
 
-**Testing · 首批独立仓**　[联合方案](../../../development/devops/README.md#两仓独立检出) · [迁移验证](../../../verification/integration/README.md#首批独立仓)。文档和区块链先行，其他模块保持原布局。
+**Done · 首批独立仓**　[联合方案](../../../development/devops/README.md#两仓独立检出) · [迁移验证](../../../verification/integration/README.md#首批独立仓)。文档和区块链先行，其他模块保持原布局。

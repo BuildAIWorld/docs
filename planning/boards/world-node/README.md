@@ -6,4 +6,4 @@
 
 ## WN-0001
 
-**Testing · 本地合并链下服务**　[迁移方案](../../../development/world-node/README.md#本地布局迁移) · [验证记录](../../../verification/world-node/README.md#wn-0001)。登录、网络查询与存储合并为一个工程，待确认本地布局。
+**Done · 本地合并链下服务**　[迁移方案](../../../development/world-node/README.md#本地布局迁移) · [验证记录](../../../verification/world-node/README.md#wn-0001)。登录、网络查询与存储合并为一个工程，本地布局已确认。

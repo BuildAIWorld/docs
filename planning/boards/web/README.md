@@ -12,4 +12,4 @@
 
 ## FE-0002
 
-**Testing · 浏览器目录命名**　[浏览器工程](../../../development/web/README.md#浏览器工程) · [验证记录](../../../verification/web/README.md#fe-0002)。待确认本地布局，FE-0001 保持独立。
+**Done · 浏览器目录命名**　[浏览器工程](../../../development/web/README.md#浏览器工程) · [验证记录](../../../verification/web/README.md#fe-0002)。本地布局已确认，FE-0001 保持独立。

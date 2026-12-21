@@ -4,7 +4,7 @@
 
 [草稿索引](README.md) · [现行仓库映射](../architecture/repositories.md) · [职责与依赖](../architecture/boundaries.md) · [基础协议交接](../verification/blockchain/handoff.md)
 
-**docs 与 blockchain 已获准独立建仓。下图为最终候选布局，历史预演数字仅对应旧基线。
+**docs 与 blockchain [已完成首批拆仓](../verification/integration/README.md#首批独立仓)。下图为最终候选布局，历史预演数字仅对应旧基线。
 
 ## 一台电脑，一个父目录，九个项目仓库
 

@@ -12,6 +12,12 @@
 - **技术**　浏览器工程改为 web，原 API 并入 world-node，合并文档、测试与看板。npm 包 @myaiworld/api 改为 @myaiworld/world-node，原数据库目录随迁。已有检出更新前先停服务，按[迁移说明](../development/world-node/README.md#本地布局迁移)保留忽略文件，更新后重新安装工作区依赖。
 - **范围**　[本地检查通过](../verification/integration/README.md#浏览器与世界节点)，待确认后按[候选边界](../architecture/repositories.md#本地目录与候选仓库)逐仓处理。
 
+## OPS-0001 文档与区块链首批拆仓
+
+- **技术**　[原单仓预演](../notes/repository-split.md)中的文档与区块链按[独立仓方案](../architecture/repositories.md#本地目录与候选仓库)分别提取，保留路径历史与授权边界。只在原父工作区记录版本，不改游戏规则和资产。
+- **迁移**　基线 81632d086cff034dab05a90b2ad9091c44bda26a。原程序、合约构建和私有运行数据位置不变。每仓独立提交，原远端不随之更新。联合工作区的 CI 读取私有仓需要额外的只读权限。未拆模块按工作区相对路径标注。
+- **验收**　[历史、构建及交接](../verification/integration/README.md#首批独立仓)。可见性默认为私有，公开发布另行确认。
+
 ## DOC-0002 链实现与说明文档归属
 
 - **规范**　[模块边界](../architecture/boundaries.md#链实现与文档归属)与开发约定（`AGENTS.md`）明确游戏、治理、财务的链实现同归 blockchain。调用方只使用公开接口。
@@ -91,9 +97,3 @@
 ## 第三轮 · 受限治理与工坊继任
 
 - **技术已在隔离 DEV 验证**　新增可选章程、独立质押和产出交接，更新注册构造及授权有效期。旧调用头不能混用，普通世界未获得新权限。见[v25 接口](../development/blockchain/vara/vara-v25-abi.md)和[验收证据](../verification/blockchain/round-3.md)。更早的决定可从[决策记录](../requirements/decisions/README.md)回查。
-
-## OPS-0001 文档与区块链首批拆仓
-
-- **技术**　[原单仓预演](../notes/repository-split.md)中的文档与区块链按[独立仓方案](../architecture/repositories.md#本地目录与候选仓库)分别提取，保留路径历史与授权边界。只在原父工作区记录版本，不改游戏规则和资产。
-- **迁移**　基线 81632d086cff034dab05a90b2ad9091c44bda26a。原程序、合约构建和私有运行数据位置不变。每仓独立提交，原远端不随之更新。联合工作区的 CI 读取私有仓需要额外的只读权限。未拆模块按工作区相对路径标注。
-- **验收**　[历史、构建及交接](../verification/integration/README.md#首批独立仓)。可见性默认为私有，公开发布另行确认。
