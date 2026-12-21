@@ -37,6 +37,8 @@
 
 ## DOC-0004
 
-[在线文档站](../../development/docs/README.md#doc-0004) · 2026-12-22，本地通过，待发布复测。
+[在线文档站](../../development/docs/README.md#doc-0004) · 2026-12-22，已发布并完成公网复测，待用户验收。
 
 Node 24.18.0，site/ 下 npm run build 验证静态页面、资源、片段与搜索收录。Chrome 桌面 1360 和手机宽度 390 检查品牌、河谷、菜单、深色主题、快捷键、中文章节刷新及「土地」「世界议事厅」「Vara」「OPS-0003」检索。保留连字符后工作项编号可直接定位。讨论稿和实验不入索引。官网 website/src/ 新增五语入口，npm run check 与 npm run test:browser 通过，覆盖五语和五种视口。未覆盖真机和其他浏览器。
+
+[文档站 ceb87ea](https://github.com/BuildAIWorld/docs/actions/runs/50925450840)与[官网 445ffcf](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50925727767)均已通过 Pages 构建和部署。文档独立快照验证 159 页、33,104 个站内链接与资源引用，139 页进入搜索。Chrome 在上述两种宽度复测[公网首页](https://buildaiworld.github.io/docs/)，四组检索均命中，点击 OPS-0003 进入变更记录对应章节。中文片段直达并刷新、主题切换、快捷键及手机抽屉通过。从[官网](https://buildaiworld.github.io/)切换五语，确认已有 /web/ 和 /council/ 地址保留，点击文档链接再进入世界规则页成功。
