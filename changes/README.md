@@ -6,6 +6,12 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## FE-0002 与 WN-0001 本地目录调整
+
+- **需求**　[浏览器与链下节点](../requirements/technical/architecture.md#浏览器与链下节点)按平台命名，统一维护服务和存储，便于不同地点部署同一份链下程序。链协议与资产权限保持原边界。
+- **技术**　浏览器工程改为 web，原 API 并入 world-node，合并文档、测试与看板。npm 包 @myaiworld/api 改为 @myaiworld/world-node，原数据库目录随迁。已有检出更新前先停服务，按[迁移说明](../development/world-node/README.md#本地布局迁移)保留忽略文件，更新后重新安装工作区依赖。
+- **范围**　[本地检查通过](../verification/integration/README.md#浏览器与世界节点)，待确认后按[候选边界](../architecture/repositories.md#本地目录与候选仓库)逐仓处理。
+
 ## DOC-0002 链实现与说明文档归属
 
 - **规范**　[模块边界](../architecture/boundaries.md#链实现与文档归属)与[开发约定](../../AGENTS.md#职责边界)明确游戏、治理、财务的链实现同归 blockchain。调用方只使用公开接口。

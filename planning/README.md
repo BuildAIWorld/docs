@@ -2,14 +2,13 @@
 
 [文档首页](../README.md) · [路线图](roadmap.md) · [未分配工作](backlog.md) · [里程碑](milestones/README.md) · [看板规则](boards/README.md) · [模块映射](../architecture/repositories.md)
 
-**阶段交接**　[四轮 DEV 复测与接手条件](../verification/blockchain/handoff.md) · [M001 基础世界](milestones/M001-world-foundations.md) · [基础四轮 DEV 记录](boards/blockchain/iterations/README.md#基础世界已完成) · [世界议事厅筹备](boards/council/iterations/round-01.md) · [下一步前端准备](boards/frontend/README.md#fe-0001)
+**阶段交接**　[四轮 DEV 复测与接手条件](../verification/blockchain/handoff.md) · [M001 基础世界](milestones/M001-world-foundations.md) · [基础四轮 DEV 记录](boards/blockchain/iterations/README.md#基础世界已完成) · [世界议事厅筹备](boards/council/iterations/round-01.md) · [下一步前端准备](boards/web/README.md#fe-0001)
 
 | 模块 | 工作项 | 候选 | 轮次 | 设计 | 验收 |
 | --- | --- | --- | --- | --- | --- |
 | 区块链 | [BC 看板](boards/blockchain/README.md) | [待办池](boards/blockchain/backlog.md) | [迭代](boards/blockchain/iterations/README.md) | [方案](../development/blockchain/README.md) | [验证](../verification/blockchain/README.md) |
 | 世界议事厅 | [CO 看板](boards/council/README.md) | [待办池](boards/council/backlog.md) | [迭代](boards/council/iterations/README.md) | [方案](../development/council/README.md) | [验证](../verification/council/README.md) |
-| Web 前端 | [FE 看板](boards/frontend/README.md) | [待办池](boards/frontend/backlog.md) | [迭代](boards/frontend/iterations/README.md) | [方案](../development/frontend/README.md) | [验证](../verification/frontend/README.md) |
-| 服务端 | [BE 看板](boards/backend/README.md) | [待办池](boards/backend/backlog.md) | [迭代](boards/backend/iterations/README.md) | [方案](../development/backend/README.md) | [验证](../verification/backend/README.md) |
+| Web 前端 | [FE 看板](boards/web/README.md) | [待办池](boards/web/backlog.md) | [迭代](boards/web/iterations/README.md) | [方案](../development/web/README.md) | [验证](../verification/web/README.md) |
 | 世界节点 | [WN 看板](boards/world-node/README.md) | [待办池](boards/world-node/backlog.md) | [迭代](boards/world-node/iterations/README.md) | [方案](../development/world-node/README.md) | [验证](../verification/world-node/README.md) |
 | 游戏素材 | [AST 看板](boards/assets/README.md) | [待办池](boards/assets/backlog.md) | [迭代](boards/assets/iterations/README.md) | [方案](../development/assets/README.md) | [验证](../verification/assets/README.md) |
 | 共享包 | [PKG 看板](boards/packages/README.md) | [待办池](boards/packages/backlog.md) | [迭代](boards/packages/iterations/README.md) | [方案](../development/packages/README.md) | [验证](../verification/packages/README.md) |

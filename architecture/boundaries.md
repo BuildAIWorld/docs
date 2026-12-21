@@ -4,9 +4,8 @@
 
 - [区块链](../development/blockchain/README.md)　校验签名、路径、报价和权限，保留唯一账本与结算证据。路径搜索交给共享包。
 - [世界议事厅](../development/council/README.md)　两厅共享独立静态站，访客公开浏览，普通钱包签名建议，项目岗位按授权操作。链模块核验程序与交易，游戏和后台不代签。
-- [Web 前端](../development/frontend/README.md)　核对链版本和可见地块快照后渲染。界面状态不能授予资产或交易权限。系统模型由素材模块维护。
-- [服务端](../development/backend/README.md)　服务端验证会话和请求，调用链适配与共享算法。不得以缓存或数据库覆盖权威链上状态。
-- [世界节点](../development/world-node/README.md)　原件与公开缓存使用独立存储边界。清除缓存须保留原件，不能将原件同步至公共仓库。
+- [Web 前端](../development/web/README.md)　核对链版本和可见地块快照后渲染。界面状态不能授予资产或交易权限。系统模型由素材模块维护。
+- [世界节点](../development/world-node/README.md)　统一维护链下 API、玩家会话和存储工具。链适配只调用 blockchain 公开接口。私人原件、授权缓存和登录库分别隔离，清缓存不能删除原件，公共接口不能暴露原件。
 - [游戏素材](../development/assets/README.md)　仅发布获准公开的素材。场景渲染归前端，玩家原件由世界节点隔离。不得执行投稿脚本。
 - [共享包](../development/packages/README.md)　先构建 protocol，再构建 game-core。协议定义稳定数据和编码，游戏核心负责离线选格、寻路和估价。两者不发起链上操作。
 - [实验](../development/experiments/README.md)　隔离模拟数据与正式运行环境。正式模块禁止依赖实验实现。采纳后按职责单独实现。

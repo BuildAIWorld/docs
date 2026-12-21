@@ -4,11 +4,13 @@
 
 [项目首页](../README.zh-Hans.md) · [需求目录](requirements/README.md) · [决策记录](requirements/decisions/README.md) · [协议实施顺序](requirements/technical/protocol-foundations.md)
 
-**工作入口**　[全部模块看板](planning/README.md) · [路线图](planning/roadmap.md) · [前端接手准备](planning/boards/frontend/iterations/round-01.md) · [未来拆仓映射](architecture/repositories.md)
+**工作入口**　[全部模块看板](planning/README.md) · [路线图](planning/roadmap.md) · [前端接手准备](planning/boards/web/iterations/round-01.md) · [本地布局与拆仓映射](architecture/repositories.md#本地目录与候选仓库) · [世界节点](development/world-node/README.md)
 
 **第四轮交付**　[DEV v26 接口与接入清单](development/blockchain/vara/vara-v26-abi.md) · [候选构建](verification/blockchain/round-4.md#bc-0407-候选构建) · [主网阻断项](verification/blockchain/round-4.md#bc-0408-冻结评审)。默认网页尚未接入。
 
 [源码与文档职责](architecture/boundaries.md#链实现与文档归属) · [游戏功能展望原稿](notes/feature-outlook.md)
+
+[九仓拆分草案与原仓只读预演](notes/repository-split.md) · [本地迁移核验](verification/integration/README.md#浏览器与世界节点) · 尚未拆仓
 
 ## 文档树与职责
 

@@ -8,14 +8,19 @@
 | --- | --- | --- |
 | [BC](../planning/boards/blockchain/README.md) | [blockchain](../../blockchain/README.md) | Vara 合约、链适配与权威结算 |
 | [CO](../planning/boards/council/README.md) | [council](../../council/README.md) | 世界议事厅，一个静态工程下设公众议事厅和项目议事厅。目录已建，应用未开发 |
-| [FE](../planning/boards/frontend/README.md) | [frontend](../../frontend/README.md) | 浏览器交互、三维场景与钱包操作 |
-| [BE](../planning/boards/backend/README.md) | [backend](../../backend/README.md) | 登录、玩家记录及网络查询 API |
-| [WN](../planning/boards/world-node/README.md) | [world-node](../../world-node/README.md) | 用户原件、公共缓存与本地存储 |
+| [FE](../planning/boards/web/README.md) | [web](../../web/README.md) | 浏览器交互、三维场景与钱包操作 |
+| [WN](../planning/boards/world-node/README.md) | [world-node](../../world-node/README.md) | 链下服务节点，统一维护 API、登录、玩家记录、原件与公共缓存 |
 | [AST](../planning/boards/assets/README.md) | [assets](../../assets/README.md) | 系统模型、公共素材与组织投稿边界 |
 | [PKG](../planning/boards/packages/README.md) | [packages](../../packages/README.md) | protocol 数据契约与 game-core 纯计算 |
 | [EXP](../planning/boards/experiments/README.md) | [experiments](../../experiments/README.md) | 独立模拟、原型、离线断言与可复现输入 |
 | [OPS](../planning/boards/devops/README.md) | [scripts](../../scripts/README.md) · [.github](../../.github/README.md) · [根构建](../../package.json) | 工作区编排、构建与 CI |
 | [DOC](../planning/boards/docs/README.md) | [docs](../README.md) | 决策、设计、进度与交付证据 |
+
+## 本地目录与候选仓库
+
+保留一个 Git 工作区。候选边界共九个，分别为 workspace（根编排）、docs、blockchain、packages、assets、web、world-node、council、experiments。各模块共用一份 docs。待确认后优先逐个拆出 docs 和 blockchain。
+
+浏览器游戏使用 web，沿用 FE 编号。原服务端并入 world-node，后续统一使用 WN 编号。桌面应用若立项可用 desktop，目前不建目录。仓库边界与运行实例数独立，世界节点可按部署地点运行同一套程序。历史拆分时需同时追溯旧目录，见[原仓只读预演](../notes/repository-split.md)。
 
 ## 拆分交接
 
@@ -28,4 +33,4 @@
 
 实验工作区单独迁出时按版本固定[系统地图绘图](../../assets/system/maps/README.md)和品牌标志来源，更新独立构建配置。正式产品继续独立构建和发布。
 
-[世界议事厅](../development/council/README.md)以 council 为未来独立仓库根，采用可在浏览器使用的版本化链适配。合约、ABI 和原生财务规则仍由 BC 维护。CO 与游戏 FE 独立部署，不依赖 BE 或官网上线。独立 Git 仓库和远程发布尚未创建。
+[世界议事厅](../development/council/README.md)以 council 为未来独立仓库根，采用可在浏览器使用的版本化链适配。合约、ABI 和原生财务规则仍由 BC 维护。CO 与游戏 FE 独立部署，不依赖 WN 或官网上线。独立 Git 仓库和远程发布尚未创建。

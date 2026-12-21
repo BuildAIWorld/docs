@@ -99,7 +99,7 @@
 | settlement.rs、receipts.rs | 收款、退款、应付、锁存及凭证。Receipt、RoundResult 支持断线恢复和按格核账 |
 | tests/ 及 tests/mod.rs | 从 map.rs 迁出单测，加入跨区、竞争、余额守恒、重放、升级与权限回归 |
 
-继续使用 Cargo.toml、Cargo.lock、examples/headers.rs。仅在第二个程序确实需要共享类型时再提取 `contracts/world-types` 纯类型库，不部署该库。服务变更同步更新 [构建](../../../../blockchain/vara/scripts/contract.mjs)、[部署和回归](../../../../blockchain/vara/scripts/genesis.mjs)、[SDK](../../../../blockchain/vara/sdk/genesis.ts) 与 [页面](../../../../frontend/src/features/genesis/Wilderness.tsx)。生成文件由脚本维护。
+继续使用 Cargo.toml、Cargo.lock、examples/headers.rs。仅在第二个程序确实需要共享类型时再提取 `contracts/world-types` 纯类型库，不部署该库。服务变更同步更新 [构建](../../../../blockchain/vara/scripts/contract.mjs)、[部署和回归](../../../../blockchain/vara/scripts/genesis.mjs)、[SDK](../../../../blockchain/vara/sdk/genesis.ts) 与 [页面](../../../../web/src/features/genesis/Wilderness.tsx)。生成文件由脚本维护。
 
 ## 创世与土地账本
 

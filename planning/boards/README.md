@@ -2,7 +2,7 @@
 
 [项目看板](../README.md) · [里程碑](../milestones/README.md) · [工作项模板](../../templates/README.md)
 
-[区块链](blockchain/README.md) · [世界议事厅](council/README.md) · [Web 前端](frontend/README.md) · [服务端](backend/README.md) · [世界节点](world-node/README.md) · [游戏素材](assets/README.md) · [共享包](packages/README.md) · [实验](experiments/README.md) · [工程运维](devops/README.md) · [文档](docs/README.md)
+[区块链](blockchain/README.md) · [世界议事厅](council/README.md) · [Web 前端](web/README.md) · [世界节点](world-node/README.md) · [游戏素材](assets/README.md) · [共享包](packages/README.md) · [实验](experiments/README.md) · [工程运维](devops/README.md) · [文档](docs/README.md)
 
 ## 从需求到交付
 

@@ -6,8 +6,7 @@
 
 - [区块链](blockchain/README.md) · [工作项](../planning/boards/blockchain/README.md)
 - [世界议事厅](council/README.md) · [工作项](../planning/boards/council/README.md)
-- [Web 前端](frontend/README.md) · [工作项](../planning/boards/frontend/README.md)
-- [服务端](backend/README.md) · [工作项](../planning/boards/backend/README.md)
+- [Web 前端](web/README.md) · [工作项](../planning/boards/web/README.md)
 - [世界节点](world-node/README.md) · [工作项](../planning/boards/world-node/README.md)
 - [游戏素材](assets/README.md) · [工作项](../planning/boards/assets/README.md)
 - [共享包](packages/README.md) · [工作项](../planning/boards/packages/README.md)

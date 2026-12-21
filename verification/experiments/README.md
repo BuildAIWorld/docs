@@ -6,7 +6,7 @@
 
 在本地 Node.js 24.18.0、Vite 8.4.4 环境执行。迁移前先运行原沙盘测试和两个示例。迁移后从根目录运行 `npm run experiments:test`，共 4 项通过，含下列三个样本和[服务边界测试](../../../experiments/isolation.test.js)。`npm run experiments:build` 单独打包成功。
 
-正式工作区执行 `npm run check` 通过构建和 137 项测试，含[前端目录访问检查](../../../frontend/test/asset-boundaries.test.ts)。另在 frontend 执行一次 Vite 内存构建，通过 generateBundle 中的 getModuleIds 查看 3,548 个模块，未发现实验目录或沙盘专用绘图模块。独立仓库检出与线上发布未验证。
+正式工作区执行 `npm run check` 通过构建和 137 项测试，含[前端目录访问检查](../../../web/test/asset-boundaries.test.ts)。另在 web 执行一次 Vite 内存构建，通过 generateBundle 中的 getModuleIds 查看 3,548 个模块，未发现实验目录或沙盘专用绘图模块。独立仓库检出与线上发布未验证。
 
 ## EXP-0001
 

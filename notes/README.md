@@ -5,6 +5,7 @@
 收纳有价值的闲聊想法、未确定的功能或技术方案、取舍和实验构想。可运行的项目见[实验目录](../experiments/README.md)。注明问题、候选方案、风险与待确认项。草稿不授权开发或上线。部分确认时只提取确定的规则，原稿标明采纳范围和正式链接。放弃或被替代的方案注明原因，保留为历史参考。
 
 - [游戏功能展望 · 多语言原稿](feature-outlook.md)
+- [多仓拆分草案与只读预演](repository-split.md) · 单人多窗口、共享文档、根文件归属和切换条件
 - [待评审问题](open-questions.md) · [建国讨论](founding.md) · [经济推演](economy.md)
 - [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
 - [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)

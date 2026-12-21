@@ -79,7 +79,7 @@ Genesis 将验路和位置写入放在 WorldMobility，将到场登记放在 Wor
 
 1. **纯算法及样例。** 固定路线、费表、负坐标、跨首期边界和地形种子样例。先用旧地形映射临时通勤费表并行验证寻路。新地形模拟输出分布、坡度、连续可居住面积、海岸截面、森林与矿带热图。首次校准后冻结参数与测试向量。
 2. **合约与 SDK。** 扩展 [地图状态](../../../blockchain/vara/contracts/genesis/src/map.rs)、[竞探](../../../blockchain/vara/contracts/genesis/src/exploration.rs)、[回执](../../../blockchain/vara/contracts/genesis/src/receipts.rs)和[资金订单](../../../blockchain/vara/contracts/genesis/src/funds.rs)。同步权限、暂停、交接、检查点、清单、调用头、解码与查询。新协议使用隔离 DEV 实例，不覆盖现有部署或重算已售土地。旧客户端遇到未知版本停写。
-3. **客户端。** 在 [Wilderness](../../../frontend/src/features/genesis/Wilderness.tsx) 和 [useGenesis](../../../frontend/src/features/genesis/useGenesis.ts) 分离查看与到场，接入路径绘制、费用确认、终点候选、失败恢复和历史回放。新地形替换旧海拔标签，地图、预览、漫游共用采样。
+3. **客户端。** 在 [Wilderness](../../../web/src/features/genesis/Wilderness.tsx) 和 [useGenesis](../../../web/src/features/genesis/useGenesis.ts) 分离查看与到场，接入路径绘制、费用确认、终点候选、失败恢复和历史回放。新地形替换旧海拔标签，地图、预览、漫游共用采样。
 4. **联调。** 验证单独与合并调用、最大路径与满轮燃料、退款、重连、历史复算、真实钱包一次签名。以下用例含后续客户端任务，合约验证结果见[验收记录](../../verification/blockchain/frontier.md)。
 
 | 用例 | 通过条件 |

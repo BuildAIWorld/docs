@@ -9,7 +9,7 @@
 | 创世、物理规则、工坊和扩展 | [第一轮](../boards/blockchain/iterations/round-01.md) · [第二轮与补充](../boards/blockchain/iterations/round-02.md) |
 | 治理与交接 | [第三轮](../boards/blockchain/iterations/round-03.md) |
 | 冻结评审 | [第四轮](../boards/blockchain/iterations/round-04.md) · [验收基线](../../verification/blockchain/foundations.md#第四轮验收基线) |
-| 接收方 | [前端 FE-0001](../boards/frontend/README.md#fe-0001) · [服务端](../boards/backend/README.md) · [世界议事厅](../boards/council/README.md) · [联合验证](../../verification/integration/README.md) |
+| 接收方 | [前端 FE-0001](../boards/web/README.md#fe-0001) · [世界节点](../boards/world-node/README.md) · [世界议事厅](../boards/council/README.md) · [联合验证](../../verification/integration/README.md) |
 
 ## 出口
 

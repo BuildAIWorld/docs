@@ -4,6 +4,10 @@
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 
+## 浏览器游戏与链下节点
+
+按运行平台区分浏览器游戏和未来桌面应用。合并链下服务与存储工程，保留数据访问隔离。见[技术约束](../technical/architecture.md#浏览器与链下节点)与[模块映射](../../architecture/repositories.md#本地目录与候选仓库)。
+
 ## 世界议事厅 · 两个公开入口
 
 沿用 council 工程与「世界议事厅」总名，采用[公众议事厅与项目议事厅](../functional/governance/project-console.md#一个平台两个公开入口)。所有人均可浏览两厅，未出生用户也能用普通钱包签名建议。项目方按授权钱包对应的岗位分别行权。公开建议不产生执行权。[建议发布渠道、正式回应资格与门槛](../../notes/open-questions.md#公众建议与项目回应)待确认。

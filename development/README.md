@@ -13,9 +13,8 @@
 
 - [区块链](blockchain/README.md)　Vara 合约、链适配与权威结算
 - [世界议事厅](council/README.md)　[公众建议](council/public-forum.md)与[项目治理](council/project-council.md)，共享静态站（筹备）
-- [Web 前端](frontend/README.md)　浏览器交互、三维场景与钱包操作
-- [服务端](backend/README.md)　登录、玩家记录及网络查询 API
-- [世界节点](world-node/README.md)　用户原件、公共缓存与本地存储
+- [Web 前端](web/README.md)　浏览器交互、三维场景与钱包操作
+- [世界节点](world-node/README.md)　链下 API、登录、玩家记录、原件与公共缓存
 - [游戏素材](assets/README.md)　系统模型、公共素材与组织投稿边界
 - [共享包](packages/README.md)　protocol 数据契约与 game-core 纯计算
 - [实验](experiments/README.md)　独立模拟、依赖边界与采纳流程

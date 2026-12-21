@@ -21,6 +21,6 @@
 
 [DOC-0002](../../planning/boards/docs/README.md#doc-0002) 核对受 Git 跟踪及未忽略的新增源码。Rust 源文件及 Cargo.toml 均在 blockchain。项目岗位与治理在 [world-registry](../../../blockchain/vara/contracts/world-registry/src/governance.rs)，[原生财务工具](../../../blockchain/vara/scripts/project.mjs)、[钱包适配](../../../blockchain/vara/sdk/wallet.ts)和合约均在同一链模块。council 仅含工程说明。
 
-检查源码和包依赖中的链 SDK、RPC、签名调用、调用头与合约文件。游戏端与服务端分别经 [钱包入口](../../../frontend/src/networks.ts)和[网络入口](../../../backend/src/network.ts)消费链 SDK。根脚本编排命令，环境示例提供配置，protocol 定义通用接口。Vara SDK 仍依赖共享包，部分开发命令引用合仓路径。独立分发与 CI 见[拆仓条件](../../architecture/repositories.md#拆分交接)。
+检查源码和包依赖中的链 SDK、RPC、签名调用、调用头与合约文件。游戏端与服务端分别经 [钱包入口](../../../web/src/networks.ts)和[网络入口](../../../world-node/src/api/network.ts)消费链 SDK。根脚本编排命令，环境示例提供配置，protocol 定义通用接口。Vara SDK 仍依赖共享包，部分开发命令引用合仓路径。独立分发与 CI 见[拆仓条件](../../architecture/repositories.md#拆分交接)。
 
 逐语言比对计划功能迁移前后的正文，核对本地链接、标题锚点、目录职责和 Git 空白检查。仅文档及静态检查，没有重新部署、重跑链上场景或验证独立发布。

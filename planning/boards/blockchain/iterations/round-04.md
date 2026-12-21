@@ -4,7 +4,7 @@
 
 [4A 职务交接](../README.md#bc-0401) → [4B 物理规则](../README.md#bc-0406) → [4C 候选构建复测](../README.md#bc-0407) → [4D 冻结评审](../README.md#bc-0408)。按[详细交付条件](../../../../development/blockchain/vara/vara-contracts.md#第四轮收尾与出口)和[验收基线](../../../../verification/blockchain/foundations.md#第四轮验收基线)逐项核对。
 
-交付时将接口清单链接到[前端接入准备](../../frontend/iterations/round-01.md)，主网发布单独评审。
+交付时将接口清单链接到[前端接入准备](../../web/iterations/round-01.md)，主网发布单独评审。
 
 ## 第四轮结果
 
