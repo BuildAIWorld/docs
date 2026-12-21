@@ -23,3 +23,9 @@
 独立仓以本仓为相对路径根，工作区本地路径从共同父目录起算。每次推送和拉取请求检查内部链接、标题锚点与目录说明。见[联合方案](../devops/README.md#两仓独立检出)。
 
 未拆出的代码模块在文中按共同工作区相对路径标注。两仓互链使用 BuildAIWorld 下的地址，私有仓需有组织访问权限。
+
+## DOC-0004
+
+[功能](../../requirements/functional/README.md#在线文档站) · [技术](../../requirements/technical/README.md#在线文档发布) · [验证](../../verification/docs/README.md#doc-0004)
+
+在 site/ 用 Astro Starlight 与 Pagefind 构建中文站。从 Git 文件清单生成临时 Markdown、标题、导航和源码映射，根索引保留在 reference，子目录 README 转为目录首页。按 Markdown 语法树处理链接、锚点和配图，限制原始 HTML。复用 assets 中的品牌和横幅。先检查源码，再验证构建结果的页面、链接和片段，桌面及手机实测搜索、主题和跳转。Pages 工作流仅发布 dist，异常时重新部署已验证版本。官网 src/ 添加常驻五语链接，test/ 覆盖各语言及窄屏。站点先上线，再发布官网。

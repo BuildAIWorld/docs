@@ -128,3 +128,7 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 [山体与坡面积雪](../functional/community-assets.md#m002-山体与坡面积雪)采用[独立山体清单](../technical/resource-packs.md#m002-山体与坡面积雪)，漫游保留原行走与采集平面。
 
 [水域与冰雪](../functional/community-assets.md#m002-水域与冰雪覆盖)依赖[已公开的样式与覆盖量](../technical/resource-packs.md#m002-水域与冰雪覆盖)，冰面不改变通行或其他权限。
+
+## 在线文档入口
+
+2026-12-22 · 官网页头增加[文档入口](../functional/README.md#在线文档站)，文档仓[独立发布](../technical/README.md#在线文档发布)。保留官网双卡与仓库 Markdown 阅读方式。

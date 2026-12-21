@@ -34,3 +34,9 @@
 - 在独立检出运行 `python3 .github/check-links.py`。检查器仍校验自动化说明的内部链接。临时加入 `.github/README.md` 时应报告首页冲突，移除后通过。
 - 在 workspace 执行 `npm test` 和 `node scripts/check-directories.mjs --siblings`。已验证可省略自动化目录说明、可保留工作流指南、仍检查普通项目目录。联合检查不改动同级检出。
 - 发布时比对各仓默认分支和本地提交，确认根 README 为项目首页，标题与项目名一致。仅比对提交无法发现显示优先级问题。
+
+## DOC-0004
+
+[在线文档站](../../development/docs/README.md#doc-0004) · 2026-12-22，本地通过，待发布复测。
+
+Node 24.18.0，site/ 下 npm run build 验证静态页面、资源、片段与搜索收录。Chrome 桌面 1360 和手机宽度 390 检查品牌、河谷、菜单、深色主题、快捷键、中文章节刷新及「土地」「世界议事厅」「Vara」「OPS-0003」检索。保留连字符后工作项编号可直接定位。讨论稿和实验不入索引。官网 website/src/ 新增五语入口，npm run check 与 npm run test:browser 通过，覆盖五语和五种视口。未覆盖真机和其他浏览器。

@@ -1,6 +1,6 @@
 # My AI World · Documentation
 
-[Quick start](#quick-start) · [Directory map](#directory-map) · [Topic index](#topic-index) · [Link checks](.github/workflows/ci.yml) · [License](#license)
+[Browse online](https://buildaiworld.github.io/docs/) · [Quick start](#quick-start) · [Directory map](#directory-map) · [Topic index](#topic-index) · [Link checks](.github/workflows/ci.yml) · [License](#license)
 
 My AI World is a blockchain simulation where residents explore land, manage resources, and participate in governance. This repository connects the rules of the world to technical designs, implementation work, and evidence from development networks.
 
@@ -41,7 +41,8 @@ The four-round handoff covers DEV evidence. Review the specific deployment, inte
 docs/
 ├── README.md                    Entry points and topic index
 ├── AGENTS.md                    Repository instructions
-├── .github/                     Local link checker and CI
+├── .github/                     Local link checker, CI and Pages
+├── site/                        Static documentation build and verification
 ├── notes/                       Ideas, trade-offs, and unresolved questions
 ├── experiments/                 Inputs, reproduction steps, and observations
 ├── requirements/                Confirmed behavior and constraints
@@ -65,7 +66,7 @@ docs/
 
 | Stage | Reference |
 | --- | --- |
-| Discuss an idea | [Notes](notes/README.md) |
+| Discuss an idea | [Notes](notes/README.md) · [Documentation site design](notes/docs-pages.md) |
 | Reproduce a prototype | [Catalog](experiments/README.md) · [Run instructions](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [Experiment board](planning/boards/experiments/README.md) |
 | Agree on behavior | [Functional requirements](requirements/functional/README.md) · [Technical requirements](requirements/technical/README.md) · [Decisions](requirements/decisions/README.md) |
 | Locate the implementation | [Architecture](architecture/README.md) · [Module guides](development/README.md) |

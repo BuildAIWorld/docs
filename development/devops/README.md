@@ -94,7 +94,7 @@
 
 ## OPS-0008 官网河谷
 
-[分镜](../../requirements/functional/README.md#官网实时河谷演示) · [加载](../../requirements/technical/README.md#官网场景加载) · [素材](../assets/README.md#ast-0013)
+[分镜](../../requirements/functional/README.md#官网实时河谷演示) · [加载](../../requirements/technical/README.md#官网场景加载) · [素材指南](../assets/README.md)（AST-0013）
 
 **实现边界。** 在 assets/system/scenes/ 组合已获准公开的[场景](https://github.com/BuildAIWorld/assets/tree/main/system/scenes)、居民动作与开发团队示例木屋。具体美术由素材仓维护，官网 src/ 使用带来源和同步校验方式的独立公开副本。排除玩家作品、真实地图和访客数据。官网独立组件负责 Babylon.js 渲染、镜头及本地时间轴，不依赖相邻仓检出，不连接钱包、链、游戏服务或 AI。无需修改 web、council 或发布工作流。
 
@@ -102,7 +102,7 @@
 
 ## OPS-0010 官网星球开场
 
-[分镜](../../requirements/functional/README.md#官网实时河谷演示) · [加载](../../requirements/technical/README.md#官网场景加载) · [素材](../assets/README.md#ast-0014)
+[分镜](../../requirements/functional/README.md#官网实时河谷演示) · [加载](../../requirements/technical/README.md#官网场景加载) · [素材指南](../assets/README.md)（AST-0014）
 
 **衔接方案。** 复用同一 Babylon.js 引擎和画布，透明背景透出首屏星空。星球用程序化几何，近岸共享河谷配色和地标朝向。镜头按距离比例缓入缓出，云层经过时对齐桥位、河流方向、画面比例和推进速度。首次进入河谷跳过原有开场全屏雾幕。河谷未就绪时保持星球缓动，避免空帧。手机按页头与黑板之间的高度限制星球直径。开场结束释放星球专属资源。
 

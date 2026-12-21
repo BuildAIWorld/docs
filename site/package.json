@@ -1,0 +1,16 @@
+{
+  "name": "@myaiworld/docs",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node prepare.mjs && astro build --force && node verify.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.4",
+    "@astrojs/markdown-remark": "^7.3.0",
+    "astro": "7.5.3",
+    "cheerio": "^1.1.2",
+    "unist-util-visit": "^5.0.0"
+  }
+}

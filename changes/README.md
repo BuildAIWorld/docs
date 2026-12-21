@@ -291,3 +291,7 @@
 ## OPS-0012 官网过场
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0012)。[功能](../requirements/functional/README.md#官网实时河谷演示)从星空静候改为品牌过场、五语阶段提示、跳过和重试，首页限制页面缩放，与游戏和议事厅统一。[技术](../requirements/technical/README.md#官网场景加载)改为跳过或超时后直接从河谷开始，保留三秒上限和降级。同步修复手机过顶翻转。无数据迁移，不影响两个目的站。[方案](../development/devops/README.md#ops-0012-官网加载与缩放)
+
+## 在线文档站
+
+2026-12-22 · 已确认。[功能](../requirements/functional/README.md#在线文档站)从仅浏览仓库扩展为官网五语入口及可检索阅读站，便于分享章节。[技术](../requirements/technical/README.md#在线文档发布)在原离线检查外增加独立静态构建和 Pages 部署，无需迁移原文或更改根站路由。[进度](../planning/boards/docs/README.md#doc-0004)。

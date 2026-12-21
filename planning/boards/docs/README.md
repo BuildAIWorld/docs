@@ -17,3 +17,7 @@
 ## DOC-0003
 
 **Done · 仓库首页**　[首页与自动化说明](../../../development/docs/README.md#仓库首页与自动化说明)分开维护。见[目录与链接检查](../../../verification/docs/README.md#仓库首页)。
+
+## DOC-0004
+
+**待验收 · 在线文档站**　[方案](../../../development/docs/README.md#doc-0004) · [验证](../../../verification/docs/README.md#doc-0004)。包含官网入口。

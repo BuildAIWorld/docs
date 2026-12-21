@@ -1,0 +1,41 @@
+---
+import { Icon } from '@astrojs/starlight/components'
+const paths = [
+  ['open-book', '世界规则', '从土地出发，了解身份、资源与治理。', 'requirements'],
+  ['puzzle', '系统架构', '探索区块链、游戏逻辑与客户端。', 'architecture'],
+  ['rocket', '开发进度', '查看里程碑、模块看板和各轮验收进展。', 'planning'],
+] as const
+const links = [
+  ['文档总览','reference'], ['开发指南','development'], ['验证记录','verification'],
+  ['近期变更','changes'], ['实验记录','experiments'], ['讨论稿','notes'],
+]
+---
+<div class="landing">
+  <section class="valley" aria-labelledby="_top">
+    <img src="/docs/assets/myaiworld-banner.jpg" fetchpriority="high" width="2172" height="724" alt="" />
+    <div>
+      <p lang="en">MY AI WORLD</p>
+      <h1 id="_top">世界文档</h1>
+      <button id="find"><Icon name="magnifier" size="1.25rem" />搜索规则、模块或工作项<kbd>Ctrl K</kbd></button>
+    </div>
+  </section>
+  <div class="paths">
+    {paths.map(([icon, name, detail, slug]) =>
+      <a href={'/docs/' + slug + '/'}>
+        <div><Icon name={icon} size="1.5rem" /><h2>{name}</h2><Icon name="right-arrow" size="1.2rem" /></div>
+        <p>{detail}</p>
+      </a>
+    )}
+  </div>
+  <nav aria-label="常用文档">
+    {links.map(([label, slug]) => <a href={'/docs/' + slug + '/'}>{label}</a>)}
+    <a href="https://buildaiworld.github.io/">返回官网 ↗</a>
+  </nav>
+</div>
+<script>
+  document.getElementById('find')?.addEventListener('click', event => {
+    event.stopPropagation()
+    document.querySelector<HTMLButtonElement>('site-search [data-open-modal]')?.click()
+  })
+  if (/Mac/.test(navigator.platform)) document.querySelector('#find kbd')!.textContent = '⌘ K'
+</script>
