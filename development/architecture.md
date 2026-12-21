@@ -73,14 +73,14 @@
 ## 扩展头像与护照
 
 - [头像与版式目录](../../frontend/src/features/passport/catalog.ts)将链上头像代号映射到动物，将网络和签发国代号映射到版式，并核对国家标识。新增动物使用未分配的代号，同步补齐五种语言的名称。代号 0、1、2、3 已分别分配给猫、鸟、鱼、兔。鱼退出新选项后仍可显示，未知代号显示通用图标。
-- 在[美术资源目录](../../frontend/src/features/passport/art/)添加资源，由[资源映射](../../frontend/src/features/passport/artwork.ts)装载。版式由封面、内页风景和印章组成。新增国家先在链上注册，再配置版式。未知版式退回文字封面。仅改插画、布局或列表顺序时无需更改链上记录或后端。
+- 在[护照模板目录](../../assets/system/templates/passport/README.md)维护旧版样例，由[资源映射](../../assets/system/templates/passport/artwork.ts)装载。版式由封面、内页风景和印章组成。未来正式国家按[公共素材发布方案](community-assets.md)登记，不占用样例目录。未知版式退回文字封面。仅改插画、布局或列表顺序时无需更改链上记录或后端。
 - [护照组件](../../frontend/src/features/passport/PassportBook.tsx)管理开合状态和凭证入口。[装订与动画](../../frontend/src/features/passport/binding.css)通过同一进度控制证件旋转和上页翻折，合上时反向播放。[封面](../../frontend/src/features/passport/PassportCover.tsx)响应点击、键盘和滑动，[资料页](../../frontend/src/features/passport/PassportPages.tsx)渲染预览和已签发记录。首次切换到[链上凭证](../../frontend/src/features/passport/PassportProof.tsx)才查询历史区块。链特有的[代号编解码和指纹](../../blockchain/vara/sdk/passportCodes.ts)及[交易查询](../../blockchain/vara/sdk/passportReceipt.ts)由 Vara SDK 负责。
 
 ## 旧版国别土地探索的数据流
 
 - [土地 SDK](../../blockchain/vara/sdk/land.ts) 先验证本机网络、程序地址与护照，再按最终区块读取地块、当前轮次和本人的登记与最近结算。后端的 `GET /api/atlas` 仅提供网络配置。
 - [游戏规则](../../packages/game-core/src/index.ts) 以已知格计算可选边界。[探索界面](../../frontend/src/features/land) 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
-- [场景](../../frontend/src/engine/official/landscape.ts) 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
+- [场景](../../assets/system/scenes/island.ts) 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
 
 ## 地块经营阶段目标
 

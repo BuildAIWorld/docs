@@ -15,9 +15,12 @@
 
 ## 世界设计
 
-- [大陆基础协议与五阶段计划](protocol-foundations.md)记录建国前的协议设计、实施顺序与未决问题。
+- 创世前先核对[基础设施检查表](../status/foundations.md)，逐项对照[长期合约接口](../development/foundations.md)与[现有程序接口](../development/vara-v13-abi.md)。
+- [大陆基础协议与实施计划](protocol-foundations.md)记录 P1–P11 的依赖顺序、实现边界和未决问题。
+- [P4 世界注册、合约继任与规则版本](world-registry.md)讨论创世后哪些约束永久保持、哪些参数允许调整，以及如何验证交接。
 
 - [大陆创世、领土与文明演进](continent.md)记录正式世界的目标规则、模拟参数与冻结条件。
+- [地表、气候与天气](climate.md)定义 Vara 跨赤道范围、地表类型、昼夜、四季、区域天气和冰雪覆盖。另见[环境协议草案](../development/climate.md)。
 - [首批国家如何诞生](founding.md)比较建国方案，尚待决策。开发链双国仅为现状。
 
 ## 按阶段阅读
