@@ -7,7 +7,7 @@
 ## 已有代码接入客户端
 
 - 系统素材索引（`assets/system/README.md`） 按场景与对象列出入口。现有居民与动物、近景树矿、地形、村落与房屋、导航地标、帆船、地图图层、程序化特效、证件和插画均由开发团队维护。
-- 渲染适配（`web/src/engine/README.md`） 负责图元转网格、材质绑定、相机、交互、动画与释放。地形分配、储量、交易和权属不随画面迁移。官方房屋（`assets/system/buildings/house.ts`） 仍经蓝图解释器（`packages/game-core/src/blueprints/structure.ts`）展开。
+- 渲染适配（`web/src/engine/README.md`） 负责图元转网格、材质绑定、相机、交互、动画与释放。地形分配、储量、交易和权属不随画面迁移。官方房屋（`assets/system/buildings/house.ts`） [仍经蓝图解释器](https://github.com/BuildAIWorld/packages/blob/b1b2e0d4f0c242f9ec171713cbe8e8ea7d9c50a4/game-core/src/blueprints/structure.ts)展开。
 - 护照样例（`assets/system/templates/passport/README.md`） 与签发映射（`web/src/features/passport/catalog.ts`） 分离。Aurora、Solara 沿用旧版展示逻辑。当前没有正式组织包，新增正式组织尚不能自动接入。
 - Vite（`web/vite.config.ts`） 的公开静态根仅为 `assets/system/static`。开发服务器排除组织投稿目录（`assets/organizations/README.md`），见静态目录测试（`web/test/asset-boundaries.test.ts`）。仓库不保存玩家私有作品。
 

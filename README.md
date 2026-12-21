@@ -12,6 +12,8 @@
 
 [九仓拆分草案与原仓只读预演](notes/repository-split.md) · [本地迁移核验](verification/integration/README.md#浏览器与世界节点) · [首批独立仓](verification/integration/README.md#首批独立仓)
 
+**共享包**　[公开源码](https://github.com/BuildAIWorld/packages) · [公共分发准备](development/packages/README.md#pkg-0001-公共分发) · [安装验证](verification/packages/README.md#pkg-0001) · [本地文档定位](development/devops/README.md#多仓文档定位)
+
 ## 文档树与职责
 
 ```text

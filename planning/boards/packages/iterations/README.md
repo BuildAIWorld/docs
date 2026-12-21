@@ -2,4 +2,4 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/packages/README.md)
 
-尚未开始新一轮开发。立项后按轮次记录范围、关联工作项及验收结论。
+[PKG-0001](../README.md#pkg-0001) 首次公开拆仓 · [发布预演与验收](../../../../verification/packages/README.md#pkg-0001)。npm 正式上架另行授权。

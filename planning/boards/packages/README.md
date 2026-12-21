@@ -4,4 +4,6 @@
 
 已有共享类型、路径编码与离线算法。新一轮接口同步尚未开工。
 
-新一轮开发尚未开始，暂无已排期任务。
+## PKG-0001
+
+**Done · 共享包拆仓与 npm 公共分发准备**　[技术方案](../../../development/packages/README.md#pkg-0001-公共分发) · [验证](../../../verification/packages/README.md)。本轮不执行 npm 发布。

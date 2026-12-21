@@ -4,7 +4,7 @@
 
 ## 1. 链外寻路和链上计价
 
-游戏核心（`packages/game-core/src/frontier.ts`）从快照计算路线与报价。用户确认后，共享协议（`packages/protocol/src/route.ts`）只编码选定的有序格号。链 SDK 负责提交与读取，合约验证实际路径、扣款并留存证据，不重算最优路径。当前接入范围见[实现进度](../../verification/blockchain/frontier.md)。
+[游戏核心](https://github.com/BuildAIWorld/packages/blob/main/game-core/src/frontier.ts)从快照计算路线与报价。用户确认后，[共享协议](https://github.com/BuildAIWorld/packages/blob/main/protocol/src/route.ts)只编码选定的有序格号。链 SDK 负责提交与读取，合约验证实际路径、扣款并留存证据，不重算最优路径。当前接入范围见[实现进度](../../verification/blockchain/frontier.md)。
 
 1. 从同一最终区块读取世界、居民位置、通勤费表、规则版本、轮次和已揭晓地块。按坐标求四邻，禁止用格号加减一跨行。未揭晓格永远不能作为路径节点。
 2. 选已知目的地时用 A*，启发值为曼哈顿距离乘全表最低单步价。选未知目标时，取其所有已揭晓四邻作为候选终点。多目标先按未知格的四邻关系拆成连通分量，对每个分量取已知邻居的并集，再对各分量取交集。这是下一次链外规划器的目标，当前以合约判定为准。用 Dijkstra 从当前位置搜索至最便宜的可达终点。无共同终点则提示拆单。断开的创世区可查看，打通前不可通勤。

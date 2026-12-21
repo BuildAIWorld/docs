@@ -4,7 +4,7 @@
 
 [草稿索引](README.md) · [现行仓库映射](../architecture/repositories.md) · [职责与依赖](../architecture/boundaries.md) · [基础协议交接](../verification/blockchain/handoff.md)
 
-**docs 与 blockchain [已完成首批拆仓](../verification/integration/README.md#首批独立仓)。下图为最终候选布局，历史预演数字仅对应旧基线。
+**docs 与 blockchain [已完成首批拆仓](../verification/integration/README.md#首批独立仓)。[共享包](../verification/packages/README.md#pkg-0001)也已独立开源，npm 仅完成预演。下图为最终候选布局，历史预演数字仅对应旧基线。
 
 ## 一台电脑，一个父目录，九个项目仓库
 
@@ -55,8 +55,8 @@ build-ai-world/
 
 | 关系 | 当前证据 | 迁移时的处理 |
 | --- | --- | --- |
-| packages → blockchain、web、素材、world-node | protocol、game-core、vara 当前均为 private 本地包，主要依靠根 npm workspaces 解析 | 保持现有导入名。先构建 protocol，再构建 game-core 与 Vara SDK。首期用固定源码提交构建并打包本地依赖，CI 按清单重建。避免把本机绝对路径写入锁。是否接入包注册表后议 |
-| blockchain → web、world-node、council | 链模块部分测试仍执行 `tsc -b ../../packages/protocol`，另有命令引用父级环境文件。浏览器治理接口尚有缺口 | 模块独立完成编译，显式配置环境。合约与 SDK 读取模块内 ABI 锁，DOC 一致性检查单独指定快照。个人钱包持久 DEV、治理查询和签名工具继续由链仓交付 |
+| packages → blockchain、web、素材、world-node | protocol、game-core 已配置公开分发，vara 仍是 private 本地包，主要依靠根 npm workspaces 解析 | 保持现有导入名。先构建 protocol，再构建 game-core 与 Vara SDK。首期用固定源码提交构建并打包本地依赖，CI 按清单重建。避免把本机绝对路径写入锁。是否接入包注册表后议 |
+| blockchain → web、world-node、council | 链仓已锁定 protocol 分发包，脚本从链仓配置读取环境。浏览器治理接口尚有缺口 | 模块独立完成编译，显式配置环境。合约与 SDK 读取模块内 ABI 锁，DOC 一致性检查单独指定快照。个人钱包持久 DEV、治理查询和签名工具继续由链仓交付 |
 | assets → web、experiments | 前端直接引用兄弟仓 TS、TSX、静态资源和 Vite publicDir。预演检出指向 assets 的相对路径字符串分别有 61、11 处，含测试和配置 | 先按固定提交将 assets 检出到约定的同级位置，核对 React、渲染引擎和共享包的解析。随后按需提供版本化素材出口。禁止公开挂载组织投稿目录 |
 | world-node、assets、council | 节点已有 npm 工作区，测试依赖根工具，web 还跨目录检查节点导入。assets、council 没有各自的根 package.json | 节点拆出时迁入自身边界测试，跨仓检查归 workspace。其余按实际能力设置检查 |
 | DOC 与各仓 | 基线 Markdown 扫描得到跨仓文件或图片引用 710 处，其中从 docs 指向外部 443 处。docs 内含路径的相对引用 1,569 处 | 保留 docs 内部相对链接，按映射改写跨仓链接及图片引用。日常导航指向维护分支，验收证据固定到实际提交。核对权限，避免公开站点依赖私有资源 |

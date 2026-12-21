@@ -6,6 +6,12 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## PKG-0001 公开共享包与本地文档
+
+- **需求**　[公共共享包与本地文档](../requirements/technical/architecture.md#公共共享包与本地文档)明确两个共享包分别维护版本，AI 代理按各仓根定位本机文档。
+- **工程**　[共享包](../development/packages/README.md#pkg-0001-公共分发)迁入 BuildAIWorld/packages。父工程保留本地 npm workspace，固定三个独立仓及联合检出。两包沿用 @myaiworld 名称。现有链仓分发件不变。
+- **验收**　[独立 CI、压缩包安装和联合验证](../verification/packages/README.md#pkg-0001)通过。公开源码与 npm 发布分别执行。
+
 ## FE-0002 与 WN-0001 本地目录调整
 
 - **需求**　[浏览器与链下节点](../requirements/technical/architecture.md#浏览器与链下节点)按平台命名，统一维护服务和存储，便于不同地点部署同一份链下程序。链协议与资产权限保持原边界。

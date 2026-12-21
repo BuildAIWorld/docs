@@ -8,9 +8,9 @@
 
 ## 已完成的独立算法
 
-链外规划模块（`packages/game-core/src/frontier.ts`）按已知格进入费用和链上开放前沿求最低路费，支持指定终点、同批共同出发格、手选路线复算。路径协议（`packages/protocol/src/route.ts`）负责最终路径的两位方向编码与回放。第一版统一使用 Dijkstra，旧海拔试验费表仅用于离线验证。金额拆分用于预测回执，不产生扣款或链级销毁。
+[链外规划模块](https://github.com/BuildAIWorld/packages/blob/b1b2e0d4f0c242f9ec171713cbe8e8ea7d9c50a4/game-core/src/frontier.ts)按已知格进入费用和链上开放前沿求最低路费，支持指定终点、同批共同出发格、手选路线复算。[路径协议](https://github.com/BuildAIWorld/packages/blob/b1b2e0d4f0c242f9ec171713cbe8e8ea7d9c50a4/protocol/src/route.ts)负责最终路径的两位方向编码与回放。第一版统一使用 Dijkstra，旧海拔试验费表仅用于离线验证。金额拆分用于预测回执，不产生扣款或链级销毁。
 
-单测（`packages/game-core/test/frontier.test.ts`）覆盖 512 种小图权重组合、绕行、重复进入、断开区域、首期接缝、登记被拒和超时。协议测试（`packages/protocol/test/route.test.ts`）覆盖字节顺序、越界和非法编码。链上回归用同一方向编码和回放，不将离线估价当作合约承诺。
+[单测](https://github.com/BuildAIWorld/packages/blob/b1b2e0d4f0c242f9ec171713cbe8e8ea7d9c50a4/game-core/test/frontier.test.ts)覆盖 512 种小图权重组合、绕行、重复进入、断开区域、首期接缝、登记被拒和超时。[协议测试](https://github.com/BuildAIWorld/packages/blob/b1b2e0d4f0c242f9ec171713cbe8e8ea7d9c50a4/protocol/test/route.test.ts)覆盖字节顺序、越界和非法编码。链上回归用同一方向编码和回放，不将离线估价当作合约承诺。
 
 ## 地表与气候
 

@@ -83,3 +83,7 @@
 - [Vara 官方网站](https://vara.network/)列出钱包插件与开发工具。[程序通信模型](https://wiki.vara.network/docs/gear/actor-model)和[原生代币用途](https://wiki.vara.network/docs/vara-network/tokenomics)分别用于设计异步结算流程与网络费展示。
 - [Babylon.js 的薄实例说明](https://doc.babylonjs.com/features/featuresDeepDive/mesh/copies/thinInstances)说明大量静态重复网格的适用范围及整体可见性限制，因此建议按区块分组。
 - [Colyseus 的房间状态同步机制](https://docs.colyseus.io/state)用于游戏内实时同步，资产结算另由独立交易协议负责。
+
+## 公共共享包与本地文档
+
+按照[分发方案](../../development/packages/README.md#pkg-0001-公共分发)，共享类型与离线算法通过两个独立版本的公共 npm 包交付。开源仓与 npm 上架分开授权。各仓代理读取 BuildAIWorld/docs 链接时优先且仅使用本地文档，保留原有 GitHub 链接供网页读者使用，按[工作区约定](../../development/devops/README.md#多仓文档定位)定位。

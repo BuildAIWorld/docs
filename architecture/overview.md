@@ -81,7 +81,7 @@
 ## 旧版国别土地探索的数据流
 
 - [土地 SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/land.ts) 先验证本机网络、程序地址与护照，再按最终区块读取地块、当前轮次和本人的登记与最近结算。后端的 `GET /api/atlas` 仅提供网络配置。
-- 游戏规则（`packages/game-core/src/index.ts`） 以已知格计算可选边界。探索界面（`web/src/features/land`） 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
+- [游戏规则](https://github.com/BuildAIWorld/packages/blob/main/game-core/src/index.ts) 以已知格计算可选边界。探索界面（`web/src/features/land`） 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
 - 场景（`assets/system/scenes/island.ts`） 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
 
 ## 地块经营阶段目标

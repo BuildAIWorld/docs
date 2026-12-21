@@ -26,7 +26,7 @@
 | --- | --- | --- |
 | 官方界面 | web/src/ui，复用 React、CSS、SVG 和现有 i18n | 加载进度、国家列表、护照视图数据、对话框和操作按钮。只依赖普通数据与操作回调，不读取 Babylon 网格或材质 |
 | 应用协调 | web/src/main.tsx 及页面控制器 | 订阅加载、选地、身份和交易状态，驱动界面与场景。钱包签名和链查询继续通过适配器完成 |
-| 结构解释 | packages/game-core/src/blueprints（`packages/game-core/src/blueprints/structure.ts`） | 当前 tiers/1 以千分之一预览格为单位，parseBlueprint 校验部件，expandBlueprint 展开位置、尺寸和表面标识。锚点和碰撞代理待开发。浏览器与本地后端可复算，无 DOM、React 或 Babylon 依赖 |
+| 结构解释 | [packages/game-core/src/blueprints](https://github.com/BuildAIWorld/packages/blob/main/game-core/src/blueprints/structure.ts) | 当前 tiers/1 以千分之一预览格为单位，parseBlueprint 校验部件，expandBlueprint 展开位置、尺寸和表面标识。锚点和碰撞代理待开发。浏览器与本地后端可复算，无 DOM、React 或 Babylon 依赖 |
 | 官方三维表现 | assets/system 中的公共造型与 web/src/engine 中的 Babylon.js 适配器 | 将结构输出、兼容表现代码和画质档位转为网格、材质、灯光与动画。输出拾取 ID 和进度事件，不接触账户私钥、付款或 UI 模板 |
 | 用户蓝图 | 账户原件 R4 和经授权发布的 R2、R3 | 仅保存声明式组合、用户选择和版本化结构引用。禁止写入 CSS、React 组件、着色器源码或引擎对象 |
 

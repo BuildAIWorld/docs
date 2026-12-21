@@ -4,6 +4,10 @@
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 
+## 共享包初次开源
+
+[PKG-0001](../../changes/README.md#pkg-0001-公开共享包与本地文档)采用公开单仓与两个独立版本的 npm 包，保留原名及许可。本地读文档，仓库网页保留跨仓链接。
+
 ## 浏览器游戏与链下节点
 
 按运行平台区分浏览器游戏和未来桌面应用。合并链下服务与存储工程，保留数据访问隔离。见[技术约束](../technical/architecture.md#浏览器与链下节点)与[模块映射](../../architecture/repositories.md#本地目录与候选仓库)。

@@ -1,6 +1,6 @@
 # 共享包开发指南
 
-[技术方案](../README.md) · 源码说明（`packages/README.md`） · [看板](../../planning/boards/packages/README.md) · [验证](../../verification/packages/README.md)
+[技术方案](../README.md) · [源码说明](https://github.com/BuildAIWorld/packages/blob/main/README.md) · [看板](../../planning/boards/packages/README.md) · [验证](../../verification/packages/README.md)
 
 先构建 protocol，再构建 game-core。协议定义稳定数据和编码，游戏核心负责离线选格、寻路和估价。两者不发起链上操作。
 
@@ -8,8 +8,16 @@
 
 已有共享类型、路径编码与离线算法。新一轮接口同步尚未开工。
 
-协议（`packages/protocol/README.md`） · 游戏算法（`packages/game-core/README.md`） · [几何检查示例](estate-example.md)
+[协议](https://github.com/BuildAIWorld/packages/blob/main/protocol/README.md) · [游戏算法](https://github.com/BuildAIWorld/packages/blob/main/game-core/README.md) · [几何检查示例](estate-example.md)
 
 ## 对接前核对
 
 [路径算法验证](../../verification/blockchain/frontier.md#已完成的独立算法) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+
+## PKG-0001 公共分发
+
+BuildAIWorld/packages 为公开的 npm 工作区。根包保持私有，protocol 和 game-core 分别构建 ESM 与类型声明，保留 @myaiworld 名称、0.2.0 初始版本和原许可。两包分别定版本，game-core 明确锁定兼容的 protocol。源码与测试只覆盖可离线复算的逻辑，不包含旧 packages/chain、合约实现、钱包、部署及私人文档。
+
+独立 CI 在无私有仓访问权限下安装、检查类型、测试并打包。检查发布清单和许可，在工作区之外安装两个压缩包，验证运行时与类型入口。先验证 protocol，再验证 game-core。公共发布前单独核实 npm 组织授权、包名和版本，经明确授权后才发布。禁止把发布凭证放在源码或用 CI 推送直接触发发布。
+
+父工程通过固定提交检出 packages，开发时仍链接本地源码。web 和 world-node 保留版本依赖。npm 发布前用压缩包验证独立消费，链仓原有的锁定分发包保持不变。公开历史保留相关提交和署名，作者邮件统一使用同一账号已有的 GitHub 隐私地址。
