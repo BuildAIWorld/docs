@@ -97,3 +97,13 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 - 最终公开路径配置保留 /web/、/council/ 和地图预览标识。固定同一份构建，在 1152×720 和 390×844 各录制约 127 秒，场景请求人为延迟 750 毫秒以显示星空。复查连续过桥、交木料、挂牌、三栋并存、钥匙与钱袋交接、入户、亮灯、桥头旗帜、夜雨和河谷复位。两端均未报告请求失败或页面异常。录制使用本机 Chrome 模拟视口，未测其他浏览器和真机。
 
 **公开发布。** 2026-12-22 用户授权提交与推送。[官网 000574c](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/000574c29f0216d87a373efb1f157354f4260adf) 与 [素材 5fa29cb](https://github.com/BuildAIWorld/assets/commit/5fa29cb) 已推送至 main。[GitHub Pages 构建与部署](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50868304764)成功。Chrome 实测[公网首页](https://buildaiworld.github.io/)返回 200，星球推进至河谷，木桥可见，切换英文、暂停恢复和两张卡的点击条件正常，目标为 /web/、/council/。开场、木屋构件及挂牌脚本加载无报错。完整两分钟验收依据为本地录制。
+
+## OPS-0012
+
+2026-12-22 · 本地通过，待验收。[加载过场与缩放](../../development/devops/README.md#ops-0012-官网加载与缩放)与 [OPS-0010](#ops-0010) 手机回归。涉及 website/index.html、src/main.tsx、RiverView.tsx、style.css、zoom.ts、camera.ts、river.ts 和 test/river.mjs。
+
+- 375×667、DPR 2 模拟手机下复现。约 4.47 秒，俯视角叠加构图偏移后越过垂直方向，画面翻转，桥中心投影从约 173 像素跳到 495 像素后返回。相机上方向改为随相机旋转。浏览器测试读取发送至 WebGL 的投影矩阵，两次进入均保持桥中心在页头与黑板之间，连续采样纵向位移小于 25 个 CSS 像素。另以 1/15 秒步长检查前 6 秒，320×568、375×667、360×740、390×844、430×932、844×390、1280×800 未再翻转。
+- Node 24.18.0 下 npm run check 通过 6 项测试、类型检查和构建，npm run test:browser 通过。阻断入口脚本约 8 秒后点击重新加载，恢复应用。模拟三维下载时跳过、Escape 及 3 秒超时，双入口可用，迟到的模块未创建星球。另在着色器预热时发送 Escape，确认已显示加载和准备两种状态，跳过后直接看到河谷。复查五语、暂停、缩放事件取消、普通输入、页面隐藏、减少动态、无 WebGL 和上下文丢失。
+- 公开路径配置本地构建入口 JS 约 77.83 kB gzip、场景约 263.37 kB gzip，Vite 仍提示未压缩大块。内联星空与过场样式合计 1026 字节 gzip。375×667 录制开场至过桥，人工延迟场景请求 1.6 秒，逐帧核对俯视前后。双卡目标仍为 /web/ 与 /council/。仅本机 Chrome 视口、合成手势和键盘事件，未测真机、Safari 或系统辅助缩放。
+
+**公开发布。** 2026-12-22 用户授权提交并推送。[官网 645dcad](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/645dcadf50e20560c4c8bb7d3a43b193a08744ea) 已推送至 main，[Pages 构建与部署](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50920243396)成功。在 Chrome 中以 375×667、DPR 2 模拟手机首次打开并刷新[官网](https://buildaiworld.github.io/)，两次均观测到加载世界与准备场景提示。开场至约 5.65 秒，桥中心纵坐标约 144 至 179 个 CSS 像素，始终在页头下缘 64 与黑板上缘 297 之间。两次均拦截了模拟 Ctrl 滚轮缩放，双入口可点击，目标保持 /web/ 和 /council/，未见页面异常或 HTTP 错误。

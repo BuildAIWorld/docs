@@ -48,8 +48,12 @@
 
 ## OPS-0010
 
-**Testing · 官网星球开场待验收**　[本地验证](../../../verification/devops/README.md#ops-0010) · 　[方案](../../../development/devops/README.md#ops-0010-官网星球开场)
+**Testing · 官网星球开场手机回归待验收**　[手机回归](../../../verification/devops/README.md#ops-0012) · [原验证](../../../verification/devops/README.md#ops-0010) · 　[方案](../../../development/devops/README.md#ops-0010-官网星球开场)
 
 ## OPS-0011
 
 **Testing · 河谷的一天已发布，待验收**　[本地验证](../../../verification/devops/README.md#ops-0011) ·　[方案](../../../development/devops/README.md#ops-0011-河谷的一天)
+
+## OPS-0012
+
+**Testing · 官网加载与缩放已发布，待验收**　[发布验证](../../../verification/devops/README.md#ops-0012) ·　[方案](../../../development/devops/README.md#ops-0012-官网加载与缩放) · [同步回归](#ops-0010)

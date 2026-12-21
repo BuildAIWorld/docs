@@ -25,3 +25,5 @@
 - 2026-12-22 · [官网星球开场](../README.md#ops-0010) 本地完成，[验证及限制](../../../../verification/devops/README.md#ops-0010)待验收，未发布。
 
 - 2026-12-22 · [河谷的一天](../README.md#ops-0011) 完成独立建模、三处房产、交易及夜雨的本地实现。已随官网 000574c 发布，包含 OPS-0008 与 OPS-0010。[验证与限制](../../../../verification/devops/README.md#ops-0011)待验收。
+
+- 2026-12-22 · [官网加载与缩放](../README.md#ops-0012)及 [OPS-0010 手机回归](../README.md#ops-0010)本地完成。修复过顶翻转，补齐等待提示、跳过和重试。官网 645dcad 已发布，[公网复测](../../../../verification/devops/README.md#ops-0012)通过，待验收。

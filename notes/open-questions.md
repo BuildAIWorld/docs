@@ -58,6 +58,17 @@
 
 用户确认两分钟河谷分镜，允许官网独立建模，优先还原六格参考图中的人物、住宅、交易与雨夜。[功能](../requirements/functional/README.md#官网实时河谷演示) · [加载](../requirements/technical/README.md#官网场景加载) · [实施与验收](../development/devops/README.md#ops-0011-河谷的一天)。后续已获提交与推送授权，见[发布验证](../verification/devops/README.md#ops-0011)。
 
+### 官网加载过场与缩放（已采纳）
+
+用户确认按草案实施。[现行功能](../requirements/functional/README.md#官网实时河谷演示) · [技术约束](../requirements/technical/README.md#官网场景加载) · [实施](../development/devops/README.md#ops-0012-官网加载与缩放)。
+
+沿用[星球开场](../requirements/functional/README.md#官网实时河谷演示)，参考[议事厅加载与缩放](../requirements/functional/governance/project-console.md)和游戏首页。只改官网及对应文档，不新增目录，不改游戏或议事厅。
+
+- 首个 HTML 在原星空中央显示游戏图标、金色转动光芒。主脚本迟迟未到时约 8 秒提供重新加载。页头就绪即可切语言，五语提示区分加载世界与准备场景，不编造百分比。星球首帧就绪后动效退场、黑板和双卡同步淡入，快速加载不额外等待。
+- 等候时提供可点击或按 Escape 触发的跳过，直接开放入口。页头就绪 3 秒超时也先开放入口。主动跳过或超时后迟到的场景直接从河谷开始，不重遮入口。减少动态、无 WebGL 及加载失败保留原静态降级。
+- 仅官网限制网页可拦截的双指、双击、触控板、组合滚轮和 Ctrl 或 Command 加减及重置缩放。保留单指纵向滚动、正常键盘操作和系统辅助功能。浏览器菜单与系统强制缩放由设备决定。
+- 按[连续运镜](../development/devops/README.md#ops-0010-官网星球开场)修复手机俯视时画面跳水。测试手机横竖屏多次刷新、地标连续性、桌面回归、五语、弱网、跳过、重试、缩放和降级。仅在 website/index.html、src/、test/、README 与现有 docs 文档中实施。后续已获授权并[发布](../verification/devops/README.md#ops-0012)。
+
 ### 两个入口的地址（讨论稿）
 
 **分阶段处理。** 用户选择购域名前先沿用 GitHub Pages 仓库路径。拆分后游戏实仓为 web，临时路径按仓名使用 `/web/`，议事厅使用 `/council/`。见[临时入口和域名迁移](../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)。下文作为购域名后选项保留，具体主机名尚未决定。

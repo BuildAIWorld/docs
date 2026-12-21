@@ -287,3 +287,7 @@
 ## OPS-0011 河谷的一天
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0011)。为呈现建造、价值差异、交易和昼夜变化，[单屋短片](#ops-0010-星空与星球开场)扩展为[三栋住宅和模拟交易](../requirements/functional/README.md#官网实时河谷演示)。用户允许官网独立制作精细模型，改用[分批加载和独立编排](../development/devops/README.md#ops-0011-河谷的一天)，无游戏数据迁移或实际交易。
+
+## OPS-0012 官网过场
+
+2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0012)。[功能](../requirements/functional/README.md#官网实时河谷演示)从星空静候改为品牌过场、五语阶段提示、跳过和重试，首页限制页面缩放，与游戏和议事厅统一。[技术](../requirements/technical/README.md#官网场景加载)改为跳过或超时后直接从河谷开始，保留三秒上限和降级。同步修复手机过顶翻转。无数据迁移，不影响两个目的站。[方案](../development/devops/README.md#ops-0012-官网加载与缩放)
