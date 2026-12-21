@@ -295,3 +295,7 @@
 ## 在线文档站
 
 2026-12-22 · 已确认。[功能](../requirements/functional/README.md#在线文档站)从仅浏览仓库扩展为官网五语入口及可检索阅读站，便于分享章节。[技术](../requirements/technical/README.md#在线文档发布)在原离线检查外增加独立静态构建和 Pages 部署，无需迁移原文或更改根站路由。[进度](../planning/boards/docs/README.md#doc-0004)。
+
+## 官网页头图标
+
+2026-12-22 · 已确认。[官网页头](../requirements/functional/README.md#官网页头图标)从单个文档文字链接改为 GitHub 组织与文档两个入口，手机隐藏文字以留出触控空间。文档地址、语言偏好和双卡不变，无需迁移。[工程方案](../development/devops/README.md#ops-0014)。

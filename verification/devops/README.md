@@ -107,3 +107,11 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 - 公开路径配置本地构建入口 JS 约 77.83 kB gzip、场景约 263.37 kB gzip，Vite 仍提示未压缩大块。内联星空与过场样式合计 1026 字节 gzip。375×667 录制开场至过桥，人工延迟场景请求 1.6 秒，逐帧核对俯视前后。双卡目标仍为 /web/ 与 /council/。仅本机 Chrome 视口、合成手势和键盘事件，未测真机、Safari 或系统辅助缩放。
 
 **公开发布。** 2026-12-22 用户授权提交并推送。[官网 645dcad](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/645dcadf50e20560c4c8bb7d3a43b193a08744ea) 已推送至 main，[Pages 构建与部署](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50920243396)成功。在 Chrome 中以 375×667、DPR 2 模拟手机首次打开并刷新[官网](https://buildaiworld.github.io/)，两次均观测到加载世界与准备场景提示。开场至约 5.65 秒，桥中心纵坐标约 144 至 179 个 CSS 像素，始终在页头下缘 64 与黑板上缘 297 之间。两次均拦截了模拟 Ctrl 滚轮缩放，双入口可点击，目标保持 /web/ 和 /council/，未见页面异常或 HTTP 错误。
+
+## OPS-0014
+
+[官网页头图标](../../development/devops/README.md#ops-0014) · 2026-12-22，本地通过。
+
+官网 dbd6475，website/src/main.tsx、github.svg 和 style.css 实现图标和响应式文字。Node 24.18.0 下 npm run check 通过六项测试、类型检查和构建。npm run test:browser 通过五语六视口与 844 × 390 触屏横屏回归，覆盖 767 和 768 像素断点、键盘焦点、地址及点击区域。320 像素下缩小字标，修复语言选择换行。移动端为 Chrome 模拟，未测真机。
+
+[Pages 发布成功](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50928451475)。[公网](https://buildaiworld.github.io/)复测 1440、768、390、320 和触屏横向 844 像素下五种语言，GitHub 组织与文档地址正确，桌面图文、手机纯图标，页头无重叠。

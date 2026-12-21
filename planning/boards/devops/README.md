@@ -57,3 +57,7 @@
 ## OPS-0012
 
 **Testing · 官网加载与缩放已发布，待验收**　[发布验证](../../../verification/devops/README.md#ops-0012) ·　[方案](../../../development/devops/README.md#ops-0012-官网加载与缩放) · [同步回归](#ops-0010)
+
+## OPS-0014
+
+**待验收 · 官网页头图标**　[方案](../../../development/devops/README.md#ops-0014) · [验证](../../../verification/devops/README.md#ops-0014)
