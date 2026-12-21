@@ -1,8 +1,8 @@
 # 每位玩家运行一个世界节点
 
-> 早期 P2P 推演。是否部署玩家节点仍待评估，见[部署选型](../development/world-services.md)和[现状](../status/assets.md)。
+> 早期 P2P 推演。是否部署玩家节点仍待评估，见[部署选型](world-services.md)和[现状](../verification/assets/assets.md)。
 
-[项目经济目标](economy.md) · [住宅授权与聚会](home-network.md) · [地图分区](../requirements/land-grid.md) · [低代码实验](blueprints.md)
+[项目经济目标](economy.md) · [住宅授权与聚会](home-network.md) · [地图分区](../requirements/functional/land/land-grid.md) · [低代码实验](blueprints.md)
 
 当前设计提案，取代旧稿中公共蓝图全文上链和依赖 IPFS 分发的方案。第一阶段只贡献存储和传输。AI 负责把需求编译成低代码，玩家安装包提供浏览器前端、本地后端、版本化几何解释器和基础资源。区块链确认产权及作品版本，玩家节点保存与传送作品。没有土地的访客也运行节点，可先从出生点预取。
 
@@ -40,4 +40,4 @@
 
 ## 怎么验证
 
-运行 node docs/notes/neighborhood-demo.mjs 查看[离线模拟](neighborhood-demo.mjs)。它只用内存映射模拟单一世界中的版本查询和传输。下一步用三个独立进程测试磁盘重启、陌生节点发现、房主离线、旧版拒绝、拆除、带宽限制和副本修复。验收应记录首次显示时间、命中率、每节点上下行字节、断网时缺失地块数和恢复时间。
+运行 `npm run experiments:neighborhood` 查看[离线模拟](../experiments/infrastructure/neighborhood.md)。它只用内存映射模拟单一世界中的版本查询和传输。下一步用三个独立进程测试磁盘重启、陌生节点发现、房主离线、旧版拒绝、拆除、带宽限制和副本修复。验收应记录首次显示时间、命中率、每节点上下行字节、断网时缺失地块数和恢复时间。

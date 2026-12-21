@@ -1,0 +1,17 @@
+# 实验目录
+
+[文档首页](../README.md) · [运行指南](../../experiments/README.md) · [技术边界](../development/experiments/README.md) · [看板](../planning/boards/experiments/README.md) · [复测](../verification/experiments/README.md)
+
+在仓库根执行下表命令。模拟和脚本均保持本地运行。
+
+| 编号 | 研究问题 | 复现入口 |
+| --- | --- | --- |
+| [EXP-0001](simulation/world-evolution.md) | 多个聚落如何连成片，填满创世区域后大陆边缘如何形成？ | `npm run experiments:world` |
+| [EXP-0002](infrastructure/neighborhood.md) | 房主离线后，邻居能否提供当前版本并拒绝旧副本？ | `npm run experiments:neighborhood` |
+| [EXP-0003](infrastructure/blueprint.md) | 用模块引用能否复用家具定义并还原房间？ | `npm run experiments:blueprint` |
+
+## 从提出问题到评估
+
+构想先放[讨论稿](../notes/README.md)。立项后用唯一 EXP 编号关联实验记录、代码、测试与看板。按研究问题归入[世界模拟](simulation/README.md)或[基础设施](infrastructure/README.md)。交互原型和算法研究有实际项目时再按目录授权规则增设分类。
+
+每份记录写明假设、输入、参数或种子、复现步骤、预期与观察结果、限制和采纳情况。必要时链接公开的对照图或演示。评估后可继续、归档或提交采纳建议。采纳须经用户确认，随后链接正式需求、技术方案和接收模块的工作项。记录原始版本与复测输入，保留被放弃的方案及原因。实验通过只说明列明的样本成立。

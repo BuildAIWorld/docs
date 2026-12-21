@@ -1,8 +1,8 @@
 # 玩家自管住宅与 P2P 聚会
 
-> 早期 P2P 推演。是否部署玩家节点仍待评估，见[部署选型](../development/world-services.md)和[现状](../status/assets.md)。
+> 早期 P2P 推演。是否部署玩家节点仍待评估，见[部署选型](world-services.md)和[现状](../verification/assets/assets.md)。
 
-[生产与流通](economy.md) · [模块化蓝图](blueprints.md) · [房地交付](../requirements/phase-a-world.md#房地一体与交易交付)
+[生产与流通](economy.md) · [模块化蓝图](blueprints.md) · [房地交付](../requirements/functional/land/phase-a-world.md#房地一体与交易交付)
 
 配合[每位玩家运行一个世界节点](neighborhood.md)的设计提案。第一步让玩家用自己的电脑存放家装，开门时向朋友提供访问。将来再让愿意参与的玩家替别人保存加密副本、提供 AI 推理与三维资源处理。每一项贡献都由设备主人单独开启，设定容量、带宽和运行时间。
 

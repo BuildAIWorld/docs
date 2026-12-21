@@ -1,5 +1,14 @@
-# 历史推演与实验
+# 草稿与讨论
 
-保留独立演示和旧方案，注明实验限制。不能据此推断功能已经接入游戏。
+[总导航](../README.md) · [已确认需求](../requirements/README.md) · [变更记录](../changes/README.md)
 
-[上级目录](../README.md) · [开发约定](../../AGENTS.md)
+收纳有价值的闲聊想法、未确定的功能或技术方案、取舍和实验构想。可运行的项目见[实验目录](../experiments/README.md)。注明问题、候选方案、风险与待确认项。草稿不授权开发或上线。部分确认时只提取确定的规则，原稿标明采纳范围和正式链接。放弃或被替代的方案注明原因，保留为历史参考。
+
+- [游戏功能展望 · 多语言原稿](feature-outlook.md)
+- [待评审问题](open-questions.md) · [建国讨论](founding.md) · [经济推演](economy.md)
+- [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
+- [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)
+
+- [静态官网与入口](open-questions.md#静态官网与入口) · 双入口和命名待定
+
+- [公众建议与项目回应](open-questions.md#公众建议与项目回应) · 发布方式、正式回应资格与门槛待定

@@ -1,0 +1,31 @@
+# 模块与仓库映射
+
+[架构](README.md) · [看板](../planning/README.md) · [跨模块协议](protocols.md)
+
+当前为一个工作区。下面的代号用于组织文档和工作项，独立仓库名称、远程地址与负责人尚未分配。只为已有源码或工程职责设入口。
+
+| 代号 | 现有源码与维护说明 | 交付边界 |
+| --- | --- | --- |
+| [BC](../planning/boards/blockchain/README.md) | [blockchain](../../blockchain/README.md) | Vara 合约、链适配与权威结算 |
+| [CO](../planning/boards/council/README.md) | [council](../../council/README.md) | 世界议事厅，一个静态工程下设公众议事厅和项目议事厅。目录已建，应用未开发 |
+| [FE](../planning/boards/frontend/README.md) | [frontend](../../frontend/README.md) | 浏览器交互、三维场景与钱包操作 |
+| [BE](../planning/boards/backend/README.md) | [backend](../../backend/README.md) | 登录、玩家记录及网络查询 API |
+| [WN](../planning/boards/world-node/README.md) | [world-node](../../world-node/README.md) | 用户原件、公共缓存与本地存储 |
+| [AST](../planning/boards/assets/README.md) | [assets](../../assets/README.md) | 系统模型、公共素材与组织投稿边界 |
+| [PKG](../planning/boards/packages/README.md) | [packages](../../packages/README.md) | protocol 数据契约与 game-core 纯计算 |
+| [EXP](../planning/boards/experiments/README.md) | [experiments](../../experiments/README.md) | 独立模拟、原型、离线断言与可复现输入 |
+| [OPS](../planning/boards/devops/README.md) | [scripts](../../scripts/README.md) · [.github](../../.github/README.md) · [根构建](../../package.json) | 工作区编排、构建与 CI |
+| [DOC](../planning/boards/docs/README.md) | [docs](../README.md) | 决策、设计、进度与交付证据 |
+
+## 拆分交接
+
+1. 保留文档仓库内部的需求、设计、看板、验收和变更相对链接。模块源码 README 随源码迁出，保留构建和运行说明。新增实际仓库时补充责任人、地址、版本与对应模块入口。
+2. 将越出文档根的源码链接替换为已确认仓库链接。历史证据固定提交或发布标签，日常导航指向维护分支。代码仓库反向链接到文档仓库的对应页面。检查所有跨仓链接、图片、脚本和 CI 工作目录。
+3. [Vara 快照](../development/blockchain/vara/README.md)的可执行接口与固定向量随 BC 一起锁定。BC 独立构建、Rust 和 TypeScript 测试只读取模块内文件。合仓时另查 DOC 与本地锁一致，拆仓后从固定版本的 DOC 导出复核，禁止构建时拉取远程文档。
+4. 共享包分别核对 protocol 和 game-core 的版本与消费方，素材核对公开授权和内容标识。先在干净检出中独立构建，再跑跨仓集成和链接核验，最后切换入口。
+
+[M001 复测](../verification/blockchain/handoff.md#收尾复测)已验证 BC 的 Vara 候选在没有 DOC 和应用源码时可构建。使用本机依赖和 protocol 分发内容。独立安装、远程分发、跨仓联合验收与 CI 仍待实际拆仓时核对。
+
+实验工作区单独迁出时按版本固定[系统地图绘图](../../assets/system/maps/README.md)和品牌标志来源，更新独立构建配置。正式产品继续独立构建和发布。
+
+[世界议事厅](../development/council/README.md)以 council 为未来独立仓库根，采用可在浏览器使用的版本化链适配。合约、ABI 和原生财务规则仍由 BC 维护。CO 与游戏 FE 独立部署，不依赖 BE 或官网上线。独立 Git 仓库和远程发布尚未创建。
