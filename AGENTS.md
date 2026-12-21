@@ -14,4 +14,4 @@
 
 - 未确认的讨论留在 notes。确认后区分功能、技术与跨领域决定，更新 requirements 和 architecture，方案写入 development。用户确认对应文档后才能改代码。每个新增项目目录须先列明路径、理由和 README 覆盖方式并取得明确授权。
 - 任务状态由 planning 对应模块看板维护。完成后同步验证证据、变更与迭代记录。代码仓 README 仅维护技术和使用规范。共享文档只在本仓维护。
-- 不放合约、钱包文件、私人素材和本机数据。每级目录维护 README。运行 `python3 .github/check-links.py` 及 `git diff --check`。仅在用户要求时提交和推送。
+- 不放合约、钱包文件、私人素材和本机数据。每级文档目录维护 README。仓根的 `.github/` 及其子目录免于此要求。自动化说明用 `.github/AUTOMATION.md`，不要让 `.github/README.md` 覆盖仓库首页。运行 `python3 .github/check-links.py` 及 `git diff --check`。仅在用户要求时提交和推送。

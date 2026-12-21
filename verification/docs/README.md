@@ -26,3 +26,11 @@
 逐语言比对计划功能迁移前后的正文，核对本地链接、标题锚点、目录职责和 Git 空白检查。仅文档及静态检查，没有重新部署、重跑链上场景或验证独立发布。
 
 独立仓在根执行 python3 .github/check-links.py。迁移证据见[首批独立仓](../integration/README.md#首批独立仓)。
+
+## 仓库首页
+
+[DOC-0003](../../planning/boards/docs/README.md#doc-0003) 的复测步骤如下。
+
+- 在独立检出运行 `python3 .github/check-links.py`。检查器仍校验自动化说明的内部链接。临时加入 `.github/README.md` 时应报告首页冲突，移除后通过。
+- 在 workspace 执行 `npm test` 和 `node scripts/check-directories.mjs --siblings`。已验证可省略自动化目录说明、可保留工作流指南、仍检查普通项目目录。联合检查不改动同级检出。
+- 发布时比对各仓默认分支和本地提交，确认根 README 为项目首页，标题与项目名一致。仅比对提交无法发现显示优先级问题。

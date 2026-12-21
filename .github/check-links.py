@@ -9,8 +9,13 @@ paths = subprocess.check_output(
     ['git', 'ls-files', '-co', '--exclude-standard', '-z'], cwd=root
 ).decode().split('\0')
 files = {root / path for path in paths if path and (root / path).is_file()}
-dirs = {d for f in files for d in f.parents if d.is_relative_to(root)}
+automation = root / '.github'
+dirs = {d for f in files if not f.is_relative_to(automation)
+        for d in f.parents if d.is_relative_to(root)}
 errors = [str(d / 'README.md') for d in dirs if d / 'README.md' not in files]
+for file in files:
+    if file.parent == automation and file.name.lower().split('.')[0] == 'readme':
+        errors.append(f'{file.relative_to(root)} shadows the project overview. Use .github/AUTOMATION.md.')
 pages = {p: p.read_text() for p in files if p.suffix == '.md'}
 anchors = {
     p: {re.sub(r'[^\w\- ]', '', h.strip().lower()).replace(' ', '-')

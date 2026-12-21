@@ -12,4 +12,8 @@
 
 **Done · 链实现与源码说明边界**　[规则](../../../architecture/boundaries.md#链实现与文档归属) · [变更](../../../changes/README.md#doc-0002-链实现与说明文档归属) · [静态检查](../../../verification/docs/README.md#链实现与源码说明边界)。
 
-[OPS-0001](../devops/README.md#ops-0001) 负责本仓与区块链独立检出。文档内部检查见[自动化说明](../../../.github/README.md)。
+[OPS-0001](../devops/README.md#ops-0001) 负责本仓与区块链独立检出。文档内部检查见[自动化说明](../../../.github/AUTOMATION.md)。
+
+## DOC-0003
+
+**Done · 仓库首页**　[首页与自动化说明](../../../development/docs/README.md#仓库首页与自动化说明)分开维护。见[目录与链接检查](../../../verification/docs/README.md#仓库首页)。

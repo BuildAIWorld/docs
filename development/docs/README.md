@@ -10,6 +10,12 @@
 
 协作约定（`AGENTS.md`） · [文档模板](../../templates/README.md) · [仓库映射](../../architecture/repositories.md)
 
+## 仓库首页与自动化说明
+
+各独立仓用根目录的 `README.md` 展示项目。GitHub 优先显示 `.github/` 下的 README，自动化说明因此使用可选的 `.github/AUTOMATION.md`。工作流目录可保留自己的说明。目录检查对仓库根下的 `.github/` 及其子目录免除 README 要求，仍检查文档链接和项目目录。文档仓与编排仓各自检查首页冲突，联合检查允许检出历史版本。
+
+推送后核对默认分支、根 README 的文件摘要及 GitHub 首页实际展示的标题。
+
 ## 对接前核对
 
 [文档检查证据](../../verification/docs/README.md#模块化整理) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
