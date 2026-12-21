@@ -10,7 +10,7 @@
 - 例如 https://github.com/BuildAIWorld/docs/blob/main/development/packages/README.md#pkg-0001-公共分发 对应 ./development/packages/README.md，在文件内找 PKG-0001。main 引用以本地工作树为准，包括尚未提交的修订。
 - 固定提交、标签或特定分支使用本地 git -C <文档根> show <版本>:<相对路径>，不要切换共享工作树。缺少检出、版本或文件时说明缺失的本地路径并询问，不要自行改读远程或替换版本。公共包的独立安装、构建和测试不依赖私有文档。
 
-先读 [文档树](README.md#文档树与职责)、[职责](architecture/boundaries.md)、[看板](planning/boards/README.md)和目标路径各级 README。联合工作区同时遵守父目录 AGENTS.md。先检查状态、暂存区和目标差异，列明范围与验证方式，不覆盖或提交其他会话的改动。
+先读 [文档树](README.md#directory-map)、[职责](architecture/boundaries.md)、[看板](planning/boards/README.md)和目标路径各级 README。联合工作区同时遵守父目录 AGENTS.md。先检查状态、暂存区和目标差异，列明范围与验证方式，不覆盖或提交其他会话的改动。
 
 - 未确认的讨论留在 notes。确认后区分功能、技术与跨领域决定，更新 requirements 和 architecture，方案写入 development。用户确认对应文档后才能改代码。每个新增项目目录须先列明路径、理由和 README 覆盖方式并取得明确授权。
 - 任务状态由 planning 对应模块看板维护。完成后同步验证证据、变更与迭代记录。代码仓 README 仅维护技术和使用规范。共享文档只在本仓维护。

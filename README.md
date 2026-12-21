@@ -1,81 +1,114 @@
-# MyAIWorld 文档导航
+# My AI World · Documentation
 
-**基础世界开发**　[M001 四轮 DEV 交接单](verification/blockchain/handoff.md) · [验收与暂缓项](planning/boards/blockchain/README.md#基础世界待办) · [已完成轮次](planning/boards/blockchain/iterations/README.md#基础世界已完成) · [四轮计划](development/blockchain/vara/vara-contracts.md#基础协议收尾顺序) · [变更记录](changes/README.md)
+[Quick start](#quick-start) · [Directory map](#directory-map) · [Topic index](#topic-index) · [Link checks](.github/workflows/ci.yml) · [License](#license)
 
-项目首页（`README.zh-Hans.md`） · [需求目录](requirements/README.md) · [决策记录](requirements/decisions/README.md) · [协议实施顺序](requirements/technical/protocol-foundations.md)
+My AI World is a blockchain simulation where residents explore land, manage resources, and participate in governance. This repository connects the rules of the world to technical designs, implementation work, and evidence from development networks.
 
-**工作入口**　[全部模块看板](planning/README.md) · [路线图](planning/roadmap.md) · [前端接手准备](planning/boards/web/iterations/round-01.md) · [本地布局与拆仓映射](architecture/repositories.md#本地目录与候选仓库) · [世界节点](development/world-node/README.md)
+**Start with the question you want to answer.** The underlying specifications and work records are primarily in Simplified Chinese. This English index preserves their original section links.
 
-**第四轮交付**　[DEV v26 接口与接入清单](development/blockchain/vara/vara-v26-abi.md) · [候选构建](verification/blockchain/round-4.md#bc-0407-候选构建) · [主网阻断项](verification/blockchain/round-4.md#bc-0408-冻结评审)。默认网页尚未接入。
+## Quick start
 
-[源码与文档职责](architecture/boundaries.md#链实现与文档归属) · [游戏功能展望原稿](notes/feature-outlook.md)
+| Goal | Start here |
+| --- | --- |
+| Understand the world rules | [Requirements](requirements/README.md) · [Decisions](requirements/decisions/README.md) · [Protocol implementation order](requirements/technical/protocol-foundations.md) |
+| Pick up development work | [Module boards](planning/README.md) · [Roadmap](planning/roadmap.md) · [Web handoff](planning/boards/web/iterations/round-01.md) · [Repository map](architecture/repositories.md#%E6%9C%AC%E5%9C%B0%E7%9B%AE%E5%BD%95%E4%B8%8E%E5%80%99%E9%80%89%E4%BB%93%E5%BA%93) · [World node](development/world-node/README.md) |
+| Integrate the Vara DEV interfaces | [v26 integration](development/blockchain/vara/vara-v26-abi.md) · [Candidate artifacts](verification/blockchain/round-4.md#bc-0407-%E5%80%99%E9%80%89%E6%9E%84%E5%BB%BA) · [Mainnet blockers](verification/blockchain/round-4.md#bc-0408-%E5%86%BB%E7%BB%93%E8%AF%84%E5%AE%A1) |
+| Use the shared libraries | [Public packages](https://github.com/BuildAIWorld/packages) · [Distribution](development/packages/README.md#pkg-0001-%E5%85%AC%E5%85%B1%E5%88%86%E5%8F%91) · [Installation checks](verification/packages/README.md#pkg-0001) · [Local document lookup](development/devops/README.md#%E5%A4%9A%E4%BB%93%E6%96%87%E6%A1%A3%E5%AE%9A%E4%BD%8D) |
 
-[九仓拆分草案与原仓只读预演](notes/repository-split.md) · [本地迁移核验](verification/integration/README.md#浏览器与世界节点) · [首批独立仓](verification/integration/README.md#首批独立仓)
+To check a local copy, use Git and Python 3. From the docs repository root, run the same check as CI.
 
-**共享包**　[公开源码](https://github.com/BuildAIWorld/packages) · [公共分发准备](development/packages/README.md#pkg-0001-公共分发) · [安装验证](verification/packages/README.md#pkg-0001) · [本地文档定位](development/devops/README.md#多仓文档定位)
+```sh
+python3 .github/check-links.py
+git diff --check
+```
 
-## 文档树与职责
+The checker reads tracked and unignored documents, verifies internal paths and heading targets, and checks directory guides. It does not fetch other repositories. No wallet or chain connection is required.
+
+## Delivery and integration
+
+- **World protocol** · [M001 handoff](verification/blockchain/handoff.md) · [Accepted and deferred items](planning/boards/blockchain/README.md#%E5%9F%BA%E7%A1%80%E4%B8%96%E7%95%8C%E5%BE%85%E5%8A%9E) · [Completed rounds](planning/boards/blockchain/iterations/README.md#%E5%9F%BA%E7%A1%80%E4%B8%96%E7%95%8C%E5%B7%B2%E5%AE%8C%E6%88%90) · [Four-round plan](development/blockchain/vara/vara-contracts.md#%E5%9F%BA%E7%A1%80%E5%8D%8F%E8%AE%AE%E6%94%B6%E5%B0%BE%E9%A1%BA%E5%BA%8F) · [Change log](changes/README.md)
+- **Repository migration** · [Nine-repository plan](notes/repository-split.md) · [Layout checks](verification/integration/README.md#%E6%B5%8F%E8%A7%88%E5%99%A8%E4%B8%8E%E4%B8%96%E7%95%8C%E8%8A%82%E7%82%B9) · [First independent repositories](verification/integration/README.md#%E9%A6%96%E6%89%B9%E7%8B%AC%E7%AB%8B%E4%BB%93)
+- **Project context** · [Chain and documentation ownership](architecture/boundaries.md#%E9%93%BE%E5%AE%9E%E7%8E%B0%E4%B8%8E%E6%96%87%E6%A1%A3%E5%BD%92%E5%B1%9E) · [Original game concept](notes/feature-outlook.md)
+
+The four-round handoff covers DEV evidence. Review the specific deployment, interface snapshot, and open blockers before treating a feature as available. The v26 candidate is separate from the default web deployment.
+
+<a name="文档树与职责"></a>
+
+## Directory map
 
 ```text
 docs/
-├── README.md                  总导航与主题索引
-├── AGENTS.md                  独立文档仓开发约定
-├── .github/                   文档链接检查与持续集成
-├── notes/                     草稿、讨论和待确认问题
-├── experiments/               可复现实验、参数、观察与采纳边界
-├── requirements/              已确认规则与决策依据
-│   ├── functional/            世界、身份、土地、经济、治理及公共素材
-│   ├── technical/             系统约束、安全与兼容边界
-│   └── decisions/             跨主题决定及取舍
-├── architecture/              系统总览、模块职责、协议与仓库映射
-├── development/<模块>/        技术方案、接口快照、操作与复测步骤
-├── planning/                  项目看板、路线图与未分配候选
-│   ├── milestones/            跨模块交付与验收条件
-│   └── boards/<模块>/         看板、待办池及 iterations/ 轮次摘要
-├── verification/              各模块证据、缺口与 integration/ 联合验收
-├── changes/                   requirements/、architecture/、modules/ 分类索引
-├── templates/                 工作项、验收与变更模板
-└── assets/                    公开文档配图
+├── README.md                    Entry points and topic index
+├── AGENTS.md                    Repository instructions
+├── .github/                     Local link checker and CI
+├── notes/                       Ideas, trade-offs, and unresolved questions
+├── experiments/                 Inputs, reproduction steps, and observations
+├── requirements/                Confirmed behavior and constraints
+│   ├── functional/              Player actions, world rules, and governance
+│   ├── technical/               Protocol, security, and compatibility
+│   └── decisions/               Cross-cutting decisions and rationale
+├── architecture/                Interfaces, ownership, and repository map
+├── development/<module>/        Designs, snapshots, and operating procedures
+├── planning/                    Roadmap and unassigned work
+│   ├── milestones/              Cross-module goals and acceptance criteria
+│   └── boards/<module>/         Work items, backlog, and iteration summaries
+├── verification/                Evidence, limitations, and integration checks
+├── changes/                     Requirements, architecture, and module history
+├── templates/                   Work item, acceptance, and change templates
+└── assets/                      Documentation illustrations
 ```
 
-## 按阶段查找
+<a name="按阶段查找"></a>
 
-| 想知道什么 | 从哪里看 |
+## Follow a change
+
+| Stage | Reference |
 | --- | --- |
-| 还在讨论哪些想法 | [草稿与讨论](notes/README.md) |
-| 如何复现模拟与原型 | [实验目录](experiments/README.md) · 运行指南（`experiments/README.md`） · [实验看板](planning/boards/experiments/README.md) |
-| 确认了什么，如何验收 | [功能需求](requirements/functional/README.md) · [技术需求](requirements/technical/README.md) · [决策依据](requirements/decisions/README.md) |
-| 谁负责，接口怎么调 | [系统架构](architecture/README.md) · [模块技术方案](development/README.md) |
-| 哪些待做、在做或已完成 | [项目看板](planning/README.md) · [里程碑](planning/milestones/README.md) · [状态规则](planning/boards/README.md) |
-| 哪些工作通过了什么检查 | [模块验收](verification/README.md) · [联合验收](verification/integration/README.md) |
-| 之前如何规定，为什么改 | [需求与技术变更](changes/README.md) |
-| 如何写文档、放配图 | [模板](templates/README.md) · [文档配图](assets/README.md) |
+| Discuss an idea | [Notes](notes/README.md) |
+| Reproduce a prototype | [Catalog](experiments/README.md) · [Run instructions](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [Experiment board](planning/boards/experiments/README.md) |
+| Agree on behavior | [Functional requirements](requirements/functional/README.md) · [Technical requirements](requirements/technical/README.md) · [Decisions](requirements/decisions/README.md) |
+| Locate the implementation | [Architecture](architecture/README.md) · [Module guides](development/README.md) |
+| Track delivery | [Planning](planning/README.md) · [Milestones](planning/milestones/README.md) · [Board conventions](planning/boards/README.md) |
+| Check outcomes | [Verification](verification/README.md) · [Integration](verification/integration/README.md) |
+| Trace earlier rules | [Change history](changes/README.md) |
 
-## 按主题查找
+<a name="按主题查找"></a>
 
-开发前先核对现状和验收范围，再读对应需求、技术方案以及负责该模块的 README。旧快照只证明当时的版本。
+## Topic index
 
-| 主题 | 实现现状与验证入口 | 需求与决策 | 技术方案与操作 |
+Read the evidence first, then check the applicable requirements, design, and source README. Historical snapshots describe their recorded versions.
+
+| Topic | Implementation and evidence | Requirements and decisions | Design and operations |
 | --- | --- | --- | --- |
-| 世界议事厅 · 项目公开管理平台 | 工程（`council/README.md`） · [看板](planning/boards/council/README.md) · [待验收](verification/council/README.md) | [公众与岗位](requirements/functional/governance/project-console.md) · [静态平台约束](requirements/technical/project-console.md) | [公众议事厅](development/council/public-forum.md) · [项目议事厅](development/council/project-council.md) · [共享方案](development/council/README.md) · [基础合约分工](development/blockchain/contract-domains.md) · [官网草稿](notes/open-questions.md#静态官网与入口) |
-| 第四轮 · 原生授权与跨区竞探 | [隔离实测和阻断项](verification/blockchain/round-4.md) · [既有财务否决组](verification/blockchain/round-4.md#本地既有世界) | [玩家签收与项目授权](requirements/functional/governance/project-roles.md#玩家交接与项目授权) | [受限代理核对](development/blockchain/vara/vara-project-control.md#受限原生授权核对) · [末轮回放](development/blockchain/frontier.md#第四轮末轮复测) |
-| 第四轮准备与单钱包创世 | [现状与待验收项](verification/blockchain/foundations.md#第四轮验收基线) | [用户操作与验收](requirements/functional/governance/project-roles.md) · [兼任、扩员与移交](requirements/technical/world-registry.md#单钱包创世与职务变更) | [权限与财务接口草案](development/blockchain/vara/vara-project-control.md#第四轮职权交接设计) · [最后一轮及冻结条件](development/blockchain/vara/vara-contracts.md#第四轮收尾与出口) |
-| 第三轮治理与继任 | [临时链验收](verification/blockchain/round-3.md#第三轮治理与产出继任) | [两条交接路径](requirements/technical/world-registry.md#两条独立的交接路径) | [v25 调用头、有效期和接入](development/blockchain/vara/vara-v25-abi.md) |
-| 基础世界前两轮 | [逐项复核与发布阻断](verification/blockchain/rounds-1-2.md) | [大陆基础协议](requirements/technical/protocol-foundations.md) | [创世清单、产出与回放接口](development/blockchain/vara/vara-v24-abi.md) · [收尾顺序](development/blockchain/vara/vara-contracts.md#基础协议收尾顺序) · [开发与主网边界](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#发布与兼容边界) |
-| 研发与世界治理 | [双轨治理验收](verification/blockchain/foundations.md#双轨治理验收) | [角色与交接](requirements/technical/world-registry.md#研发与世界治理分离) | [v21 实体与审批演练](development/blockchain/vara/vara-v21-abi.md) · [批准核验](development/blockchain/foundations.md#双重批准的核验规则) · [收尾顺序](development/blockchain/vara/vara-contracts.md#基础协议收尾顺序) |
-| 智能合约设计原则 | [扩展能力与验收缺口](verification/blockchain/foundations.md#通用扩展验收清单) | [通用实体与资源](requirements/technical/protocol-foundations.md#通用实体与资源扩展) · [准入与撤销](requirements/technical/protocol-foundations.md#独立业务准入与居民资产) | [如何划分合约](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#智能合约设计原则) · [长期接口](development/blockchain/foundations.md#通用实体与资源的账本边界) · [Vara 实施顺序](development/blockchain/vara/vara-contracts.md#基础协议收尾顺序) |
-| 创世前基础设施 | [完成证据与剩余清单](verification/blockchain/foundations.md) | [基础协议优先顺序](requirements/technical/protocol-foundations.md) | [长期接口设计](development/blockchain/foundations.md) · [v20 独立工坊与库存结算](development/blockchain/vara/vara-v20-abi.md) · [v19 分区与原始地表](development/blockchain/vara/vara-v19-abi.md) · [DEV v13 调用头与签名](development/blockchain/vara/vara-v13-abi.md) · [v14 目录与出生接口](development/blockchain/vara/vara-v14-abi.md) · [v15 居民身份与控制证明](development/blockchain/vara/vara-v15-abi.md) |
-| 世界、钱包、协议 | [工程交付表](architecture/overview.md) · [合约接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) | [架构边界](requirements/technical/architecture.md) · [基础协议](requirements/technical/protocol-foundations.md) | [Vara 交付计划](development/blockchain/vara/vara-contracts.md) · [本机操作](development/blockchain/vara/vara.md) |
-| 链上规则与世界注册 | [P4.3 验收记录](verification/blockchain/registry.md) · [Vara 实现分级](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#创世规则分级) | [规则变更分级](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#规则变更分级) · [注册与继任](requirements/technical/world-registry.md) | [初代授权流程](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#初代授权流程) |
-| 类型、素材与发行 | [目录离线验证](verification/blockchain/registry.md#目录扩展的离线验证) · [现有硬限制](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#当前目录限制) | [类型、素材与实例](requirements/technical/world-registry.md#类型素材与实例) · [护照签发](requirements/functional/identity/world-passport.md) | [合约与业务分层](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#基础合约扩展合约与业务状态) · [公共素材发布](development/assets/community-assets.md) |
-| 通勤、探索、地形 | [通勤与探索进度](verification/blockchain/frontier.md) | [到场与通行规则](requirements/functional/land/frontier.md) · [土地网格](requirements/functional/land/land-grid.md) | [v23 合约接口](development/blockchain/vara/vara-v23-abi.md) · [算法与验收](development/blockchain/frontier.md) |
-| 气候、天气与地表覆盖 | [当前限制](verification/blockchain/frontier.md#地表与气候) | [昼夜与四季](requirements/functional/world/climate.md) · [后续首页](requirements/functional/world/continent.md#首页的大陆选择与方向后续前端) | [区块与现实用时对照](development/blockchain/vara/vara-v17-clock.md#链上期限对照) · [v18 区块时钟与出生日期](development/blockchain/vara/vara-v18-clock.md) · [v17 加速节奏](development/blockchain/vara/vara-v17-clock.md) · [接口格式](development/blockchain/vara/vara-v16-abi.md) · [v22 气候接口](development/blockchain/vara/vara-v22-abi.md) · [后续渲染](requirements/functional/world/climate.md#后续前端与-3d-素材) · [P6 环境协议与验收](development/blockchain/climate.md) |
-| 素材归属与发布 | 系统素材索引（`assets/system/README.md`） · 组织投稿边界（`assets/organizations/README.md`） · [实现清单](verification/assets/assets.md) | [公共与私人边界](requirements/functional/community-assets.md) | [公共素材发布与建国](development/assets/community-assets.md) |
-| 私宅、缓存、联机 | [存储与联机现状](verification/assets/assets.md) | [存储和访问草稿 R1–R6](notes/node-storage.md) · [建造](requirements/functional/land/phase-b-building.md) | [部署选型草稿](notes/world-services.md) · [本地加载与校验](notes/node-storage-design.md) |
-| 国家与经济 | [现有合约范围](development/blockchain/vara/vara-contracts.md) | [建国](requirements/functional/governance/founding.md) · [讨论稿](notes/founding.md) · [护照](requirements/functional/identity/world-passport.md) · [经济](requirements/functional/economy/economy.md) | [项目资金控制](development/blockchain/vara/vara-project-control.md) |
-| 独立实验 | [复测范围](verification/experiments/README.md) | [大陆推演](experiments/simulation/world-evolution.md) · [邻里副本](experiments/infrastructure/neighborhood.md) · [蓝图](experiments/infrastructure/blueprint.md) | [实验边界](development/experiments/README.md) |
-| 早期讨论 | [蓝图](notes/blueprints.md) · [邻里副本](notes/neighborhood.md) · [住宅聚会](notes/home-network.md) | 仅供追溯 | 不作为上线承诺 |
+| Council | [Repository](https://github.com/BuildAIWorld/council/blob/main/README.md) · [Board](planning/boards/council/README.md) · [Verification](verification/council/README.md) | [Public and office roles](requirements/functional/governance/project-console.md) · [Static site constraints](requirements/technical/project-console.md) | [Public forum](development/council/public-forum.md) · [Project council](development/council/project-council.md) · [Shared design](development/council/README.md) · [Contract domains](development/blockchain/contract-domains.md) · [Website draft](notes/open-questions.md#%E9%9D%99%E6%80%81%E5%AE%98%E7%BD%91%E4%B8%8E%E5%85%A5%E5%8F%A3) |
+| Native authority and cross-region surveys | [Round 4](verification/blockchain/round-4.md) · [Treasury boundary](verification/blockchain/round-4.md#%E6%9C%AC%E5%9C%B0%E6%97%A2%E6%9C%89%E4%B8%96%E7%95%8C) | [Player transfers and project appointments](requirements/functional/governance/project-roles.md#%E7%8E%A9%E5%AE%B6%E4%BA%A4%E6%8E%A5%E4%B8%8E%E9%A1%B9%E7%9B%AE%E6%8E%88%E6%9D%83) | [Native tests](development/blockchain/vara/vara-project-control.md#%E5%8F%97%E9%99%90%E5%8E%9F%E7%94%9F%E6%8E%88%E6%9D%83%E6%A0%B8%E5%AF%B9) · [Final round](development/blockchain/frontier.md#%E7%AC%AC%E5%9B%9B%E8%BD%AE%E6%9C%AB%E8%BD%AE%E5%A4%8D%E6%B5%8B) |
+| Single-signer genesis | [Coverage](verification/blockchain/foundations.md#%E7%AC%AC%E5%9B%9B%E8%BD%AE%E9%AA%8C%E6%94%B6%E5%9F%BA%E7%BA%BF) | [Office handover](requirements/functional/governance/project-roles.md) · [Single-wallet rules](requirements/technical/world-registry.md#%E5%8D%95%E9%92%B1%E5%8C%85%E5%88%9B%E4%B8%96%E4%B8%8E%E8%81%8C%E5%8A%A1%E5%8F%98%E6%9B%B4) | [Native authority](development/blockchain/vara/vara-project-control.md#%E7%AC%AC%E5%9B%9B%E8%BD%AE%E8%81%8C%E6%9D%83%E4%BA%A4%E6%8E%A5%E8%AE%BE%E8%AE%A1) · [Release criteria](development/blockchain/vara/vara-contracts.md#%E7%AC%AC%E5%9B%9B%E8%BD%AE%E6%94%B6%E5%B0%BE%E4%B8%8E%E5%87%BA%E5%8F%A3) |
+| Governance and succession | [Round 3](verification/blockchain/round-3.md#%E7%AC%AC%E4%B8%89%E8%BD%AE%E6%B2%BB%E7%90%86%E4%B8%8E%E4%BA%A7%E5%87%BA%E7%BB%A7%E4%BB%BB) | [Dual approval](requirements/technical/world-registry.md#%E4%B8%A4%E6%9D%A1%E7%8B%AC%E7%AB%8B%E7%9A%84%E4%BA%A4%E6%8E%A5%E8%B7%AF%E5%BE%84) | [v25 interfaces](development/blockchain/vara/vara-v25-abi.md) |
+| World foundations | [Rounds 1 and 2](verification/blockchain/rounds-1-2.md) | [Continental protocol](requirements/technical/protocol-foundations.md) | [v24 manifest and replay](development/blockchain/vara/vara-v24-abi.md) · [Implementation order](development/blockchain/vara/vara-contracts.md#%E5%9F%BA%E7%A1%80%E5%8D%8F%E8%AE%AE%E6%94%B6%E5%B0%BE%E9%A1%BA%E5%BA%8F) · [Release policy](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#release-and-compatibility) |
+| Technical and world approval | [Acceptance](verification/blockchain/foundations.md#%E5%8F%8C%E8%BD%A8%E6%B2%BB%E7%90%86%E9%AA%8C%E6%94%B6) | [Separate mandates](requirements/technical/world-registry.md#%E7%A0%94%E5%8F%91%E4%B8%8E%E4%B8%96%E7%95%8C%E6%B2%BB%E7%90%86%E5%88%86%E7%A6%BB) | [v21 extension](development/blockchain/vara/vara-v21-abi.md) · [Approval checks](development/blockchain/foundations.md#%E5%8F%8C%E9%87%8D%E6%89%B9%E5%87%86%E7%9A%84%E6%A0%B8%E9%AA%8C%E8%A7%84%E5%88%99) · [Delivery order](development/blockchain/vara/vara-contracts.md#%E5%9F%BA%E7%A1%80%E5%8D%8F%E8%AE%AE%E6%94%B6%E5%B0%BE%E9%A1%BA%E5%BA%8F) |
+| Contract design | [Extension gaps](verification/blockchain/foundations.md#%E9%80%9A%E7%94%A8%E6%89%A9%E5%B1%95%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95) | [Entities and resources](requirements/technical/protocol-foundations.md#%E9%80%9A%E7%94%A8%E5%AE%9E%E4%BD%93%E4%B8%8E%E8%B5%84%E6%BA%90%E6%89%A9%E5%B1%95) · [Admission and revocation](requirements/technical/protocol-foundations.md#%E7%8B%AC%E7%AB%8B%E4%B8%9A%E5%8A%A1%E5%87%86%E5%85%A5%E4%B8%8E%E5%B1%85%E6%B0%91%E8%B5%84%E4%BA%A7) | [Program boundaries](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#contract-design-principles) · [Ledger ownership](development/blockchain/foundations.md#%E9%80%9A%E7%94%A8%E5%AE%9E%E4%BD%93%E4%B8%8E%E8%B5%84%E6%BA%90%E7%9A%84%E8%B4%A6%E6%9C%AC%E8%BE%B9%E7%95%8C) · [Vara sequence](development/blockchain/vara/vara-contracts.md#%E5%9F%BA%E7%A1%80%E5%8D%8F%E8%AE%AE%E6%94%B6%E5%B0%BE%E9%A1%BA%E5%BA%8F) |
+| Pre-genesis infrastructure | [Evidence](verification/blockchain/foundations.md) | [Priorities](requirements/technical/protocol-foundations.md) | [Long-term interfaces](development/blockchain/foundations.md) · [v20 workshop](development/blockchain/vara/vara-v20-abi.md) · [v19 surface](development/blockchain/vara/vara-v19-abi.md) · [v13 signatures](development/blockchain/vara/vara-v13-abi.md) · [v14 catalog](development/blockchain/vara/vara-v14-abi.md) · [v15 identity](development/blockchain/vara/vara-v15-abi.md) |
+| Wallets and world identity | [System overview](architecture/overview.md) · [Ledger interface](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) | [Architecture](requirements/technical/architecture.md) · [Protocol rules](requirements/technical/protocol-foundations.md) | [Vara plan](development/blockchain/vara/vara-contracts.md) · [Local operations](development/blockchain/vara/vara.md) |
+| World registry | [Initial grants](verification/blockchain/registry.md) · [Implementation matrix](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#genesis-rule-levels) | [Change policy](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#rule-change-policy) · [Succession](requirements/technical/world-registry.md) | [Activation](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md#initial-authorization) |
+| Catalogs and issuance | [Offline checks](verification/blockchain/registry.md#%E7%9B%AE%E5%BD%95%E6%89%A9%E5%B1%95%E7%9A%84%E7%A6%BB%E7%BA%BF%E9%AA%8C%E8%AF%81) · [Catalog limits](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md#catalog-limits) | [Types and instances](requirements/technical/world-registry.md#%E7%B1%BB%E5%9E%8B%E7%B4%A0%E6%9D%90%E4%B8%8E%E5%AE%9E%E4%BE%8B) · [Passports](requirements/functional/identity/world-passport.md) | [Program layers](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#programs-catalogs-and-ownership) · [Public assets](development/assets/community-assets.md) |
+| Travel and discovery | [Coverage](verification/blockchain/frontier.md) | [Arrival and passage](requirements/functional/land/frontier.md) · [Land grid](requirements/functional/land/land-grid.md) | [v23 interfaces](development/blockchain/vara/vara-v23-abi.md) · [Algorithms](development/blockchain/frontier.md) |
+| Seasons and weather | [Limits](verification/blockchain/frontier.md#%E5%9C%B0%E8%A1%A8%E4%B8%8E%E6%B0%94%E5%80%99) | [Daylight and seasons](requirements/functional/world/climate.md) · [Continent directions](requirements/functional/world/continent.md#%E9%A6%96%E9%A1%B5%E7%9A%84%E5%A4%A7%E9%99%86%E9%80%89%E6%8B%A9%E4%B8%8E%E6%96%B9%E5%90%91%E5%90%8E%E7%BB%AD%E5%89%8D%E7%AB%AF) | [Block estimates](development/blockchain/vara/vara-v17-clock.md#%E9%93%BE%E4%B8%8A%E6%9C%9F%E9%99%90%E5%AF%B9%E7%85%A7) · [v18 dates](development/blockchain/vara/vara-v18-clock.md) · [v17 clock](development/blockchain/vara/vara-v17-clock.md) · [v16 interfaces](development/blockchain/vara/vara-v16-abi.md) · [v22 climate](development/blockchain/vara/vara-v22-abi.md) · [Rendering](requirements/functional/world/climate.md#%E5%90%8E%E7%BB%AD%E5%89%8D%E7%AB%AF%E4%B8%8E-3d-%E7%B4%A0%E6%9D%90) · [Environment checks](development/blockchain/climate.md) |
+| Asset ownership | [Board](planning/boards/assets/README.md) · [Verification](verification/assets/assets.md) | [Publishing rights](requirements/functional/community-assets.md) | [Public release](development/assets/community-assets.md) |
+| Homes and caches | [Storage checks](verification/assets/assets.md) | [Replica proposals](notes/node-storage.md) · [Construction](requirements/functional/land/phase-b-building.md) | [Deployment options](notes/world-services.md) · [Local validation](notes/node-storage-design.md) |
+| Countries and economy | [Contracts](development/blockchain/vara/vara-contracts.md) | [Founding](requirements/functional/governance/founding.md) · [Discussion](notes/founding.md) · [Passports](requirements/functional/identity/world-passport.md) · [Economy](requirements/functional/economy/economy.md) | [Project treasury](development/blockchain/vara/vara-project-control.md) |
+| Experiments | [Test coverage](verification/experiments/README.md) | [World growth](experiments/simulation/world-evolution.md) · [Replicas](experiments/infrastructure/neighborhood.md) · [Blueprints](experiments/infrastructure/blueprint.md) | [Isolation rules](development/experiments/README.md) |
+| Early discussions | [Blueprints](notes/blueprints.md) · [Replicas](notes/neighborhood.md) · [Home sessions](notes/home-network.md) | Historical context | No release commitment |
 
-## 维护约定
+<a name="维护约定"></a>
 
-每个目录的 README 维护局部索引。确认需求时从草稿提取有效规则，开发中记录进度，验收后归档结果。需求和技术变更同时更新现行页面及变更记录。代码目录的职责、接口和验证命令随实现同步更新。具体执行顺序见开发约定（`AGENTS.md`）。
+## Contributing
+
+Read [AGENTS.md](AGENTS.md) and the nearest directory guide. Keep open questions in notes. Promote confirmed requirements into the appropriate specification before implementation. Track delivery on the owning module's board and record observed results and gaps under verification.
+
+Keep current rules and the [change log](changes/README.md) in sync. Source repositories own their technical README files, build steps, and tests. Use the [templates](templates/README.md) and [illustration guide](assets/README.md) for new records.
+
+## License
+
+[GNU GPL v3.0 or later with the Classpath exception 2.0](LICENSE)
+
+`SPDX-License-Identifier: GPL-3.0-or-later WITH Classpath-exception-2.0`
