@@ -48,7 +48,7 @@
 
 ## OPS-0010
 
-**Testing · 官网星球开场手机回归待验收**　[手机回归](../../../verification/devops/README.md#ops-0012) · [原验证](../../../verification/devops/README.md#ops-0010) · 　[方案](../../../development/devops/README.md#ops-0010-官网星球开场)
+**Testing · 官网星球开场空帧修复已发布，待验收**　[本轮回归](../../../verification/devops/README.md#星球展平后的空帧) · [此前手机镜头回归](../../../verification/devops/README.md#ops-0012) · [原验证](../../../verification/devops/README.md#ops-0010) · [方案](../../../development/devops/README.md#ops-0010-官网星球开场)
 
 ## OPS-0011
 
