@@ -53,3 +53,5 @@ Wilderness 在没有地图时依据网络状态与创世读取结果显示[大�
 [统一加载与地块访问](../../notes/web-ui.md#统一加载与地块访问)由 src/ui 提供不依赖引擎或链模块的 WorldStatus，main 的 Suspense、网络快照状态与 LandVisit 分别传入等待或失败信息，不延迟业务。利用现有场景挂载回调结束地形等待。App 在标志后留出返回操作位置，地块组件仍控制返回与禁用条件。地块卡使用 plot.id、x、z 与原气候、地貌、资源信息。验证刷新、直达、返回、对话、五语、缩减动画和首屏依赖。
 
 [地块视角工具精简](../../notes/web-ui.md#地块视角工具精简)由 LandVisit 移除四向按钮，保留场景点选邻地的回调和锁定保护。visit.css 让缩放工具与卡片共用顶部偏移，避开安全区。检查俯瞰和漫游的切换、缩放与归位以及手机横竖屏。
+
+[萤光凝聚与文字选取](../../notes/web-ui.md#萤光凝聚与文字选取)在 engine/parcelScene 复用 arrivalLight，取消镜头偏移。features/genesis 由 Wilderness 传入一次出生状态，LandVisit 在场景就绪后展示五语出生记录，使用居民 height、serial、time 和出生格 x、z，界面按 X、Y 标识。ui 样式约束控件与地图操作选区。用 web/test 和模拟视口检查布局、动画及选择例外。
