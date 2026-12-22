@@ -303,3 +303,7 @@
 ## OPS-0015 紧凑黑板与手机双入口
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0015)。[交互](../requirements/functional/README.md#官网玩法黑板)从点正文补全和暂停改为左右翻页，写完等约 5 秒继续。手机入口由纵排改为并排，减少对场景的遮挡。[技术](../requirements/technical/README.md#官网公开发布与轮播)保留整句空间和完整读屏名称，双向控件至少 44×44。无地址和数据迁移。[方案](../development/devops/README.md#ops-0015)
+
+## OPS-0016 官网分享与五语搜索
+
+2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0016)。为使分享平台和搜索引擎可读，[功能](../requirements/functional/README.md#官网分享与介绍)由单一加载页扩展为五语网址、可展开介绍和双比例配图。[技术](../requirements/technical/README.md#官网搜索与分享)增加预渲染、规范链接、卡片、站点地图和抓取规则。根页及已有偏好兼容，无数据迁移。[方案](../development/devops/README.md#ops-0016)

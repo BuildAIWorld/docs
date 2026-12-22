@@ -65,3 +65,7 @@
 ## OPS-0015
 
 **Testing · 紧凑黑板与手机双入口已发布，待验收**　[发布验证](../../../verification/devops/README.md#ops-0015) ·　[方案](../../../development/devops/README.md#ops-0015) · [原版黑板](#ops-0004)
+
+## OPS-0016
+
+**Testing · 官网分享与五语搜索**　[方案](../../../development/devops/README.md#ops-0016) · 已发布，[公网验证](../../../verification/devops/README.md#ops-0016)通过，待验收。

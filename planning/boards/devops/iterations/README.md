@@ -31,3 +31,5 @@
 - 2026-12-22 · [OPS-0014](../README.md#ops-0014) 官网新增 GitHub 组织入口，手机以图标显示两个链接。[验证与范围](../../../../verification/devops/README.md#ops-0014)。
 
 - 2026-12-22 · [手机双入口与紧凑黑板](../README.md#ops-0015)已随官网 0cfdbcd 发布。黑板改为逐字轮播和双向翻页，[公网复测](../../../../verification/devops/README.md#ops-0015)通过，待验收。
+
+- 2026-12-22 · [官网分享与五语搜索](../README.md#ops-0016)随官网 84a0d97 发布。[本地及公网验证](../../../../verification/devops/README.md#ops-0016)通过，待验收。

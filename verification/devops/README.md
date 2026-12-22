@@ -125,3 +125,15 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 - 使用公开入口变量在本机复查五语及 10 种视口。模拟用户截图的 392×650 视口，按 main 边界量取，英文由约 364 降到 171 CSS 像素，中文由约 338 降到 152 CSS 像素。320×568 英文由 384 降到 186 CSS 像素。两卡等宽同排，地图预览可见，链接为 /web/ 和 /council/。检查移动端河谷、过桥和建造画面，仅 Chrome 模拟手机尺寸，未测真机内置浏览器。
 
 **公开发布。** 2026-12-22 用户授权上线。[官网 0cfdbcd](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/0cfdbcd528810990c67b25a9a8f022f47ff3c9d7) 已推送至 main，[Pages 发布](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50932731935)成功。公网首页返回 200。Chrome 移动模拟 392×650 下底部区域英文 171、简中 152 CSS 像素，320×568 英文 186 CSS 像素且无横向溢出。入口同排，可点按，目标为 /web/、/council/，地图预览标识可见。触屏前后翻页、写完后停留 4998 毫秒自动换条、切换简中及独立场景控制显示通过，未观察到页面异常或 HTTP 错误。
+
+## OPS-0016
+
+2026-12-22 · [官网分享与五语搜索](../../development/devops/README.md#ops-0016)本地验证通过，待验收。website/index.html、vite.config.ts、src/About.tsx、metadata.ts、search.tsx、main.tsx、style.css、分享 JPEG、构建类型依赖及 test/。macOS，Node.js 24.18.0，Chrome 移动模拟。
+
+- 默认及公开预览变量构建均通过 npm run check 的 6 项 Node 测试、类型检查及构建。异步 Babylon.js 仍有分块大小提示。node test/sync-art.mjs 通过。默认构建 npm run test:browser 通过键盘打开介绍和 Esc 关闭后焦点返回、五语八视口、过场、镜头、场景暂停、资源降级和导航回归。
+- 默认执行 node test/search.mjs，配置地图预览、/web/ 和 /council/ 后执行 node test/search.mjs --public，均通过。无脚本请求五个地址均返回 200，标题各异，正文与链接可读。校验 canonical、六个 hreflang 项、Open Graph、X 大图、JSON-LD、robots.txt 和 sitemap.xml。图片指纹地址可在本机构建读取，格式为 JPEG，1200×630，280790 字节。手动分享方图 960×960，未进入构建产物。切换地址和存储偏好通过，首屏无分享图请求。
+- 公开配置本地预览以 320×568、392×650、667×375、1280×768 验证五语，开关脚本均无横向溢出，四个介绍链接可定位和点按。抽查简中、英文、日文排版。开发服务器直达根页、简中和日文正常。
+
+**公开发布。** 2026-12-22 用户授权提交与上线。[官网 84a0d97](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/84a0d97291fd402ff66a223e06c9589d4c8a7311) 已推送至 main，[Pages 发布](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50937463306)成功。以公网地址替代本地预览，使用 Twitterbot 标识禁用脚本复测五语页面，均返回 200。分享元数据、结构化数据、规范链接、导航、站点地图、抓取规则与封面尺寸均通过。Chrome 模拟触屏切换语言、打开介绍和返回自动模式通过。用 MicroMessenger 标识复核根页和简中页，标题及大图标签可读。公网 [JPEG](https://buildaiworld.github.io/assets/my-ai-world-BvTKjE_j.jpg) 与本地文件逐字节相同。
+
+未在 X、微信真机验证卡片或历史缓存，未接微信签名，未向搜索平台提交，未测收录或流量。

@@ -58,6 +58,22 @@
 
 用户确认两分钟河谷分镜，允许官网独立建模，优先还原六格参考图中的人物、住宅、交易与雨夜。[功能](../requirements/functional/README.md#官网实时河谷演示) · [加载](../requirements/technical/README.md#官网场景加载) · [实施与验收](../development/devops/README.md#ops-0011-河谷的一天)。后续已获提交与推送授权，见[发布验证](../verification/devops/README.md#ops-0011)。
 
+### 官网分享封面与五语搜索
+
+2026-12-22 已采纳，授权本地实施。[功能](../requirements/functional/README.md#官网分享与介绍) · [技术](../requirements/technical/README.md#官网搜索与分享) · [实现](../development/devops/README.md#ops-0016)。后续已获[上线授权并发布](../verification/devops/README.md#ops-0016)，微信 SDK 和站长平台留待另议。改造前以 Twitterbot 和 MicroMessenger 标识请求官网根页均返回 200。原始 HTML 仅有品牌标题和启动壳，未提供分享图、描述、规范网址或项目正文，robots.txt 和 sitemap.xml 均返回 404。缺少 robots.txt 不代表禁止抓取。保留[官网双入口](../requirements/functional/README.md#官网双入口)与[加载边界](../requirements/technical/README.md#官网场景加载)。
+
+**分享。** 复用官网公开河谷、木桥、居民和品牌字标设计 1200×630 JPEG 横幅。桥上人物和品牌靠近中央，兼顾宽幅与中心方裁，小图仍能识别，去掉界面控件。目标不超过 300 KB，仅由分享端按需获取。静态输出 [Open Graph](https://ogp.me/) 和 X 大图卡 summary_large_image，写入本地化标题、简介、图片说明、绝对 HTTPS 图址、尺寸和页面地址。图片更新时更换文件指纹。标题单独可读，不依赖平台展示摘要。
+
+- 中文候选标题「My AI World｜人类定规则，AI 造世界，区块链记账」。简介「如果一片大陆还没有国家，你会先建什么？看居民过桥、建房、交易，预览世界地图，走进世界议事厅。」
+- 英文候选标题「My AI World — An AI World-Building Game」。简介「What would you build on a continent with no borders? Watch a village take shape, preview the map and visit the World Council.」繁中、日、韩按同一含义本地化。区分愿景、场景演示、地图预览与已开放入口，不承诺收益或主网上线。
+- 微信直接粘贴网址可能仅显示文本。另备适合手动转发的方形配图与短文案。微信内菜单定制分享另需具备权限的公众号、JS 接口安全域名和服务端签名，留待单独确认。此轮不接 SDK、不放密钥、不代发帖。旧帖缓存、客户端排版、收录和流量不作保证。
+
+**搜索。** 官网 / 默认英文元数据，仍按浏览器和已存偏好显示界面。另在构建根输出 /zh-Hans.html、/zh-Hant.html、/ja.html、/ko.html，直达时以网址语言优先，不覆盖已存偏好。手选语言同步当前网址且不重启场景，自动模式回到 /。各版自指 canonical，按 [Google 多语言指南](https://developers.google.com/search/docs/specialty/international/localized-versions) 互链 hreflang，x-default 指向 /。各版有独立标题、描述、语言、WebSite 和 WebPage 结构化数据。生成仅列官网规范页的 sitemap.xml 和允许抓取的根 robots.txt，保留其他子站抓取。无跟踪脚本。
+
+**读者可见内容。** 原版页头品牌作为「关于 My AI World」展开入口，键盘可操作、可关闭，不额外占用手机首屏。向用户和爬虫提供同一份静态 HTML 正文，包括一级标题、玩法愿景、当前能体验什么、如何参与开源，以及地图预览、议事厅、文档与 GitHub 的真实链接。无脚本也可读可导航，入口按实际构建配置显示。保留星空、黑板、场景和双卡布局。
+
+**范围与验收。** website/ 的 index.html、Vite 构建、README、已有 src/ 和 test/ 负责元数据、封面、介绍、语言和验证。静态产物直接输出至现有 dist/，不新建项目目录，不改其他站点或部署配置。确认后同步现有 docs 需求、运维方案、看板、变更及验证。测试五语原始 HTML、无脚本阅读、链接和图片响应、裁切、站点地图、结构化数据、语言切换、移动端布局与首屏无封面请求。发布另行授权，发布后复查公网抓取。搜索站长平台验证与提交需站点权限，后续再按曝光、点击和搜索词评估。
+
 ### 官网紧凑黑板与双入口
 
 已采纳。用户确认手机入口并排，见[实施方案](../development/devops/README.md#ops-0015)。调整[官网玩法黑板](../requirements/functional/README.md#官网玩法黑板)和手机入口。用户截图对应约 392×650 的可用网页视口。现有英文黑板和两张纵排卡合计约 364 像素，挤占了河谷画面。
