@@ -87,3 +87,11 @@
 钱包弹窗 Reopened 后完成定位与退出修正。[复测通过，待验收](../../../verification/web/README.md#钱包弹窗复测) · [原验证](../../../verification/web/README.md#fe-0019)。
 
 [大陆浮动控件与关闭键](../../../notes/web-ui.md#大陆浮动控件与关闭键)与网络弹窗关闭白条已修正，[复测通过，待验收](../../../verification/web/README.md#大陆浮动控件复测)。
+
+2026-12-23 · Reopened，按[深海柔光与网络钱包组合](../../../notes/web-ui.md#深海柔光与网络钱包组合)修订，创建角色按钮悬停时的低对比度已修复。[本地复测通过，待验收](../../../verification/web/README.md#深海柔光复测)。
+
+2026-12-23 · Reopened，按[大陆离线状态](../../../notes/web-ui.md#大陆离线状态)更新未加载地图时的提示。[本地复测通过，待验收](../../../verification/web/README.md#大陆离线复测)。
+
+2026-12-23 · Reopened，按[统一加载与地块访问](../../../notes/web-ui.md#统一加载与地块访问)更新刷新、地块卡和返回操作。[本地复测通过，待验收](../../../verification/web/README.md#统一加载与地块访问复测)。
+
+2026-12-23 · Reopened，按[地块视角工具精简](../../../notes/web-ui.md#地块视角工具精简)移除方向键并上移相机工具。[本地复测通过，待验收](../../../verification/web/README.md#地块视角工具精简复测)。

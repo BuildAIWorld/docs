@@ -327,3 +327,11 @@
 2026-12-22 · FE-0019 钱包弹窗修订已确认。为恢复入口与面板的对应关系，桌面由居中改为钱包按钮下方右对齐，手机由底部展开。钱包独立控制退出时机，消除清空内容后残留白条。复用原生弹窗，无接口与数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
 
 2026-12-22 · FE-0019 已确认。大陆由整行导航改为浮动标志与状态操作，钱包入口隐藏身份，扩大地图可见范围。关闭键去圈，通用弹窗关闭时避免空壳，普通文字消除插入光标，保留输入和复制。无接口与数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
+
+2026-12-23 · FE-0019 视觉修订已确认。为减轻边线和浮动控件的割裂感，网络、钱包、居民档案及创世发源地改用深海柔光，右上两入口由分开改为共用底板。独立按钮、连接与弹层行为不变，无数据或接口迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
+
+2026-12-23 · FE-0019 离线画面已确认。为避免初次连接误报并让玩家看懂故障，原有统一错误框改为区分连接中、网络离线和数据不可用的状态画面。无业务、权限与数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
+
+2026-12-23 · FE-0019 加载及地块访问修订已确认。白色岛屿占位改为统一的 Vara 状态画面，返回操作移至标志右边，改善地块信息层级与对话可读性。保留坐标协议、路由、签名与恢复策略，无数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
+
+2026-12-23 · FE-0019 地块视角工具精简已确认。为减少遮挡，移除指南针与可通过 Tab 聚焦的邻地按钮，上移缩放和归位。保留场景点击邻地、键盘行走与手势，不涉及数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
