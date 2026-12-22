@@ -70,3 +70,21 @@ src/app/sceneTrees.ts、sceneCollection.ts 共用缓存和复查，优先新目�
 ## FE-0015
 
 2026-12-22 · [地图提交](https://github.com/BuildAIWorld/web/commit/49ec0d9ccb4231f625b293aa8d3c9e2eea016c6c) · [检查和发布](https://github.com/BuildAIWorld/web/actions/runs/50847307315)。Node 24.18.0 与 npm 11.16.0 下普通构建、类型检查与 92 项测试通过。专用构建 npm run build:pages 核对入口、资源前缀与大陆代码排除。公网 Chrome 在 1280×800、390×844 验证地图绘制、五语、点击 Vara 后提示和关闭、刷新与官网地址。无站外、API、WebSocket 请求或脚本异常。地图按需加载的 Babylon.js 分块超过 Vite 默认提示阈值。未上线完整游戏、钱包与链服务。
+
+## FE-0017
+
+2026-12-22 · [星空与球面入场](../../development/web/README.md#fe-0017-游戏首页) 本地待验收。web/index.html 的星空样式单独 gzip 后 445 字节。WorldMap.tsx 与 atlas.css 先排好界面，scene.ts、world.ts 和 official/globe.ts 共用圈径并以球面实际绘制触发入场。Node 24.18.0 下 npm run check 通过类型检查、构建和 106 项测试，build:pages 通过静态入口检查。构建仍提示部分分块超过 500 kB。
+
+浏览器另测普通构建的地球模块延迟 10 秒、模块返回 503、无链数据和直连 DEV 刷新。等待时星空和图标可见，语言切换有效，场景操作禁用。无链数据仍出球，503 可见重试。1280×720 比较数据前后时钟、半球和按钮位置一致。1280×800、390×844 和 320×568 检查弧光及入场，修正上升时双轮廓与光晕下缘接缝，验证中途拖动到 BSC、平面地图和返回。未实测实体手机、系统减少动态效果、独立缓存命中率或线上网络。
+
+2026-12-22 · 手机间距复测。调整 web/src/features/world/atlas.css 后，浏览器实测 390×844 和 320×568 的指南针为 46×46 CSS 像素，与切换行相隔 24 像素。844×390 横屏与右箭头水平相隔 196 像素。npm run check 通过，106 项测试通过。未用实体手机。
+
+2026-12-22 · [首页地球](../../development/web/README.md#fe-0017-游戏首页)，本地通过，待用户验收。Node 24.18.0，Web 的 npm run check 通过类型检查、生产构建和 106 项测试。worldControls.test.ts 覆盖整圈拖动、打断定位、减少动态效果、未开放入口和返回，climate.test.ts 覆盖同块高度、四季反转、日出日落和跨日。VITE_WEBSITE_URL=https://buildaiworld.github.io/ npm run build:pages 静态入口检查通过，构建仍提示部分分块超过 500 kB。
+
+内置浏览器直连本机 Vara DEV，检查 1280×800、390×844、320×568 和 844×390。VARA 在 Gear #42,590 显示 02:21、北半球、东半球、春季、黑夜。切至 BSC 显示 10:21、南半球、西半球、秋季、白天，以太坊显示 18:21、北半球、西半球、春季、黑夜。两个预览不显示高度且禁入。实测三个原始图标、水平拖动、箭头、指南针、平面返回和窄屏五语切换。未覆盖实体手机、断链重连、所有语言与尺寸组合、性能量化对比及公网。候选经纬度为示意，未接入对应网络。
+
+## FE-0018
+
+2026-12-22 · [共享控件](../../development/web/README.md#fe-0018) 本地验证通过，待用户验收。Web 的 src/ui/controls.tsx、controls.css、ripple.ts 供首页、语言、账户、土地、护照和创世相关面板使用。两个入口从 style.css 引入样式，Node 可直接导入组件。npm run check 通过类型检查、构建及 109 项测试，含 test/ripple.test.ts 三项。设置 VITE_WEBSITE_URL 后 npm run build:pages 通过静态资源和入口检查，仍有大于 500 kB 的构建分块提示。
+
+内置浏览器直连本机 DEV，检查鼠标与空格激活、预览大陆禁用、地图切换及返回。390×844 下退出时按钮与地图指南针分开显示。独立表单中回车、空格和点击各提交一次，核对选择、勾选、焦点、错误态和长地址换行。320×568 下三列选项左右各留 20 像素。未覆盖实体触屏滚动取消、系统减少动态效果、全部语言组合和真实钱包交易。

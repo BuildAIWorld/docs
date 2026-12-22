@@ -66,7 +66,7 @@ docs/
 
 | Stage | Reference |
 | --- | --- |
-| Discuss an idea | [Notes](notes/README.md) · [Documentation site design](notes/docs-pages.md) |
+| Discuss an idea | [Game UI library](notes/web-ui.md) · [Game home and globe](notes/world-home.md) · [Notes](notes/README.md) · [Documentation site design](notes/docs-pages.md) |
 | Reproduce a prototype | [Catalog](experiments/README.md) · [Run instructions](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [Experiment board](planning/boards/experiments/README.md) |
 | Agree on behavior | [Functional requirements](requirements/functional/README.md) · [Technical requirements](requirements/technical/README.md) · [Decisions](requirements/decisions/README.md) |
 | Locate the implementation | [Architecture](architecture/README.md) · [Module guides](development/README.md) |

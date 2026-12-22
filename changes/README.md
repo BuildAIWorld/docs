@@ -307,3 +307,13 @@
 ## OPS-0016 官网分享与五语搜索
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0016)。为使分享平台和搜索引擎可读，[功能](../requirements/functional/README.md#官网分享与介绍)由单一加载页扩展为五语网址、可展开介绍和双比例配图。[技术](../requirements/technical/README.md#官网搜索与分享)增加预渲染、规范链接、卡片、站点地图和抓取规则。根页及已有偏好兼容，无数据迁移。[方案](../development/devops/README.md#ops-0016)
+
+## FE-0017 游戏首页
+
+2026-12-22 · 已确认首屏优化。[需求](../requirements/functional/world/continent.md#首页的大陆选择与方向后续前端)将等待引擎时的空背景改为星空、完整界面与日出弧光，避免控件跳位。[技术](../development/web/README.md#fe-0017-游戏首页)以球面首帧触发单次入场，独立于链查询。无素材格式、链协议或数据迁移。
+
+2026-12-22 · 已确认本地实施。[需求](../requirements/functional/world/continent.md#首页的大陆选择与方向后续前端)从固定 Vara 说明改为 360° 视角联动、原始图标、当地时间和区块高度，减少文字遮挡。[技术](../development/web/README.md#fe-0017-游戏首页)共用投影锚点和最终块样本，候选仅预览。保留平面入口，无链或数据迁移。[评审稿](../notes/world-home.md)。
+
+## FE-0018 游戏共享控件
+
+2026-12-22 · 已确认本地实施。[交互](../requirements/functional/README.md#游戏共享控件)将首页缩放和突变改为触点波纹、柔和退出，共用选项和表单反馈。[技术](../development/web/README.md#fe-0018)用 Web 内部 UI 入口与原生控件替代页面重复样式。不新增发行包，不迁移数据，不改变原动作与权限。

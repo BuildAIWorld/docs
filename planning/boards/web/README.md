@@ -71,3 +71,11 @@
 ## FE-0015
 
 **Testing · Pages 地图预览**　[验收记录](../../../verification/web/README.md#fe-0015)　[方案](../../../development/web/README.md#fe-0015-公开地图预览)。
+
+## FE-0017
+
+**Testing · 游戏首页、手机指南针与星空入场**　[本地验证，待验收](../../../verification/web/README.md#fe-0017)　[球面焦点、时钟与入口](../../../development/web/README.md#fe-0017-游戏首页)。沿用 AST-0015 公开素材。
+
+## FE-0018
+
+**Testing · Web 共享控件**　[组件与页面接入](../../../development/web/README.md#fe-0018) · [本地验证，待验收](../../../verification/web/README.md#fe-0018)。

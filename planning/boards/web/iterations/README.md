@@ -33,3 +33,9 @@
 2026-12-22 · [FE-0014](../README.md#fe-0014) 公开版本 8db8f1e 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
 
 [FE-0015](../README.md#fe-0015) 已按独立入口发布 [Pages 地图](../../../../verification/web/README.md#fe-0015)。普通构建保留世界节点能力。
+
+2026-12-22 · [FE-0017](../README.md#fe-0017) 首页增加整圈转动、按焦点切换大陆与时间、原始网络图标和预览禁入。[本地验证](../../../../verification/web/README.md#fe-0017)待用户验收，真机与性能对比未覆盖。
+
+2026-12-22 · [FE-0017 星空入场](../README.md#fe-0017) 首帧联动与慢加载检查完成，[本地结果](../../../../verification/web/README.md#fe-0017)待验收，实体手机和系统减少动态效果待测。
+
+2026-12-22 · [FE-0018](../README.md#fe-0018) 共享控件与首页转场已接入，[本地验证](../../../../verification/web/README.md#fe-0018)待验收，实体触屏和系统减少动态效果待测。
