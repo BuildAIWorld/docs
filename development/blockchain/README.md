@@ -1,6 +1,10 @@
 # 区块链开发指南
 
+[M005 探索生成与到场购地](M005.md)
+
 [技术方案](../README.md) · [源码说明](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) · [看板](../../planning/boards/blockchain/README.md) · [验证](../../verification/blockchain/README.md)
+
+[M004 合约与性能方案](M004.md) · [目标架构](../../architecture/world-contracts.md) · [基线与验收](../../verification/blockchain/M004.md)
 
 校验签名、路径、报价和权限，保留唯一账本与结算证据。路径搜索交给共享包。
 

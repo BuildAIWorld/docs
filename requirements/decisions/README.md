@@ -4,6 +4,14 @@
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 
+## 到场购地与部分成交
+
+2026-12-23 · 确认[购地逐格到场](../functional/land/exploration.md#到场购地与部分成交)。交通可达且实际到达的分散地块可同批购买，允许部分成交。见[链上约束](../technical/architecture.md#购地到场与逐格交割)和[变更](../../changes/README.md#购地须到场)。[M005](../../development/blockchain/M005.md) 采用有效行程独立计费、逐格交割和封单后分两块取样。
+
+## M004 以业务结果验收新世界
+
+2026-12-22 · 已确认 DEV 可以重建。以[游戏和 Council 的可观察行为](../functional/world-contracts.md)为准，允许拆并合约、改接口与存储。通过后退役旧部署，不提供旧链兼容、双版本写入或数据迁移。自然物理基础与治理基础分别验权。按[目标部署](../../architecture/world-contracts.md)核验真实限制、功能和恢复。经[复审](../../development/blockchain/M004.md#性能目标与发布条件复审)，[性能数值](../technical/world-contracts.md#工程预算)仅作对照，改合约优化须另经确认。此决定不授权主网发布。
+
 ## 购域名前的 Pages 路径
 
 [临时预览](../functional/README.md#购域名前的公开预览)采用同源的组织站和两个项目站，只展示公开内容。使用 [Pages 临时来源](../technical/README.md#pages-临时来源)，正式登录、签名和游戏后端需完成[独立来源迁移](../../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)。
@@ -132,3 +140,11 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 ## 在线文档入口
 
 2026-12-22 · 官网页头增加[文档入口](../functional/README.md#在线文档站)，文档仓[独立发布](../technical/README.md#在线文档发布)。保留官网双卡与仓库 Markdown 阅读方式。
+
+## M004 本地客户端
+
+2026-12-22 · [项目厅](../technical/project-console.md)与游戏静态预览共用当前十程序 DEV 世界，退出预览保留节点和链上状态。[接入和边界](../../development/blockchain/M004.md#web-与-council-当前合约接入) · [变更](../../changes/README.md#m004-本地客户端)
+
+## M004 暂缓工坊和治理
+
+2026-12-22 · [游戏入口暂缓](../functional/world-contracts.md#工坊和治理暂缓开放) · [部署范围](../../architecture/world-contracts.md#部署组合与边界) · [变更](../../changes/README.md#m004-暂缓工坊和治理)

@@ -127,6 +127,14 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 
 [Pages 发布成功](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50928451475)。[公网](https://buildaiworld.github.io/)复测 1440、768、390、320 和触屏横向 844 像素下五种语言，GitHub 组织与文档地址正确，桌面图文、手机纯图标，页头无重叠。
 
+## OPS-0013
+
+2026-12-22 · [方案](../../development/devops/README.md#ops-0013) · [联验](../integration/README.md#静态游戏直连)。主仓 12 项测试通过。preview:direct 从空链完成合约核对和部署、隔离 SDK 构建、Web 校验、五组资源与静态 HTTP 启动。web/.local/static 的构建物支持相对路径。Vite 有大分块警告。普通 Pages 构建检查未发现钱包、游戏路径或 RPC 入口。
+
+测试网命令 `npm --prefix my-ai-world run build:direct -- /绝对路径/manifest.json` 仅接收既有世界的公开清单。空清单在生成站点前被拒绝。使用保留域名 rpc.invalid 和占位 ID 在临时副本验证清单生成与 TypeScript 编译，只核对构建绑定，不作为公网实测。2026-12-22 本机解析 testnet.vara.network 得到 ENOTFOUND，独立 DNS 查询返回 NXDOMAIN。工作区没有这次扩展的测试网部署清单。未向 GitHub Pages 推送，未将本机部署写入公开站点。
+
+2026-12-22 · [独立 Message 联验](../integration/README.md#独立-message-联验)。主仓 12 项测试通过。MAW_DIRECT_ALT=1 生成隔离站点 web/.local/direct。额外核验了含 Message 地址的测试网清单离线编译和错误绑定拒绝。复查默认测试网域名仍无法解析，候选 vara-testnet.drpc.org 对 chain_getBlockHash(0) 返回 Unknown network，未拿到测试网创世哈希或有效部署。
+
 ## OPS-0015
 
 2026-12-22 · [紧凑黑板与手机双入口](../../development/devops/README.md#ops-0015)本地验证通过，待验收。website/src/GuideBoard.tsx、tips.ts、board.css、main.tsx、i18n.ts、style.css 与 test/browser.mjs。保留独立场景暂停、公开入口和原有五语六个主题。
@@ -148,3 +156,11 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 **公开发布。** 2026-12-22 用户授权提交与上线。[官网 84a0d97](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/84a0d97291fd402ff66a223e06c9589d4c8a7311) 已推送至 main，[Pages 发布](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50937463306)成功。以公网地址替代本地预览，使用 Twitterbot 标识禁用脚本复测五语页面，均返回 200。分享元数据、结构化数据、规范链接、导航、站点地图、抓取规则与封面尺寸均通过。Chrome 模拟触屏切换语言、打开介绍和返回自动模式通过。用 MicroMessenger 标识复核根页和简中页，标题及大图标签可读。公网 [JPEG](https://buildaiworld.github.io/assets/my-ai-world-BvTKjE_j.jpg) 与本地文件逐字节相同。
 
 未在 X、微信真机验证卡片或历史缓存，未接微信签名，未向搜索平台提交，未测收录或流量。
+
+## OPS-0013 当前世界预览
+
+2026-12-22 · OPS-0013 的 preview:direct 已复用当前 9944，保留五组素材，退出不关闭节点。[复现与结果](../integration/README.md#m004-本地入口统一)
+
+## M005
+
+2026-12-23 · 4177 复用 9944 的新世界与本地链包，退出保留节点。见[本地 DEV 复验与边界](../blockchain/M005.md)。

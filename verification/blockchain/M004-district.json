@@ -1,0 +1,570 @@
+{
+  "host": "aarch64-apple-darwin",
+  "rustc": "1.100.1",
+  "node": "v24.18.0",
+  "batches": 5,
+  "operationsPerBatch": 2048,
+  "rounds": 6,
+  "order": "AB BA AB BA AB BA",
+  "initial": [
+    {
+      "name": "32-local",
+      "standard": {
+        "values": [
+          38,
+          35,
+          34,
+          37,
+          34,
+          33
+        ],
+        "medianNs": 34.5
+      },
+      "indexed": {
+        "values": [
+          29,
+          29,
+          29,
+          29,
+          29,
+          28
+        ],
+        "medianNs": 29
+      }
+    },
+    {
+      "name": "32-cross",
+      "standard": {
+        "values": [
+          43,
+          38,
+          40,
+          39,
+          38,
+          38
+        ],
+        "medianNs": 38.5
+      },
+      "indexed": {
+        "values": [
+          61,
+          64,
+          64,
+          67,
+          67,
+          63
+        ],
+        "medianNs": 64
+      }
+    },
+    {
+      "name": "32-page",
+      "standard": {
+        "values": [
+          713,
+          723,
+          734,
+          733,
+          741,
+          736
+        ],
+        "medianNs": 733.5
+      },
+      "indexed": {
+        "values": [
+          1009,
+          1069,
+          1045,
+          1082,
+          1052,
+          1048
+        ],
+        "medianNs": 1050
+      }
+    },
+    {
+      "name": "1024-local",
+      "standard": {
+        "values": [
+          202,
+          200,
+          197,
+          199,
+          184,
+          200
+        ],
+        "medianNs": 199.5
+      },
+      "indexed": {
+        "values": [
+          32,
+          30,
+          32,
+          35,
+          31,
+          31
+        ],
+        "medianNs": 31.5
+      }
+    },
+    {
+      "name": "1024-cross",
+      "standard": {
+        "values": [
+          124,
+          123,
+          121,
+          120,
+          112,
+          123
+        ],
+        "medianNs": 122
+      },
+      "indexed": {
+        "values": [
+          66,
+          68,
+          70,
+          72,
+          67,
+          67
+        ],
+        "medianNs": 67.5
+      }
+    },
+    {
+      "name": "1024-page",
+      "standard": {
+        "values": [
+          997,
+          978,
+          972,
+          984,
+          1012,
+          1154
+        ],
+        "medianNs": 990.5
+      },
+      "indexed": {
+        "values": [
+          1312,
+          1375,
+          1299,
+          1361,
+          1344,
+          1304
+        ],
+        "medianNs": 1328
+      }
+    },
+    {
+      "name": "32768-local",
+      "standard": {
+        "values": [
+          6719,
+          6683,
+          6667,
+          6681,
+          6661,
+          6671
+        ],
+        "medianNs": 6676
+      },
+      "indexed": {
+        "values": [
+          42,
+          39,
+          38,
+          37,
+          37,
+          38
+        ],
+        "medianNs": 38
+      }
+    },
+    {
+      "name": "32768-cross",
+      "standard": {
+        "values": [
+          3374,
+          3378,
+          3377,
+          3374,
+          3374,
+          3355
+        ],
+        "medianNs": 3374
+      },
+      "indexed": {
+        "values": [
+          78,
+          76,
+          74,
+          78,
+          75,
+          73
+        ],
+        "medianNs": 75.5
+      }
+    },
+    {
+      "name": "32768-page",
+      "standard": {
+        "values": [
+          1467,
+          1549,
+          1567,
+          1495,
+          1483,
+          1578
+        ],
+        "medianNs": 1522
+      },
+      "indexed": {
+        "values": [
+          2199,
+          2097,
+          2030,
+          2062,
+          2199,
+          2035
+        ],
+        "medianNs": 2079.5
+      }
+    }
+  ],
+  "timings": [
+    {
+      "name": "32-local",
+      "standard": {
+        "values": [
+          38,
+          35,
+          35,
+          35,
+          33,
+          33
+        ],
+        "medianNs": 35
+      },
+      "indexed": {
+        "values": [
+          29,
+          30,
+          31,
+          31,
+          30,
+          31
+        ],
+        "medianNs": 30.5
+      }
+    },
+    {
+      "name": "32-cross",
+      "standard": {
+        "values": [
+          38,
+          40,
+          38,
+          41,
+          41,
+          39
+        ],
+        "medianNs": 39.5
+      },
+      "indexed": {
+        "values": [
+          62,
+          63,
+          65,
+          66,
+          65,
+          61
+        ],
+        "medianNs": 64
+      }
+    },
+    {
+      "name": "32-page",
+      "standard": {
+        "values": [
+          742,
+          753,
+          751,
+          711,
+          717,
+          776
+        ],
+        "medianNs": 746.5
+      },
+      "indexed": {
+        "values": [
+          1005,
+          1039,
+          998,
+          1034,
+          992,
+          1071
+        ],
+        "medianNs": 1019.5
+      }
+    },
+    {
+      "name": "32-dispersed",
+      "standard": {
+        "values": [
+          78,
+          84,
+          77,
+          76,
+          74,
+          69
+        ],
+        "medianNs": 76.5
+      },
+      "indexed": {
+        "values": [
+          123,
+          119,
+          122,
+          120,
+          122,
+          116
+        ],
+        "medianNs": 121
+      }
+    },
+    {
+      "name": "1024-local",
+      "standard": {
+        "values": [
+          206,
+          200,
+          203,
+          214,
+          213,
+          199
+        ],
+        "medianNs": 204.5
+      },
+      "indexed": {
+        "values": [
+          31,
+          31,
+          31,
+          30,
+          30,
+          31
+        ],
+        "medianNs": 31
+      }
+    },
+    {
+      "name": "1024-cross",
+      "standard": {
+        "values": [
+          126,
+          121,
+          123,
+          132,
+          125,
+          127
+        ],
+        "medianNs": 125.5
+      },
+      "indexed": {
+        "values": [
+          67,
+          67,
+          69,
+          68,
+          71,
+          67
+        ],
+        "medianNs": 67.5
+      }
+    },
+    {
+      "name": "1024-page",
+      "standard": {
+        "values": [
+          1035,
+          1030,
+          966,
+          1006,
+          1041,
+          999
+        ],
+        "medianNs": 1018
+      },
+      "indexed": {
+        "values": [
+          1324,
+          1348,
+          1345,
+          1336,
+          1359,
+          1348
+        ],
+        "medianNs": 1346.5
+      }
+    },
+    {
+      "name": "1024-dispersed",
+      "standard": {
+        "values": [
+          848,
+          820,
+          831,
+          833,
+          839,
+          834
+        ],
+        "medianNs": 833.5
+      },
+      "indexed": {
+        "values": [
+          153,
+          149,
+          149,
+          152,
+          155,
+          147
+        ],
+        "medianNs": 150.5
+      }
+    },
+    {
+      "name": "32768-local",
+      "standard": {
+        "values": [
+          6814,
+          6675,
+          6628,
+          6644,
+          6674,
+          6892
+        ],
+        "medianNs": 6674.5
+      },
+      "indexed": {
+        "values": [
+          38,
+          38,
+          38,
+          39,
+          37,
+          41
+        ],
+        "medianNs": 38
+      }
+    },
+    {
+      "name": "32768-cross",
+      "standard": {
+        "values": [
+          3456,
+          3367,
+          3346,
+          3349,
+          3456,
+          3337
+        ],
+        "medianNs": 3358
+      },
+      "indexed": {
+        "values": [
+          76,
+          80,
+          76,
+          83,
+          73,
+          75
+        ],
+        "medianNs": 76
+      }
+    },
+    {
+      "name": "32768-page",
+      "standard": {
+        "values": [
+          1523,
+          1487,
+          1504,
+          1553,
+          1524,
+          1574
+        ],
+        "medianNs": 1523.5
+      },
+      "indexed": {
+        "values": [
+          2101,
+          2095,
+          2140,
+          2189,
+          2141,
+          2137
+        ],
+        "medianNs": 2138.5
+      }
+    },
+    {
+      "name": "32768-dispersed",
+      "standard": {
+        "values": [
+          37372,
+          37082,
+          37311,
+          37414,
+          37578,
+          37117
+        ],
+        "medianNs": 37341.5
+      },
+      "indexed": {
+        "values": [
+          187,
+          191,
+          197,
+          188,
+          198,
+          189
+        ],
+        "medianNs": 190
+      }
+    }
+  ],
+  "scaleBytes": [
+    {
+      "name": "32-dense",
+      "standard": 282,
+      "indexed": 79
+    },
+    {
+      "name": "32-dispersed",
+      "standard": 809,
+      "indexed": 1620
+    },
+    {
+      "name": "1024-dense",
+      "standard": 8219,
+      "indexed": 335
+    },
+    {
+      "name": "1024-dispersed",
+      "standard": 25610,
+      "indexed": 51252
+    },
+    {
+      "name": "32768-dense",
+      "standard": 262173,
+      "indexed": 8272
+    },
+    {
+      "name": "32768-dispersed",
+      "standard": 819212,
+      "indexed": 1639447
+    }
+  ]
+}

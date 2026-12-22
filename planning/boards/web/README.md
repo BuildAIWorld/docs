@@ -97,3 +97,7 @@
 2026-12-23 · Reopened，按[地块视角工具精简](../../../notes/web-ui.md#地块视角工具精简)移除方向键并上移相机工具。[本地复测通过，待验收](../../../verification/web/README.md#地块视角工具精简复测)。
 
 2026-12-23 · Reopened，[萤光凝聚与文字选取](../../../notes/web-ui.md#萤光凝聚与文字选取)已接入，[本地复测通过，待验收](../../../verification/web/README.md#萤光凝聚与文字选取复测)。
+
+## FE-0020
+
+Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 探索阶段、地图与购买回执 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)

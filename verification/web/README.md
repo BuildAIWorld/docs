@@ -71,6 +71,14 @@ src/app/sceneTrees.ts、sceneCollection.ts 共用缓存和复查，优先新目�
 
 2026-12-22 · [地图提交](https://github.com/BuildAIWorld/web/commit/49ec0d9ccb4231f625b293aa8d3c9e2eea016c6c) · [检查和发布](https://github.com/BuildAIWorld/web/actions/runs/50847307315)。Node 24.18.0 与 npm 11.16.0 下普通构建、类型检查与 92 项测试通过。专用构建 npm run build:pages 核对入口、资源前缀与大陆代码排除。公网 Chrome 在 1280×800、390×844 验证地图绘制、五语、点击 Vara 后提示和关闭、刷新与官网地址。无站外、API、WebSocket 请求或脚本异常。地图按需加载的 Babylon.js 分块超过 Vite 默认提示阈值。未上线完整游戏、钱包与链服务。
 
+## M004 客户端联验
+
+2026-12-22 · 基于 `49ec0d9` 的本机工作树，未提交。执行 `npm run check` 和独立 DEV 构建。103 项测试、类型检查、常规及直连构建通过。v27 复用现有游戏界面，检查地图、气候、恢复连接及出生报价拒签。[复现与限制](../integration/README.md#m004-客户端联验)。
+
+2026-12-22 · 同一联验补充。组合通勤的即时反馈和最近回执只在实际扣除路费时显示抵达后登记失败。出发前拒绝且全部退款归为失败。[链包对账验证](../blockchain/M004.md#bc-0608-行程回执与订单查询)区分两种结果。Web 103 项测试及 v27 声明类型检查通过。浏览器仅在持久世界验证公开读取和拒签，未在该世界制造失败订单。
+
+2026-12-22 · 本地 build:static 默认使用十程序钱包，保留通勤全退与仅退登记费的区分。[复现与结果](../integration/README.md#m004-本地入口统一)
+
 ## FE-0017
 
 2026-12-22 · [星空与球面入场](../../development/web/README.md#fe-0017-游戏首页) 本地待验收。web/index.html 的星空样式单独 gzip 后 445 字节。WorldMap.tsx 与 atlas.css 先排好界面，scene.ts、world.ts 和 official/globe.ts 共用圈径并以球面实际绘制触发入场。Node 24.18.0 下 npm run check 通过类型检查、构建和 106 项测试，build:pages 通过静态入口检查。构建仍提示部分分块超过 500 kB。
@@ -158,3 +166,7 @@ src/app/sceneTrees.ts、sceneCollection.ts 共用缓存和复查，优先新目�
 - npm run check 含 113 项测试、Pages 入口检查及静态构建通过。Vite 仍提示部分分块超过 500 kB。未签名、未执行真实出生交易，iOS Safari 和 Android Chrome 真机长按与动画待回归。
 
 提交核对 · web 22a6347 独立快照通过 105 项测试、Pages 构建与入口检查，六种视口组件检查通过，模拟出生显示区块、坐标、时间及欢迎语。快照复用本地依赖副本，夜间天气和静态直连依赖同期工作区实现，未随本次提交发布。
+
+## M005
+
+2026-12-23 · 地图和 3D 到场购买、逐格回执、前缀重连与余额。见[本地 DEV 复验与边界](../blockchain/M005.md)。

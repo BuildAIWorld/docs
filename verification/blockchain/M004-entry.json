@@ -1,0 +1,251 @@
+{
+  "pin": {
+    "registry": "0xb9a2a78d2263e6d3c4e77cbb6923f958a75b1c188b1182af1bf995aace62d177",
+    "world": "0xfa8bd0e6ae41bfb95d3712db7214e3d4618f88e8f84472f431aedb5577979bb0",
+    "first": "0xddd1bf5be99847009cd0e8af10e8754b7783b3b4c36fa4ae1398603869a464a4"
+  },
+  "chain": "0x93fc79b37efe4477a92c1c1fb03b58026921fc0221bc0a7331e0f88bcaea84ea",
+  "runtime": "0x68256c90d061f8ab4854a4588a36df77e7be31aef06de034041e065fe5cc6768",
+  "rates": {
+    "read": 25000000,
+    "readPerByte": 501,
+    "loadAllocations": 20559,
+    "sections": {
+      "codeSection": 368,
+      "dataSection": 616,
+      "globalSection": 1361,
+      "tableSection": 574,
+      "elementSection": 222,
+      "typeSection": 1056
+    }
+  },
+  "at": "0xeb639354a52662947a081d6fdd2528037feb744ff25000277e5cd95f07d16d26",
+  "version": 20200,
+  "limits": {
+    "stackHeight": 36743,
+    "globals": 256,
+    "locals": 1024,
+    "parameters": 128,
+    "memoryPages": 32768,
+    "tableSize": 4096,
+    "brTableSize": 256,
+    "subjectLen": 32,
+    "callDepth": 32,
+    "payloadLen": 8388608,
+    "codeLen": 524288,
+    "dataSegmentsAmount": 1024,
+    "typeSectionLen": 20480
+  },
+  "rows": [
+    {
+      "pkg": "world-registry",
+      "address": "0xb9a2a78d2263e6d3c4e77cbb6923f958a75b1c188b1182af1bf995aace62d177",
+      "codeId": "0xb5a9eeffb84b14d224bdd2d9f7d058eb55ddaab2a695d53f871f46720e08281d",
+      "bytes": 87406,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 123,
+        "codeLen": 120074
+      },
+      "sectionBytes": {
+        "codeSection": 116434,
+        "dataSection": 4096,
+        "globalSection": 20,
+        "tableSection": 48,
+        "elementSection": 44,
+        "typeSection": 123
+      }
+    },
+    {
+      "pkg": "environment",
+      "address": "0x652531b7ccd6350fe2574db5f447d492d7a84a67c20660bdddab2e545678af07",
+      "codeId": "0x61b5a488ddf4e0b47f969a3409baf2fe246d102b4c19c27b918d30333b09a509",
+      "bytes": 84253,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 233,
+        "codeLen": 122608
+      },
+      "sectionBytes": {
+        "codeSection": 108438,
+        "dataSection": 16384,
+        "globalSection": 20,
+        "tableSection": 148,
+        "elementSection": 144,
+        "typeSection": 233
+      }
+    },
+    {
+      "pkg": "catalog",
+      "address": "0x2523ddb6c4cf125ba3d9f31fd53b908e1daee25485c181b17cd48af3502c6762",
+      "codeId": "0x9e426608ea27e393d9077625a90a2f3cb1261f0ed8437cadfe5d7be2a686fb3b",
+      "bytes": 88995,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 209,
+        "codeLen": 129451
+      },
+      "sectionBytes": {
+        "codeSection": 113783,
+        "dataSection": 16384,
+        "globalSection": 20,
+        "tableSection": 148,
+        "elementSection": 144,
+        "typeSection": 209
+      }
+    },
+    {
+      "pkg": "resident",
+      "address": "0x9c892ec8313ec83525274392105859702ac84961ed98405e034b6d1be5fa3f47",
+      "codeId": "0x616e5d10858fb6658fcb1a372fe23918a0942549383bcd478c79ab2631c53a94",
+      "bytes": 201446,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 9,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 288,
+        "codeLen": 337824
+      },
+      "sectionBytes": {
+        "codeSection": 313931,
+        "dataSection": 24576,
+        "globalSection": 20,
+        "tableSection": 344,
+        "elementSection": 340,
+        "typeSection": 288
+      }
+    },
+    {
+      "pkg": "world",
+      "address": "0x9e2e7d1f42f9acfcf4a8bbb1b2e4c85f848b308768e84a5cb73efd69e6a30426",
+      "codeId": "0xc42860a3785f4fef92304cc7d76bf1e846943ffc366270d5387fa1c4897b3381",
+      "bytes": 213902,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 273,
+        "codeLen": 355618
+      },
+      "sectionBytes": {
+        "codeSection": 333713,
+        "dataSection": 20480,
+        "globalSection": 20,
+        "tableSection": 392,
+        "elementSection": 388,
+        "typeSection": 273
+      }
+    },
+    {
+      "pkg": "land",
+      "address": "0x6b0dfa3d639c6b9ca55569d698848998ba4e3f766fe065493dc3d86cf7108960",
+      "codeId": "0xbb41e633a477df21a1caee93416b4f9a9f9b39878b91b05c9dde0b9315d3052a",
+      "bytes": 167233,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 265,
+        "codeLen": 272420
+      },
+      "sectionBytes": {
+        "codeSection": 252113,
+        "dataSection": 20480,
+        "globalSection": 20,
+        "tableSection": 316,
+        "elementSection": 312,
+        "typeSection": 265
+      }
+    },
+    {
+      "pkg": "message",
+      "address": "0x597bfe0252067a18c761657d290d4a0d788fe1fd4e434c598f7b77cda3edfd64",
+      "codeId": "0x7a1d524139f5fbdccecd1346594dddc877a4ae3c07470b08c4ab8191187bb1fc",
+      "bytes": 124298,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 340,
+        "codeLen": 186896
+      },
+      "sectionBytes": {
+        "codeSection": 167023,
+        "dataSection": 20480,
+        "globalSection": 20,
+        "tableSection": 248,
+        "elementSection": 244,
+        "typeSection": 340
+      }
+    },
+    {
+      "pkg": "governance",
+      "address": "0xcaf5f3344b29fc1c9df4c3f15589e0c51a35925d64c8fe754aab086b37d5cf50",
+      "codeId": "0xe1e9ba517eb1a77d490564894e67d786329c64ec751f0d952f37d1fbdef95cee",
+      "bytes": 141994,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 196,
+        "codeLen": 228062
+      },
+      "sectionBytes": {
+        "codeSection": 209041,
+        "dataSection": 20480,
+        "globalSection": 20,
+        "tableSection": 288,
+        "elementSection": 284,
+        "typeSection": 196
+      }
+    },
+    {
+      "pkg": "voting-bond",
+      "address": "0x212774243fc1fcd2a104a5569d66cae832bc3dcef23316377c1171ee162f9cea",
+      "codeId": "0x32e217aa249beda6168ea71b858d85fb5d342f6222d24a4b7ee9900fea46f3fa",
+      "bytes": 79452,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 217,
+        "codeLen": 115864
+      },
+      "sectionBytes": {
+        "codeSection": 101138,
+        "dataSection": 16384,
+        "globalSection": 20,
+        "tableSection": 136,
+        "elementSection": 132,
+        "typeSection": 217
+      }
+    },
+    {
+      "pkg": "workshop",
+      "address": "0xb121cd7977297ecdb4188921c5cfc7f6972571d79f2c6dacca1ccb51dfba434b",
+      "codeId": "0x6d55725e565b9c81155949b2a240d3d60c891a1f6e259d09b6bd881a58320a2d",
+      "bytes": 158671,
+      "staticPages": 2,
+      "actual": {
+        "parameters": 8,
+        "dataSegmentsAmount": 4,
+        "typeSectionLen": 248,
+        "codeLen": 250958
+      },
+      "sectionBytes": {
+        "codeSection": 231702,
+        "dataSection": 20480,
+        "globalSection": 20,
+        "tableSection": 288,
+        "elementSection": 284,
+        "typeSection": 248
+      }
+    }
+  ]
+}

@@ -22,3 +22,7 @@ protocol [测试](https://github.com/BuildAIWorld/packages/blob/main/protocol/te
 - npm pack 后两个 0.2.0 压缩包分别含 9 个文件。两个子包运行 npm publish --dry-run --offline --access public 通过。尚未登录核对 @myaiworld 发布权限，未向 npm 发布。
 - 在不含 packages 源码的工作区，以本地打包的两个依赖及 Vara SDK 离线安装真实 web 和 world-node，确认依赖均非软链接。类型检查、网页构建和节点 7 项测试通过。父工程本地联合检查 143 项通过，单独执行 ABI 比对通过。
 - 父仓、docs、blockchain、packages 的 AGENTS.md 指向同一份本地 docs。跨仓文档链接和锚点按本地路径检查，未请求远程文档。
+
+## M005
+
+2026-12-23 · game-core 多目标行程与地貌回放。见[本地 DEV 复验与边界](../blockchain/M005.md)。

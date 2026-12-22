@@ -11,3 +11,7 @@
 ## PKG-0001
 
 **Done · 共享包拆仓与 npm 公共分发准备**　[技术方案](../../../development/packages/README.md#pkg-0001-公共分发) · [验证](../../../verification/packages/README.md)。本轮不执行 npm 发布。
+
+## PKG-0004
+
+Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 多目标路径和地理复算 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)

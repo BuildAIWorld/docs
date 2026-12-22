@@ -40,4 +40,6 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0009
 
+[M005 联验](../../../verification/blockchain/M005.md) · v28 清单识别与常规检查，七程序无治理入口。
+
 **Done · 世界议事厅独立仓库**　保留现有历史和本地路径，独立管理 Git 远端与开发约定。按[工作区方案](../../../development/devops/README.md#世界议事厅独立检出)联验。见[拆仓验收](../../../verification/council/README.md#co-0009)。CO-0001 至 CO-0008 仍是独立的应用开发项。

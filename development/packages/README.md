@@ -23,3 +23,7 @@ BuildAIWorld/packages 为公开的 npm 工作区。根包保持私有，protocol
 父工程通过固定提交检出 packages，开发时仍链接本地源码。web 和 world-node 保留版本依赖。npm 发布前用压缩包验证独立消费，链仓原有的锁定分发包保持不变。公开历史保留相关提交和署名，作者邮件统一使用同一账号已有的 GitHub 隐私地址。
 
 发布时先提交已验证的 protocol 压缩包，待公共 registry 返回目标版本并核对下载内容后，再提交依赖该版本的 game-core。若 npm 返回 202，等待处理完成，避免重复提交。使用空缓存、无登录凭证的独立目录只安装 game-core，核对自动安装的 protocol 版本、两个包的完整性、运行时与类型入口。见[首次发布记录](../../verification/packages/README.md#pkg-0002)。
+
+## M005
+
+game-core 多目标行程与地貌回放。[v28 实现与调用](../blockchain/M005.md) · [联合验证](../../verification/blockchain/M005.md)

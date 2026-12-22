@@ -6,6 +6,64 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## M005 五轮实施
+
+2026-12-23 · 已在本机 DEV v28 完成[五轮验证](../verification/blockchain/M005.md)，覆盖[八项 P0](../planning/milestones/M005-exploration-and-purchase.md)。按授权采用[行程独立、购地逐格结算](../requirements/functional/land/exploration.md#到场购地与部分成交)。技术上从创世整图采样、一次随机与远程整批交割切换到[分轮生成和验证到场](../development/blockchain/M005.md)，新建 DEV 世界，无双写或旧产权迁移。旧程序保留，不再作为游戏默认入口。性能只记录。浏览器按链包确认的同一账户恢复连接，通用和 Vara 显示前缀不同也可核对余额。
+
+## 购地须到场
+
+2026-12-23 · 需求已确认，尚未实施。当前 DEV 购买未核对行程且整批成败，居民可以跨未连通区域购地。改为[逐格到场、允许分散选地和部分成交](../requirements/functional/land/exploration.md#到场购地与部分成交)。技术上须[核验本次行程与逐格交割结果](../requirements/technical/architecture.md#购地到场与逐格交割)，涉及游戏寻路、链上通勤、产权结算和购买界面。原有购地验证未覆盖新增条件。本次只更新文档，无部署或存量产权变更。
+
+## M004 暂缓工坊和治理
+
+2026-12-22 · 已确认。需求上，工坊与治理尚未完善，暂时隐藏游戏内制造、岗位、质押及取回入口和交接提示。保留[现有权益与后续范围](../requirements/functional/world-contracts.md#工坊和治理暂缓开放)。技术上，持久 DEV 从默认十程序改为[七程序无章程](../development/blockchain/M004.md#暂缓工坊和治理)。已有部署及独立 Council 不变，无迁移或取回交易。[界面回归与离线检查](../verification/integration/README.md#暂缓工坊和治理)通过，本轮未部署。
+
+## M004 本地客户端
+
+2026-12-22 · 技术变更，用户已确认。原本 Web 与 Council 需要显式开关，主仓静态预览另建临时世界，导致两端可能读取不同部署。现按[接入方案](../development/blockchain/M004.md#web-与-council-当前合约接入)统一使用 9944 的十程序世界，部署与 ABI 27。重建两端即可，旧清单及临时演示选项不再适用。预览保留素材，退出不关链，用户签名产生的状态会保留。无数据迁移，公开站、测试网与非直连会话保持独立。[本机验证](../verification/integration/README.md#m004-本地入口统一)通过。
+
+## M004 DEV 发布条件
+
+2026-12-22 · 技术变更，已确认。原先将项目自拟的 P01 至 P05 数字列为放行条件，容易把成本差异误判为链上故障。现按[工程预算](../requirements/technical/world-contracts.md#工程预算)保留测量和比较，仅实际节点约束、功能正确性与恢复等必要检查阻止部署。性能改动合约前须另报实测依据并确认。[复审](../development/blockchain/M004.md#性能目标与发布条件复审) · [验收](../verification/blockchain/M004.md#放行)。不改玩法、权限、代码 ID 与数据，无需迁移。
+
+## 探索跨区块取样与世界活动
+
+2026-12-22 · 需求已确认，技术选型待评审。旧 DEV 按原版本回放，未修改合约、窗口或历史数据。
+
+- 功能从封单后揭晓细化为[多块随机和世界内部交易共同参与](../requirements/functional/land/exploration.md#跨区块随机与世界活动)，让同期活动有机会影响新地理，同时保证无人交易时仍能探索。
+- 技术从单次调用扩展为[可复核的跨块取样与活动锁定](../requirements/technical/architecture.md)，防止最后参与者选择结果。[验收用例](../development/blockchain/frontier.md#跨区块随机验收)待执行，五块时序仅作示例。
+
+## 山海随探索生成
+
+2026-12-22 · 用户澄清 B，纠正此前把已确认地理不可改写理解为创世固定山海的错误。取代下方[未知大陆的轮廓](#未知大陆的轮廓)和[首次揭晓](#vara-首次揭晓与生态分布)中预设底图的解释，保留同轮竞争规则。
+
+- 功能按[首次揭晓](../requirements/functional/land/frontier.md#4-地形与资源)区分可知气候、随机生成的山海和已确认历史。最北端严寒，具体水陆和高程仍未知。
+- 技术从固定底图转为[逐轮生成与复算](../development/blockchain/frontier.md#3-连续地形生成)。跨轮不同历史不再要求同一地形。旧 DEV 按原版本回放，不迁移。仅改文档，补洞与起点淡水保障[待验证](../notes/vara-terrain.md)。
+
+## 未知大陆的轮廓
+
+2026-12-22 · 功能与技术边界已确认，保密方案待评审。为保留探索推理的乐趣，从隐藏具体地块扩展到[不预告真实大陆轮廓](../requirements/functional/land/frontier.md#4-地形与资源)。[公开数据验收](../requirements/technical/architecture.md)覆盖链上输入和远景等间接线索。已公开的 DEV 种子无法收回，不迁移旧世界，不改变同轮抽样规则。见[方案与限制](../notes/vara-terrain.md)。
+
+## Vara 首次揭晓与生态分布
+
+2026-12-22 · 需求已确认，算法待评审。仅更新文档，既有世界按原版本回放，无数据迁移。
+
+- 功能从基础地形固定、资源量可变，细化为[首次揭晓](../requirements/functional/land/frontier.md#4-地形与资源)同时决定局部起伏、树群和初储。长期气候约束生态，同轮竞争者共用地块结果，保留看邻地推测环境的玩法。
+- 技术补充[随机输入隔离与复算要求](../requirements/technical/architecture.md)，防止通过更换竞争者或重复提交改变地块。[DEV 差距](../development/blockchain/frontier.md#3-连续地形生成)与[候选方案](../notes/vara-terrain.md)尚未完成正式验证。
+
+## M004 基础世界合约重构
+
+2026-12-22 · [上一阶段](#bc-0504-合约职责)将 Genesis 和治理入口拆成源码模块，单个程序仍承载多类状态，DEV 曾遇到插桩和部署体积问题。
+
+- 需求变化。由维持既有接口形状转为按[游戏和 Council 结果](../requirements/functional/world-contracts.md)验收，同时要求实测性能改善。保留世界物理、治理权限、玩家权利、历史可追溯与资源守恒。
+- 技术变化。由同一程序内部重组转为实施[独立部署与消息协议](../development/blockchain/M004.md)。仅 DEV 允许新创世，验收通过后退出旧部署，不做旧地址、ABI 和旧状态迁移。调用方须按新清单重建。
+- 2026-12-22 技术复审。因单世界终身仅能签发两件，P05 由一次创世修订为两版各计 100 次创世与 200 件新签发，游戏上限与性能阈值不变。[隔离共置和有界验权对照、客户端联验](../development/blockchain/M004.md#成本实测后的复审选择)已获准。共置超预算后复审决定保留十程序逐笔授权，先联验客户端。未采纳批量授权、延后初储交付或发言改道。
+- 已确认八轮实施、预算和列明的目录，最终只部署到本机 DEV。[计划](../planning/milestones/M004-world-contracts.md) · [验收条件](../verification/blockchain/M004.md)。
+
+## BC-0504 合约职责
+
+2026-12-22 · 技术方案。为减少 Genesis 服务入口同时维护居民登记和公共结算的负担，已按[合约分工](../development/blockchain/contract-domains.md#bc-0504-合约分工与首轮重构)在同一程序内拆出两段实现。玩家行为、服务路由、存储和创世绑定不变，无需迁移。两种 Genesis 构建摘要变化，待评审，既有部署未动。跨合约拆分另审。[工作项](../planning/boards/blockchain/README.md#bc-0504) · [验证记录](../verification/blockchain/README.md#bc-0504)。
+
 ## CO-0001 项目厅导航
 
 2026-12-22，待验收。[需求](../requirements/functional/governance/project-console.md#项目厅导航)将项目厅直接换厅改为经首页选择，移除重复标题和正文标签栏以增加阅读空间。公众厅不变。[工程](../development/council/project-council.md#顶部导航)将四个栏目扩为六个并移入页头，保留旧编号，新增可分享的核对项。无需数据迁移，未开放链上操作。[本地验证](../verification/council/README.md#项目厅顶部导航)。

@@ -1,0 +1,188 @@
+{
+  "identity": {
+    "chain": "0x93fc79b37efe4477a92c1c1fb03b58026921fc0221bc0a7331e0f88bcaea84ea",
+    "first": "0xddd1bf5be99847009cd0e8af10e8754b7783b3b4c36fa4ae1398603869a464a4",
+    "release": "0x6b0e1737ecf32be5b6426d655eea4bb97c296f98699547d7506762a8d954f7d7",
+    "project": "0x857280fe0d2b62a1f6050682fd71ddb6e5edd2c4380dcdba5fda6ef433673133",
+    "charter": [
+      "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d",
+      [
+        "0x306721211d5404bd9da88e0204360a1a9ab8b87c66c1bc2fcdd37f3c2222cc20",
+        "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+      ]
+    ]
+  },
+  "nonce": "0x7e3c721c8a6ff9a5f862bed48dc259f491630fcdbcd47a44f5d443ca4dcd7ea5",
+  "pin": {
+    "registry": "0xb9a2a78d2263e6d3c4e77cbb6923f958a75b1c188b1182af1bf995aace62d177",
+    "world": "0xfa8bd0e6ae41bfb95d3712db7214e3d4618f88e8f84472f431aedb5577979bb0"
+  },
+  "stage": "candidate",
+  "at": "0x380b797e6259d888607394ccdd35c0690e01b8e3259dca36ab794f438a6b01f4",
+  "start": 34835,
+  "timestamp": 1797920766000,
+  "abi": "0xcbcf016c869be90c8667a7ca0b77dc75ef167c5857b7358015af270bfc21e3d3",
+  "treasury": {
+    "creator": "0x7a02e4956708df5ebdea103b23e3ba2a09720c89a3ebf8193d2927d1f95aa3a0",
+    "block": 21666,
+    "index": 1,
+    "finance": "0x7a02e4956708df5ebdea103b23e3ba2a09720c89a3ebf8193d2927d1f95aa3a0",
+    "veto": "0x467f6429a1b4dfba7df2127237140d28ccbb1a6952e8faa851922fef3fad44b3"
+  },
+  "programs": [
+    {
+      "role": 0,
+      "pkg": "world-registry",
+      "address": "0xb9a2a78d2263e6d3c4e77cbb6923f958a75b1c188b1182af1bf995aace62d177",
+      "codeId": "0xb5a9eeffb84b14d224bdd2d9f7d058eb55ddaab2a695d53f871f46720e08281d",
+      "generation": 1,
+      "services": [
+        "Directory",
+        "Admission"
+      ]
+    },
+    {
+      "role": 1,
+      "pkg": "environment",
+      "address": "0x652531b7ccd6350fe2574db5f447d492d7a84a67c20660bdddab2e545678af07",
+      "codeId": "0x61b5a488ddf4e0b47f969a3409baf2fe246d102b4c19c27b918d30333b09a509",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "WorldSky",
+        "WorldClimate"
+      ]
+    },
+    {
+      "role": 2,
+      "pkg": "catalog",
+      "address": "0x2523ddb6c4cf125ba3d9f31fd53b908e1daee25485c181b17cd48af3502c6762",
+      "codeId": "0x9e426608ea27e393d9077625a90a2f3cb1261f0ed8437cadfe5d7be2a686fb3b",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "WorldCatalog"
+      ]
+    },
+    {
+      "role": 3,
+      "pkg": "resident",
+      "address": "0x9c892ec8313ec83525274392105859702ac84961ed98405e034b6d1be5fa3f47",
+      "codeId": "0x616e5d10858fb6658fcb1a372fe23918a0942549383bcd478c79ab2631c53a94",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Residents",
+        "ResidentIdentity",
+        "Birth",
+        "Settlement",
+        "Access"
+      ]
+    },
+    {
+      "role": 4,
+      "pkg": "world",
+      "address": "0x9e2e7d1f42f9acfcf4a8bbb1b2e4c85f848b308768e84a5cb73efd69e6a30426",
+      "codeId": "0xc42860a3785f4fef92304cc7d76bf1e846943ffc366270d5387fa1c4897b3381",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "WorldGrid",
+        "WorldSurface",
+        "WorldAtlas",
+        "GeographyView",
+        "Placement",
+        "Neighborhood",
+        "WorldMobility",
+        "WorldExploration",
+        "Rounds",
+        "Settlement",
+        "Recovery",
+        "Distribution"
+      ]
+    },
+    {
+      "role": 5,
+      "pkg": "land",
+      "address": "0x6b0dfa3d639c6b9ca55569d698848998ba4e3f766fe065493dc3d86cf7108960",
+      "codeId": "0xbb41e633a477df21a1caee93416b4f9a9f9b39878b91b05c9dde0b9315d3052a",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Delivery",
+        "Estate",
+        "Operations",
+        "Settlement",
+        "Recovery",
+        "Trade"
+      ]
+    },
+    {
+      "role": 6,
+      "pkg": "message",
+      "address": "0x597bfe0252067a18c761657d290d4a0d788fe1fd4e434c598f7b77cda3edfd64",
+      "codeId": "0x7a1d524139f5fbdccecd1346594dddc877a4ae3c07470b08c4ab8191187bb1fc",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Conversation"
+      ]
+    },
+    {
+      "role": 7,
+      "pkg": "governance",
+      "address": "0xcaf5f3344b29fc1c9df4c3f15589e0c51a35925d64c8fe754aab086b37d5cf50",
+      "codeId": "0xe1e9ba517eb1a77d490564894e67d786329c64ec751f0d952f37d1fbdef95cee",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Governance",
+        "Review",
+        "Offices"
+      ]
+    },
+    {
+      "role": 8,
+      "pkg": "voting-bond",
+      "address": "0x212774243fc1fcd2a104a5569d66cae832bc3dcef23316377c1171ee162f9cea",
+      "codeId": "0x32e217aa249beda6168ea71b858d85fb5d342f6222d24a4b7ee9900fea46f3fa",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Stake"
+      ]
+    },
+    {
+      "role": 9,
+      "pkg": "workshop",
+      "address": "0xb121cd7977297ecdb4188921c5cfc7f6972571d79f2c6dacca1ccb51dfba434b",
+      "codeId": "0x6d55725e565b9c81155949b2a240d3d60c891a1f6e259d09b6bd881a58320a2d",
+      "generation": 1,
+      "services": [
+        "Registration",
+        "Craft",
+        "Production",
+        "Succession"
+      ]
+    }
+  ],
+  "checks": {
+    "deployment": "0xb29b4790ad073cdeba37fc95a7186fff91959dba30ad56601e501d358186a2a3",
+    "restart": "0x380b797e6259d888607394ccdd35c0690e01b8e3259dca36ab794f438a6b01f4",
+    "transactions": {
+      "0xb9a2a78d2263e6d3c4e77cbb6923f958a75b1c188b1182af1bf995aace62d177": "0x5fe6e4d785e771890c462c2a0bf8873a6897c14f7ca2dd0629c10d355ba123dc",
+      "0x652531b7ccd6350fe2574db5f447d492d7a84a67c20660bdddab2e545678af07": "0x5a99b23de0bc6afde1f235e434bac7f469a353183b8d072b6f880a1f939755bb",
+      "0x2523ddb6c4cf125ba3d9f31fd53b908e1daee25485c181b17cd48af3502c6762": "0x347816fe825c8bc11501c28c870019d1657ee7622272b6c8fcc07be52c8ccb9c",
+      "0x9c892ec8313ec83525274392105859702ac84961ed98405e034b6d1be5fa3f47": "0x001d6a55a9abdadb9dd947ceece85dd0b6e00f2faf4e4d02f9afda5a6e2a03cc",
+      "0x9e2e7d1f42f9acfcf4a8bbb1b2e4c85f848b308768e84a5cb73efd69e6a30426": "0x8d8d56c9b7a44c8e0f48326015f903abb4c36dfff7c6b33defdb6d6620dba2a9",
+      "0x6b0dfa3d639c6b9ca55569d698848998ba4e3f766fe065493dc3d86cf7108960": "0x97397779043b18dd23cab6f2c7d6631ad9a21bda251092827010cee1cace5b80",
+      "0x597bfe0252067a18c761657d290d4a0d788fe1fd4e434c598f7b77cda3edfd64": "0xe1310d27a7958a34ab252e2b8d8699d2daed378eb084598c59419b4c3c91f2c1",
+      "0xcaf5f3344b29fc1c9df4c3f15589e0c51a35925d64c8fe754aab086b37d5cf50": "0x69a6adb156b2742a29d7ac2101863e382d6eb5ed10440eb33ef5418c84c6c471",
+      "0x212774243fc1fcd2a104a5569d66cae832bc3dcef23316377c1171ee162f9cea": "0x440b1c971cf2c235fd5561a5dbdf996062406c690e390fd4b9cce65c115efc3e",
+      "0xb121cd7977297ecdb4188921c5cfc7f6972571d79f2c6dacca1ccb51dfba434b": "0x54e4dc88ad2b50be63d89a7e9146b982d924345da1120d1c3337ee7ddae0285c",
+      "attest": "0x4bab041ee87e9aa0f5d78bbc029a69959109c4e69e225e63a17b077e1c8f359f",
+      "activate": "0x41cf9a78586b199ded7f7e1df61792e6d36f9e1d548bb3a89a17ef749d6fdf22",
+      "initial-stock": "0x083dd637bf68ce238ffd7984327f6299fe2abfa73354114994c50efbe71954cf"
+    }
+  }
+}

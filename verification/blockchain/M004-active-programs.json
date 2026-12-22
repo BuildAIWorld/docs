@@ -1,0 +1,619 @@
+{
+  "own": 7175,
+  "sharedUnique": 1023,
+  "sharedAcrossBuilds": 4075,
+  "sharedTests": 115,
+  "sharedProbe": 24,
+  "rows": [
+    {
+      "pkg": "world-registry",
+      "own": 322,
+      "common": 192,
+      "total": 514,
+      "tests": 42,
+      "probe": 0,
+      "max": 213,
+      "largest": "world-registry/src/permissions.rs",
+      "review": false,
+      "cargoBytes": 87406,
+      "bytes": 87406,
+      "codeId": "0xb5a9eeffb84b14d224bdd2d9f7d058eb55ddaab2a695d53f871f46720e08281d",
+      "separateTests": {},
+      "excluded": {
+        "world-registry/src/admission.rs": 246,
+        "world-registry/src/governance.rs": 136,
+        "world-registry/src/legacy.rs": 240,
+        "world-registry/src/lib.rs": 7,
+        "world-registry/src/sky.rs": 295,
+        "world-registry/src/spatial.rs": 79,
+        "world-registry/src/governance/decisions.rs": 370,
+        "world-registry/src/governance/motions.rs": 216,
+        "world-registry/src/governance/offices.rs": 190,
+        "world-registry/src/governance/review.rs": 19,
+        "world-registry/src/governance/tests.rs": 211
+      },
+      "extra": [
+        "world-registry/src/lib.rs"
+      ]
+    },
+    {
+      "pkg": "environment",
+      "own": 474,
+      "common": 273,
+      "total": 747,
+      "tests": 373,
+      "probe": 0,
+      "max": 316,
+      "largest": "environment/src/climate.rs",
+      "review": false,
+      "cargoBytes": 84253,
+      "bytes": 84253,
+      "codeId": "0x61b5a488ddf4e0b47f969a3409baf2fe246d102b4c19c27b918d30333b09a509",
+      "separateTests": {},
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "catalog",
+      "own": 292,
+      "common": 177,
+      "total": 469,
+      "tests": 72,
+      "probe": 0,
+      "max": 254,
+      "largest": "catalog/src/editions.rs",
+      "review": false,
+      "cargoBytes": 88995,
+      "bytes": 88995,
+      "codeId": "0x9e426608ea27e393d9077625a90a2f3cb1261f0ed8437cadfe5d7be2a686fb3b",
+      "separateTests": {},
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "resident",
+      "own": 1583,
+      "common": 825,
+      "total": 2408,
+      "tests": 331,
+      "probe": 4,
+      "max": 313,
+      "largest": "resident/src/census.rs",
+      "review": true,
+      "cargoBytes": 251592,
+      "bytes": 201446,
+      "codeId": "0x616e5d10858fb6658fcb1a372fe23918a0942549383bcd478c79ab2631c53a94",
+      "separateTests": {
+        "resident/src/tests.rs": 156
+      },
+      "excluded": {
+        "resident/src/decision.rs": 84,
+        "resident/src/rehearsal.rs": 204
+      },
+      "extra": []
+    },
+    {
+      "pkg": "world",
+      "own": 1812,
+      "common": 974,
+      "total": 2786,
+      "tests": 1361,
+      "probe": 192,
+      "max": 377,
+      "largest": "world/src/frontier.rs",
+      "review": true,
+      "cargoBytes": 268143,
+      "bytes": 213902,
+      "codeId": "0xc42860a3785f4fef92304cc7d76bf1e846943ffc366270d5387fa1c4897b3381",
+      "separateTests": {
+        "world/src/district_tests.rs": 273,
+        "world/src/travel_tests.rs": 661
+      },
+      "excluded": {
+        "world/src/colocated.rs": 62,
+        "world/src/delivery.rs": 55,
+        "world/src/rehearsal.rs": 109
+      },
+      "extra": []
+    },
+    {
+      "pkg": "land",
+      "own": 947,
+      "common": 923,
+      "total": 1870,
+      "tests": 80,
+      "probe": 18,
+      "max": 306,
+      "largest": "land/src/trade.rs",
+      "review": false,
+      "cargoBytes": 207274,
+      "bytes": 167233,
+      "codeId": "0xbb41e633a477df21a1caee93416b4f9a9f9b39878b91b05c9dde0b9315d3052a",
+      "separateTests": {
+        "land/src/tests.rs": 26
+      },
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "message",
+      "own": 147,
+      "common": 173,
+      "total": 320,
+      "tests": 110,
+      "probe": 0,
+      "max": 173,
+      "largest": "manifest.rs",
+      "review": false,
+      "cargoBytes": 124298,
+      "bytes": 124298,
+      "codeId": "0x7a1d524139f5fbdccecd1346594dddc877a4ae3c07470b08c4ab8191187bb1fc",
+      "separateTests": {},
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "governance",
+      "own": 971,
+      "common": 192,
+      "total": 1163,
+      "tests": 208,
+      "probe": 0,
+      "max": 371,
+      "largest": "governance/src/decisions.rs",
+      "review": false,
+      "cargoBytes": 176058,
+      "bytes": 141994,
+      "codeId": "0xe1e9ba517eb1a77d490564894e67d786329c64ec751f0d952f37d1fbdef95cee",
+      "separateTests": {
+        "governance/src/tests.rs": 205
+      },
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "voting-bond",
+      "own": 74,
+      "common": 173,
+      "total": 247,
+      "tests": 0,
+      "probe": 0,
+      "max": 173,
+      "largest": "manifest.rs",
+      "review": false,
+      "cargoBytes": 79452,
+      "bytes": 79452,
+      "codeId": "0x32e217aa249beda6168ea71b858d85fb5d342f6222d24a4b7ee9900fea46f3fa",
+      "separateTests": {},
+      "excluded": {},
+      "extra": []
+    },
+    {
+      "pkg": "workshop",
+      "own": 553,
+      "common": 173,
+      "total": 726,
+      "tests": 128,
+      "probe": 0,
+      "max": 336,
+      "largest": "workshop/src/succession.rs",
+      "review": false,
+      "cargoBytes": 192912,
+      "bytes": 158671,
+      "codeId": "0x6d55725e565b9c81155949b2a240d3d60c891a1f6e259d09b6bd881a58320a2d",
+      "separateTests": {},
+      "excluded": {},
+      "extra": []
+    }
+  ],
+  "shared": {
+    "calls.rs": [
+      "world-registry",
+      "resident",
+      "world",
+      "land",
+      "governance"
+    ],
+    "manifest.rs": [
+      "world-registry",
+      "environment",
+      "catalog",
+      "resident",
+      "world",
+      "land",
+      "message",
+      "governance",
+      "voting-bond",
+      "workshop"
+    ],
+    "coordinates.rs": [
+      "environment",
+      "world"
+    ],
+    "field.rs": [
+      "environment",
+      "world"
+    ],
+    "solar.rs": [
+      "environment"
+    ],
+    "identity_fee.rs": [
+      "catalog",
+      "resident",
+      "world",
+      "land"
+    ],
+    "obligation.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "store.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "funds.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "lifecycle.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "log.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "rules.rs": [
+      "resident",
+      "world",
+      "land"
+    ],
+    "action.rs": [
+      "world",
+      "land"
+    ]
+  },
+  "details": {
+    "world-registry/src/entry.rs": {
+      "production": 9,
+      "tests": 0,
+      "probe": 0
+    },
+    "calls.rs": {
+      "production": 19,
+      "tests": 0,
+      "probe": 0
+    },
+    "manifest.rs": {
+      "production": 173,
+      "tests": 82,
+      "probe": 0
+    },
+    "world-registry/src/permissions.rs": {
+      "production": 213,
+      "tests": 20,
+      "probe": 0
+    },
+    "world-registry/src/directory.rs": {
+      "production": 100,
+      "tests": 22,
+      "probe": 0
+    },
+    "environment/src/lib.rs": {
+      "production": 38,
+      "tests": 0,
+      "probe": 0
+    },
+    "environment/src/climate.rs": {
+      "production": 316,
+      "tests": 193,
+      "probe": 0
+    },
+    "coordinates.rs": {
+      "production": 29,
+      "tests": 0,
+      "probe": 0
+    },
+    "field.rs": {
+      "production": 22,
+      "tests": 0,
+      "probe": 0
+    },
+    "environment/src/sky.rs": {
+      "production": 120,
+      "tests": 180,
+      "probe": 0
+    },
+    "solar.rs": {
+      "production": 49,
+      "tests": 0,
+      "probe": 0
+    },
+    "catalog/src/lib.rs": {
+      "production": 38,
+      "tests": 0,
+      "probe": 0
+    },
+    "identity_fee.rs": {
+      "production": 4,
+      "tests": 0,
+      "probe": 0
+    },
+    "catalog/src/editions.rs": {
+      "production": 254,
+      "tests": 72,
+      "probe": 0
+    },
+    "resident/src/lib.rs": {
+      "production": 6,
+      "tests": 10,
+      "probe": 2
+    },
+    "obligation.rs": {
+      "production": 39,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/program.rs": {
+      "production": 95,
+      "tests": 0,
+      "probe": 0
+    },
+    "store.rs": {
+      "production": 63,
+      "tests": 19,
+      "probe": 0
+    },
+    "resident/src/access.rs": {
+      "production": 140,
+      "tests": 14,
+      "probe": 2
+    },
+    "resident/src/birth.rs": {
+      "production": 257,
+      "tests": 55,
+      "probe": 0
+    },
+    "resident/src/census.rs": {
+      "production": 313,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/controller.rs": {
+      "production": 55,
+      "tests": 0,
+      "probe": 0
+    },
+    "funds.rs": {
+      "production": 231,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/identity.rs": {
+      "production": 288,
+      "tests": 85,
+      "probe": 0
+    },
+    "lifecycle.rs": {
+      "production": 111,
+      "tests": 0,
+      "probe": 0
+    },
+    "log.rs": {
+      "production": 48,
+      "tests": 14,
+      "probe": 0
+    },
+    "resident/src/payments.rs": {
+      "production": 57,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/profile.rs": {
+      "production": 25,
+      "tests": 0,
+      "probe": 0
+    },
+    "rules.rs": {
+      "production": 137,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/security.rs": {
+      "production": 112,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/transfers.rs": {
+      "production": 223,
+      "tests": 0,
+      "probe": 0
+    },
+    "resident/src/validation.rs": {
+      "production": 12,
+      "tests": 11,
+      "probe": 0
+    },
+    "world/src/lib.rs": {
+      "production": 6,
+      "tests": 0,
+      "probe": 7
+    },
+    "world/src/program.rs": {
+      "production": 136,
+      "tests": 2,
+      "probe": 7
+    },
+    "action.rs": {
+      "production": 98,
+      "tests": 0,
+      "probe": 24
+    },
+    "world/src/atlas.rs": {
+      "production": 87,
+      "tests": 58,
+      "probe": 0
+    },
+    "world/src/mobility.rs": {
+      "production": 186,
+      "tests": 57,
+      "probe": 0
+    },
+    "world/src/placement.rs": {
+      "production": 83,
+      "tests": 23,
+      "probe": 0
+    },
+    "world/src/social.rs": {
+      "production": 127,
+      "tests": 3,
+      "probe": 95
+    },
+    "world/src/delivery_stock.rs": {
+      "production": 36,
+      "tests": 0,
+      "probe": 0
+    },
+    "world/src/exploration.rs": {
+      "production": 146,
+      "tests": 0,
+      "probe": 0
+    },
+    "world/src/frontier.rs": {
+      "production": 377,
+      "tests": 0,
+      "probe": 13
+    },
+    "world/src/rounds.rs": {
+      "production": 172,
+      "tests": 0,
+      "probe": 4
+    },
+    "world/src/geography.rs": {
+      "production": 134,
+      "tests": 0,
+      "probe": 52
+    },
+    "world/src/grid.rs": {
+      "production": 49,
+      "tests": 22,
+      "probe": 0
+    },
+    "world/src/spatial.rs": {
+      "production": 40,
+      "tests": 39,
+      "probe": 0
+    },
+    "world/src/terrain.rs": {
+      "production": 233,
+      "tests": 223,
+      "probe": 14
+    },
+    "land/src/lib.rs": {
+      "production": 112,
+      "tests": 2,
+      "probe": 5
+    },
+    "land/src/assets.rs": {
+      "production": 34,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/development.rs": {
+      "production": 30,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/estate.rs": {
+      "production": 70,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/inventory.rs": {
+      "production": 75,
+      "tests": 28,
+      "probe": 0
+    },
+    "land/src/map.rs": {
+      "production": 78,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/operations.rs": {
+      "production": 178,
+      "tests": 0,
+      "probe": 13
+    },
+    "land/src/resources.rs": {
+      "production": 34,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/title.rs": {
+      "production": 30,
+      "tests": 0,
+      "probe": 0
+    },
+    "land/src/trade.rs": {
+      "production": 306,
+      "tests": 24,
+      "probe": 0
+    },
+    "message/src/lib.rs": {
+      "production": 147,
+      "tests": 110,
+      "probe": 0
+    },
+    "governance/src/lib.rs": {
+      "production": 63,
+      "tests": 0,
+      "probe": 0
+    },
+    "governance/src/charter.rs": {
+      "production": 114,
+      "tests": 3,
+      "probe": 0
+    },
+    "governance/src/decisions.rs": {
+      "production": 371,
+      "tests": 0,
+      "probe": 0
+    },
+    "governance/src/motions.rs": {
+      "production": 216,
+      "tests": 0,
+      "probe": 0
+    },
+    "governance/src/offices.rs": {
+      "production": 188,
+      "tests": 0,
+      "probe": 0
+    },
+    "governance/src/review.rs": {
+      "production": 19,
+      "tests": 0,
+      "probe": 0
+    },
+    "voting-bond/src/lib.rs": {
+      "production": 74,
+      "tests": 0,
+      "probe": 0
+    },
+    "workshop/src/lib.rs": {
+      "production": 217,
+      "tests": 33,
+      "probe": 0
+    },
+    "workshop/src/succession.rs": {
+      "production": 336,
+      "tests": 95,
+      "probe": 0
+    }
+  },
+  "generatedHeaderLines": 348
+}

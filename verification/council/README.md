@@ -107,3 +107,13 @@ macOS、Node.js 24、Chrome，Vite 生产预览 /council/，1280 × 800，禁用
 - Node 24.18.0，council/src/App.tsx、ProjectCouncil.tsx、projectTopics.ts、i18n.ts、style.css 和 project.css。npm run check 通过 11 项测试、类型检查和构建，首页三维 stage 分包仍有体积警告。
 - npm run test:browser 在本机 Chrome 的 /council/ 子路径通过。test/navigation.test.tsx 验证六个栏目编号与返回入口。test/browser.mjs 覆盖 1440 和 375 宽度、六栏切换、键盘展开、刷新恢复、关联跳转、前进后退、品牌回首页、五语切换。test/loading.mjs 验证两厅均恢复阅读缩放。首页日文 1920 宽度曾出现一次布局断言失败，后续完整回归通过，原因未定位。
 - Hallmark 对项目概览路由、ProjectCouncil.tsx 和 project.css 执行应用渲染检查，0 FAIL、0 REFLEX、0 WARN。修正窄屏标题折行、英文导航截断和中等宽度关联链接换行。当前仅为核对说明，没有连接节点、授权钱包、发布或部署。链上数值、记录筛选和签名流程未验。
+
+## M004 客户端联验
+
+2026-12-22 · 基于 `7604a90` 的本机工作树，未提交。执行 `npm run check` 和独立 DEV 构建。13 项测试、类型检查、常规及本机项目厅构建通过。读取第 1 阶段岗位、两组三名成员的代理策略、财务和地图，验证提案预览与切号。[复现与限制](../integration/README.md#m004-客户端联验)。
+
+2026-12-22 · 本地 build:council 使用同一世界，修正居民合约和 RPC 来源显示，首连中断后可恢复。[复现与结果](../integration/README.md#m004-本地入口统一)
+
+## M005
+
+2026-12-23 · v28 清单识别与常规检查，七程序无治理入口。见[本地 DEV 复验与边界](../blockchain/M005.md)。

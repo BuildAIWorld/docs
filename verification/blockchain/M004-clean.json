@@ -1,0 +1,141 @@
+{
+  "commit": "3f3e0be245e72f1afa1495f2e2ca0f39ea1295a3",
+  "builds": [
+    {
+      "pkg": "world-registry",
+      "bytes": 87406,
+      "codeId": "0xb5a9eeffb84b14d224bdd2d9f7d058eb55ddaab2a695d53f871f46720e08281d"
+    },
+    {
+      "pkg": "environment",
+      "bytes": 84253,
+      "codeId": "0x61b5a488ddf4e0b47f969a3409baf2fe246d102b4c19c27b918d30333b09a509"
+    },
+    {
+      "pkg": "catalog",
+      "bytes": 88995,
+      "codeId": "0x9e426608ea27e393d9077625a90a2f3cb1261f0ed8437cadfe5d7be2a686fb3b"
+    },
+    {
+      "pkg": "resident",
+      "bytes": 201446,
+      "codeId": "0x616e5d10858fb6658fcb1a372fe23918a0942549383bcd478c79ab2631c53a94"
+    },
+    {
+      "pkg": "world",
+      "bytes": 213902,
+      "codeId": "0xc42860a3785f4fef92304cc7d76bf1e846943ffc366270d5387fa1c4897b3381"
+    },
+    {
+      "pkg": "land",
+      "bytes": 167233,
+      "codeId": "0xbb41e633a477df21a1caee93416b4f9a9f9b39878b91b05c9dde0b9315d3052a"
+    },
+    {
+      "pkg": "message",
+      "bytes": 124298,
+      "codeId": "0x7a1d524139f5fbdccecd1346594dddc877a4ae3c07470b08c4ab8191187bb1fc"
+    },
+    {
+      "pkg": "governance",
+      "bytes": 141994,
+      "codeId": "0xe1e9ba517eb1a77d490564894e67d786329c64ec751f0d952f37d1fbdef95cee"
+    },
+    {
+      "pkg": "voting-bond",
+      "bytes": 79452,
+      "codeId": "0x32e217aa249beda6168ea71b858d85fb5d342f6222d24a4b7ee9900fea46f3fa"
+    },
+    {
+      "pkg": "workshop",
+      "bytes": 158671,
+      "codeId": "0x6d55725e565b9c81155949b2a240d3d60c891a1f6e259d09b6bd881a58320a2d"
+    }
+  ],
+  "finalized": {
+    "0x9b8b4e8136e51977ee0a62069a4257e950a08ea6d38a55016367ea19987a4bfd": "0x94ddaa35874a71ea3d652ffc4b284df5f8fa537baefc31e967e9b76a24a89022",
+    "0x2bcb661e8b295a3b85595f69b7c2c922f49fcbbdf0c8a7abc712dc9afc500ac9": "0xe3103621450f7dbeb17400de84e8ead00cde036ce72f9c8bfa93feb7636738b1",
+    "0x9406e38a8f64f06ac650dc7c6426bca188f644baa85d08db939b063196a38108": "0xe0b6e8c927d14af2971d7d6239c2580cdf459ca8105e8502ba98dc8a597aa0c8",
+    "0x2b10f2d96653fe7c8f0c2c49aa50435aa1a3bd716ecf3fe4d3ac0b55cd2c0ca2": "0xee29db47241dccf82cc91476205126c45f0188fedfbe004ebeec0530c4d7930e",
+    "0x972b358fb39df2f3c4fa4a69c6fb6dbe368b96427291b1038edc19a92b18cedc": "0xc65b15a3ee66b9e82d6a6cd120a45e53baedfbde610352f084a884032e3a318f",
+    "0x174b44071aefc03f1ff99d61cfbca85da418ae89362c5bdb0a0a6cb9cca62181": "0xe9bd720373da9db68412c2683b59f07562241dd31efb992879e0d608d84c78cd",
+    "0xaab15eafde59bfd7e6e1dd098b036c8c16e954652ca4f2957132336822fcc9e8": "0x9210e8e75c023525b2181f940cde9175d6985296ad9289dfc7d43706b7156be4",
+    "0xceb6996976f113ef87f6df14ee95daf428c4d6623619c79f2cb69abe6bfdb33b": "0x4bfd446931f384702c09e0694875b37c91a6037ed81cadf4a8be9b3cbf9fb773",
+    "0x9076e3000504b3c0c58d24dd4512ccccaf8cd5ff2a352beb37b71ad9be076c6d": "0x23bd9ed4b6cda7ba6fd703adea8d828a822786a98562e56e5f8db0866873acb9",
+    "0xe2d57a8c325a2a34c0a25a85df65e3f5439d59df2406d89a322155420837d066": "0x8de98df6cb22cd155e5aac00939e3cd0a692f3d7fde97cad57a00f5543f36bdc",
+    "attest": "0xd4ecf49b75d972e3648994e418b7cb9214f6df5da5e8ea294ad5d230d2042c4a",
+    "activate": "0xfa0c6fb719cb91b4ad1d1c75b4385e8f61a9ca8bfcdbc8fa84ed30a997e5e424",
+    "initial-stock": "0xe99c674a5591504cf199fde9acba3fc4476d38e73531f6dda9ec9688c85faa3a"
+  },
+  "ready": {
+    "kind": "ready",
+    "abi": "0xcbcf016c869be90c8667a7ca0b77dc75ef167c5857b7358015af270bfc21e3d3",
+    "clock": [
+      107,
+      1797940548000
+    ],
+    "programs": [
+      "0x9b8b4e8136e51977ee0a62069a4257e950a08ea6d38a55016367ea19987a4bfd",
+      "0x2bcb661e8b295a3b85595f69b7c2c922f49fcbbdf0c8a7abc712dc9afc500ac9",
+      "0x9406e38a8f64f06ac650dc7c6426bca188f644baa85d08db939b063196a38108",
+      "0x2b10f2d96653fe7c8f0c2c49aa50435aa1a3bd716ecf3fe4d3ac0b55cd2c0ca2",
+      "0x972b358fb39df2f3c4fa4a69c6fb6dbe368b96427291b1038edc19a92b18cedc",
+      "0x174b44071aefc03f1ff99d61cfbca85da418ae89362c5bdb0a0a6cb9cca62181",
+      "0xaab15eafde59bfd7e6e1dd098b036c8c16e954652ca4f2957132336822fcc9e8",
+      "0xceb6996976f113ef87f6df14ee95daf428c4d6623619c79f2cb69abe6bfdb33b",
+      "0x9076e3000504b3c0c58d24dd4512ccccaf8cd5ff2a352beb37b71ad9be076c6d",
+      "0xe2d57a8c325a2a34c0a25a85df65e3f5439d59df2406d89a322155420837d066"
+    ],
+    "stock": [
+      1248,
+      404
+    ]
+  },
+  "snapshot": {
+    "at": "0xe99c674a5591504cf199fde9acba3fc4476d38e73531f6dda9ec9688c85faa3a",
+    "peers": [
+      "0x9b8b4e8136e51977ee0a62069a4257e950a08ea6d38a55016367ea19987a4bfd",
+      "0x2bcb661e8b295a3b85595f69b7c2c922f49fcbbdf0c8a7abc712dc9afc500ac9",
+      "0x9406e38a8f64f06ac650dc7c6426bca188f644baa85d08db939b063196a38108",
+      "0x2b10f2d96653fe7c8f0c2c49aa50435aa1a3bd716ecf3fe4d3ac0b55cd2c0ca2",
+      "0x972b358fb39df2f3c4fa4a69c6fb6dbe368b96427291b1038edc19a92b18cedc",
+      "0x174b44071aefc03f1ff99d61cfbca85da418ae89362c5bdb0a0a6cb9cca62181",
+      "0xaab15eafde59bfd7e6e1dd098b036c8c16e954652ca4f2957132336822fcc9e8",
+      "0xceb6996976f113ef87f6df14ee95daf428c4d6623619c79f2cb69abe6bfdb33b",
+      "0x9076e3000504b3c0c58d24dd4512ccccaf8cd5ff2a352beb37b71ad9be076c6d",
+      "0xe2d57a8c325a2a34c0a25a85df65e3f5439d59df2406d89a322155420837d066"
+    ],
+    "world": "0x78548e26b764909520fd77536b37a680ecb6499754f0a1e93d09969dad5a0204",
+    "start": 107,
+    "land": [
+      108,
+      0,
+      0,
+      [
+        1248,
+        404
+      ]
+    ],
+    "territory": [
+      256,
+      65536,
+      3789897134,
+      108,
+      108,
+      [
+        9499,
+        9830,
+        12192,
+        12260,
+        33051,
+        31838,
+        32160,
+        32993,
+        54049,
+        54364,
+        55710,
+        55006
+      ]
+    ]
+  }
+}

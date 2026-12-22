@@ -1,5 +1,7 @@
 # 交付与验证
 
+[M005 探索与到场购地 · 本地 DEV](blockchain/M005.md)
+
 [项目看板](../planning/README.md) · [联合验收](integration/README.md) · [记录模板](../templates/README.md) · [基础世界已完成轮次](../planning/boards/blockchain/iterations/README.md#基础世界已完成)
 
 记录各模块已有能力的证据、未通过项与复测边界。已通过的部分按版本和环境归档，待验收项明确标出。历史结果不随新版本覆盖，纠错注明原因。部署和用户验收分别说明。

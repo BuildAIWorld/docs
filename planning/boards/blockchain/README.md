@@ -51,3 +51,53 @@
 **Blocked · 主网**　[七项发布门槛](../../../verification/blockchain/round-4.md#bc-0408-冻结评审)须逐项提交证据、单独授权发布。
 
 链仓独立安装、SDK 测试和 Wasm 复验归[OPS-0001](../devops/README.md#ops-0001)。
+
+## BC-0504
+
+**In Review · Genesis 内部职责拆分**　[首轮范围与验收](../../../development/blockchain/contract-domains.md#首轮范围与验收)已确认。[源码回归和构建对照](../../../verification/blockchain/README.md#bc-0504)。首轮摘要差异已在后续 DEV 重构中复编并更新单一清单。见[后续复核](../../../verification/blockchain/README.md#bc-0504-后续复核)。新部署设计另归 M004。
+
+## M004 新世界合约
+
+[轮次及依赖](../../milestones/M004-world-contracts.md#实施次序) · [技术方案](../../../development/blockchain/M004.md) · [验收](../../../verification/blockchain/M004.md)。已确认八轮实施，部署限本机 DEV。
+
+## BC-0601
+
+**In Progress · 旧版行为与性能基准**　冻结输入、程序清单、性能预算和瓶颈报告，覆盖 F01 至 F12、P01 至 P05。[基线测量](../../../verification/blockchain/M004.md#bc-0601-旧版基线)覆盖 170 个调用头及两套部署。分位数、压力和总量仍须补测，保留现行入口至切换。
+
+## BC-0602
+
+**In Progress · 跨程序授权与失败恢复**　[双程序演练](../../../verification/blockchain/M004.md#bc-0602-双程序演练)已验证提交、取消、交接和付款机制，保留真实业务及压力复验。依赖 [BC-0601](#bc-0601)。
+
+## BC-0603
+
+**In Progress · 创世、自然物理和类型基础**　完成 A01、A02 和错误激活检查。依赖 [BC-0602](#bc-0602)。
+
+## BC-0604
+
+**In Progress · 居民、行动与交流**　完成 A03、A04、A07 和在途交接检查。依赖 [BC-0603](#bc-0603)。
+
+## BC-0605
+
+**In Progress · 地权、资源及制造**　完成 A05、A06 和全量对账。依赖 [BC-0604](#bc-0604)。
+
+## BC-0606
+
+**In Progress · 治理、质押与 Council 接口**　[十程序联验](../../../verification/blockchain/M004.md#bc-0606-治理和工坊)已覆盖投票、质押退还和双代继任。[单人章程](../../../verification/blockchain/M004.md#单人创世与岗位交接)已验证撤销、空席、辞职、竞争换任和旧授权失效。待完成其余 A08、A09 与无章程负例。依赖 [BC-0605](#bc-0605)。
+
+## BC-0607
+
+**In Progress · 全量部署与性能**　[成本诊断](../../../verification/blockchain/M004.md#bc-0607-性能诊断)记录跨程序热路径成本增加。[共置对照](../../../verification/blockchain/M004.md#bc-0607-共置对照与接入验证)未过，已确认保留逐笔授权。[购地中断、节点重启和重复结算](../../../verification/blockchain/M004.md#bc-0607-中断重启与重复结算)已验证。[规模复核](../../../verification/blockchain/M004.md#bc-0607-部署单元规模复核)已记录 World、Resident 的共享依赖。[单人通勤](../../../verification/blockchain/M004.md#bc-0607-通勤三轮对照)三轮 P95 达旧版 3.64 倍，仅作对照。[逐笔派发与页摘要](../../../verification/blockchain/M004.md#bc-0607-十程序逐笔派发与状态页)已实测，保留五次零预算自动回复失败记录。[交接后连续通勤与到期对账](../../../verification/blockchain/M004.md#bc-0607-交接后连续通勤与到期对账)另跑 105 笔，World 新增七页，两个定时器结清。[页信号计费](../../../verification/blockchain/M004.md#页访问计费拆解)占实耗 36.66%。[隔离栈边界](../../../verification/blockchain/M004.md#bc-0607-栈边界隔离验证)使连续通勤 P95 下降 9.92%，重启与两笔退款通过。[地区索引隔离对照](../../../verification/blockchain/M004.md#bc-0607-地区索引与拥挤通勤)已核对 11 份独立构建和两条临时链的分页、付款。33 人短测 Gas 增加 1.63%，未采纳。[入口核算](../../../verification/blockchain/M004.md#bc-0607-六次派发入口核算)复算 1,448 次，维持逐笔授权，[十程序并发与恢复](../../../verification/blockchain/M004.md#bc-0607-十程序并发与恢复)已核对。按[复审](../../../development/blockchain/M004.md#性能目标与发布条件复审)先核对程序边界与玩法，记录瓶颈。P01 至 P05 自定数字不拦截 DEV 部署。优化合约须另行确认。依赖 [BC-0606](#bc-0606)。
+
+## BC-0608
+
+**In Progress · 新世界切换与旧路径退役**　[本机候选](../../../verification/blockchain/M004.md#bc-0608-本机-dev-候选部署)已部署，[双端联验](../../../verification/integration/README.md#m004-客户端联验)已验证同块读取、拒签及两次临时世界实签。[通勤回执](../../../verification/blockchain/M004.md#bc-0608-行程回执与订单查询)已区分全退与仅退登记费。[同块详情和错误清单](../../../verification/blockchain/M004.md#bc-0608-地块详情与错误清单)已复测。[静态七程序与完整十程序](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口)已分开核验。注册库与部署入口共用注册及准入实现。[同机干净检出与空链复建](../../../verification/blockchain/M004.md#同机干净检出与空链复建)已通过。[Web、Council 与主仓本机预览](../../../verification/integration/README.md#m004-本地入口统一)已统一到十程序。待完成其余 A11、全套回放和用户验收。依赖 [BC-0607](#bc-0607)。
+
+[直连钱包可用余额](../../../verification/blockchain/M004.md#bc-0608-直连钱包可用余额)已恢复并与节点对账。
+
+新建持久游戏限七程序，已有部署不变，未实际部署。[暂缓开放验证](../../../verification/integration/README.md#暂缓工坊和治理)
+
+直连游戏已统一 Vara 地址的选择、展示和复制。[多钱包模拟与浏览器核验](../../../verification/blockchain/M004.md#bc-0608-直连钱包地址)
+
+## BC-0609
+
+Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 轮次、地貌、到场交割、SDK 与 DEV 联验 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)

@@ -10,8 +10,10 @@ My AI World is a blockchain simulation where residents explore land, manage reso
 
 | Goal | Start here |
 | --- | --- |
+| Follow exploration and land purchase | [M005 scope and acceptance criteria](planning/milestones/M005-exploration-and-purchase.md) · [DEV verification](verification/blockchain/M005.md) · [Settlement options](notes/M005.md) |
 | Understand the world rules | [Requirements](requirements/README.md) · [Decisions](requirements/decisions/README.md) · [Protocol implementation order](requirements/technical/protocol-foundations.md) |
 | Pick up development work | [Module boards](planning/README.md) · [Roadmap](planning/roadmap.md) · [Web handoff](planning/boards/web/iterations/round-01.md) · [Repository map](architecture/repositories.md#%E6%9C%AC%E5%9C%B0%E7%9B%AE%E5%BD%95%E4%B8%8E%E5%80%99%E9%80%89%E4%BB%93%E5%BA%93) · [World node](development/world-node/README.md) |
+| Review the DEV contract redesign | [M004 plan](planning/milestones/M004-world-contracts.md) · [World rules and governance](architecture/world-contracts.md) · [Performance and acceptance](verification/blockchain/M004.md) |
 | Integrate the Vara DEV interfaces | [v26 integration](development/blockchain/vara/vara-v26-abi.md) · [Candidate artifacts](verification/blockchain/round-4.md#bc-0407-%E5%80%99%E9%80%89%E6%9E%84%E5%BB%BA) · [Mainnet blockers](verification/blockchain/round-4.md#bc-0408-%E5%86%BB%E7%BB%93%E8%AF%84%E5%AE%A1) |
 | Follow the game client and asset work | [M002 asset updates](planning/milestones/M002-dapp-resources.md) · [DApp work items](planning/README.md) · [Asset design](development/assets/README.md) |
 | Use the shared libraries | [Public packages](https://github.com/BuildAIWorld/packages) · [Distribution](development/packages/README.md#pkg-0001-%E5%85%AC%E5%85%B1%E5%88%86%E5%8F%91) · [npm release checks](verification/packages/README.md#pkg-0002) · [Local document lookup](development/devops/README.md#%E5%A4%9A%E4%BB%93%E6%96%87%E6%A1%A3%E5%AE%9A%E4%BD%8D) |
@@ -66,7 +68,7 @@ docs/
 
 | Stage | Reference |
 | --- | --- |
-| Discuss an idea | [Game UI library](notes/web-ui.md) · [Game home and globe](notes/world-home.md) · [Notes](notes/README.md) · [Documentation site design](notes/docs-pages.md) |
+| Discuss an idea | [Game UI library](notes/web-ui.md) · [Game home and globe](notes/world-home.md) · [Vara terrain and exploration](notes/vara-terrain.md) · [Notes](notes/README.md) · [Documentation site design](notes/docs-pages.md) |
 | Reproduce a prototype | [Catalog](experiments/README.md) · [Run instructions](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [Experiment board](planning/boards/experiments/README.md) |
 | Agree on behavior | [Functional requirements](requirements/functional/README.md) · [Technical requirements](requirements/technical/README.md) · [Decisions](requirements/decisions/README.md) |
 | Locate the implementation | [Architecture](architecture/README.md) · [Module guides](development/README.md) |
