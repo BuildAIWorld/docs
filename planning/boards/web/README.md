@@ -79,3 +79,11 @@
 ## FE-0018
 
 **Testing · Web 共享控件**　[组件与页面接入](../../../development/web/README.md#fe-0018) · [本地验证，待验收](../../../verification/web/README.md#fe-0018)。
+
+## FE-0019
+
+**Testing · 公共组件与钱包**　[三阶段方案](../../../development/web/README.md#fe-0019) · [本地通过，待验收](../../../verification/web/README.md#fe-0019)。真机列入后续回归。
+
+钱包弹窗 Reopened 后完成定位与退出修正。[复测通过，待验收](../../../verification/web/README.md#钱包弹窗复测) · [原验证](../../../verification/web/README.md#fe-0019)。
+
+[大陆浮动控件与关闭键](../../../notes/web-ui.md#大陆浮动控件与关闭键)与网络弹窗关闭白条已修正，[复测通过，待验收](../../../verification/web/README.md#大陆浮动控件复测)。

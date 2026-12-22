@@ -88,3 +88,29 @@ src/app/sceneTrees.ts、sceneCollection.ts 共用缓存和复查，优先新目�
 2026-12-22 · [共享控件](../../development/web/README.md#fe-0018) 本地验证通过，待用户验收。Web 的 src/ui/controls.tsx、controls.css、ripple.ts 供首页、语言、账户、土地、护照和创世相关面板使用。两个入口从 style.css 引入样式，Node 可直接导入组件。npm run check 通过类型检查、构建及 109 项测试，含 test/ripple.test.ts 三项。设置 VITE_WEBSITE_URL 后 npm run build:pages 通过静态资源和入口检查，仍有大于 500 kB 的构建分块提示。
 
 内置浏览器直连本机 DEV，检查鼠标与空格激活、预览大陆禁用、地图切换及返回。390×844 下退出时按钮与地图指南针分开显示。独立表单中回车、空格和点击各提交一次，核对选择、勾选、焦点、错误态和长地址换行。320×568 下三列选项左右各留 20 像素。未覆盖实体触屏滚动取消、系统减少动态效果、全部语言组合和真实钱包交易。
+
+## FE-0019
+
+2026-12-22 · [公共组件与钱包](../../development/web/README.md#fe-0019) 三阶段已接入，按[本轮范围](../../requirements/functional/README.md#fe-0019)完成浏览器模拟，待用户验收。Node 24.18.0，在 web 运行 `npm run check` 通过类型检查、生产构建和 113 项测试，含 test/shared-ui.test.ts、direct.test.ts 与 session.test.ts。运行 `VITE_WEBSITE_URL=https://buildaiworld.github.io/ npm run build:pages` 通过静态入口与资源检查，`npm run build:static` 通过直连构建。普通入口 gzip 体积对比本轮改造前，JS 从 87.19 到 87.21 kB，CSS 从 7.87 到 9.10 kB。部分分块仍有超过 500 kB 提示。
+
+内置浏览器实测 320×568、390×844、844×390、1280×800。在开发服务器打开 /test/ui.html，test/ui.browser.tsx 每种尺寸均通过同一组 176 项断言。覆盖简中、繁中、英、日、韩。减少动态效果和强制颜色使用测试页局部模拟，原生键盘与页面另测。
+
+- P0　src/ui 的 Dialog、Sheet、按钮与复制反馈，src/features/auth 的钱包入口、选户、状态和余额。验证无扩展、多扩展、拒绝授权、无账户、同名长地址、签名等待、拒签、过期、余额重试、复制失败手选、Esc、拒绝关闭、焦点返回和遮罩拖入不误关。额外用临时模拟适配器对 useDirectWallet、usePlayer、Balance 做 9 项浏览器检查，直连免登录、账户移除、迟到连接、只读恢复、按地址恢复、拒签、切回不重发、过时余额和隐藏金额通过。临时模拟未纳入自动化套件。
+- P1　直连本机 Vara DEV，实测地图选地与返回、3D 访问、网络与钱包面板、出生预览。出生图库和表单依次退出，横竖切换保留输入，窄屏与横屏核对工具与底部操作。四尺寸五语共 20 种组合检查出生地预览和导航间距。MapTray 展开后地图按钮仍可用。ResidentTransfer 注入模拟撤销报价，等待时连点仅提交一次，模拟超时、拒签和确认，切回及折叠再展开均保留反馈且未重发。
+- P2　src/ui 的 fields、display、layout 组合用于出生、野外、交接、采集、土地与护照。核对长整数、错误关联、高对比焦点、折叠、单次提交和禁用。Pages 本地静态预览用键盘打开提示、返回地图并恢复焦点，核对预览标识与指南针间距。
+
+未发送真实交易，未用真实钱包扩展、线上结算或具备权限的旧国家、土地及护照账户走完全流程。iOS Safari、Android Chrome 真机、系统软键盘及实体触屏手势按约定留作后续回归。
+
+### 钱包弹窗复测
+
+2026-12-22 · [FE-0019 修订](../../notes/web-ui.md#钱包弹窗修订)本地通过，待用户验收。web/src/ui/App.tsx 单独挂载 features/auth/WalletSheet.tsx，WalletButton 提供定位，account.css 负责进出和安全区，genesis/resident.css 保持深色档案背景。关闭按钮、Esc 与遮罩收起完整面板，业务退出可直接卸载。
+
+内置浏览器、本机 Vara DEV 游客页，1280×800 的钱包与按钮右边缘均为 1240.32 px，按钮底边 60 px，面板顶边 72 px。网络弹窗中心仍在 (640, 400)。390×844、320×568、844×390 切换后面板底边分别为 844、568、390 px。验证 Esc 返回入口、继续浏览和连续打开。
+
+在上述四个视口运行 web/test/ui.html，各通过 189 项断言。ui.browser.tsx 使用模拟连接和真实 ResidentPanel，不连接余额读取器。抽查退出动画中点的正文、渐变背景、移动方向和高度，验证重复关闭、重开、长内容滚动与无过渡遮罩关闭。Node 24.18.0 的 npm run check 通过类型检查、生产构建和 113 项测试，build:pages 静态入口检查及 build:static 通过。仍有分块超过 500 kB 提示。未操作用户扩展、签名或交易，未测实体手机。
+
+### 大陆浮动控件复测
+
+2026-12-22 · [FE-0019 修订](../../notes/web-ui.md#大陆浮动控件与关闭键)已接入 web/src/ui 的 App、controls、dialog 和样式，features/auth/WalletButton 及 genesis、land 相关关闭操作。浏览器模拟通过，待用户验收。候选弹窗与按钮材质未接入正式页面。
+
+内置浏览器访问本机 Vara DEV，320×568、390×844、844×390、1280×800 配合五语共 20 组。实测页头控件无交叠，空白不接管指针，手机钱包隐藏文案且显示区块高度。点击标志返回地球。检查创世发源地、网络、游客钱包的 44×44 无边关闭触区和 16 px 图标。网络弹窗桌面与手机退出后 display 为 none，高度为 0，过渡为 0 秒。web/test/ui.html 各尺寸通过同一组 206 项断言，包括模拟钱包三状态、无地址、输入与静态文字光标差异、关闭首帧和钱包退场。Node 24.18.0 的 npm run check 通过类型、构建和 113 项测试，build:pages 和 build:static 通过，仍有超过 500 kB 的分块提示。未使用用户扩展或真实签名，未实测实体手机、系统光标浏览模式和旧国家权限流程。
