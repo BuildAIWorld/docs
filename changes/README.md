@@ -299,3 +299,7 @@
 ## 官网页头图标
 
 2026-12-22 · 已确认。[官网页头](../requirements/functional/README.md#官网页头图标)从单个文档文字链接改为 GitHub 组织与文档两个入口，手机隐藏文字以留出触控空间。文档地址、语言偏好和双卡不变，无需迁移。[工程方案](../development/devops/README.md#ops-0014)。
+
+## OPS-0015 紧凑黑板与手机双入口
+
+2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0015)。[交互](../requirements/functional/README.md#官网玩法黑板)从点正文补全和暂停改为左右翻页，写完等约 5 秒继续。手机入口由纵排改为并排，减少对场景的遮挡。[技术](../requirements/technical/README.md#官网公开发布与轮播)保留整句空间和完整读屏名称，双向控件至少 44×44。无地址和数据迁移。[方案](../development/devops/README.md#ops-0015)

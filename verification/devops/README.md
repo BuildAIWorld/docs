@@ -115,3 +115,13 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 官网 dbd6475，website/src/main.tsx、github.svg 和 style.css 实现图标和响应式文字。Node 24.18.0 下 npm run check 通过六项测试、类型检查和构建。npm run test:browser 通过五语六视口与 844 × 390 触屏横屏回归，覆盖 767 和 768 像素断点、键盘焦点、地址及点击区域。320 像素下缩小字标，修复语言选择换行。移动端为 Chrome 模拟，未测真机。
 
 [Pages 发布成功](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50928451475)。[公网](https://buildaiworld.github.io/)复测 1440、768、390、320 和触屏横向 844 像素下五种语言，GitHub 组织与文档地址正确，桌面图文、手机纯图标，页头无重叠。
+
+## OPS-0015
+
+2026-12-22 · [紧凑黑板与手机双入口](../../development/devops/README.md#ops-0015)本地验证通过，待验收。website/src/GuideBoard.tsx、tips.ts、board.css、main.tsx、i18n.ts、style.css 与 test/browser.mjs。保留独立场景暂停、公开入口和原有五语六个主题。
+
+- npm run check 通过 6 项测试、类型检查和构建。Vite 仍提示异步 Babylon.js 分块超过 500 kB。npm run test:browser 通过。验证上一条、下一条、首尾循环、快速连续操作、键盘、点正文不补全、写完停留约 5 秒、语言切换、减少动态、场景加载及相机回归。
+- 默认构建覆盖五语和 8 种视口，逐条核对六句可在同一高度显示。两个箭头有 44×44 的操作区，不覆盖文字区域。原页头资源、未配置时的提示及目的站地址均保留。
+- 使用公开入口变量在本机复查五语及 10 种视口。模拟用户截图的 392×650 视口，按 main 边界量取，英文由约 364 降到 171 CSS 像素，中文由约 338 降到 152 CSS 像素。320×568 英文由 384 降到 186 CSS 像素。两卡等宽同排，地图预览可见，链接为 /web/ 和 /council/。检查移动端河谷、过桥和建造画面，仅 Chrome 模拟手机尺寸，未测真机内置浏览器。
+
+**公开发布。** 2026-12-22 用户授权上线。[官网 0cfdbcd](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/0cfdbcd528810990c67b25a9a8f022f47ff3c9d7) 已推送至 main，[Pages 发布](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50932731935)成功。公网首页返回 200。Chrome 移动模拟 392×650 下底部区域英文 171、简中 152 CSS 像素，320×568 英文 186 CSS 像素且无横向溢出。入口同排，可点按，目标为 /web/、/council/，地图预览标识可见。触屏前后翻页、写完后停留 4998 毫秒自动换条、切换简中及独立场景控制显示通过，未观察到页面异常或 HTTP 错误。

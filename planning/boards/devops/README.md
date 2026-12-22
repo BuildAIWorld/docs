@@ -61,3 +61,7 @@
 ## OPS-0014
 
 **待验收 · 官网页头图标**　[方案](../../../development/devops/README.md#ops-0014) · [验证](../../../verification/devops/README.md#ops-0014)
+
+## OPS-0015
+
+**Testing · 紧凑黑板与手机双入口已发布，待验收**　[发布验证](../../../verification/devops/README.md#ops-0015) ·　[方案](../../../development/devops/README.md#ops-0015) · [原版黑板](#ops-0004)
