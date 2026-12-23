@@ -11,7 +11,7 @@
 
 ## WorldRegistry · Directory
 
-[合约定义](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/worldRegistryHeaders.ts) · 含构造共 5 项
+[合约定义](https://github.com/BuildAIWorld/blockchain/blob/6852d7b650eb0340dffa4eea5e1b6b6f6217be11/vara/contracts/world-registry/src/lib.rs) · [调用头](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/worldRegistryHeaders.ts) · 含构造共 5 项
 
 | 入口 | 参数 | Rust 返回 | 调用头 |
 | --- | --- | --- | --- |

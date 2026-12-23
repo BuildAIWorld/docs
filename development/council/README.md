@@ -2,7 +2,7 @@
 
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
-计划供独立静态站使用。以下是待实现的浏览器流程。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
+普通静态站保留公开预览。本机 build:council 选择 [M004 当前世界](../blockchain/M004.md#web-与-council-当前合约接入)。[六轮 DEV 实施](project-council.md#六轮-dev-实施)已接入独立回环节点，浏览器覆盖范围见[本机联调](../../verification/council/README.md#六轮-dev-联调)。其余流程为设计目标。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
 
 [工程边界](../../architecture/boundaries.md#链实现与文档归属)适用于两个入口。提案和岗位授权即使仅由议事厅使用，合约、原生代理、签名载荷编码、回执解析及其测试也全部由 blockchain 维护。浏览器通过公开 SDK 直连节点，页面只组织展示、确认和调用。
 

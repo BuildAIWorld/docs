@@ -2,7 +2,7 @@
 
 [验证索引](../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [看板](../../planning/boards/council/README.md) · [开发方案](../../development/council/README.md)
 
-**已验证本地静态导航，业务能力尚未验证。** [第四轮](../blockchain/round-4.md)仅证明部分链端能力。以下是未来 CO 的验收条件。每次记录构建版本、网络、程序摘要、钱包类型、最终块与公开凭证。不得上传助记词、会话材料或私人钱包文件。
+**[六轮 DEV 联调](#六轮-dev-联调)完成本机自检，待用户验收。** [第四轮](../blockchain/round-4.md)仅证明部分链端能力。以下是未来 CO 的验收条件。每次记录构建版本、网络、程序摘要、钱包类型、最终块与公开凭证。不得上传助记词、会话材料或私人钱包文件。
 
 | 工作项 | 待验证场景 | 通过条件 |
 | --- | --- | --- |
@@ -107,6 +107,21 @@ macOS、Node.js 24、Chrome，Vite 生产预览 /council/，1280 × 800，禁用
 - Node 24.18.0，council/src/App.tsx、ProjectCouncil.tsx、projectTopics.ts、i18n.ts、style.css 和 project.css。npm run check 通过 11 项测试、类型检查和构建，首页三维 stage 分包仍有体积警告。
 - npm run test:browser 在本机 Chrome 的 /council/ 子路径通过。test/navigation.test.tsx 验证六个栏目编号与返回入口。test/browser.mjs 覆盖 1440 和 375 宽度、六栏切换、键盘展开、刷新恢复、关联跳转、前进后退、品牌回首页、五语切换。test/loading.mjs 验证两厅均恢复阅读缩放。首页日文 1920 宽度曾出现一次布局断言失败，后续完整回归通过，原因未定位。
 - Hallmark 对项目概览路由、ProjectCouncil.tsx 和 project.css 执行应用渲染检查，0 FAIL、0 REFLEX、0 WARN。修正窄屏标题折行、英文导航截断和中等宽度关联链接换行。当前仅为核对说明，没有连接节点、授权钱包、发布或部署。链上数值、记录筛选和签名流程未验。
+
+## 六轮 DEV 联调
+
+2026-12-22 · CO-0001 至 CO-0005，兼测 CO-0006。Council 基于 7604a90 的本机工作树，链端见 [BC-0502](../blockchain/README.md#bc-0502)。范围以[六轮需求](../../requirements/functional/governance/project-console.md#六轮-dev-联调)、[技术边界](../../requirements/technical/project-console.md#六轮-dev-信任边界)和[实施方案](../../development/council/project-council.md#六轮-dev-实施)为准。Node 24.18.0、Chrome、Playwright Core，使用公开 DEV 测试身份。
+
+| 范围 | 实际结果 |
+| --- | --- |
+| 概览 | 无扩展可读。双世界、固定快照刷新、键盘进入地图、非法世界或快照、断开和手动恢复通过。重启隔离节点后重新切换两个世界。 |
+| 居民与土地 | 首世界从 0 人、108 格到 1 人、110 格。初始和开放容量均 65536。第 1 轮可从地图查到探索订单 2。第二世界保留初始状态。 |
+| 岗位与治理 | 创始人兼岗、空委员会、G1 交接撤回、技术岗换任及代次、决议 1 准入和 2 撤销。验证原文、审批、执行与实际授权分开显示。 |
+| 财务 | 业务收款 1.02、已发 0.5、锁存 0.52 TVARA。出生订单 1 在历史可用时核到 0.5 入账，裁剪后标为无法核验并列发送高度。外部注资不计为业务收入。撤回交易按原生块 532 重查收录事件通过。2/3 付款公告倒计时、671 块的 0.015 TVARA 转出和回执链接刷新通过。 |
+| 钱包 | 浏览器注入测试桥只签登录挑战，预览、拒签和切号清空通过。实际提交由链仓测试进程调用同一 SDK，见链端证据。 |
+| 构建 | npm run check 通过 13 项、类型及静态构建。npm run test:browser 覆盖子路径、五语十种视口和加载降级。npm run build:council、npm run test:dev 覆盖六栏、375 与 1280 宽、五语切换和失效状态。Hallmark 渲染检查无失败或警告。普通 dist 未含 DEV 入口、节点地址、钱包签名接口或首世界 ID。 |
+
+[启动与复测](https://github.com/BuildAIWorld/council/blob/main/README.md#local-vara-dev)。未用个人扩展确认真实交易，未做跨设备、长期归档或生产环境验证。首屏待办只覆盖已加载的近期记录。普通站和公开回应未开放发布或签名。用户验收未完成。
 
 ## M004 客户端联验
 

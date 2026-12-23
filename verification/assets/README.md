@@ -60,3 +60,35 @@ assets/schemas/trees.mjs 与 collection.mjs 校验轮廓、ID、范围和能力�
 2026-12-21 · 独立构建、2 项测试和二次 npm pack 字节比对通过。受信入口和 schemas 分开导出，静态目录只打包 SVG。A4 远端与发布未授权。[联合证据和限制](../integration/README.md#m003-本地拆仓复验)
 
 2026-12-22 · [assets 9190f96](https://github.com/BuildAIWorld/assets/commit/9190f96) 公开 main 从 HTTPS 全新检出，2 项测试及[CI](https://github.com/BuildAIWorld/assets/actions/runs/50839180582)通过。[联合交接](../integration/README.md#m003-公开交接复验)
+
+## AST-0013
+
+2026-12-22 · 本地通过，待验收。assets/system/scenes/valley.ts 在 Node 24.18.0 下 npm run check 通过类型检查、构建及两项已有测试。website 的 node test/sync-art.mjs 核对独立副本通过。专属画面以[官网浏览器检查](../devops/README.md#ops-0008)为准，未验证真机性能。
+
+## AST-0014
+
+2026-12-22 · 本地通过，待验收。assets/system/scenes/planet.ts 与 valley.ts。Node 24.18.0 的 npm run check 通过类型检查、独立构建和两项现有测试。官网 node test/sync-art.mjs 比对通过，球面到平面的美术连续性、无道路雾团及过桥画面见[官网录屏检查记录](../devops/README.md#ops-0010)。未测真机。
+
+## AST-0015
+
+2026-12-22 · assets 根 npm run check 通过，三项测试含日照、雨雪和转晴。Web 组合测试验证积雪优先于霜、海湖河分型、原始材质独立和球面状态。[浏览器证据及合成天气边界](../integration/README.md#fe-0001-五轮联验)。未更新公共发行包。
+
+### 地块地界
+
+2026-12-23 · AST-0002 · [方案](../../development/assets/README.md#地块地界)。assets 的 npm run check 类型、构建和 4 项测试通过。assets.test.mjs 检查 landscape 默认输出与显式俯瞰一致，漫游去除虚线及界桩。Chrome #walk 同格漫游、俯瞰、漫游时主地形顶点数依次为 14274、16274、14274。仅为本次模拟场景，未测真机。待验收。
+
+## AST-0016
+
+2026-12-23 · [方案](../../development/assets/README.md#ast-0016)已实现，待用户验收。Node 24.18.0，assets 的 npm run check 通过类型、构建与 5 项测试。assets.test.mjs 核对混合地权、公共底色和自有旗帜。Web 模拟地图观察角标和悬浮定位标，见[联调](../web/README.md#fe-0021)。未逐一检查所有地貌和自定义资源组。
+
+## AST-0017
+
+2026-12-23 · [方案](../../development/assets/README.md#ast-0017)已实现，待用户验收。Node 24.18.0，assets 的 npm run check 通过类型、构建及 6 项测试，assets.test.mjs 覆盖落沙、翻转及重启时点。模拟场景观察错峰汇聚、翻转与绽放，见[Web 验证](../web/README.md#fe-0022)。未测低端设备帧率。
+
+## AST-0018
+
+2026-12-23 · [方案](../../development/assets/README.md#ast-0018)已实现，待用户验收。Node 24.18.0，assets 的 npm run check 通过，8 项测试全部通过。assets.test.mjs 覆盖自有旗帜、三类地色和 system/maps/markers.ts 的首售无价签，以及 system/characters/gestures.ts 的休息姿态。7、16 号角色已随 [Web 联验](../web/README.md#fe-0023)，未逐一目测全部模型，当前没有真实私人挂牌输入。
+
+## AST-0016 地图图例
+
+2026-12-23 · [方案](../../development/assets/README.md#ast-0016)已实现，待用户验收。Node 24.18.0，assets 的 npm run check 通过类型检查、构建及 9 项测试。system/maps/markers.ts 与 models.ts 共享旗盾路径，assets.test.mjs 核对四类符号导出、金色挂牌与首售无角标。使用模拟地图进行 [Web 联验](../web/README.md#fe-0021-地图图例)，未测真实业主挂牌。

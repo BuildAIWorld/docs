@@ -2,6 +2,8 @@
 
 [需求目录](../README.md) · [大陆规则](../functional/world/continent.md) · [Vara 实施记录](../../development/blockchain/vara/vara-contracts.md)
 
+[M004 DEV 重构](world-contracts.md)沿用下列永久事实和权益约束。新创世允许重新划分部署、接口与存储，既有章程和订单在各自世界内的效力不变。
+
 **优先完成基础合约及其接口。** 依照[创世前检查表](../../verification/blockchain/foundations.md)决定冻结顺序。P1–P11 是工作划分，不能据此认定前一阶段已达到正式发布条件。先确定[长期接口设计](../../development/blockchain/foundations.md)，最新创世准入、分区读取、工具产出和链外对齐见[收尾接口](../../development/blockchain/vara/vara-v24-abi.md)。以[v13 快照](../../development/blockchain/vara/vara-v13-abi.md)、[v14 追加接口](../../development/blockchain/vara/vara-v14-abi.md)和 [v15 居民身份](../../development/blockchain/vara/vara-v15-abi.md)追溯设计来源。DEV 无旧部署兼容承诺，主网发布边界见[链上规则](https://github.com/BuildAIWorld/blockchain/blob/main/README.md#发布与兼容边界)。P5 的作用域与跨区裁决、P6 的地理与时钟解释需要在正式交接前确定。业务玩法可后续逐项接入。
 
 本计划在建国前先解决不可逆的数据和权限边界。它与玩法验收 A、B、C 并行。以下为目标和验收条件，不代表已部署功能。居民双签交接、地块固定编号、项目收款 Pure Proxy 与独立安全多签均须保留。以[前两轮复核](../../verification/blockchain/rounds-1-2.md)区分当前普通构建和独立演练。
@@ -101,6 +103,12 @@ AI 只在限定动作、资产、时限、预算内操作，授权可撤销且�
 ## P11 · 城市、国家与治理
 
 接入城市、建国签约、护照、国家财政、质押治理及总统交接。按居民去重，护照跟随角色，出生记录保持不变。大陆治理的启动与国家成立分别处理。
+
+### 跨境通行校验
+
+建国后将[签证与跨境通行](../functional/identity/world-passport.md#签证与跨境通行)纳入通勤合约的逐步校验。合约按处理时的链上管辖边界识别每次入境，以居民编号核对该国生效的政策、国籍与签证资格。不得仅检查终点，也不得信任客户端提交的放行结论。自动选路、手选路线和探索前通勤适用相同规则。共享包负责寻找可通行路线，合约只验证提交的路线。
+
+任一次入境不合规，按[通勤本身无效](../functional/land/frontier.md#2-到达与登记独立结算)处理，位置和位置版本不变，不登记探索，退回附款，网络费独立。验证时覆盖绕过客户端直接提交、报价后签证失效及中途经过多个国家仅一国不放行的情况。当前无主之地不增加证件依赖。
 
 ## 待讨论，暂不赋予任何权限
 

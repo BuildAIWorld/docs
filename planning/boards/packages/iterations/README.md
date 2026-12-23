@@ -6,6 +6,10 @@
 
 [PKG-0001](../README.md#pkg-0001) 首次公开拆仓 · [发布预演与验收](../../../../verification/packages/README.md#pkg-0001)。npm 正式上架另行授权。
 
+[PKG-0003](../README.md#pkg-0003) · [本地验证进度](../../../../verification/packages/README.md#pkg-0003) · [隔离 DEV](../../../../verification/integration/README.md#fe-0001-隔离世界)
+
+2026-12-22 · [PKG-0003 通勤和连续探索](../README.md#pkg-0003) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/README.md#fe-0001-五轮联验)。
+
 ## M005 · PKG-0004
 
 2026-12-23 · [工作项](../README.md#pkg-0004) · game-core 多目标行程与地貌回放。见[本地验收及限制](../../../../verification/blockchain/M005.md)。

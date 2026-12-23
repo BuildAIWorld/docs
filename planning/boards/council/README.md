@@ -2,33 +2,33 @@
 
 [全部看板](../../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
 
-CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。[双厅静态预览](../../../verification/council/README.md#双厅静态预览)待验收。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)须在实施前确认。
+CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。[双厅静态预览](../../../verification/council/README.md#双厅静态预览)待验收。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)的六轮本机范围已确认，见[联调结果](../../../verification/council/README.md#六轮-dev-联调)。
 
 ## CO-0001
 
-[项目厅顶部导航](../../../verification/council/README.md#项目厅顶部导航)六栏静态版已通过本地回归，待验收。项目厅经首页换厅。DEV 查询仍未接入。
+[项目厅顶部导航](../../../verification/council/README.md#项目厅顶部导航)六栏静态版已通过本地回归，待验收。项目厅经首页换厅。本机已接入两个 DEV 世界和固定快照。
 
-**In Progress · 第一轮 · 双厅入口、部署核对与公开概览**　[渐进加载与缩放](../../../verification/council/README.md#渐进加载与缩放)、[游戏按钮外观](../../../verification/council/README.md#游戏按钮外观)、[开场与游戏入口](../../../verification/council/README.md#开场与游戏入口)、[沉浸式首页](../../../verification/council/README.md#沉浸式首页)与[双厅入口牌及地貌更新](../../../verification/council/README.md#双厅入口牌与地貌)本地验证通过，待验收。[链上数据口径](../../../requirements/technical/project-console.md#首页事实来源)仅记录。 [五语下拉选择](../../../verification/council/README.md#五语切换)已自检，待验收。　提供首页选厅与两厅公开直达。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
+**In Progress · 第一轮 · 双厅入口、部署核对与公开概览**　[渐进加载与缩放](../../../verification/council/README.md#渐进加载与缩放)、[游戏按钮外观](../../../verification/council/README.md#游戏按钮外观)、[开场与游戏入口](../../../verification/council/README.md#开场与游戏入口)、[沉浸式首页](../../../verification/council/README.md#沉浸式首页)与[双厅入口牌及地貌更新](../../../verification/council/README.md#双厅入口牌与地貌)本地验证通过，待验收。[链上数据口径](../../../requirements/technical/project-console.md#首页事实来源)在项目厅本机概览落地。 [五语下拉选择](../../../verification/council/README.md#五语切换)已自检，待验收。　提供首页选厅与两厅公开直达。选择 DEV 世界、核对 ABI 和绑定。无钱包可看居民数、探索进度和财务摘要。依赖 BC 的公开清单与浏览器查询。验收时核对真实链上快照和不可用状态。
 
 ## CO-0002
 
-**Backlog · 第一轮 · 正式治理提案与岗位**　按序号浏览提案、审批、公示、交接和实际生效结果。区分原生公告与程序决议。分享链接可免登录重查。
+**In Progress · 第一轮 · 正式治理提案与岗位**　[DEV 待验收](../../../verification/council/README.md#六轮-dev-联调)。工坊准入、撤销及两岗历史已核对。　按序号浏览提案、审批、公示、交接和实际生效结果。区分原生公告与程序决议。分享链接可免登录重查。
 
 ## CO-0003
 
-**Backlog · 第一轮 · 钱包与职责**　完成钱包登录、岗位解析、分岗待办和逐笔签名预览。依赖可持久使用的个人钱包 DEV 世界。切号或撤权后旧预览无法提交。
+**In Progress · 第一轮 · 钱包与职责**　[DEV 待验收](../../../verification/council/README.md#六轮-dev-联调)。注入式测试钱包通过，个人扩展待验。　完成钱包登录、岗位解析、分岗待办和逐笔签名预览。依赖可持久使用的个人钱包 DEV 世界。切号或撤权后旧预览无法提交。
 
 ## CO-0004
 
-**Backlog · 第一轮 · 创始人日常操作**　办理 G1 与技术换任、辞职、预留业务审批和执行。按清单显示支持的内容与参数变更。验收时验证换任只影响对应职责，普通构建拒绝演练操作。
+**In Progress · 第一轮 · 创始人日常操作**　[DEV 待验收](../../../verification/council/README.md#六轮-dev-联调)。本轮仅单席章程和预留工坊，未开放调价或暂停。　办理 G1 与技术换任、辞职、预留业务审批和执行。按清单显示支持的内容与参数变更。验收时验证换任只影响对应职责，普通构建拒绝演练操作。
 
 ## CO-0005
 
-**Backlog · 第一轮 · 项目财务**　从业务已发核对实际到账，分开列出 P 余额及预留。验证 1/1 延迟付款与扩员、2/3 轮换及可选否决。依赖公开凭证、原生调用适配和接任组核查。
+**In Progress · 第一轮 · 项目财务**　[DEV 待验收](../../../verification/council/README.md#六轮-dev-联调)。扩员、替换、付款、独立否决与财务撤回已验证。　从业务已发核对实际到账，分开列出 P 余额及预留。验证 1/1 延迟付款与扩员、2/3 轮换及可选否决。依赖公开凭证、原生调用适配和接任组核查。
 
 ## CO-0006
 
-**In Progress · 第一轮 · 独立静态交付**　[限速和失败分支](../../../verification/council/README.md#渐进加载与缩放)已在本地子路径检查。[公开双厅](../../../verification/council/README.md#co-0006-临时公开交付)已验证，钱包和 RPC 仍未接入。验证无游戏后端的静态构建、子路径、公开分享、浏览器钱包和 RPC 失效。验收仅限 DEV。主网配置及发布另行批准。
+**In Progress · 第一轮 · 独立静态交付**　[限速和失败分支](../../../verification/council/README.md#渐进加载与缩放)已在本地子路径检查。[公开双厅](../../../verification/council/README.md#co-0006-临时公开交付)已验证，公开站未启用钱包和 RPC。本机专用构建已验证断开与恢复。验证无游戏后端的静态构建、子路径、公开分享、浏览器钱包和 RPC 失效。验收仅限 DEV。主网配置及发布另行批准。
 
 ## CO-0007
 
@@ -43,3 +43,5 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 [M005 联验](../../../verification/blockchain/M005.md) · v28 清单识别与常规检查，七程序无治理入口。
 
 **Done · 世界议事厅独立仓库**　保留现有历史和本地路径，独立管理 Git 远端与开发约定。按[工作区方案](../../../development/devops/README.md#世界议事厅独立检出)联验。见[拆仓验收](../../../verification/council/README.md#co-0009)。CO-0001 至 CO-0008 仍是独立的应用开发项。
+
+[BC-0608](../blockchain/README.md#bc-0608) 本地 build:council 使用同一世界，修正居民合约和 RPC 来源显示，首连中断后可恢复。[本地入口联验](../../../verification/integration/README.md#m004-本地入口统一)通过，公开站不变。

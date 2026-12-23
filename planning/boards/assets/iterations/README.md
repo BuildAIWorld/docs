@@ -33,3 +33,19 @@
 2026-12-21 · [AST-0012](../README.md#ast-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/assets/README.md#ast-0012)
 
 2026-12-22 · [AST-0012](../README.md#ast-0012) 公开版本 9190f96 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
+
+- 2026-12-22 · [官网河谷](../README.md#ast-0013) 本地实施完成，[验证](../../../../verification/assets/README.md#ast-0013)待验收，未发布。
+
+- 2026-12-22 · [官网星球开场](../README.md#ast-0014) 本地完成，[验证及限制](../../../../verification/assets/README.md#ast-0014)待验收，未发布。
+
+2026-12-22 · [AST-0015 游戏天气与球面](../README.md#ast-0015) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/README.md#fe-0001-五轮联验)。
+
+2026-12-23 · AST-0002 [地块地界](../../../../verification/assets/README.md#地块地界)已接入，待验收和真机回归。
+
+2026-12-23 · [AST-0016](../README.md#ast-0016) 地图归属与行程标记已联调，待验收。[验证范围与遗留项](../../../../verification/assets/README.md#ast-0016)
+
+2026-12-23 · [AST-0017](../README.md#ast-0017) 星尘等待与揭晓已联调，待验收。[证据与未测项](../../../../verification/assets/README.md#ast-0017)
+
+2026-12-23 · [AST-0018](../README.md#ast-0018) 首售价签移除与本人角色已联调，待验收。[证据与未测项](../../../../verification/assets/README.md#ast-0018)
+
+2026-12-23 · [AST-0016](../README.md#ast-0016) 补齐已采纳的地图图例，待验收。[复测与未测范围](../../../../verification/assets/README.md#ast-0016-地图图例)

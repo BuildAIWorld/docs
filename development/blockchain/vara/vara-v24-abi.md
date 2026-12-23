@@ -45,7 +45,7 @@
 
 ## 地理、回放与随机边界
 
-- Origin 返回地表算法 3、DEV 抽样算法 1、创建 Gear 高度、初始输入、运行时提供的来源高度、筛选后的地表种子。按 [Matrix::create](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/map.rs) 及 [select_surface](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/terrain.rs) 从首个候选起复验，步长 0x9e3779b9，按 u32 回绕，最多 128 个，首个合格者生效。失败中止该次创建，不替换局部地块。水文增加 8 格尺度的小湖场，每处中心首期内四邻距离 64 格（1,024 米）内须有淡水格。无取水授权和可用饮水量承诺。
+- Origin 返回地表算法 3、DEV 抽样算法 1、创建 Gear 高度、初始输入、运行时提供的来源高度、筛选后的地表种子。按 [Matrix::create](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/map.rs) 及 [select_surface](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/src/world/terrain.rs) 从首个候选起复验，步长 0x9e3779b9，按 u32 回绕，最多 128 个，首个合格者生效。失败中止该次创建，不替换局部地块。水文增加 8 格尺度的小湖场，每处中心首期内四邻距离 64 格（1,024 米）内须有淡水格。无取水授权和可用饮水量承诺。
 - Chunk 接收分区坐标，不接受格号。合法两轴范围为 −8192 至 8191。越界返回空选项，合法未知区返回 64 行零。每行 u64，第 z 行从北向南，最低位为该行西侧第一格。负坐标用向下整除和欧几里得余数。仅表示已揭晓。位置和产权、天气、库存另按相同最终块查询。JS 对每行使用 BigInt。
 - ClosedRound 返回登记截止高度、实际结算或清退高度、受理规则版本、按居民编号排序的 (居民编号, 原付款地址, nonce) 和可选的 (结果种子, 运行时来源高度)。未结轮次返回空选项，已超时清退的轮次没有结果种子。使用原付款键读取 Exploration、OrderTerms、Receipt 及支付记录，切勿用新钱包替代。索引增量按已关闭轮次拉取，日后交易造成的地权和库存变更仍需独立订阅。
 - 仅延迟自消息在封单后抽取。主题为 Blake2s-256(SCALE(固定字节串 `MAW/survey/v1`, (网络, 世界起源), 轮次, 截止高度, 规则版本))。运行时调用失败或全零返回时不发地，保留公开超时退款。登记 8 块（约 24 秒），再过 8 块、开轮共 16 块（约 48 秒）可清退。组合单仅退未成功探索款。结果按轮次和格号分域，0 分配竞争者、1 决定可售性与局部储量、2 处理末轮名额。可售格的优先期为 200 块（约 10 分钟）。

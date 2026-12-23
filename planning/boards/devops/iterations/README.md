@@ -22,6 +22,8 @@
 
 - 2026-12-22 · [官网河谷](../README.md#ops-0008) 本地实施完成，[验证](../../../../verification/devops/README.md#ops-0008)待验收，未发布。
 
+2026-12-22 · [OPS-0009](../README.md#ops-0009) 本地联合构建、隔离启动、浏览器检查、退出清理及原清单重建通过。[证据与限制](../../../../verification/devops/README.md#ops-0009)待验收。
+
 - 2026-12-22 · [官网星球开场](../README.md#ops-0010) 本地完成，[验证及限制](../../../../verification/devops/README.md#ops-0010)待验收，未发布。
 
 - 2026-12-22 · [河谷的一天](../README.md#ops-0011) 完成独立建模、三处房产、交易及夜雨的本地实现。已随官网 000574c 发布，包含 OPS-0008 与 OPS-0010。[验证与限制](../../../../verification/devops/README.md#ops-0011)待验收。
@@ -30,11 +32,17 @@
 
 - 2026-12-22 · [OPS-0014](../README.md#ops-0014) 官网新增 GitHub 组织入口，手机以图标显示两个链接。[验证与范围](../../../../verification/devops/README.md#ops-0014)。
 
+2026-12-22 · [OPS-0013](../README.md#ops-0013) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/devops/README.md#ops-0013) · [六轮联验与测试网缺项](../../../../verification/integration/README.md#静态游戏直连)。
+
+2026-12-22 · [OPS-0013](../README.md#ops-0013) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/README.md#独立-message-联验)。旧世界保留，公网待验。
+
 - 2026-12-22 · [手机双入口与紧凑黑板](../README.md#ops-0015)已随官网 0cfdbcd 发布。黑板改为逐字轮播和双向翻页，[公网复测](../../../../verification/devops/README.md#ops-0015)通过，待验收。
 
 - 2026-12-22 · [官网分享与五语搜索](../README.md#ops-0016)随官网 84a0d97 发布。[本地及公网验证](../../../../verification/devops/README.md#ops-0016)通过，待验收。
 
 - 2026-12-22 · 重开 [OPS-0010 星球开场](../README.md#ops-0010)。修复球面展平后地表材质未就绪造成的蓝色空帧。官网 604e2e3 已发布，[本地与公网逐帧回归](../../../../verification/devops/README.md#星球展平后的空帧)通过，待验收。
+
+2026-12-22 · OPS-0013 的 preview:direct 已复用当前 9944，保留五组素材，退出不关闭节点。[验证与限制](../../../../verification/integration/README.md#m004-本地入口统一)
 
 ## M005 · OPS-0013
 

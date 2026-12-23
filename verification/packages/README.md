@@ -23,6 +23,12 @@ protocol [测试](https://github.com/BuildAIWorld/packages/blob/main/protocol/te
 - 在不含 packages 源码的工作区，以本地打包的两个依赖及 Vara SDK 离线安装真实 web 和 world-node，确认依赖均非软链接。类型检查、网页构建和节点 7 项测试通过。父工程本地联合检查 143 项通过，单独执行 ABI 比对通过。
 - 父仓、docs、blockchain、packages 的 AGENTS.md 指向同一份本地 docs。跨仓文档链接和锚点按本地路径检查，未请求远程文档。
 
+## PKG-0003
+
+Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议、游戏核心顺序构建，16 项测试和双包安装检查通过。含 512 种地形、分叉和连续十格、部分退款、海深与坡度阈值。未发布 npm。实际路费见[隔离联调](../integration/README.md#fe-0001-隔离世界)。
+
+补充多途经点与重复经过计费后共 17 项通过，打包声明复验通过。
+
 ## M005
 
 2026-12-23 · game-core 多目标行程与地貌回放。见[本地 DEV 复验与边界](../blockchain/M005.md)。

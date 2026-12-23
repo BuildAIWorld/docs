@@ -29,6 +29,19 @@
 
 正式随机源、规模化验证、正式治理和主账本迁移仍见[未完成项](../../../../verification/blockchain/foundations.md#冻结顺序与验收)。
 
+[BC-0501](../README.md#bc-0501) · [本地验证进度](../../../../verification/blockchain/README.md#bc-0501) · [隔离 DEV](../../../../verification/integration/README.md#fe-0001-隔离世界)
+
+2026-12-22 · [BC-0501 居民业务、通勤、气候接入](../README.md#bc-0501) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/README.md#fe-0001-五轮联验)。
+
+2026-12-22 · [BC-0502](../README.md#bc-0502) 完成隔离节点、浏览器 API、按岗签名和原生代理[本机回归](../../../../verification/blockchain/README.md#bc-0502)，不改基础合约。
+
+2026-12-22 · [BC-0503](../README.md#bc-0503) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/blockchain/README.md#bc-0503) · [六轮联验与测试网缺项](../../../../verification/integration/README.md#静态游戏直连)。
+
+2026-12-22 · [BC-0503](../README.md#bc-0503) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/README.md#独立-message-联验)。旧世界保留，公网待验。
+
+2026-12-22 · [BC-0503](../README.md#bc-0503) 构建前验证最终块订阅和快照进展，[本机实测和错误环境回归](../../../../verification/blockchain/README.md#bc-0503)通过，公开测试网仍待验。
+
+2026-12-22 · [BC-0504](../README.md#bc-0504) 完成 Genesis 登记和公共操作的源码拆分。[本地回归与摘要对照](../../../../verification/blockchain/README.md#首轮拆分结果)记录两种构建差异，待评审。
 - BC-0605 · [地权与资源](../../../../verification/blockchain/M004.md#bc-0605-地权与资源)完成首轮七程序实链联验，工坊与治理继续联测。逐笔验权的高频成本超标。
 - BC-0606 · [治理和工坊](../../../../verification/blockchain/M004.md#bc-0606-治理和工坊)十程序首段联验通过。双代工坊、完整性能和客户端切换分开核验。
 - BC-0607 · [消息成本与保留锁对照](../../../../verification/blockchain/M004.md#bc-0607-性能诊断)定位高频操作超支。继续隔离验证，未降低验收标准。

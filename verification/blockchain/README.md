@@ -1,5 +1,7 @@
 # 区块链验证
 
+[M005 五轮验收](M005.md) · [原始记录](M005-evidence.json) · [地图](M005-map.png) · [行程](M005-offer.png) · [成交](M005-done.png) · [刷新](M005-reload.png)
+
 [验收索引](../README.md) · [看板](../../planning/boards/blockchain/README.md) · [实现边界](../../development/blockchain/README.md) · [源码说明](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md)
 
 [单人创世与岗位交接](M004.md#单人创世与岗位交接) · [单人创世记录](M004-solo.jsonl) · [同机干净检出](M004.md#同机干净检出与空链复建) · [空链创世记录](M004-clean.json) · [七程序与十程序入口](M004.md#bc-0608-七程序与十程序入口) · [当前程序与依赖](M004-active-programs.json) · [七程序游戏记录](M004-static-world.jsonl)
@@ -19,11 +21,36 @@
 
 独立仓的 npm test 只覆盖链 SDK 和工具。[首批独立仓](../integration/README.md#首批独立仓)另核合约构建。
 
+## BC-0501
+
+部署 23 的位置、三种通勤与探索入口、回放及签名前复核已接入 SDK。Node 24.18.0，blockchain 根运行 `npm test` 71 项通过，`npm run check:docs` 通过，未改 ABI 或 Wasm。[隔离实测](../integration/README.md#fe-0001-隔离世界)。未更换共享工作树的默认部署。
+
+补测天空与局地环境后共 72 项通过。最终块 `0xcc9dcba973c39bcb4a0f52d30cb7d2f3f82a992ca83fcdd6234e64ae118a1096`、Gear 234，9305 为春季白天、气温 13 °C，未揭晓的 0 号格局地环境为空。
+
+2026-12-22 · SDK 与工具 76 项测试、文档快照和 check-foundations.mjs 的五份候选 Wasm 校验通过。新增 services.test.ts 覆盖材料、交接、质押与制作条件。实际交接、预留、领取、原钱包持有质押和技术岗在任记录见[联合验证](../integration/README.md#fe-0001-五轮联验)。本次未变更合约或调用头，未重新执行整套治理继任演练。
+
+到期复查使用原付款地址。Gear 932 查询仍为 [628, 928]，SDK 提交 withdraw 后在 936 查询为 null，原地址扣费后净增 752998597000 个最小单位。
+
+## BC-0502
+
+2026-12-22 · 基于 d38025c 的工作树。Gear 2.2.1、原生 DEV 19944、部署 23、ABI 26、schema 17。npm test 通过 80 项，npm run check:docs 与 scripts/check-foundations.mjs 核对 ABI 和五个程序摘要。使用[隔离脚本](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/README.md#council-dev)，不切换游戏清单。保持原程序和合约版本。本轮未重跑 Rust 全套。
+
+- 链首块 `0xab2481b6ce3f1022c451a0b02b6a149736377930d5b7598049d4513616e6c30f`。世界 `0xcb6e213d108089afd8774079de7d4f6fe3db7a72ed2a5997c0fc7ced179a0263` 与 `0xaa0f1f9f12457798f19f6db76fa65a97e146bf281b58fdedbc6ce6bb09649927`。第一个世界完成演练，第二个世界用作初始对照。
+- --survey 最终块 `0x9d8aabc1cc0168594017084721b8b68972e9956e645e8f544d5b324a3f8da00c`。--actions 分别签技术和治理批准，Gear 163 执行后仍待核实，转发后账本生效于 167。G1 交接 1 已取消。延迟 30 个原生块后付款 0.012 TVARA，交易 `0xd80881c52e6b81e47de65d60b577820b1307875cfe5c30321e42ea3512e2a51c`。
+- --rotation 从 1/1 到 2/3，再替换一人，离组者不能付款。--offices 完成技术岗辞职交接 2，技术岗代次 2，原 G1 与财务不变。旧预览失效。--veto 独立两人否决付款，否决者无付款权，公告移除后不能执行。--revoke 拒绝用技术审批替代世界批准，账本于 Gear 468 停用。
+- --withdraw 拒绝提前执行，财务两签撤回。原生块 532 序号 1，区块 `0xf8af298d1f92758bd8da6ff04fc675cfbcff9aecbc8fab848c141f910a35224c`，交易 `0x1cb2f1a184cd3449bfff6c006be76d9a322c3a1d12c7b0adfb40fb07090200db`。原生块 536 已无在途多签或公告。节点重启后 Chrome 重查到 MultisigExecuted 和 ExtrinsicSuccess。旧状态可能裁剪。
+- --settle 两名财务成员分别签批 0.015 TVARA，公告高度 637，最早可执行高度 667。离组者以公开转发身份执行，区块 671 的交易序号 1、事件序号 3 匹配。核对签名人、调用摘要、事件所属交易、P、收款人和金额，拒绝重复执行。交易 `0x45ee0f4c34fbb6b566dbc8c594012c5493a841d9d27f64f464ac4074ff5858a8`。
+- 测试签名人仅在 Node 进程中。拒签、预览后切号及签名过程中切号未提交。浏览器与未覆盖范围见[项目厅](../council/README.md#六轮-dev-联调)。
+
 ## BC-0503
+
+2026-12-22 · [方案](../../development/blockchain/README.md#bc-0503) · [交互与交易](../integration/README.md#静态游戏直连)。Vara contracts/genesis 的 social 特性、SDK neighborhood、direct 与部署检查接入。独立 Wasm 303603 字节，代码 ID 为 `0xc722f26e65be0ada20fbef52b583cf3e8deb490fd6f0dea35aa512fd58827296`。早期产物上传超限，改为单独优化配置，重建核对摘要并实际部署成功。原普通产物复核一致。保留 ABI v26 和原有五个程序基线。
 
 social-build.mjs 执行 88 项单元测试和 11 项集成测试，原地形大样本测试按既有标记跳过 1 项。普通与新增服务头逐字节核对通过。blockchain 工作区 85 项测试和 check:docs 通过。neighborhood.test.ts 和 static-game.test.mjs 覆盖网络、字节数、负坐标、分页、重复编号、消息游标与清单拒绝。签名发言支付网络费用，附款为零，查询与冷却见合约测试。没有迁移旧世界或提交公网交易。
 
 2026-12-22 · [独立 Message 联验](../integration/README.md#独立-message-联验)。前述 303603 字节合并版只作历史记录。当前 Genesis 可选构建 300671 字节，代码 ID `0xdadb07bf283010a2bf78a9df781243c93fc3357182457fabf873c617ab64d46a`。Message 独立构建 104958 字节，代码 ID `0xa94d05647b6d54cb281f58f11608640a2b6b3dac40894ca26343b12976e77960`。Genesis 88 加 11 项测试通过，原有一项大样本继续跳过。Message 3 项通过，SDK 和工具 86 项通过，交叉服务头、ABI v26 与五个标准程序摘要复核通过。
+
+2026-12-22 · [构建前检查](../../development/blockchain/README.md#bc-0503)。static-game.mjs 复用浏览器最终块订阅和访客查询。独立临时副本使用 19946 的 DEV 清单调用 verifyLiveGame，读取最终高度 465、466，游戏快照为 466 块 `0xd883e099d09e13a1ad9320947592845fb9cf66be411f820421cc1cd9c04425ff`，同块居民和留言查询通过。测试网命令 --verify 拒绝 DEV 清单，隔离副本中使用 rpc.invalid 的测试网格式清单可编译，连接失败时非零退出。static-game.test.mjs 覆盖重复、回退、跨网、断开和清理。区块链仓 npm test 87 项通过，npm run check:foundations 复核标准五程序。未使用钱包，未核验公开测试网，依赖见 [OPS-0013](../devops/README.md#ops-0013)。
 
 ## BC-0504
 

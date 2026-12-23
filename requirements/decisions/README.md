@@ -8,6 +8,10 @@
 
 2026-12-23 · 确认[购地逐格到场](../functional/land/exploration.md#到场购地与部分成交)。交通可达且实际到达的分散地块可同批购买，允许部分成交。见[链上约束](../technical/architecture.md#购地到场与逐格交割)和[变更](../../changes/README.md#购地须到场)。[M005](../../development/blockchain/M005.md) 采用有效行程独立计费、逐格交割和封单后分两块取样。
 
+## 对话创作与铸造
+
+2026-12-22 · [平台 Agent](../functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)通过聊天和三维预览完成设计，玩家签名确认铸造。[模型调用与制造分账](../technical/architecture.md#创作接口与模型计量)。确认使用原生币购买独立的 [AI Token](../functional/economy/economy.md#ai-token-与模型服务)，按实际模型用量结算。
+
 ## M004 以业务结果验收新世界
 
 2026-12-22 · 已确认 DEV 可以重建。以[游戏和 Council 的可观察行为](../functional/world-contracts.md)为准，允许拆并合约、改接口与存储。通过后退役旧部署，不提供旧链兼容、双版本写入或数据迁移。自然物理基础与治理基础分别验权。按[目标部署](../../architecture/world-contracts.md)核验真实限制、功能和恢复。经[复审](../../development/blockchain/M004.md#性能目标与发布条件复审)，[性能数值](../technical/world-contracts.md#工程预算)仅作对照，改合约优化须另经确认。此决定不授权主网发布。
@@ -68,11 +72,14 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 
 ## 已确定的世界和经济体系
 
-2026-12-18 · 项目定名 MyAIWorld。一条链对应一个大陆，每国独立发行护照和国家货币。首发 Vara。护照与挖地使用原生币，玩家交易和 AI 创作使用国家货币，取消玩家侧的独立 AI 点数。详见[国家护照](../functional/identity/world-passport.md)与[国家经济](../functional/economy/economy.md)。
+2026-12-18 · 项目定名 MyAIWorld。一条链对应一个大陆，每国独立发行护照和国家货币。首发 Vara。护照与挖地使用原生币，国内商品交易使用国家货币。模型服务按[对话创作与铸造](#对话创作与铸造)的现行决定结算。详见[国家护照](../functional/identity/world-passport.md)与[国家经济](../functional/economy/economy.md)。
 
 ## 已确定的身份与国家方向
 
 - 玩家用钱包登录，居民身份独立于控制钱包。跨版本编号和权利边界见[基础协议计划](../technical/protocol-foundations.md)。居民可持有多国护照。护照序号由同一签发合约按国连续分配，首次购照登记相应国家身份。跨链身份关联规则另议。
+- 2026-12-22 · [跨区块随机与世界活动](../functional/land/exploration.md#跨区块随机与世界活动)共同参与首次生成。锁定报名和合格活动后再取得最后的随机依据，空集合也能探索。[技术约束](../technical/architecture.md)与[时序示例](../../notes/vara-terrain.md#跨块随机与交易参与)分开维护。
+- 2026-12-22 · [未知大陆](../functional/land/frontier.md#4-地形与资源)不预告真实轮廓，允许依据已揭晓地理推理。[首页远景](../functional/world/continent.md)与[公开数据](../technical/architecture.md)遵守同一边界。
+- 2026-12-22 · [地形与资源](../functional/land/frontier.md#4-地形与资源)按用户澄清采用 B。创世确定气候规律，首次揭晓生成水陆、山川、地质、树群和初储，仅已确认的地理与边界固定。同轮同格共用结果，发现者另抽。[复算约束](../technical/architecture.md)与[候选算法](../../notes/vara-terrain.md)分开维护。
 - [大陆创世](../functional/world/continent.md)固定坐标编码、土地和有限资源总量，最终轮廓由玩家探索形成。按批开放，国家从中心沿格边扩张。以大陆坐标唯一确权，新增国家不增加总量。
 - 正式冻结后旧合约保持原样，新增版本独立登记。未来停用旧版须通过治理并保留历史。开发期重置仅限经确认的本地开发链。
 - 2026-12-19 · [Vara DEV 创世程序](../../development/blockchain/vara/vara-contracts.md)从无主之地开始，先探索、买地和开荒，再由居民[建国](../../notes/founding.md)。具体成立条件待评审。Aurora（AUR）与 Solara（SOLA）仅保留在旧版程序。
@@ -96,6 +103,8 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 2026-12-19 · 正式治理投票必须质押。国家公民投票同时要求持有本国有效护照达到规定时长。参考 Vara OpenGov 和 DAO 治理，具体币种、金额、持照期、锁定期、计票权重及委托规则留待评审。见[投票资格与治理质押](../functional/governance/fiscal-governance.md#投票资格与治理质押)。
 
 ## 已确定的通勤与外围开放规则
+
+2026-12-22 · [交通工具与地貌路费](../functional/land/frontier.md#交通工具与地貌路费)以步行为最高价，持有交通工具可按地貌减免路费。减免不改变探索费、网络费和实收路费的销毁规则。
 
 2026-12-20 · [通勤与边界探索](../functional/land/frontier.md)确认即时到达。通勤有效而登记失败仍抵达，只退探索预付。路费全额用于销毁。首期全部揭晓后，外围随玩家实际发现逐格生长。
 
@@ -137,9 +146,17 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 
 [水域与冰雪](../functional/community-assets.md#m002-水域与冰雪覆盖)依赖[已公开的样式与覆盖量](../technical/resource-packs.md#m002-水域与冰雪覆盖)，冰面不改变通行或其他权限。
 
+## 早期游戏无自建服务
+
+2026-12-22 · 采用[静态游戏与居民互动](../functional/README.md#静态游戏与居民互动)和[链上同步约束](../technical/README.md#游戏直连)。保留 World Node 供旧入口和未来私人服务使用。发言独立部署，见 [Message 与 Genesis 分工](../../development/blockchain/README.md#bc-0503)。
+
 ## 在线文档入口
 
 2026-12-22 · 官网页头增加[文档入口](../functional/README.md#在线文档站)，文档仓[独立发布](../technical/README.md#在线文档发布)。保留官网双卡与仓库 Markdown 阅读方式。
+
+## 签证与跨境通行
+
+2026-12-22 · 建国后各国可设[签证要求](../functional/identity/world-passport.md#签证与跨境通行)，由[通勤合约](../technical/protocol-foundations.md#跨境通行校验)检查目的国和途经国的入境资格。
 
 ## M004 本地客户端
 

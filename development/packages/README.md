@@ -24,6 +24,10 @@ BuildAIWorld/packages 为公开的 npm 工作区。根包保持私有，protocol
 
 发布时先提交已验证的 protocol 压缩包，待公共 registry 返回目标版本并核对下载内容后，再提交依赖该版本的 game-core。若 npm 返回 202，等待处理完成，避免重复提交。使用空缓存、无登录凭证的独立目录只安装 game-core，核对自动安装的 protocol 版本、两个包的完整性、运行时与类型入口。见[首次发布记录](../../verification/packages/README.md#pkg-0002)。
 
+## PKG-0003
+
+按[通勤方案](../blockchain/frontier.md#1-链外寻路和链上计价)和[连续探索](../../requirements/functional/land/frontier.md#连续探索)，以揭晓格自然地表计算 v1 通勤费，已知终点用 A*，探索按连通分量取共同落脚点并寻最低成本路径。开放集合覆盖目标而非只含第一圈，选择扩展遵守首期及总容量。保留旧高度估价入口。测试十格乱序、分叉、不可达、跨边界、费率阈值及部分退款。
+
 ## M005
 
 game-core 多目标行程与地貌回放。[v28 实现与调用](../blockchain/M005.md) · [联合验证](../../verification/blockchain/M005.md)

@@ -10,6 +10,8 @@
 
 ## AST-0002
 
+2026-12-23 · [地块地界本地通过，待验收](../../../verification/assets/README.md#地块地界)。
+
 [本地验证待验收](../../../verification/assets/README.md#ast-0002)
 
 **Testing · 系统素材稳定入口与官方资源数据**　[M002 首次交付](../../milestones/M002-dapp-resources.md)。先支持首页小屋，覆盖输入校验、可复现生成、兼容回退与依赖边界。按[接口方案](../../../development/assets/resource-packs.md)和[验收计划](../../../verification/assets/resource-packs.md)实施。
@@ -70,3 +72,27 @@
 [本地验证](../../../verification/assets/README.md#ast-0012) · 本地验证已完成，后续公开交接见下。
 
 2026-12-22 · [assets 9190f96](https://github.com/BuildAIWorld/assets/commit/9190f96) 已公开，[CI](https://github.com/BuildAIWorld/assets/actions/runs/50839180582) 通过。[交接复验](../../../verification/integration/README.md#m003-公开交接复验) · 待验收。
+
+## AST-0013
+
+**Testing · 官网河谷待验收**　[本地验证](../../../verification/assets/README.md#ast-0013) ·　[实现方案](../../../development/assets/README.md#ast-0013)
+
+## AST-0014
+
+**Testing · 官网星球开场待验收**　[本地验证](../../../verification/assets/README.md#ast-0014) · 　[方案](../../../development/assets/README.md#ast-0014)
+
+## AST-0015
+
+**Testing · 游戏天气和球面**　[方案](../../../development/assets/README.md#ast-0015-游戏天气与球面) · [Web 联调](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/assets/README.md#ast-0015)
+
+## AST-0016
+
+**Testing · 地图归属与途经点**　[原稿图例复测](../../../verification/assets/README.md#ast-0016-地图图例)　[验证，待验收](../../../verification/assets/README.md#ast-0016)　[方案](../../../development/assets/README.md#ast-0016)
+
+## AST-0017
+
+**Testing · 星尘汇聚与等待揭晓**　[验证，待验收](../../../verification/assets/README.md#ast-0017)　[方案](../../../development/assets/README.md#ast-0017)
+
+## AST-0018
+
+**Testing · 私人挂牌与本人角色**　[验证，待验收](../../../verification/assets/README.md#ast-0018)　[方案](../../../development/assets/README.md#ast-0018)

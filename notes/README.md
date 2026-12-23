@@ -6,12 +6,15 @@
 
 - [Web 游戏公共组件专项](web-ui.md) · [钱包组件组](web-ui.md#钱包组件组)、弹窗、移动面板、反馈与控件复用，三阶段已采纳
 - [游戏首页 · 旋转地球与大陆状态](world-home.md) · 世界时间与区块高度、焦点联动与候选大陆预览已采纳。[星空与地球入场](world-home.md#星空与地球入场)已采纳。[按钮与表单反馈](world-home.md#按钮与表单反馈)已采纳
-- [M005 购地结算与探索验证选项](M005.md) · 到场与部分成交已确认，行程结算已采纳，技术选项见专项
+- [M005 购地结算与探索验证选项](M005.md) · 到场与部分成交已确认，行程结算已采纳，[地图归属与途经点](M005.md#地图归属与途经点)已采纳，[等待揭晓的地图标识](M005.md#等待揭晓的地图标识)星尘方案已采纳
+- [地图购地报价卡](M005.md#地图购地报价卡) · 路线条、费用分组与问号说明，已采纳
+- [私人挂牌价签与本人地图角色](M005.md#私人挂牌价签与本人地图角色) · 首售价签移除、俯视行走与原地休息，已采纳
 - [Vara 地形与首次揭晓](vara-terrain.md) · 气候范围可知，山海随探索生成，[跨块随机与交易参与](vara-terrain.md#跨块随机与交易参与)目标已采纳，具体算法待评审
 - [游戏功能展望 · 多语言原稿](feature-outlook.md)
 - [在线文档站](docs-pages.md) · GitHub Pages、阅读布局、搜索与发布范围已采纳。[官网页头图标](docs-pages.md#官网页头图标)已采纳
 - [多仓拆分草案与只读预演](repository-split.md) · 单人多窗口、共享文档、根文件归属和切换条件
 - [待评审问题](open-questions.md) · [建国讨论](founding.md) · [经济推演](economy.md)
+- [AI Token 与模型节点结算](economy.md#ai-token-与模型节点结算) · 独立代币与按量计费已采纳，质押扣费、上下文核对、销毁与流动性待评审。
 - [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
 - [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)
 

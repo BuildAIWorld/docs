@@ -52,6 +52,18 @@
 
 链仓独立安装、SDK 测试和 Wasm 复验归[OPS-0001](../devops/README.md#ops-0001)。
 
+## BC-0501
+
+**Testing · Web 游戏接入**　[方案](../../../development/blockchain/README.md#bc-0501) · [FE-0001](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/blockchain/README.md#bc-0501)
+
+## BC-0502
+
+In Progress · [Council 浏览器适配](../../../development/blockchain/README.md#bc-0502-council-浏览器适配)，隔离 DEV 查询、岗位与原生财务已完成[本机回归](../../../verification/blockchain/README.md#bc-0502)，个人扩展和用户验收待办。
+
+## BC-0503
+
+**Testing · 分区居民、公开留言和直连 SDK**　[实施与验收](../../../development/blockchain/README.md#bc-0503) · [独立 Message 与构建前订阅检查已在 DEV 通过，待验收](../../../verification/blockchain/README.md#bc-0503)。测试网联验受外部节点和部署限制。
+
 ## BC-0504
 
 **In Review · Genesis 内部职责拆分**　[首轮范围与验收](../../../development/blockchain/contract-domains.md#首轮范围与验收)已确认。[源码回归和构建对照](../../../verification/blockchain/README.md#bc-0504)。首轮摘要差异已在后续 DEV 重构中复编并更新单一清单。见[后续复核](../../../verification/blockchain/README.md#bc-0504-后续复核)。新部署设计另归 M004。

@@ -4,7 +4,7 @@
 
 ## 世界日历
 
-[注册中心](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/world-registry/src/lib.rs)首次核验两份证明并成功授权时固定 Gear 高度 H0。时钟版本 3 在 H0 从零开始，北半球春分，南半球秋分。X = 0 的当地游戏时间为 06:00。真实部署日期、所在时区、激活时间戳缺失或补发授权都不会改变初始相位。
+[注册中心](https://github.com/BuildAIWorld/blockchain/blob/6852d7b650eb0340dffa4eea5e1b6b6f6217be11/vara/contracts/world-registry/src/lib.rs)首次核验两份证明并成功授权时固定 Gear 高度 H0。时钟版本 3 在 H0 从零开始，北半球春分，南半球秋分。X = 0 的当地游戏时间为 06:00。真实部署日期、所在时区、激活时间戳缺失或补发授权都不会改变初始相位。
 
 ```text
 世界已过毫秒 T = floor((H − H0) × 86400000 / 560)

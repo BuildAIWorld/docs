@@ -76,6 +76,14 @@ SDK 从 blockchain d38025c 的 vara/sdk、tsconfig、包元数据与许可独立
 
 1280×800 与 390×844 连续运行超过 45 秒，分段截图检查过桥、交接、建房、灯光和重置。按公开配置构建确认 /web/、/council/ 与地图预览标识。调整近树和取景后补查 667×375、竖屏及桌面关键帧。仅本机 Chrome 视口模拟，未测真机帧率、长时间显存或线上部署。
 
+## OPS-0009
+
+主仓 npm test 10 项通过。Node 24.18.0 下执行 npm run build:client 并指定隔离部署副本，通过包内容比对和 Web 的 93 项测试、构建与类型检查。未更改公开版本清单。见[隔离验证](../integration/README.md#fe-0001-隔离世界)。
+
+2026-12-22 · 主仓 11 项通过。preview:client 拒绝非 DEV 选项及已占用的 9944。空闲端口下冷启动约 4 分 24 秒，包含 30 块代理延迟、部署、打包、Web 检查、World Node 构建和五组本地公共样品发布到临时目录。浏览器验证见[五轮联验](../integration/README.md#fe-0001-五轮联验)。向预览进程发送 SIGTERM 后，确认临时目录删除，Gear 和 API 释放 9944、3001。再运行 build:client，核对安装清单与原工作树的部署 8 一致，两次 Web 检查均通过 98 项。
+
+预览进程从两个工作区分别加载相同版本的 Polkadot 依赖，运行时报告重复实例。Vite 提示大分块及依赖循环。未更改发行锁定包、默认部署或持久数据。本地联合构建仍需要同级源码和已安装的依赖。
+
 ## OPS-0010
 
 2026-12-22 · 本地通过，待验收。website/index.html、src/main.tsx、RiverView.tsx、GuideBoard.tsx、tips.ts、style.css、planet.ts、river.ts、story.ts 及本地美术副本。Node 24.18.0 下 npm run check 通过 6 项测试、类型检查和 Vite 构建。npm run test:browser 通过，覆盖五语和五种视口、遮挡与焦点前置条件、首帧同步、延迟脚本、双卡、黑板、暂停、可见性、降级及反复挂载。切换语言引起黑板高度变化时允许按新构图重绘暂停帧，复测前后均停止连续绘制。

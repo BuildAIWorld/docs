@@ -46,6 +46,10 @@
 
 **Testing · 官网河谷待验收**　[本地验证](../../../verification/devops/README.md#ops-0008) ·　[实现方案](../../../development/devops/README.md#ops-0008-官网河谷)
 
+## OPS-0009
+
+**Testing · 本地游戏联调构建**　[方案](../../../development/devops/README.md#ops-0009-本地游戏联调构建) · [FE-0001](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/devops/README.md#ops-0009)
+
 ## OPS-0010
 
 **Testing · 官网星球开场空帧修复已发布，待验收**　[本轮回归](../../../verification/devops/README.md#星球展平后的空帧) · [此前手机镜头回归](../../../verification/devops/README.md#ops-0012) · [原验证](../../../verification/devops/README.md#ops-0010) · [方案](../../../development/devops/README.md#ops-0010-官网星球开场)
@@ -61,6 +65,8 @@
 ## OPS-0013
 
 [M005 联验](../../../verification/blockchain/M005.md) · 4177 复用 9944 的新世界与本地链包，退出保留节点。
+
+**In Progress · 独立静态游戏及联调**　[实施与验收](../../../development/devops/README.md#ops-0013) · [独立 Message 已在 DEV 通过，待验收](../../../verification/devops/README.md#ops-0013)。[本地入口联验](../../../verification/integration/README.md#m004-本地入口统一)通过。测试网联验受外部节点和部署限制。
 
 ## OPS-0014
 

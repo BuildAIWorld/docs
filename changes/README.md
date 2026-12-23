@@ -6,6 +6,42 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## 地图交易进度与回执
+
+2026-12-23 · [FE-0025 回执细化](../requirements/functional/README.md#fe-0025) 将通勤成功短提示换为到场与实收路费。两类回执均无实扣 Gas 字段，省略该格，报价与链协议不变。
+
+2026-12-23 · 已授权。[交互](../requirements/functional/README.md#fe-0025)将通勤长文、购地回执串和省略号替换为费用卡、逐格结果与分阶段等待，减少误读。[实现](../development/web/README.md#fe-0025)复用 SDK 事件与原有金额，无协议或数据迁移。
+
+## 地图购地报价卡
+
+2026-12-23 · [功能](../requirements/functional/README.md#fe-0024)将大段说明改为坐标标签、费用分块和按需查看的问号提示，便于签名前核对。[技术](../requirements/technical/README.md#fe-0024)保留精确金额和原签名流程，帮助层独立关闭。仅 Web，无数据迁移。[已实现并复测](../verification/web/README.md#fe-0024)，待验收。
+
+## 私人挂牌与本人角色
+
+2026-12-23 · [功能](../requirements/functional/README.md#fe-0023)撤掉易被误解为私人挂牌的首售价签，近景本人由图标改为出生角色行走和休息。[技术](../requirements/technical/README.md#fe-0023)复用公开位置、已确认路径及角色模型。已实现，待验收，需更新素材包与 Web，无数据迁移或挂牌协议变更。[Web 验证](../verification/web/README.md#fe-0023) · [素材验证](../verification/assets/README.md#ast-0018)
+
+## 星尘等待揭晓
+
+2026-12-23 · [功能](../requirements/functional/README.md#fe-0022)由仅底部文字改为逐格等待、定位与揭晓反馈，便于识别已登记范围。[技术](../requirements/technical/README.md#fe-0022)由选格图层扩展为按快照驱动星尘与翻转沙漏。已实现，待验收，同步更新素材和客户端，无协议或数据迁移。[Web 验证](../verification/web/README.md#fe-0022) · [素材验证](../verification/assets/README.md#ast-0017)
+
+## 地图可读性
+
+2026-12-23 · 补齐原交互稿漏显的四项图例，放在地形预览下方。复用旗盾与地块色样，价签沿用[私人挂牌规则](#私人挂牌与本人角色)。需同步更新素材包和 Web，交易与快照无变化。[联验](../verification/web/README.md#fe-0021-地图图例)通过，待用户验收。
+
+2026-12-23 · [功能](../requirements/functional/README.md#fe-0021)已确认。角点和固定中心旗改为归属分色与定位标，增加途经点顺序和删除反馈，解决近景发灰。[技术](../requirements/technical/README.md#fe-0021)分离天气、地形与动画叠层，保留远景气氛。需同步构建素材和客户端，无链数据迁移。 [Web](../verification/web/README.md#fe-0021)与[素材](../verification/assets/README.md#ast-0016)已实现，待验收。
+
+## 居民档案出生证常显
+
+2026-12-23 · FE-0019 已确认。[钱包分区](#钱包分区)后档案有独立入口，[出生证](../requirements/functional/README.md#居民档案出生证常显)从可折叠改为常显。编号下补当前所属钱包，出生地撤去整行底色。[复用已匹配会话](../development/web/README.md#钱包分区)，不改出生凭证、资产归属或链上接口，无需迁移。
+
+## 无边框焦点反馈
+
+2026-12-23 · FE-0018 已确认。点击后外圈干扰游戏画面，[焦点](../requirements/functional/README.md#游戏共享控件)由描边和光晕改为卡片内部明暗，保留键盘与系统高对比提示。仅调整 [Web 样式](../development/web/README.md#fe-0018)，无需数据迁移。
+
+## 钱包分区
+
+2026-12-23 · FE-0019 已确认。[钱包](../requirements/functional/README.md#钱包分区)从档案内直接展开转移改为首页展示余额与库存，低频操作移至设置，交接分步核对，减少误触。沿用[原交接接口](../development/web/README.md#钱包分区)，不改链、签名或存量数据。
+
 ## M005 五轮实施
 
 2026-12-23 · 已在本机 DEV v28 完成[五轮验证](../verification/blockchain/M005.md)，覆盖[八项 P0](../planning/milestones/M005-exploration-and-purchase.md)。按授权采用[行程独立、购地逐格结算](../requirements/functional/land/exploration.md#到场购地与部分成交)。技术上从创世整图采样、一次随机与远程整批交割切换到[分轮生成和验证到场](../development/blockchain/M005.md)，新建 DEV 世界，无双写或旧产权迁移。旧程序保留，不再作为游戏默认入口。性能只记录。浏览器按链包确认的同一账户恢复连接，通用和 Vara 显示前缀不同也可核对余额。
@@ -25,6 +61,10 @@
 ## M004 DEV 发布条件
 
 2026-12-22 · 技术变更，已确认。原先将项目自拟的 P01 至 P05 数字列为放行条件，容易把成本差异误判为链上故障。现按[工程预算](../requirements/technical/world-contracts.md#工程预算)保留测量和比较，仅实际节点约束、功能正确性与恢复等必要检查阻止部署。性能改动合约前须另报实测依据并确认。[复审](../development/blockchain/M004.md#性能目标与发布条件复审) · [验收](../verification/blockchain/M004.md#放行)。不改玩法、权限、代码 ID 与数据，无需迁移。
+
+## AI Token 与模型用量
+
+2026-12-22 · 已确认，尚未实施。为让玩家核对实际推理消费，[模型服务](../requirements/functional/economy/economy.md#ai-token-与模型服务)从国家货币统一计价改为用原生币购买 AI Token 并按量支付。建造仍扣国家货币和原料。[计量要求](../requirements/technical/architecture.md#创作接口与模型计量)从平台成本记录扩展到独立代币余额、购买与用量对账。无存量余额迁移。见[决策](../requirements/decisions/README.md#对话创作与铸造)。
 
 ## 探索跨区块取样与世界活动
 
@@ -51,6 +91,13 @@
 - 功能从基础地形固定、资源量可变，细化为[首次揭晓](../requirements/functional/land/frontier.md#4-地形与资源)同时决定局部起伏、树群和初储。长期气候约束生态，同轮竞争者共用地块结果，保留看邻地推测环境的玩法。
 - 技术补充[随机输入隔离与复算要求](../requirements/technical/architecture.md)，防止通过更换竞争者或重复提交改变地块。[DEV 差距](../development/blockchain/frontier.md#3-连续地形生成)与[候选方案](../notes/vara-terrain.md)尚未完成正式验证。
 
+## 对话创作与铸造
+
+2026-12-22 · 已确认创作目标，尚未实施，无数据迁移。
+
+- 功能从单次提示建造庄园扩展到[聊天设计房屋、车辆等物品](../requirements/functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)，让不使用建模工具的玩家也能看图改稿并选择铸造版本。
+- 技术沿用声明式素材接口，新增[模型调用、任务和铸造分账要求](../requirements/technical/architecture.md#创作接口与模型计量)，避免改稿或重试重复结算。[质押和流动性](../notes/economy.md#ai-token-与模型节点结算)仍在讨论，不改变现有建造配方与收费。
+
 ## M004 基础世界合约重构
 
 2026-12-22 · [上一阶段](#bc-0504-合约职责)将 Genesis 和治理入口拆成源码模块，单个程序仍承载多类状态，DEV 曾遇到插桩和部署体积问题。
@@ -63,6 +110,10 @@
 ## BC-0504 合约职责
 
 2026-12-22 · 技术方案。为减少 Genesis 服务入口同时维护居民登记和公共结算的负担，已按[合约分工](../development/blockchain/contract-domains.md#bc-0504-合约分工与首轮重构)在同一程序内拆出两段实现。玩家行为、服务路由、存储和创世绑定不变，无需迁移。两种 Genesis 构建摘要变化，待评审，既有部署未动。跨合约拆分另审。[工作项](../planning/boards/blockchain/README.md#bc-0504) · [验证记录](../verification/blockchain/README.md#bc-0504)。
+
+## 交通工具与地貌路费
+
+2026-12-22 · 功能需求，待实现。为让交通工具影响选路和出行成本，[通勤计费](../requirements/functional/land/frontier.md#交通工具与地貌路费)从仅按步行地貌价扩展到按持有工具和地貌计价，船走水路免费，飞机跨地貌同价。无工具时沿用原价，历史订单不重算。现有寻路会拒绝零单价格，实施时需验证免费水路的选路、报价与结算。本次仅记录需求，无数据迁移。
 
 ## CO-0001 项目厅导航
 
@@ -346,9 +397,19 @@
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0011)。为呈现建造、价值差异、交易和昼夜变化，[单屋短片](#ops-0010-星空与星球开场)扩展为[三栋住宅和模拟交易](../requirements/functional/README.md#官网实时河谷演示)。用户允许官网独立制作精细模型，改用[分批加载和独立编排](../development/devops/README.md#ops-0011-河谷的一天)，无游戏数据迁移或实际交易。
 
+## CO-0001 至 CO-0005 六轮 DEV
+
+2026-12-22，[本机自检通过，待验收](../verification/council/README.md#六轮-dev-联调)。[需求](../requirements/functional/governance/project-console.md#六轮-dev-联调)从静态说明扩展到真实公开查询和受权履职。[技术](../development/council/project-council.md#六轮-dev-实施)增加仅本机可用的 SDK 与独立部署清单，兼容原栏目链接，不迁移既有游戏数据，不在临时公开站签名。
+
 ## OPS-0012 官网过场
 
 2026-12-22 · [已发布，待验收](../verification/devops/README.md#ops-0012)。[功能](../requirements/functional/README.md#官网实时河谷演示)从星空静候改为品牌过场、五语阶段提示、跳过和重试，首页限制页面缩放，与游戏和议事厅统一。[技术](../requirements/technical/README.md#官网场景加载)改为跳过或超时后直接从河谷开始，保留三秒上限和降级。同步修复手机过顶翻转。无数据迁移，不影响两个目的站。[方案](../development/devops/README.md#ops-0012-官网加载与缩放)
+
+## 早期静态游戏
+
+2026-12-22 · 合约边界调整。为使聊天迭代独立于居民账本，将 Say、历史与冷却从 Genesis 的可选服务迁至[独立 Message](../development/blockchain/README.md#bc-0503)，增加在场核验、区块时间和部署绑定。旧合并版继续留在原世界，独立版新建部署，不迁移旧留言。
+
+2026-12-22 · [独立 DEV 验证通过](../verification/integration/README.md#静态游戏直连)，公网待联验。功能从只显示本人及依赖登录扩展到[居民共处、动作和公开互动](../requirements/functional/README.md#静态游戏与居民互动)。为降低初期运维依赖，[独立游戏入口直连链](../requirements/technical/README.md#游戏直连)，以最终块同步，扩展能力按新代码绑定。旧站点、旧部署和已存会话无需迁移。
 
 ## 在线文档站
 
@@ -357,6 +418,10 @@
 ## 官网页头图标
 
 2026-12-22 · 已确认。[官网页头](../requirements/functional/README.md#官网页头图标)从单个文档文字链接改为 GitHub 组织与文档两个入口，手机隐藏文字以留出触控空间。文档地址、语言偏好和双卡不变，无需迁移。[工程方案](../development/devops/README.md#ops-0014)。
+
+## 签证与跨境通行
+
+2026-12-22 · 已确认未来需求，尚未实施。为让各国管理入境，[身份规则](../requirements/functional/identity/world-passport.md#签证与跨境通行)在国籍和护照之外增加签证，覆盖入境与过境。[技术约束](../requirements/technical/protocol-foundations.md#跨境通行校验)在路径和路费校验基础上增加逐次入境检查，防止只查终点漏掉途经国。现有无主之地通勤、普通探索和旧护照记录不变，无需迁移。
 
 ## OPS-0015 紧凑黑板与手机双入口
 
@@ -395,3 +460,11 @@
 2026-12-23 · FE-0019 地块视角工具精简已确认。为减少遮挡，移除指南针与可通过 Tab 聚焦的邻地按钮，上移缩放和归位。保留场景点击邻地、键盘行走与手势，不涉及数据迁移。[需求](../requirements/functional/README.md#fe-0019) · [方案](../development/web/README.md#fe-0019)
 
 2026-12-23 · FE-0019 已确认[萤光凝聚与文字选取](../notes/web-ui.md#萤光凝聚与文字选取)。旧俯冲和白底提示改成原地显现与分行出生记录，减少遮挡。禁止选择游戏控件文字，保留正文和输入复制，避免拖动误选。不改坐标协议、合约和钱包。
+
+2026-12-23 · FE-0016 / FE-0019 [连续漫游](../requirements/functional/README.md#连续漫游与渐进加载)已确认。为消除格边阻挡和重复等待，格内限制与逐格重建改为连续移动和按需更新。新增[渲染与状态隔离约束](../requirements/technical/README.md#连续漫游与渐进加载)，无协议或数据迁移。
+
+2026-12-23 · FE-0016 / FE-0019 [居民标记与俯瞰操作](../requirements/functional/README.md#大陆居民标记与俯瞰操作)已确认。为区分本人和群体，单人数字圈改为人像，远景聚合。为恢复俯瞰行动，[镜头与移动分离](../development/web/README.md#大陆居民标记与俯瞰操作)，不改变通勤或位置协议，无数据迁移。
+
+2026-12-23 · FE-0016 / FE-0019 [俯瞰连续跟随](../notes/web-ui.md#俯瞰镜头连续跟随)已确认。为消除越界瞬移，[交互](../requirements/functional/README.md#大陆居民标记与俯瞰操作)从格内固定、越界回中改为全程等速随行。[实现](../development/web/README.md#大陆居民标记与俯瞰操作)改用角色水平坐标，取消独立回中补间。主动查看邻地与链上位置不变，无数据迁移。
+
+2026-12-23 · FE-0019 / AST-0002 [漫游面板与色系](../requirements/functional/README.md#漫游面板与色系)已确认。为减少画面遮挡，通勤与库存移出底栏，归属联动配色。[地界绘制](../development/assets/README.md#地块地界)新增可选开关，默认行为保留，Web 须同步构建资产包。无数据迁移。

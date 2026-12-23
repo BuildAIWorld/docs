@@ -2,7 +2,7 @@
 
 [草稿索引](README.md) · [现行需求](../requirements/README.md) · [实现与验收](../verification/README.md)
 
-以下为项目首页原有的规划说明，保留各语言原文供对照。已确认部分以现行需求为准，尚未决定的细节不作为开发授权。涉及销毁的内容是目标设计，当前[锁存和实际销毁分开核验](../verification/blockchain/round-4.md#bc-0408-冻结评审)。
+以下为项目首页原有的规划说明，各语言的模型计费说明已按[AI Token 需求](../requirements/functional/economy/economy.md#ai-token-与模型服务)同步修订。已确认部分以现行需求为准，尚未决定的细节不作为开发授权。涉及销毁的内容是目标设计，当前[锁存和实际销毁分开核验](../verification/blockchain/round-4.md#bc-0408-冻结评审)。
 
 ## Planned features
 
@@ -20,7 +20,7 @@
 
 ### [The player economy](../requirements/functional/economy/economy.md)
 
-AI inference tokens measure the work of generating a design. Players will pay for AI services, construction, and goods in national currencies, without buying separate AI credits. For example, you could design a table, build it with wood you gathered, and sell it to fund another project.
+Players will use the native currency of their continent (VARA on Vara) to buy AI Token and pay for model usage based on input and output tokens. Construction and goods will be priced in national currencies. For example, you could design a table, build it with wood you gathered, and sell it to fund another project.
 
 On Vara, the native token will pay for passports, exploration, and network fees. The design calls for burning the entire **0.01 VARA** fee for each newly revealed plot. A country’s passport revenue, government land sales, and taxes will go to its treasury.
 
@@ -40,7 +40,7 @@ On Vara, the native token will pay for passports, exploration, and network fees.
 
 ### [玩家经济](../requirements/functional/economy/economy.md)
 
-AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货币支付 AI 服务、建造和商品费用，无需另购 AI 点数。例如，你可以设计一张桌子，用采集的木材制作，卖出后用所得资助下一次创作。
+玩家用所在大陆的原生币（首发 VARA）购买 AI Token，按模型实际输入和输出用量支付 AI Token。建造和商品交易使用国家货币。例如，你可以设计一张桌子，用采集的木材制作，卖出后用所得资助下一次创作。
 
 在 Vara 大陆，护照费、探索费和网络费将用原生代币支付。按设计，每成功揭晓一格收取的 **0.01 VARA** 探索费将全额销毁。各国的护照收入、政府售地收入和税收全部进入本国国库。
 
@@ -60,7 +60,7 @@ AI 生成设计所消耗的推理 Token 用于核算成本。玩家用国家货�
 
 ### [玩家經濟](../requirements/functional/economy/economy.md)
 
-AI 生成設計所消耗的推論 Token 用於核算成本。玩家用國家貨幣支付 AI 服務、建造和商品費用，無需另購 AI 點數。例如，你可以設計一張桌子，用採集的木材製作，賣出後用所得資助下一次創作。
+玩家用所在大陸的原生幣（首發 VARA）購買 AI Token，按模型實際輸入和輸出用量支付 AI Token。建造和商品交易使用國家貨幣。例如，你可以設計一張桌子，用採集的木材製作，賣出後用所得資助下一次創作。
 
 在 Vara 大陸，護照費、探索費和網路費將用原生代幣支付。按設計，每成功揭曉一格收取的 **0.01 VARA** 探索費將全額銷毀。各國的護照收入、政府售地收入和稅收全部進入本國國庫。
 
@@ -80,7 +80,7 @@ AI 生成設計所消耗的推論 Token 用於核算成本。玩家用國家貨�
 
 ### [プレイヤーの経済活動](../requirements/functional/economy/economy.md)
 
-設計図の生成に使う AI の推論トークンはコストの計算に使います。プレイヤーは AI サービス、建築、商品に各国の通貨で支払うため、AI 専用のポイントを買う必要はありません。たとえばテーブルを設計し、集めた木材で作って販売すれば、売り上げを次の創作に使えます。
+プレイヤーは大陸のネイティブ通貨（最初は VARA）で AI Token を購入し、モデルの入出力トークン数に応じて AI Token で利用料を支払います。建築や商品の購入には各国の通貨を使います。たとえばテーブルを設計し、集めた木材で作って販売すれば、売り上げを次の創作に使えます。
 
 Vara ではパスポート代、探索料、ネットワーク手数料をネイティブトークンで支払います。新たに発見した区画ごとに徴収する **0.01 VARA** の探索料は全額焼却する計画です。パスポートの発行収入、国有地の売却代金、税収はすべてその国の国庫に入ります。
 
@@ -100,6 +100,6 @@ Vara ではパスポート代、探索料、ネットワーク手数料をネイ
 
 ### [플레이어 경제](../requirements/functional/economy/economy.md)
 
-설계도 생성에 쓰이는 AI 추론 토큰은 비용을 계산하는 데 사용합니다. 플레이어는 별도 AI 포인트를 구매할 필요 없이 국가 화폐로 AI 서비스, 건축, 상품 대금을 결제합니다. 예를 들어 탁자를 설계하고 직접 모은 목재로 만들어 판매한 뒤 그 수익으로 다음 작품을 만들 수 있습니다.
+플레이어는 대륙의 기본 통화(첫 대륙은 VARA)로 AI Token을 구매하고 모델의 실제 입력 및 출력 토큰 수에 따라 AI Token으로 이용료를 냅니다. 건축과 상품 구매에는 각국의 화폐를 사용합니다. 예를 들어 탁자를 설계하고 직접 모은 목재로 만들어 판매한 뒤 그 수익으로 다음 작품을 만들 수 있습니다.
 
 Vara에서는 여권 발급비, 탐험 비용, 네트워크 수수료를 기본 토큰으로 지불합니다. 새 땅을 발견할 때 칸당 부과되는 **0.01 VARA**의 탐험 비용은 전액 소각할 계획입니다. 여권 발급 수입, 국유지 매각 대금, 세금은 모두 해당 국가의 국고에 귀속됩니다.
