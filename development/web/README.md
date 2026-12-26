@@ -4,6 +4,37 @@
 
 核对链版本和可见地块快照后渲染。界面状态不能授予资产或交易权限。系统模型由素材模块维护。
 
+## FE-0028
+
+Web 私有归档替换为本地锁定的 @myaiworld/assets 1.0.0 候选。Vite 图标与离线测试通过 /node 的 icons、sample、packer 和清单工具读取。过渡期 CI 单独制包，应用仅安装已锁归档。验收包括干净安装、类型、测试、直接与 Pages 构建及图标访问边界。见[同仓发布方案](../assets/README.md#ast-0019)。
+
+## 玩家入口迁移
+
+[本次交付](../../verification/integration/README.md#共享-sdk-分阶段验收)已执行下节第 1 项及报价、会话失效和错误处理。npm 复验后用 `@myaiworld/vara/game` 替换本地包与钱包别名，保留构建绑定，配置由 SDK 验证。下节同一 JS 切换签名清单、发布密钥和回退序号属于独立后续评审。
+
+## FE-0027 玩家端解耦（待确认）
+
+2026-12-26 · [玩家体验](../../requirements/functional/README.md#fe-0027-游戏换版体验待确认) · [部署信任](../../requirements/technical/README.md#fe-0027-部署信任待确认) · [分发边界](../../architecture/protocols.md#fe-0027-游戏分发待确认) · [链与 SDK](../blockchain/README.md#fe-0027-玩家-sdk待确认) · [原验收](../../verification/web/README.md#本机-dev-切换复测)。
+
+1. `web/vite.config.ts` 不再解析合约清单、扫描钱包源码或判断角色数和 ABI。`web/src/features/genesis` 的报价、地块、天气、探索和回执改用 SDK 业务能力及限额；诊断信息可以展示版本，不以版本决定操作。`packages/game-core` 保留算法安全边界，接收可变限额。`my-ai-world/scripts` 只编排构建、复制清单和启动检查，不判断部署号。
+2. 按客户端打开、重连、签名前三个时机复查清单，按世界、账户和连接隔离缓存。更换世界需明确确认并重建会话；规则变动只使受影响报价失效。五语显示错误与恢复入口。普通构建和静态展示不引入 DEV 签名或部署数据。
+3. 验收：同一份 JS 切换两套兼容 DEV 地址，校验 JS 摘要未变；错误签名、回滚、错链、错误代码及过期清单不能签名；非默认价格、分成、时限和零值对照链上报价与历史回执；演练异步旧报价、断网重连和跨世界缓存隔离。按依赖顺序执行共享包、链、Web 测试与桌面、窄屏直连复测。
+
+拟沿用已有目录，正式依赖按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)从 npm 锁定。本次文档评审不发包、不重置链。先在隔离 DEV 验证，切换持久世界前保留现有入口和回退证据；回退需重新签发更高序号的清单。
+
+## FE-0026 Vara World v4 对齐
+
+2026-12-26 · 对照本地 blockchain `d9e43e2` 与 web `1f3c6c5`。依据[首期与外围](../../requirements/functional/land/frontier.md#3-首期与外围)、[经济规则](../../requirements/functional/economy/economy.md)、[创世与治理](../../requirements/technical/world-registry.md)和[变更记录](../../changes/README.md)。用户已确认联动实施，不新增旧世界入口，验收另记。
+
+- `blockchain/vara/sdk` 负责校验 World v4 的 11 个角色和 Timing，向浏览器提供同一 finalized 快照的有效费率、分成、质押金额与期限。当前 foundationMap 仍返回 deployment 28，不能据此判定新清单兼容；不得按当前首售价和固定一半分成倒推历史销毁额。无链上累计值则显示不可用。缺少必要参数或版本不匹配时阻止相关签名并提示刷新。
+- `packages/game-core` 负责跨区选格及按通勤基价计算地形费用，复核已有工作区改动，不在 Web 重写。`web/src/features/genesis` 的地图与行程统一遵循快照邻接掩码、有效坐标和总容量，不要求中心区填满。独立通勤、组合探索与到场购地使用同一规则版本的基价规划；签名前规则变化须重新报价并由玩家确认。
+- 出生、探索、购地、交接及质押界面按 SDK 报价和有效参数展示，五种语言移除固定金额、期限和分成假设。保留原有回执和退款区分。只涉及玩家端，不新增治理、金库操作或部署入口。
+- 验收：SDK 测试新清单及不兼容拒绝；共享包测试中心未满跨界、非共边拒绝、容量耗尽及非默认基价；`web/test` 覆盖跨界选格、三类行程与链上报价一致、规则切换、非默认质押、零与全额销毁及不可用状态。按依赖顺序构建，运行 Web `npm run check`，隔离 DEV 复核报价和回执，对照[原验证](../../verification/web/README.md#fe-0025)。
+
+验证覆盖 7 个程序的无章程世界、10 个程序的章程世界及带金库的 11 个程序世界。World v4 的角色槽始终是 11 个，与应用 deployment 28 区分。价格可为零，通勤基价须是 10 的倍数。对当前 ABI 未公开的规则字段，不能用旧版本默认值代替。
+
+当前接入：[SDK 验证](../../verification/blockchain/README.md#fe-0026)核对 `TravelManifest`、`SurveyLimits`、`RoundTerms`、`BirthRules`、`Handovers`、`HandoverFee` 和 `OfferTerms`。只在可核对的初始规则下使用创世费表。后续规则未公开单价时保留地图与原单查询，不发起对应购地或探索；发言窗口未知时只读。`Settlement.Money` 的锁存不是链上实际焚毁。通勤及购地入口拒绝总附款为零的调用，不能把零基价直接等同于可单独免费通勤。沿用[工坊和治理暂缓开放](../../requirements/functional/world-contracts.md#工坊和治理暂缓开放)。
+
 ## 实现与依赖
 
 已有世界首页、Vara 地图、角色和钱包交互。新版合约对齐已获授权，按 FE-0001 五轮推进。
@@ -70,7 +101,7 @@ Web 只用构建包公开入口。游戏规则留在 Game Core，签名、查询
 
 ## FE-0016
 
-本机 build:static 默认选择 [M004](../blockchain/M004.md#web-与-council-当前合约接入) 的 foundation.wallet.mjs 和对应游戏清单（新建七程序，现有十程序），输出 .local/foundation。经主仓预览时使用同一目录并附公开素材。旧的开启开关不再是必要条件。Pages 继续为独立公开地图，World Node 会话和显式测试网配置保持隔离。
+本机 build:static 使用 @myaiworld/vara/game 与核验后的 game-dev-v29.json 七程序游戏清单，输出 .local/foundation。经主仓预览时使用同一目录并附公开素材。旧的开启开关不再是必要条件。Pages 继续为独立公开地图，World Node 会话和显式测试网配置保持隔离。
 
 [静态游戏](../../requirements/functional/README.md#静态游戏与居民互动) · [链](../blockchain/README.md#bc-0503) · [构建](../devops/README.md#ops-0013)
 

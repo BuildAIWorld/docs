@@ -4,6 +4,10 @@
 
 此处索引按[模块代号](../../architecture/repositories.md)追溯实现或工程调整。跨类别变更只写一次，其他入口链接原记录。
 
+- [AST-0019 本地候选联调](../README.md#ast-0019-本地候选联调)
+- [BC-0611 共享 SDK 候选](../README.md#bc-0611-共享-sdk-候选)
+- [Council 合约管理台](../README.md#council-合约管理台)
+- [FE-0026 · 玩家端适配 World v4](../README.md#fe-0026-玩家端适配-world-v4)
 - [M004 · 暂缓工坊和治理](../README.md#m004-暂缓工坊和治理)
 - [M004 · 本地客户端](../README.md#m004-本地客户端)
 - [M004 · DEV 发布条件](../README.md#m004-dev-发布条件)
@@ -61,3 +65,5 @@
 - [FE-0024 · 地图购地报价卡](../README.md#地图购地报价卡)
 
 - [地图交易进度与回执](../README.md#地图交易进度与回执)
+
+- [AST-0019 素材 SDK](../README.md#ast-0019-素材-sdk)

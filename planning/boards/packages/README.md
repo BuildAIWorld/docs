@@ -19,3 +19,5 @@
 ## PKG-0004
 
 Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 多目标路径和地理复算 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)
+
+[FE-0026 配套](../web/README.md#fe-0026) · 跨区选格、动态基价及零路费的[离线验证](../../../verification/packages/README.md#fe-0026)，不改变原 M005 验收范围。

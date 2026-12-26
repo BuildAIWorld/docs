@@ -60,3 +60,7 @@ EXP 维护[固定输入](https://github.com/BuildAIWorld/experiments/blob/main/a
 ### M003 本地候选
 
 assets 输出受信美术和校验接口，节点服务只读成品，Web 消费程序包与受限 JSON。组织主仓负责组合和验证，采用[公开版本清单](https://github.com/BuildAIWorld/my-ai-world/blob/main/repositories.json)。[交接步骤](../development/devops/README.md#ops-0006)
+
+## 业务 SDK 同仓维护
+
+packages 维护 protocol 与 game-core。blockchain/vara 负责 @myaiworld/vara，assets 负责 @myaiworld/assets。SDK 独立构建和发版，应用按需锁版。Web 使用模型、校验器和 /node 构建工具，Council 使用 /council 与 /branding，官网使用 /gateway 与 /branding。world-node 沿用历史归档。见[分发规则](../requirements/technical/resource-packs.md#业务-sdk-分发)。

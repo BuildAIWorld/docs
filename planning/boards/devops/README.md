@@ -6,6 +6,14 @@
 
 跨仓联合检查由本看板跟踪。
 
+## OPS-0018
+
+**Testing · 本地素材 SDK 迁移**　[方案](../../../development/devops/README.md#ops-0018) · [验证，待验收](../../../verification/devops/README.md#ops-0018)
+
+## OPS-0017
+
+**Testing · 共享 SDK 编排**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/devops/README.md#共享-sdk-编排) · [联合验收](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
+
 ## OPS-0001
 
 **Done · 首批独立仓**　[联合方案](../../../development/devops/README.md#两仓独立检出) · [迁移验证](../../../verification/integration/README.md#首批独立仓)。文档和区块链先行，其他模块保持原布局。

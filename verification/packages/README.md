@@ -32,3 +32,7 @@ Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议�
 ## M005
 
 2026-12-23 · game-core 多目标行程与地貌回放。见[本地 DEV 复验与边界](../blockchain/M005.md)。
+
+## FE-0026
+
+2026-12-26 · Node 24.18.0，`npm --prefix packages test` 通过 20 项及双包分发检查。`game-core/src/frontier.ts` 和 `game-core/test/frontier.test.ts` 在工作树现有改动基础上验证中心未满可跨界、容量耗尽、地表权重、基价整除及零价可达性。未发布。[Web 联验](../web/README.md#fe-0026)

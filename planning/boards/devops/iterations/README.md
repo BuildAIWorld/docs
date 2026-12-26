@@ -1,5 +1,7 @@
 # 工程运维迭代
 
+2026-12-26 · [OPS-0017 独立安装、旧包复建与服务重启](../../../../verification/devops/README.md#ops-0017) 本机通过，待真机验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
 [首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/README.md#首批独立仓)。
@@ -47,3 +49,5 @@
 ## M005 · OPS-0013
 
 2026-12-23 · [工作项](../README.md#ops-0013) · 4177 复用 9944 的新世界与本地链包，退出保留节点。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
+
+2026-12-26 · [OPS-0018 本地素材 SDK 联验](../../../../verification/devops/README.md#ops-0018) 通过，未切换注册表。

@@ -1,5 +1,15 @@
 # 世界议事厅验收计划
 
+## CO-0011
+
+2026-12-26 · Council 切换 /council 与 /branding。删除前核验五份 SVG 及 olympus.ts 和原件一致。删除两个仅转发类型的文件，直接使用 Vara SDK 类型。npm run check 22/22，build:council、test:dev、test:browser 通过。覆盖五语十种视口、降级、加载重试及本机治理读取。 [三端联调](../integration/README.md#素材-sdk-三端联调)。
+
+## CO-0010
+
+2026-12-26 · [迁移方案](../../development/council/README.md#治理入口迁移) · [联合结果](../integration/README.md#共享-sdk-分阶段验收)。锁定 npm Vara 1.0.0。npm ci、npm run check（22 项）、build:council、test:browser、test:dev 通过。静态站五语十种视口、刷新与 WebGL 降级通过，产物无回环 RPC、世界标识和 injectedWeb3。COUNCIL_PROFILE=game 复验七程序无登录，默认十一程序演练验证金库查询、六栏、固定块只读、非法世界、订单查询、窄屏五语和断线恢复。SDK 负责判断动作、期限、输入及结果结构。数字链接 0、10 和账本 4 保持兼容，未知账本拒绝。
+
+Chrome 使用链仓 council-chrome.mjs 的 verifyLogin，仅签 DEV 登录挑战。治理授权预览目标 `0xbda1a6dacbdabb2d63b1c8c053b45af119889c7598cb5567a2213e5c7c30ee5d` 与部署证据吻合，拒签未广播，换号清空预览。真实授权、执行与撤权由[临时节点测试](../blockchain/README.md#bc-0611)另验。本次未迁移旧世界或部署公网。待真机验收。
+
 [验证索引](../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [看板](../../planning/boards/council/README.md) · [开发方案](../../development/council/README.md)
 
 **[六轮 DEV 联调](#六轮-dev-联调)完成本机自检，待用户验收。** [第四轮](../blockchain/round-4.md)仅证明部分链端能力。以下是未来 CO 的验收条件。每次记录构建版本、网络、程序摘要、钱包类型、最终块与公开凭证。不得上传助记词、会话材料或私人钱包文件。
@@ -132,3 +142,11 @@ macOS、Node.js 24、Chrome，Vite 生产预览 /council/，1280 × 800，禁用
 ## M005
 
 2026-12-23 · v28 清单识别与常规检查，七程序无治理入口。见[本地 DEV 复验与边界](../blockchain/M005.md)。
+
+## 合约管理台
+
+2026-12-26 · CO-0001 至 CO-0006，已自检，待用户验收。[实施与边界](../../development/council/project-council.md#合约管理台) · [隔离链证据](../blockchain/README.md#合约管理台)。
+
+- macOS、Node 24.18.0、Chrome。Council `npm run check` 通过 21 项测试、类型检查与静态构建。`npm run test:browser` 通过桌面、手机、五语十种视口、导航刷新、降级及手势。`src/Forum.tsx` 与 `PreviewGuide.tsx` 检索说明，未把对话当成正式回应。
+- 从隔离 SDK 目录执行 `npm run build:council`、`npm run preview:council`、`npm run test:dev`，通过六栏、金库直达和查询、职责入口、土地、订单、决议原文、历史固定、五语窄屏与断线恢复。`Dashboard`、`WorldViews`、`ContractExplorer`、`Duties` 与 `ManagementFields` 对应快照、业务详情、合约检索、登录及按角色预览。两份公共类型与链仓逐字节一致。
+- 公开预览无钱包写入；七程序仅离线核对只读门禁，未迁移本机旧清单。没有用个人浏览器钱包实签，未验证所有写入组合，未发布。

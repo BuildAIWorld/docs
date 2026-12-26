@@ -1,5 +1,21 @@
 # 区块链验证
 
+## BC-0611
+
+2026-12-26 · [SDK 方案](../../development/blockchain/README.md#bc-0611-三入口-sdk) · [联合验收](../integration/README.md#共享-sdk-分阶段验收)。依据下方 ABI 29 Release，执行 `node scripts/sdk-bindings.mjs`、链仓 `npm test`（141 项通过）、`node scripts/sdk-package.mjs`、独立目录 `npm pack`。包 34 个文件，仅 3 个 JS 入口、声明、说明、许可证及元数据。构建检查三入口依赖图、排除历史部署地址与互相引用的业务实现。两端 esbuild browser 目标均通过。仓外 Node 24.18.0 使用 TypeScript strict、NodeNext、ES2023 检查 sdk-types.mts。初次完整检查发现 Polkadot lookup 缺声明，补入仅类型增强后无需 skipLibCheck。
+
+候选包 sdk-smoke.mjs 实测游戏块 531 共 108 格，治理块 532 共 235 条方法，版本 2 的探索 0、出生 2、通勤 0.0002，实际发言窗口 7 和 150，查询第 1、2 版成功。早期候选在状态裁剪前验证 H−1 和 H，最终候选复验采用当前块下的历史版本查询，不声称能取回被裁剪快照。七程序可读且拒绝登录。错误网络、代码、ABI 28 和无效组被拒。Node 入口无浏览器全局对象，状态读取、地址规范化、验签、被改消息和不可达 RPC 用例通过。未在 world-node 中接入。
+
+DEV 公开清单使用 scripts/sdk-pins.mjs 从验证记录提取并与 GitHub 合约发布证据比对。game-dev-v29.json SHA-256 为 `e478cd3d9030de1440e88d81efa24b7f78749f52e9eb81edfd67bc056a63ec63`，council-dev-v29.json 为 `e3d8bcc4d2101cccb5b142bc8e7b1a9372fd844d6740730b06e59600d6f54001`。仅适用本轮隔离链。旧包及 ABI 28 留在原环境，首发无上一 npm 版本。
+
+[SDK 标签 vara-sdk-v1.0.0](https://github.com/BuildAIWorld/blockchain/tree/vara-sdk-v1.0.0) 对应 d425288。两个公开 JSON 已附在合约 Release，GitHub 回读摘要一致。独立临时节点运行 `npm run foundation:wallet-check`，16 次游戏签名、五笔有付款的订单、治理授权与撤权、发言、出生、通勤、购地、探索、交接、质押、采集与工坊发放通过。最后确认块 `0x3ede833f2897ec8c8c5dc255c65ac43a8c617d3c15e646198ae3fea62fccf66c`。此脚本验证链仓适配器，npm 包独立样例只读。发布候选 SHA-512 为 `VbI+t9FzkzAOOxIPn5OduupzE3ZrXzetkPWDYBnJJCBrSm0eNVt1V0k88ZZIH2S4iKc1A9WO9A+EyLqXka8ALg==`。[npm 1.0.0](https://www.npmjs.com/package/@myaiworld/vara/v/1.0.0) 已发布。经历临时占位和包下载 404 后，仓外空项目用空 userconfig 安装准确版本，摘要一致。严格类型、两个浏览器打包、Node 和游戏块 728、治理块 729 的独立样例全部通过。
+
+## BC-0610
+
+2026-12-26 · [方案](../../development/blockchain/README.md#合约先行与共享-sdk) · [联合验收](../integration/README.md#共享-sdk-分阶段验收)。基于 blockchain ff0d3d0，Node 24.18.0。旧版十一程序检查通过。首次候选检查拒绝过期的治理方法头，按生成结果核对两处跨程序调用。再次生成候选并独立运行 npm run check:foundations 通过，Resident、World、Land、Message 和 Governance 代码 ID 变化。Resident 221545、World 249887 原始字节超过项目提示值，需核对实际装载上限。链仓 npm test 138 项通过，含元数据负例。Rust 135 项通过，原地形大样本 1 项忽略。隔离节点两套世界读回通过，Resident 与 World 装载分别为 368504、417170 字节，均在 524288 以内。
+
+[合约发布 2ecb2e8](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v29) 的清单、Wasm 压缩包与 dev-evidence-v29.json 已核对远端 SHA-256。文件列出七程序和十一程序的 18 笔上传、地址、代码与最终块。治理排期交易所在块 0x24fc5e010d8b5e4205d4490905981f85e5671136e48ffc023c883d58ac1eeec7。轮询漏过 141 后改为沿已最终确认的父块回查，无重发。三账本 140、141、142 依次返回版本 1、2、2，旧版、排期、零和越界编号读回符合预期。冷却与证明窗口在排期送达后已为 7、150，早于定价切换，须读取实际值。未验公网、旧数据迁移或客户端。
+
 [M005 五轮验收](M005.md) · [原始记录](M005-evidence.json) · [地图](M005-map.png) · [行程](M005-offer.png) · [成交](M005-done.png) · [刷新](M005-reload.png)
 
 [验收索引](../README.md) · [看板](../../planning/boards/blockchain/README.md) · [实现边界](../../development/blockchain/README.md) · [源码说明](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md)
@@ -80,3 +96,31 @@ social-build.mjs 执行 88 项单元测试和 11 项集成测试，原地形大�
 2026-12-22 · blockchain 从 `1c1f358` 到 `6852d7b`，8 次提交。首轮摘要不匹配记录仍保留。经用户明确 DEV 只保留现行构建，`5ea1399` 更新普通五程序清单中 WorldRegistry、Genesis、Birth 的长度及代码 ID 和 SDK 的社交版 ID。ABI 锁及生成服务头未变，57 个 Wilderness 委托增加参数转发检查。
 
 此前链仓验证记录显示 SDK 88 项、普通 Genesis 87 加 11 项、social 89 加 11 项、演练与工坊配置各 67 加 11 项通过，大样本地形另跑通过。隔离 DEV 身份脚本通过世界隔离、授权重放、A→B→A、退款和库存核对。未证明任意历史状态等价，也未取得完整 Gas 对照。[M004](M004.md)据此建立新对照组，不延续旧地址和 ABI 兼容要求。
+
+## FE-0026
+
+2026-12-26 · `npm --prefix blockchain run check:foundations` 离线重建并核对 11 个程序和生成的 ABI；`npm --prefix blockchain test` 在联合工作树通过 136 项。`vara/test/foundation.test.ts` 与 `services.test.ts` 覆盖清单、费率、规则切换、交接原单、非默认质押及零路费回执。`foundationRules.ts` 读取公开参数，`foundationMap.ts` 汇总三账本锁存额。治理调整后的完整费表及发言窗口没有公开读取接口，不以固定参数代替。未部署、未重置、未签名。[Web 联验](../web/README.md#fe-0026)
+
+### FE-0026 持久 DEV 部署
+
+2026-12-26 · 用户授权本机部署与重启。沿用 Gear 2.2.1 数据库，重启前后首块 `0xddd1bf5be99847009cd0e8af10e8754b7783b3b4c36fa4ae1398603869a464a4` 相同。`npm --prefix blockchain/vara run foundation:dev` 校验 11 个程序构建后，按无章程配置部署注册表、环境、目录、居民、世界、土地、消息七程序。治理、投票质押、工坊、金库不在持久玩家世界启用。旧注册表 `0x07ad18efa8d31727521dad394f0aff6b208c75a52454e95ca359ac849534d1e0` 仍处于 active；新清单改变世界标识，旧居民和土地不自动迁入。
+
+- World v4：`0x4c9cb94c057c74771c354a55284250d904e6f63d40d1aca6970881b42115aaad`，注册表 `0xafca9ffd0b3054e4f57bddd7a9799c029c4a0da39e1fc3e1872bddcd91d41e91`，ABI 承诺 `0x3bf1009bd5161996b5cfed3fc6ef1b5232545fda59bd4a0ae7b03021e84ff838`。
+- 激活块 `0x1c42a2ac28034f8d648994ccebca23f56e088b716a6ca5ed0d6fc01036b7d1b6`，初储交付块 `0x5f8a89917cf0b4a11059ffab62e2a7be5a93279d466420ca8bcea61d8e2f8e51`。高度 78222 重读，12 个发源地、108 地块，三账本核对通过，7/7 代码标识匹配。应用 ABI 28、schema 1、规则 v1，不是清单版本号。
+
+另在独立临时 DEV 运行 `node scripts/foundation-wallet-check.mjs`，交接报价传入已展示的规则版本。11 程序世界完成 16 次玩家签名，覆盖出生、通勤、发言、购地、采集、开荒、组合探索与结算、交接、质押、预留和制作，并核对付款与治理授权、撤销。最终块 `0x7fabe272a15b460222ff031deb84de80b62efe08e40ffad1bcc91009f5e25848`。临时链已退出，不替换持久世界清单。
+
+## 合约管理台
+
+2026-12-26 · BC-0502 · 对应 [Council](../council/README.md#合约管理台)。Node 24.18.0、隔离 Gear 2.2.1、回环 19946。`npm run check:foundations` 重建 11 个程序、核对生成头；区块链仓 `npm test` 137 项通过。当前 `councilExplorer` 对应 228 个程序方法（按角色分别计数）：116 公开查询、31 管理写、19 游戏操作、39 程序专用、12 部署操作、11 构造器。管理写映射 34 种表单操作，另有 6 种原生代理操作。测试比对 Rust 签名并检查无任意输入通道。
+
+隔离运行使用已逐个核对代码 ID 的本地 Wasm、`isolatedWorld` 和 `foundation-session.mjs`，首块 `0x312207bf908a19b260fa7ec047c5ced0cac29c6ee7e88a5c900ebe9daac0fbd7`。在最终块 121 和 214 分别用样例参数调用全部 116 个公开查询，无调用或解码错误；空结果不等于覆盖所有业务状态。复现入口：在 `blockchain/vara` 运行 `npm run council:sandbox -- --check`。此次分步调用同一部署和检查逻辑，没有重跑整条封装命令。
+
+- 测试身份入金 1 TVARA、排程 0.25、财务确认；锁存 0.25、可用 0.75、已核实原生销毁 0。确认交易 `0x8d57a6044ab708a0e546c049fce13996cd7bfb2c4109aa41057998cb6c65cfc4`。
+- 工坊准入提案 1、联合批准、等待公示并执行，回查原快照未执行。执行交易 `0xf95fd4ef2144ffa49291f9c6310a24c7887c55007e098d8e79291ea54b402050`。
+- G1 规则排程交易 `0xde05b2ad5c16692e8d5f7d3cb8e4db62be6b924f30c7a7e5451ca914b71785c0` 程序接受。Gear 206 起观察到 v2、出生费 2、轮次窗口 9，历史仍为 v1。ABI 不公开完整新费表，探索和首售价留空，无法证明所有账本均已执行，业务结果保留待查。
+- 未改共享节点及原清单。临时链已释放，哈希仅标识此次运行。投票阶段切换、接替、恢复、原生多签等未在本轮逐项实签。
+
+## 多人世界同块只读核验
+
+2026-12-26 · [唯一基准](../../requirements/technical/architecture.md#物理世界的链上唯一基准)部分验证。共享 DEV 七程序 ABI 28，世界 `0x4c9cb94c057c74771c354a55284250d904e6f63d40d1aca6970881b42115aaad`，Gear 79135，最终块 `0x1bfe75cdeafea7f3547d6735cc7af1b7c097c4cc624b2572f9f8cd0cc9f3c5cc`。两条独立 RPC 连接，分别用零地址和项目公开地址作为只读来源，同节点、同块读取 GeographyView.Page，核对 Territory 已揭晓数，逐格深比较 SDK conditionsAt（天文、区域与局地气象、覆盖、地表和库存）及 WorldSurface.Habitat，108/108 一致。无签名或链上写入。未覆盖跨节点、客户端缓存及乱序、渲染差异或所有结算路径，不作全面验收。

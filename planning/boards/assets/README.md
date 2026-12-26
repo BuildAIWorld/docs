@@ -96,3 +96,7 @@
 ## AST-0018
 
 **Testing · 私人挂牌与本人角色**　[验证，待验收](../../../verification/assets/README.md#ast-0018)　[方案](../../../development/assets/README.md#ast-0018)
+
+## AST-0019
+
+**Testing · 业务仓独立分发**　[方案](../../../development/assets/README.md#ast-0019) · [候选验证](../../../verification/assets/README.md#ast-0019)。三端本地候选已联验，待用户验收与后续 npm 发布。

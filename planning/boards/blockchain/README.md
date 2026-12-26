@@ -4,6 +4,14 @@
 
 [基础世界四轮](../../../verification/blockchain/handoff.md)已完成隔离 DEV 交付，本阶段无剩余实施项。[上层业务接入](../../../development/blockchain/vara/vara-v26-abi.md#上层业务接入清单)限新建实例，正式创世与发布仍受阻。
 
+## BC-0610
+
+**Testing · 合约规则公开查询与独立发布验证**　[合约设计](../../../development/blockchain/README.md#合约先行与共享-sdk) · [验证](../../../verification/blockchain/README.md#bc-0610) · [分阶段验收](../../../verification/integration/README.md#共享-sdk-分阶段验收)。用户已确认按序实施，先核对十一程序基线，再修改只读接口及链仓工具。SDK 与客户端在上游交付后分别推进。
+
+## BC-0611
+
+**Testing · Vara 三入口 npm SDK**　[BC-0610](#bc-0610) 的部署与 GitHub 发布复验后才实施。[接口与兼容性](../../../requirements/technical/README.md#三端共用链-sdk) · [独立样例与 npm 复验](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
+
 ## 基础世界待办
 
 [4A 财务复验](#bc-0401) · [4B 物理规则复核](#bc-0406) · [第四轮计划](../../../development/blockchain/vara/vara-contracts.md#第四轮收尾与出口) · [验收基线](../../../verification/blockchain/foundations.md#第四轮验收基线) · [历轮结果](iterations/README.md#基础世界已完成)
@@ -57,6 +65,8 @@
 **Testing · Web 游戏接入**　[方案](../../../development/blockchain/README.md#bc-0501) · [FE-0001](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/blockchain/README.md#bc-0501)
 
 ## BC-0502
+
+2026-12-26 · ABI 28 [合约管理台](../../../verification/blockchain/README.md#合约管理台)已接入，隔离联验通过，未逐笔验完全部权限，待用户验收。
 
 In Progress · [Council 浏览器适配](../../../development/blockchain/README.md#bc-0502-council-浏览器适配)，隔离 DEV 查询、岗位与原生财务已完成[本机回归](../../../verification/blockchain/README.md#bc-0502)，个人扩展和用户验收待办。
 
@@ -113,3 +123,5 @@ In Progress · [Council 浏览器适配](../../../development/blockchain/README.
 ## BC-0609
 
 Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 轮次、地貌、到场交割、SDK 与 DEV 联验 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)
+
+[FE-0026 配套](../web/README.md#fe-0026) · World v4 玩家 SDK [接口验证](../../../verification/blockchain/README.md#fe-0026)，不改变原 M005 验收范围。

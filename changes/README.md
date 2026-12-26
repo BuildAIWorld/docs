@@ -6,6 +6,46 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## AST-0019 本地候选联调
+
+2026-12-26 · 本轮明确授权本地候选联调。Web、Council、官网可先用同一份经校验的 1.0.0 本地包及完整性锁，完成代码与测试。仅本次素材 SDK 适用。npm 发布并核实远端版本、摘要和可安装性后才切换来源。合约流程不变。 旧 Web 归档与 Council 手工副本改为[同一 SDK](../development/assets/README.md#ast-0019)。新增 [CO-0011](../development/council/README.md#co-0011)。此前[发布计划](#ast-0019-正式发布与迁移)的 npm 来源切换延期。
+
+## AST-0019 正式发布与迁移
+
+2026-12-26 · 工程。追加授权发布已验证的素材 SDK，去除当前 Web 对本地归档和素材仓的依赖。注册表通过后执行 [FE-0028](../development/web/README.md#fe-0028) 和 [OPS-0018](../development/devops/README.md#ops-0018)。保留历史联合版本。此前[候选](#ast-0019-素材-sdk)范围不变。
+
+## AST-0019 素材 SDK
+
+2026-12-26 · 技术与架构。为独立迭代，素材从私有归档向[业务仓独立发包](../requirements/technical/resource-packs.md#业务-sdk-分发)迁移。兼容清单允许单独换内容。保留原应用依赖，限[候选验证](../verification/assets/README.md#ast-0019)。
+
+## BC-0611 共享 SDK 候选
+
+2026-12-26 · [三端消费](#sdk-三端消费与首次迁移)和[分阶段发布](#合约与双前端分阶段发布)已确认，本次在隔离 DEV 实施。合约 v29 已部署及发布，旧环境保留。SDK 从私有工作区生成独立发行包，按三个子路径公开业务接口，旧的世界绑定单独保留，节点旧包可复建。[链仓验证](../verification/blockchain/README.md#bc-0611) · [联合结果](../verification/integration/README.md#共享-sdk-分阶段验收)。npm 1.0.0 已发布，Web、Council 已分别接入。Web 使用独立素材包，节点仍保留 game.json 两份旧包。运行时更换签名清单仍待独立评审。
+
+## BC-0610 规则查询与 ABI 29
+
+2026-12-26 · 已确认实施。原 ABI 28 缺少完整价格与分成的只读查询，新增[生效规则、历史版本与实际发言窗口](../development/blockchain/README.md#合约先行与共享-sdk)。Settlement 与 Conversation 的接口标识变化，治理同步调整路由，保持写入语义与状态布局。新建隔离 DEV，旧世界保留原入口，旧客户端不得向新部署签名。合约构建改为独立核对十一程序，SDK 绑定留到合约发布后更新。[验证进度](../verification/blockchain/README.md#bc-0610)
+
+## SDK 三端消费与首次迁移
+
+2026-12-26 · 补充[前次分阶段发布](#合约与双前端分阶段发布)。需求增加未来 world-node 通过同一 SDK 接入，本次保持后端不变。技术方案由双浏览器入口扩展至[两个浏览器入口和一个 Node 入口](../requirements/technical/README.md#三端共用链-sdk)，保留旧包重建路径，拆开合约基线与 SDK 验证，避免同仓构建相互阻塞。[联合验收](../verification/integration/README.md#共享-sdk-分阶段验收)待确认，未实施。
+
+## 合约与双前端分阶段发布
+
+2026-12-26 · 技术流程，未实施。为使 Web、Council 可独立升级，原 FE-0027 本地打包设想改为[合约先部署并发布到 GitHub、SDK 再发布到 npm、前端最后升级](../requirements/technical/README.md#合约与客户端发布顺序)。现有本地构建暂保留，迁移前核对[版本证据与兼容性](../architecture/protocols.md#合约发布与客户端升级)。不改变业务权限或现有部署，不授权上线。
+
+## 物理世界唯一基准
+
+2026-12-26 · 需求与技术已确认，完整验收待做。此前按环境模块分述区块时钟和渲染边界；现将[多人同块同地一致](../requirements/functional/world/climate.md#多人世界一致性)明确为跨客户端要求，允许预测天气。[技术约束](../requirements/technical/architecture.md#物理世界的链上唯一基准)要求同块输入和链上裁决，区分投影结果与真实事实，防止客户端差异影响公平。本次仅明确规则，不变更 ABI 或迁移状态。
+
+## FE-0026 玩家端适配 World v4
+
+2026-12-26 · 技术 · [基础世界规则调整](requirements/README.md)后，原直连包和固定比例展示无法用于新清单。Web 改用已验证的 11 槽 SDK、按块读取的通勤基价、交接原单和三账本锁存额；未公开的价格不允许签名。应用编号仍为 28，不能沿用 v3 钱包包或仅替换地址。无需迁移玩家本地数据，不新增治理入口。[方案](../development/web/README.md#fe-0026-vara-world-v4-对齐) · [已切换本机 DEV，待用户验收](../verification/web/README.md#fe-0026)。
+
+## Council 合约管理台
+
+2026-12-26 · 已实施，隔离 DEV 部分实测，待用户验收。[需求](../requirements/functional/governance/project-console.md#合约管理台)从六轮查看扩展至按程序检索和治理、金库履职。[技术](../requirements/technical/project-console.md#合约管理台)因最新新增金库、游戏部署与治理部署分离，取消固定十程序假设，需重建 SDK 与本机站，不迁移链上状态。普通站不开放签名。[实施](../development/council/project-council.md#合约管理台)。
+
 ## 地图交易进度与回执
 
 2026-12-23 · [FE-0025 回执细化](../requirements/functional/README.md#fe-0025) 将通勤成功短提示换为到场与实收路费。两类回执均无实扣 Gas 字段，省略该格，报价与链协议不变。

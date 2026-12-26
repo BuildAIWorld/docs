@@ -49,3 +49,7 @@
 2026-12-23 · [AST-0018](../README.md#ast-0018) 首售价签移除与本人角色已联调，待验收。[证据与未测项](../../../../verification/assets/README.md#ast-0018)
 
 2026-12-23 · [AST-0016](../README.md#ast-0016) 补齐已采纳的地图图例，待验收。[复测与未测范围](../../../../verification/assets/README.md#ast-0016-地图图例)
+
+2026-12-26 · [AST-0019](../README.md#ast-0019) 同仓 SDK 候选通过[隔离验证](../../../../verification/assets/README.md#ast-0019)，保留原应用锁。发布与迁移另行授权。
+
+2026-12-26 · [AST-0019](../README.md#ast-0019) 补齐三端入口，179 文件本地候选通过[联验](../../../../verification/integration/README.md#素材-sdk-三端联调)。

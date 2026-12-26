@@ -1,5 +1,13 @@
 # 工程运维验证
 
+## OPS-0018
+
+2026-12-26 · 主仓 npm test 14/14，含三端文件锁、错误来源及篡改拒绝。移除旧临时部署与显式测试网入口，历史 game.json、world-node 与链仓独立工具保留。官网删除拼接器及同字节副本，npm run check 6/6。test:browser 通过五语八种视口、河谷加载、暂停、上下文丢失及降级。 [三端联调](../integration/README.md#素材-sdk-三端联调)。
+
+## OPS-0017
+
+2026-12-26 · [编排方案](../../development/devops/README.md#共享-sdk-编排) · [联合验收](../integration/README.md#共享-sdk-分阶段验收)。主仓 npm test 13 项通过。scripts/web-assets.mjs 在空输出重建 assets 45cf296c，SHA-256 为 `5c943099198214178cfbaa6c63976f8d40ef66f2e2c8c97c3111e2e1f65f0a49`。scripts/prepare.mjs 按 game.json 重建旧包，摘要通过。preview:direct 通过 npm ci、类型检查、137 项测试、构建、五份资源目录和 Web 自身的最终块读取。启动时不安装本地 Vara 或访问链仓 dist。未变更 repositories.json，消费仓尚无本轮已发布提交。保留旧节点归档，本次不运行后端。
+
 [验收索引](../README.md) · [看板](../../planning/boards/devops/README.md) · [实现边界](../../development/devops/README.md) · 源码说明（`scripts/README.md`） · 工作流（`.github/workflows/README.md`）
 
 从工作区根运行 `node --test scripts/check-directories.test.mjs` 作为基础检查。专项复测按具体记录执行，标明环境、版本、结果和未验证项。

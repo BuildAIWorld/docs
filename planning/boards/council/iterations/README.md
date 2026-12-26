@@ -1,5 +1,7 @@
 # 世界议事厅迭代
 
+2026-12-26 · [CO-0010 治理 SDK、两种世界及浏览器权限](../../../../verification/council/README.md#co-0010) 本机通过，待真机验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/council/README.md)
 
 [第一轮](round-01.md)已完成静态导航与[项目厅六轮 DEV 自检](../../../../verification/council/README.md#六轮-dev-联调)，待验收。与基础合约四轮独立计数。
@@ -15,3 +17,7 @@
 ## M005 · CO-0009
 
 2026-12-23 · [工作项](../README.md#co-0009) · v28 清单识别与常规检查，七程序无治理入口。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
+
+2026-12-26 · [ABI 28 管理台](../../../../verification/council/README.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。
+
+2026-12-26 · [CO-0011 本地素材 SDK 联验](../../../../verification/council/README.md#co-0011) 通过，未切换注册表。

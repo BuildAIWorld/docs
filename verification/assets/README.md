@@ -92,3 +92,17 @@ assets/schemas/trees.mjs 与 collection.mjs 校验轮廓、ID、范围和能力�
 ## AST-0016 地图图例
 
 2026-12-23 · [方案](../../development/assets/README.md#ast-0016)已实现，待用户验收。Node 24.18.0，assets 的 npm run check 通过类型检查、构建及 9 项测试。system/maps/markers.ts 与 models.ts 共享旗盾路径，assets.test.mjs 核对四类符号导出、金色挂牌与首售无角标。使用模拟地图进行 [Web 联验](../web/README.md#fe-0021-地图图例)，未测真实业主挂牌。
+
+## AST-0019
+
+[候选验收范围](../../development/assets/README.md#ast-0019)。不发布 npm，不切换应用。
+
+2026-12-26 · 候选本机通过，待验收。Node 24.18.0，npm 11.16.0。在 assets 运行 npm ci --ignore-scripts、npm run check（9/9）、npm run sdk:pack 与 npm run sdk:check。私有工作包 0.2.0，候选 @myaiworld/assets 1.0.0 共 175 文件。两次独立构建一致，完整性为 `sha512-CnlOJRj3+6sJMbCV4SHXcBjrXujarSn9YxRdI041JHoKv7ETFiU8N3YTbeg9y0Murj97GKbcxbVQWxkP/htHGg==`。
+
+- sdk-package.mjs 依据 sdk-inputs.json 校验 115 项输入并独立编译，未读取工作区 dist。错误地表摘要触发拒绝。sdk-check.mjs 在临时项目先不装 React 验证 /node 与模型，再装 UI 工具验证严格 NodeNext 类型、样式和 Vite 浏览器构建。初测山体与水面推导类型错误引用相对路径，改为公开声明后通过。
+- 使用地表与板岩打包并安装，修订 1 原色、2 换色、3 恢复原色。错误预览摘要、重复修订、非法样例路径及内部模块导入均拒绝。现有兼容纯数据可独立迭代。未测试远程托管、真机热更新或生产回滚。
+- [跨仓回归](../integration/README.md#ast-0019)。未执行 GitHub 推送、npm 发布、真实应用切换或后端迁移。
+
+2026-12-26 · 追加授权后复跑 npm run check（9/9）、sdk:check 和 sdk:pack，175 文件和 SHA-512 与上述候选一致。两次 npm publish 浏览器验证均过期，npm view @myaiworld/assets@1.0.0 返回 E404。当前没有待处理的发布会话。保留 Web 与主仓原依赖，待账户验证成功后复核注册表再迁移。
+
+2026-12-26 · 追加本地联调。旧 175 文件候选已被替代。新候选仍为未发布的 @myaiworld/assets 1.0.0，共 179 文件。sdk-package.mjs 从已审输入生成 /branding 六个 SVG 数据 URL 与 /gateway 星球入口，另导出 /council。Node 24.18.0、npm 11.16.0 本地及干净副本重建一致。当前完整性 `sha512-0CH+9RND9MBHf3uKO2LvGIfNN5VTEf6WNi8VHnjYTyAHxhzT1CHZQaBNb53LQQ8nlpc81BLBnRbPFtTgFYA6Zw==`。npm run check 9/9、sdk:check 的类型、浏览器、内容修订与回退检查通过。发布时只允许使用与三端锁匹配的新包，先核验注册表再换源。见[联验](../integration/README.md#素材-sdk-三端联调)。

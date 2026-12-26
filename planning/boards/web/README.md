@@ -4,6 +4,14 @@
 
 已有世界首页、Vara 地图、角色和钱包交互。新版合约对齐已获授权，按 FE-0001 五轮推进。
 
+## FE-0028
+
+**Testing · 本地素材 SDK 迁移**　[方案](../../../development/web/README.md#fe-0028) · [验证，待验收](../../../verification/web/README.md#fe-0028)
+
+## FE-0027
+
+**Testing · 玩家入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/web/README.md#玩家入口迁移) · [联合验收](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
+
 ## FE-0001
 
 **Testing · 基础世界五轮接入**　[第一轮准备](iterations/round-01.md) · [M001 出口](../../milestones/M001-world-foundations.md) · [本地验证，待验收](../../../verification/web/README.md#fe-0001)
@@ -155,3 +163,7 @@ Testing · Reopened · [v28 回执复核](../../../development/web/README.md#fe-
 ## FE-0025
 
 Testing · 地图交易进度、购地与通勤到场回执　[验证，待验收](../../../verification/web/README.md#fe-0025)　[方案](../../../development/web/README.md#fe-0025)
+
+## FE-0026
+
+Testing · [World v4 玩家端适配](../../../development/web/README.md#fe-0026-vara-world-v4-对齐) · [本地验证](../../../verification/web/README.md#fe-0026)。已在原 DEV 链并行部署 v4，直连客户端及拒签联验通过，待用户验收。

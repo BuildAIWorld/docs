@@ -1,5 +1,23 @@
 # 需求决策记录
 
+## 业务 SDK 同仓维护
+
+2026-12-26 · 本轮明确授权本地候选联调。Web、Council、官网可先用同一份经校验的 1.0.0 本地包及完整性锁，完成代码与测试。仅本次素材 SDK 适用。npm 发布并核实远端版本、摘要和可安装性后才切换来源。合约流程不变。
+
+2026-12-26 确认方案 C。[按领域维护](../../architecture/repositories.md#业务-sdk-同仓维护)，不新增仓库。素材首阶段仅授权[候选验证](../../development/assets/README.md#ast-0019)。
+
+2026-12-26 追加授权正式发布 1.0.0 和消费端迁移。复核 npm 完整性、独立安装后切换 Web，主仓从 Web 锁定的 /node 入口生成预览清单。保留 game.json 历史组合与节点原归档。验收包括无兄弟素材仓构建、静态预览与五组清单。
+
+2026-12-26 · 已确认下列两项分阶段实施方案及[验收计划](../../verification/integration/README.md#共享-sdk-分阶段验收)，从 [BC-0610](../../planning/boards/blockchain/README.md#bc-0610) 开始。后端保持原状，运行时换部署另议。
+
+2026-12-26 · world-node 未来共用链 SDK，本轮保持后端不变。[三端入口](../technical/README.md#三端共用链-sdk)与[验收计划](../../verification/integration/README.md#共享-sdk-分阶段验收)待确认。
+
+2026-12-26 · [合约、SDK 与两个前端分阶段发布](../technical/README.md#合约与客户端发布顺序)。顺序由用户指定，[具体交接方案](../../architecture/protocols.md#合约发布与客户端升级)待确认。
+
+2026-12-26 · 确认[多人世界一致性](../functional/world/climate.md#多人世界一致性)及[链上唯一基准](../technical/architecture.md#物理世界的链上唯一基准)。天气允许预测，客户端无物理规则裁决权。
+
+2026-12-26 · [Council 管理台](../functional/governance/project-console.md#合约管理台)按[技术边界](../technical/project-console.md#合约管理台)区分公开查询、岗位操作、游戏行为和程序回调。普通站离线，演练不改共享链。
+
 [需求目录](../README.md) · 项目首页（`README.md`）
 
 这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。

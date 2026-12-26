@@ -4,6 +4,12 @@
 
 仅发布获准公开的素材。场景渲染归前端，玩家原件由世界节点隔离。不得执行投稿脚本。
 
+## AST-0019
+
+按[业务 SDK 分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)实施。复用仓根的 models、interface、mapArt、islands、样式与 schemas 入口，不搬迁系统美术。保留私有工作包，单独生成 1.0.0 候选清单。以已审核的 45cf296c 素材为基线，限定文件及摘要，隔离编译，禁止夹带旧 dist、投稿和未审文件。提供 Node 公开入口定位图标、样例及打包器，浏览器继续按子路径使用模型与校验器。对齐 Web 所用 game-core 0.3.0。system/terrain 山体和水面返回的模型类型引用公开 landscape 声明，严格 NodeNext 消费不得依赖源码相对路径。
+
+验收覆盖独立 npm 安装、严格声明检查、浏览器打包、预览校验及独立内容修订，另在隔离 Web 副本回归。本轮先用候选包替换旧 Web 私包，复用已审核输入导出 /council 场景与 /branding 六个 SVG 数据 URL 与 /gateway 官网星球入口，删除 Council 同字节副本。渲染交互留在应用。主仓与 CI 临时通过 sdk:pack 准备锁定归档，应用不得读取素材内部路径。正式发布核实后再移除本地来源与制包步骤。world-node 保留旧版。
+
 ## 按任务阅读
 
 - 创作者先读[哪些内容能独立更新](../../requirements/functional/community-assets.md#哪些内容能独立更新)，再看[小屋蓝图](resource-packs.md#单室小屋示例)和[装饰、模型、动画与特效示例](resource-packs.md#外观状态和动画示例)。
@@ -31,11 +37,11 @@
 
 ## AST-0013
 
-[官网河谷](../devops/README.md#ops-0008-官网河谷)使用固定种子生成地块、林地、河桥及建筑分层，复用 explorer、gestures 和官方 cottage。仅输出几何描述，官网负责时间、镜头和释放。核对独立副本并运行 npm run check。
+[官网河谷](../devops/README.md#ops-0008-官网河谷)使用固定种子生成地块、林地、河桥及建筑分层，复用 explorer、gestures 和官方 cottage。仅输出几何描述，官网负责时间、镜头和释放。核对 SDK 导出并运行 npm run check。
 
 ## AST-0014
 
-[官网星球](../devops/README.md#ops-0010-官网星球开场)沿用河谷地块、木桥与路面，调整海岸轮廓，增加分面海洋和边缘云层。移除居民前方雾团。保持纯几何接口，官网负责球面投影与生命周期。核对独立副本、素材检查及远近景过渡。
+[官网星球](../devops/README.md#ops-0010-官网星球开场)沿用河谷地块、木桥与路面，调整海岸轮廓，增加分面海洋和边缘云层。移除居民前方雾团。保持纯几何接口，官网负责球面投影与生命周期。核对 SDK 导出、素材检查及远近景过渡。
 
 ## AST-0015 游戏天气与球面
 

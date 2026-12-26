@@ -4,6 +4,10 @@
 
 [第一轮](round-01.md) · [第二轮](round-02.md) · [第三轮](round-03.md) · [第四轮](round-04.md)
 
+## 合约与 SDK 发布
+
+[BC-0610](../README.md#bc-0610) · [ABI 29 只读接口与独立基线](../../../../verification/blockchain/README.md#bc-0610)。隔离链复验和 GitHub 预发布完成，[BC-0611 候选包与钱包回归](../../../../verification/blockchain/README.md#bc-0611)通过，npm 安装复验独立记录。
+
 ## M004 重构
 
 - BC-0608 · `c04a7fd`、`3f3e0be` [程序分布与角色核验](../../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口)修正无章程静态游戏接入，复核默认注册库、十份部署依赖与本地 DEV 清单，未改变链上代码 ID。另验[单人章程](../../../../verification/blockchain/M004.md#单人创世与岗位交接)和[干净检出空链创世](../../../../verification/blockchain/M004.md#同机干净检出与空链复建)。
@@ -76,3 +80,5 @@
 ## M005 · BC-0609
 
 2026-12-23 · [工作项](../README.md#bc-0609) · 七程序、跨块生成、逐格购地、恢复与链包。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
+
+2026-12-26 · [ABI 28 管理台](../../../../verification/blockchain/README.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。

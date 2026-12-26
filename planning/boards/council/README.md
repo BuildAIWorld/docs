@@ -1,8 +1,18 @@
 # 世界议事厅看板
 
+2026-12-26 · CO-0001 至 CO-0006 [合约管理台](../../../development/council/project-council.md#合约管理台)已实施，[双构建与隔离联验](../../../verification/council/README.md#合约管理台)待用户验收。CO-0007、0008 未开放正式发布。
+
 [全部看板](../../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)
 
 CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公众建议与一钱包多岗，公众发布和正式回应须先明确依赖。[双厅静态预览](../../../verification/council/README.md#双厅静态预览)待验收。[功能需求](../../../requirements/functional/governance/project-console.md)与[技术边界](../../../requirements/technical/project-console.md)的六轮本机范围已确认，见[联调结果](../../../verification/council/README.md#六轮-dev-联调)。
+
+## CO-0011
+
+**Testing · 本地素材 SDK 迁移**　[方案](../../../development/council/README.md#co-0011) · [验证，待验收](../../../verification/council/README.md#co-0011)
+
+## CO-0010
+
+**Testing · 治理入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/council/README.md#治理入口迁移) · [联合验收](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
 
 ## CO-0001
 

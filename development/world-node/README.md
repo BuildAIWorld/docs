@@ -4,6 +4,12 @@
 
 原件与公开缓存使用独立存储边界。清除缓存须保留原件，不能将原件同步至公共仓库。
 
+## 节点 SDK 迁移边界
+
+当前 `src/api/network.ts` 从旧包根入口使用 `varaConfig`、`VaraReader` 和 `varaIdentity`，对上提供 `ChainReader` 与 `IdentityProvider`。本轮不改 world-node 的代码、依赖、锁文件、配置和数据。保留原本地 0.2.0 归档、摘要及重建所需提交。
+
+拟在[共享 SDK](../../requirements/technical/README.md#三端共用链-sdk)的 `/node` 提供上述三项接口，链仓用无浏览器的独立 Node 样例校验配置、读取、身份验证和错误处理。登录挑战、会话、账户存储继续归节点。新包样例通过不代表后端已迁移。未来另行确认后才改依赖和入口，复验登录、网络查询及存储隔离。[验收边界](../../verification/integration/README.md#共享-sdk-分阶段验收)
+
 ## 实现与依赖
 
 进程入口（`world-node/src/index.ts`）启动 Fastify（`world-node/src/api/server.ts`），提供签名登录（`world-node/src/api/auth.ts`）、玩家与会话记录（`world-node/src/api/players.ts`）、网络查询（`world-node/src/api/network.ts`）与在线人数。调用链适配与共享算法，数据库和缓存不能覆盖权威链上状态。

@@ -1,10 +1,22 @@
 # 世界议事厅开发方案
 
+当前使用 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/README.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/README.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
+
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
-普通静态站保留公开预览。本机 build:council 选择 [M004 当前世界](../blockchain/M004.md#web-与-council-当前合约接入)。[六轮 DEV 实施](project-council.md#六轮-dev-实施)已接入独立回环节点，浏览器覆盖范围见[本机联调](../../verification/council/README.md#六轮-dev-联调)。其余流程为设计目标。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
+普通静态站保留公开预览。本机 build:council 默认选择隔离治理演练，COUNCIL_PROFILE=game 使用游戏只读配置。原方案见 [M004 当前世界](../blockchain/M004.md#web-与-council-当前合约接入)。[六轮 DEV 实施](project-council.md#六轮-dev-实施)已接入独立回环节点，浏览器覆盖范围见[本机联调](../../verification/council/README.md#六轮-dev-联调)。其余流程为设计目标。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
 
 [工程边界](../../architecture/boundaries.md#链实现与文档归属)适用于两个入口。提案和岗位授权即使仅由议事厅使用，合约、原生代理、签名载荷编码、回执解析及其测试也全部由 blockchain 维护。浏览器通过公开 SDK 直连节点，页面只组织展示、确认和调用。
+
+## CO-0011
+
+替代下文旧版人工同步。由 [Assets SDK](../assets/README.md#ast-0019) 的 /council 提供 olympus 和 guardian，/branding 提供两个徽标、字标、两厅插图。Vite 首屏及 React 使用同一品牌资源。三维渲染、交互与后备帧留在 Council。核对原字节、静态和本地构建、无钱包浏览及场景测试。
+
+## 治理入口迁移
+
+按[三端协议](../../requirements/technical/README.md#三端共用链-sdk)和[原分期](../../notes/README.md#分期与交付门槛)第 1–4 期执行。SDK 先提供具名角色、最终块、能力、缺失条件、金额单位、期限、结构化差异及不可编辑的预览引用。SDK 将原始方法映射为业务动作，未知查询可诊断，未知写操作不生成表单。签名及广播前重新核对世界、岗位、任期与账户。
+
+npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只读结果，再替换岗位表单与诊断页，保留旧链接映射，禁止双提交。移除本地类型副本、仅转发类型的空壳模块和 dist 注入。测试与应用直接导入 @myaiworld/vara/council。静态站、回环演练、固定块只读限制不变。[验收](../../verification/integration/README.md#共享-sdk-分阶段验收)
 
 ## 独立前端初始化
 
@@ -14,28 +26,28 @@
 
 ## 首页动画组件
 
-以独立的 `council/src/HeroBackground.tsx` 替换首页 `Landscape.tsx` 的静态插画。组件管理可见性、暂停、减少动态效果及清理。独立渲染文件负责球面着色、地形、光照、四季、云层与天气粒子。首页按需加载 Three.js，真实三维场景使用透视相机、低多边形关节模型、独立山体和庙宇网格、球面着色器。按游戏 Web 中的部件组合思路制作。分层架设灯光和粒子，按秒推进独立动作，限制移动端像素与帧率。网页不可见时停止绘制，无图形加速时保留静态完整构图。取消静态群像底图。造型与动作定义归 `assets/system/scenes`，其发布副本、同场景降级帧及 Council 品牌文件随独立仓打包，不引入跨仓运行依赖。首页构图、按钮、图标、五语标题和说明分别由 App、样式和语言文件维护。保留语言原名、旗帜与键盘操作。测试桌面与手机、两厅跳转和返回、人物关节、山体与星球的独立运动、季节过渡、暂停恢复、减少动态及降级。无钱包授权、RPC 和模拟指标。
+以独立的 `council/src/HeroBackground.tsx` 替换首页 `Landscape.tsx` 的静态插画。组件管理可见性、暂停、减少动态效果及清理。独立渲染文件负责球面着色、地形、光照、四季、云层与天气粒子。首页按需加载 Three.js，真实三维场景使用透视相机、低多边形关节模型、独立山体和庙宇网格、球面着色器。按游戏 Web 中的部件组合思路制作。分层架设灯光和粒子，按秒推进独立动作，限制移动端像素与帧率。网页不可见时停止绘制，无图形加速时保留静态完整构图。取消静态群像底图。造型与动作定义归 `assets/system/scenes`，场景及品牌通过 SDK 导入，同场景降级帧随独立仓打包，不引入跨仓运行依赖。首页构图、按钮、图标、五语标题和说明分别由 App、样式和语言文件维护。保留语言原名、旗帜与键盘操作。测试桌面与手机、两厅跳转和返回、人物关节、山体与星球的独立运动、季节过渡、暂停恢复、减少动态及降级。无钱包授权、RPC 和模拟指标。
 
 ### 沉浸式布局
 
-App 负责透明页头、钱包状态说明及两厅内导航。首页移除页脚与顶栏占位，用动态视口高度排布场景，覆盖层只在实际控件处命中。透视相机按视口重新构图，拖动区域跟随球体投影。桌面、手机分别从同版场景导出后备帧。品牌源文件放在 `assets/system/static`，人物与神殿继续由 `assets/system/scenes/olympus.ts` 维护。仅更新 Council 发布副本，不替换游戏图标。去除环形网格，球面程序化生成高差、发光矿脉、异色植被、季节与天气。验证五语、横竖屏、无滚动、触控与键盘、无 WebGL、两厅跳转、钱包状态无网络操作。钱包 SDK 接入仍归 CO-0003。
+App 负责透明页头、钱包状态说明及两厅内导航。首页移除页脚与顶栏占位，用动态视口高度排布场景，覆盖层只在实际控件处命中。透视相机按视口重新构图，拖动区域跟随球体投影。桌面、手机分别从同版场景导出后备帧。品牌源文件放在 `assets/system/static`，人物与神殿继续由 `assets/system/scenes/olympus.ts` 维护。更新 SDK 时保持两站徽标独立。去除环形网格，球面程序化生成高差、发光矿脉、异色植被、季节与天气。验证五语、横竖屏、无滚动、触控与键盘、无 WebGL、两厅跳转、钱包状态无网络操作。钱包 SDK 接入仍归 CO-0003。
 
 **扁平界面与双厅入口。** 按[首页与世界动态](../../requirements/functional/governance/project-console.md#首页与世界动态)调整视觉与入口表现，路由、授权和数据范围不变。
 
 - 从游戏原版 logo.svg、wordmark.svg 取地块和字形路径。仅在 static 的 Council 文件中重配橙黄色并续写 Council。整页标题、页头、钱包说明、语言与暂停等控件用平面色和清晰焦点，统一取消立体阴影和高光。
-- assets/system/illustrations 提供两幅独立 SVG 牌面插画，随品牌和场景复制到 council/src，核对副本一致。首页保留真实链接与五语文本，宽屏左右分置，竖屏标题下并排。空间不足时以同一链接显示简洁图标和扁平按钮。用 CSS 变换与透明度处理悬停、焦点和按压，减少动态时取消位移。检查键盘、触控、两厅路由、五语可读性和常用尺寸无滚动。
+- assets/system/illustrations 提供两幅独立 SVG 牌面插画，通过 /branding 导入，核对原件一致。首页保留真实链接与五语文本，宽屏左右分置，竖屏标题下并排。空间不足时以同一链接显示简洁图标和扁平按钮。用 CSS 变换与透明度处理悬停、焦点和按压，减少动态时取消位移。检查键盘、触控、两厅路由、五语可读性和常用尺寸无滚动。
 - planet.frag 以高度、坡度、湿度和季节区分浅滩、草地、森林、局部干燥岩脊和雪峰，地形影响纹理和光照。olympus.ts 细化人物衣甲和圣殿，保留独立运动和指针互动。更新四种后备帧，HeroBackground 用 picture 按宽高比选择本地 WebP。逐种解码，核对首帧和季节变化，复测拖动、暂停和无 WebGL。
 
 ### 开场与操控
 
-- 在 static/council-wordmark.svg 放大 Council 字形约 25%，保留基线、颜色和游戏字形，更新独立仓副本。标题下方的游戏链接使用五语文案。以 VITE_GAME_URL 指向游戏世界地图，独立预览在回环主机上默认打开 http://127.0.0.1:5175/，由现有 web 工作区单独启动。遵循[游戏链接边界](../../requirements/technical/project-console.md#首页游戏链接)，新标签隔离来源和窗口，正式部署前核对目标。
+- 在 static/council-wordmark.svg 放大 Council 字形约 25%，保留基线、颜色和游戏字形，通过 SDK 更新字标。标题下方的游戏链接使用五语文案。以 VITE_GAME_URL 指向游戏世界地图，独立预览在回环主机上默认打开 http://127.0.0.1:5175/，由现有 web 工作区单独启动。遵循[游戏链接边界](../../requirements/technical/project-console.md#首页游戏链接)，新标签隔离来源和窗口，正式部署前核对目标。
 - HeroBackground 与 stage 同步驱动约 3 秒的一次性远近运镜，穿过云层和光尘，镜头平滑减速到正常视角。落定后仅用位移和透明度显示文案、游戏链接与双牌，保留卡片悬停。减少动态、开场暂停、WebGL 降级和站内返回直接显示稳定构图。后备帧继续使用最终视角。避免加载阻塞导航和隐藏区域抢焦点。
 - 星球用四元数累计屏幕空间双轴旋转，让地貌、云层与天气一同随指针转动，释放后衰减。首页以 overscroll-behavior 和触摸手势控制抑制浏览器橡皮筋效果，滚轮和球外纵划驱动有界阻尼回弹，始终以三维相机覆盖视口。球内拖动、页面控件和极小窗口真实滚动优先，清理监听与指针捕获。
 - 验证开场时序、站内返回、横竖及斜向连续旋转、触控取消、滚轮和触摸回弹无白边、暂停与减少动态、五语排版、两厅与游戏跳转及无 WebGL。复用已有目录，保留钱包、链上数据和权限边界。
 
 ### 游戏按钮外观
 
-仅改 Council 的游戏入口。按 web/src/ui/WorldHome.tsx 使用的 assets/system/static/logo.svg 制作独立仓 src/game-emblem.svg 同字节副本，游戏原件和暖金 Council 品牌不改。App.tsx 继续用原生新标签链接，图标不重复朗读。对齐 web/src/features/world/markers.css 的地图入口配色和对角切面，以 CSS 分层制作厚度、亮边和按压效果，颜色归 tokens.css。保留焦点轮廓、减少动态和未配置地址的不可用提示。验证副本一致、五语与横竖屏、悬停按压、键盘操作、开场后显示和游戏地图跳转。独立构建无需游戏源码。
+仅改 Council 的游戏入口。通过 /branding 的 gameEmblem 复用游戏图标，游戏原件和暖金 Council 品牌不改。App.tsx 继续用原生新标签链接，图标不重复朗读。对齐 web/src/features/world/markers.css 的地图入口配色和对角切面，以 CSS 分层制作厚度、亮边和按压效果，颜色归 tokens.css。保留焦点轮廓、减少动态和未配置地址的不可用提示。验证副本一致、五语与横竖屏、悬停按压、键盘操作、开场后显示和游戏地图跳转。独立构建无需游戏源码。
 
 ### 渐进加载与缩放
 
@@ -50,7 +62,7 @@ App 负责透明页头、钱包状态说明及两厅内导航。首页移除页�
 
 ### 更新与复测
 
-[CO-0001](../../planning/boards/council/README.md#co-0001) 的独立组件由 HeroBackground.tsx 驱动 stage.ts，planet.ts 和 planet.frag 负责球面与大气。[AST-0006](../../planning/boards/assets/README.md#ast-0006) 提供 olympus.ts 的几何和动作定义。用 `cmp assets/system/scenes/olympus.ts council/src/olympus.ts` 核对发布副本。维护造型后在独立仓运行 `node test/posters.mjs`，以设备像素比 1 导出 1440 × 900、720 × 1500、936 × 1080、1600 × 720 四种视口的首帧。运行独立仓检查与[Chrome 验证](../../verification/council/README.md#沉浸式首页)。开发工具按需生成的审查截图不进入静态产物。
+[CO-0001](../../planning/boards/council/README.md#co-0001) 的独立组件由 HeroBackground.tsx 驱动 stage.ts，planet.ts 和 planet.frag 负责球面与大气。[AST-0006](../../planning/boards/assets/README.md#ast-0006) 提供 olympus.ts 的几何和动作定义。用 SDK /council 入口运行场景回归。维护造型后在独立仓运行 `node test/posters.mjs`，以设备像素比 1 导出 1440 × 900、720 × 1500、936 × 1080、1600 × 720 四种视口的首帧。运行独立仓检查与[Chrome 验证](../../verification/council/README.md#沉浸式首页)。开发工具按需生成的审查截图不进入静态产物。
 
 ## 首页合约核对
 
