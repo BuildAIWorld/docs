@@ -2,7 +2,7 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/council/README.md)
 
-2026-12-26 · [CO-0010 治理 SDK、两种世界及浏览器权限](../../../../verification/council/contracts.md#co-0010) 本机通过，待真机验收。
+2026-12-26 · [CO-0010 治理 SDK、两种世界及浏览器权限](../../../../verification/council/contracts.md#co-0010) 本机通过，待真机验收。 已复验 Vara 1.0.1。
 
 [第一轮](round-01.md)已完成静态导航与[项目厅六轮 DEV 自检](../../../../verification/council/contracts.md#六轮-dev-联调)，待验收。与基础合约四轮独立计数。
 
@@ -21,3 +21,9 @@
 2026-12-26 · [ABI 28 管理台](../../../../verification/council/contracts.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。
 
 2026-12-26 · [CO-0011 本地素材 SDK 联验](../../../../verification/council/contracts.md#co-0011) 通过，未切换注册表。
+
+2026-12-26 · [CO-0012](../README.md#co-0012) 守望者与神殿完成[本地回归](../../../../verification/council/README.md#co-0012)。与[精修候选](../../../../verification/integration/sdk.md#系统素材精修)一同待验收，未发布。
+
+2026-12-26 · [CO-0011 素材 SDK 正式包](../../../../verification/council/contracts.md#co-0011)。22 项测试、普通和治理构建、test:dev、test:browser 均通过。覆盖 ABI 29 本地治理查询、断线重连、桌面与移动布局及 WebGL 后备。
+
+2026-12-26 · [CO-0011](../README.md#co-0011) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。

@@ -53,3 +53,9 @@
 2026-12-26 · [AST-0019](../README.md#ast-0019) 同仓 SDK 候选通过[隔离验证](../../../../verification/assets/README.md#ast-0019)，保留原应用锁。发布与迁移另行授权。
 
 2026-12-26 · [AST-0019](../README.md#ast-0019) 补齐三端入口，179 文件本地候选通过[联验](../../../../verification/integration/sdk.md#素材-sdk-三端联调)。
+
+2026-12-26 · [AST-0020](../README.md#ast-0020) 系统素材精修完成[本地回归](../../../../verification/assets/README.md#ast-0020)。与[精修候选](../../../../verification/integration/sdk.md#系统素材精修)一同待验收，未发布。
+
+2026-12-26 · [AST-0019 素材 SDK 正式包](../../../../verification/assets/README.md#ast-0019)。14 项测试与隔离消费通过，精修版首次发布 npm。
+
+2026-12-26 · [AST-0019](../README.md#ast-0019) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。

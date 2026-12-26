@@ -29,3 +29,7 @@
 <a name="渐进加载与缩放"></a><a name="游戏按钮外观"></a><a name="开场与游戏入口"></a><a name="双厅入口牌与地貌"></a><a name="沉浸式首页"></a><a name="三维首页"></a><a name="五语切换"></a><a name="双厅静态预览"></a><a name="co-0009"></a><a name="co-0006-临时公开交付"></a><a name="项目厅顶部导航"></a>
 
 **[双厅预览与独立构建](preview.md)**　静态预览、语言、交互、场景与降级。
+
+## CO-0012
+
+2026-12-26 · [守望者与神殿](../../development/council/README.md#co-0012)使用[同一候选](../integration/sdk.md#系统素材精修)的 /council。npm run check 22/22、build:council 和 test:browser 通过。Chrome 1440、375 宽检查场景加载、暂停、双厅导航与刷新，五语十尺寸无滚动溢出。WebGL 不可用、重试、超时、延迟完成与首页缩放降级通过。未连接治理网络，未替换静态海报。

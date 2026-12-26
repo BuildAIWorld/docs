@@ -57,3 +57,7 @@
 [本地验证](../../../verification/world-node/README.md#wn-0012) · 本地验证已完成，后续公开交接见下。
 
 2026-12-22 · [world-node 86f37cd](https://github.com/BuildAIWorld/world-node/commit/86f37cd) 已公开，[CI](https://github.com/BuildAIWorld/world-node/actions/runs/50839845172) 通过。[交接复验](../../../verification/integration/repositories.md#m003-公开交接复验) · 待验收。
+
+## WN-0013
+
+**Testing · 节点与 Web 同源同版**　[方案](../../../development/world-node/README.md#wn-0013) · [无归档安装及网络回归](../../../verification/world-node/README.md#wn-0013)。保留历史检出重建入口。

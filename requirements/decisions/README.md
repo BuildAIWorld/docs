@@ -4,7 +4,21 @@
 
 按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
 
+## 世界节点采用公开 SDK
+
+2026-12-26 · [WN-0013](../../development/world-node/README.md#wn-0013) 取代此前保留当前节点本地包的决定。保留历史联合检出的可复建能力。
+
+## 公共包自动发布
+
+2026-12-26 · [OPS-0020](../../development/devops/README.md#ops-0020) 采用[受保护的版本标签和 npm Trusted Publishing](../technical/README.md#npm-自动发布)。本轮授权仅覆盖基础库和 Vara SDK。保留应用单独升级与合约先行的顺序。
+
+## 系统素材精修
+
+2026-12-26 · [系统素材精修](../functional/community-assets.md#系统素材精修)取代 M002 的漫游平面限制。采用[坡面采样和受信动效](../technical/resource-packs.md#精修与采样)，保留通行规则。
+
 ## 业务 SDK 同仓维护
+
+2026-12-26 · [正式发布与三端切换](../../verification/integration/sdk.md#素材-sdk-正式发布)完成，下述本地例外结束。
 
 2026-12-26 · 本轮明确授权本地候选联调。Web、Council、官网可先用同一份经校验的 1.0.0 本地包及完整性锁，完成代码与测试。仅本次素材 SDK 适用。npm 发布并核实远端版本、摘要和可安装性后才切换来源。合约流程不变。
 

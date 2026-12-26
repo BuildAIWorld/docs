@@ -224,3 +224,7 @@
 2026-12-23 · FE-0016 / FE-0019 [俯瞰连续跟随](../notes/web-ui.md#俯瞰镜头连续跟随)已确认。为消除越界瞬移，[交互](../requirements/functional/web.md#大陆居民标记与俯瞰操作)从格内固定、越界回中改为全程等速随行。[实现](../development/web/interface.md#大陆居民标记与俯瞰操作)改用角色水平坐标，取消独立回中补间。主动查看邻地与链上位置不变，无数据迁移。
 
 2026-12-23 · FE-0019 / AST-0002 [漫游面板与色系](../requirements/functional/web.md#漫游面板与色系)已确认。为减少画面遮挡，通勤与库存移出底栏，归属联动配色。[地界绘制](../development/assets/README.md#地块地界)新增可选开关，默认行为保留，Web 须同步构建资产包。无数据迁移。
+
+## 系统素材精修
+
+2026-12-26 · 已确认。[功能](../requirements/functional/community-assets.md#系统素材精修)从平面山地和静态水纹扩展到贴地漫游和动态水岸，使模型与环境协调。[技术](../requirements/technical/resource-packs.md#精修与采样)增加公共表面采样、分层绘制和运动参数。三端同步替换本地候选及锁，旧版成套保留，JSON 和链数据无需迁移。[方案与依赖](../development/assets/README.md#ast-0020) · [本地联验](../verification/integration/sdk.md#系统素材精修)，待用户验收。

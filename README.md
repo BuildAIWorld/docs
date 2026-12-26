@@ -15,7 +15,7 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 | 要核对的版本 | 入口 |
 | --- | --- |
 | Vara ABI 29 与 SDK 1.0.0 | [合约及 npm 发布证据](verification/blockchain/releases.md) · [客户端兼容矩阵](verification/integration/sdk.md#共享-sdk-分阶段验收) |
-| 素材 SDK 1.0.0 本地候选 | [Web、Council 与官网联调](verification/integration/sdk.md#素材-sdk-三端联调) · [发布条件](requirements/technical/resource-packs.md#业务-sdk-分发) |
+| 素材 SDK 1.0.1 npm 正式包 | [自动发布与三端回归](verification/integration/sdk.md#素材-sdk-自动发布) · [首次发布](verification/integration/sdk.md#素材-sdk-正式发布) · [精修候选与三端联验](verification/integration/sdk.md#系统素材精修) · [前一版](verification/integration/sdk.md#素材-sdk-三端联调) · [发布条件](requirements/technical/resource-packs.md#业务-sdk-分发) |
 | 早期 DEV | [Vara 版本索引](development/blockchain/vara/README.md) · [里程碑](planning/milestones/README.md) · [主网冻结评审](verification/blockchain/round-4.md#bc-0408-冻结评审) |
 
 <a name="文档树与职责"></a>

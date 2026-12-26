@@ -59,3 +59,7 @@ v28 清单识别与常规检查，七程序无治理入口。[v28 实现与调�
 <a name="独立前端初始化"></a><a name="首页动画组件"></a><a name="沉浸式布局"></a><a name="开场与操控"></a><a name="游戏按钮外观"></a><a name="渐进加载与缩放"></a><a name="场景互动"></a><a name="更新与复测"></a><a name="首页合约核对"></a><a name="语言解析"></a><a name="co-0006-临时公开预览"></a>
 
 **[双厅首页与公开预览](home.md)**　静态入口、场景降级、语言选择与部署边界。
+
+## CO-0012
+
+[已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。使用 npm 正式包的 /council，回归守望者、神殿、暂停与双端布局，保持治理接口不变。

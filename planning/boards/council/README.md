@@ -8,9 +8,11 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0011
 
-**Testing · 本地素材 SDK 迁移**　[方案](../../../development/council/README.md#co-0011) · [验证，待验收](../../../verification/council/contracts.md#co-0011)
+**Testing · 素材 SDK 已切换 npm 并回归**　[方案](../../../development/council/README.md#co-0011) · [验证，待验收](../../../verification/council/contracts.md#co-0011)
 
 ## CO-0010
+
+[补丁升级与本机回归](../../../verification/council/contracts.md#co-0010)通过，真机验收范围不变。
 
 **Testing · 治理入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/council/README.md#治理入口迁移) · [联合验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。
 
@@ -55,3 +57,7 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 **Done · 世界议事厅独立仓库**　保留现有历史和本地路径，独立管理 Git 远端与开发约定。按[工作区方案](../../../development/devops/workspace.md#世界议事厅独立检出)联验。见[拆仓验收](../../../verification/council/preview.md#co-0009)。CO-0001 至 CO-0008 仍是独立的应用开发项。
 
 [BC-0608](../blockchain/README.md#bc-0608) 本地 build:council 使用同一世界，修正居民合约和 RPC 来源显示，首连中断后可恢复。[本地入口联验](../../../verification/integration/world.md#m004-本地入口统一)通过，公开站不变。
+
+## CO-0012
+
+**Testing · 守望者与神殿**　[方案](../../../development/council/README.md#co-0012) · [本地验证](../../../verification/council/README.md#co-0012)通过，待用户验收，未发布。

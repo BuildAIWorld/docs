@@ -95,6 +95,10 @@ assets/schemas/trees.mjs 与 collection.mjs 校验轮廓、ID、范围和能力�
 
 ## AST-0019
 
+2026-12-26 · [Assets 1.0.1 自动发布与三端回归](../integration/sdk.md#素材-sdk-自动发布)通过。
+
+2026-12-26 · [Assets 1.0.0 正式包](../integration/sdk.md#素材-sdk-正式发布)。14 项测试与隔离消费通过，精修版首次发布 npm。
+
 [候选验收范围](../../development/assets/README.md#ast-0019)。本节开头记录隔离候选，后续应用接入见[三端联调](../integration/sdk.md#素材-sdk-三端联调)。
 
 2026-12-26 · 候选本机通过，待验收。Node 24.18.0，npm 11.16.0。在 assets 运行 npm ci --ignore-scripts、npm run check（9/9）、npm run sdk:pack 与 npm run sdk:check。私有工作包 0.2.0，候选 @myaiworld/assets 1.0.0 共 175 文件。两次独立构建一致，完整性为 `sha512-CnlOJRj3+6sJMbCV4SHXcBjrXujarSn9YxRdI041JHoKv7ETFiU8N3YTbeg9y0Murj97GKbcxbVQWxkP/htHGg==`。
@@ -105,4 +109,12 @@ assets/schemas/trees.mjs 与 collection.mjs 校验轮廓、ID、范围和能力�
 
 2026-12-26 · 追加授权后复跑 npm run check（9/9）、sdk:check 和 sdk:pack，175 文件和 SHA-512 与上述候选一致。两次 npm publish 浏览器验证均过期，npm view @myaiworld/assets@1.0.0 返回 E404。当前没有待处理的发布会话。保留 Web 与主仓原依赖，待账户验证成功后复核注册表再迁移。
 
-2026-12-26 · 追加本地联调。旧 175 文件候选已被替代。新候选仍为未发布的 @myaiworld/assets 1.0.0，共 179 文件。sdk-package.mjs 从已审输入生成 /branding 六个 SVG 数据 URL 与 /gateway 星球入口，另导出 /council。Node 24.18.0、npm 11.16.0 本地及干净副本重建一致。当前完整性 `sha512-0CH+9RND9MBHf3uKO2LvGIfNN5VTEf6WNi8VHnjYTyAHxhzT1CHZQaBNb53LQQ8nlpc81BLBnRbPFtTgFYA6Zw==`。npm run check 9/9、sdk:check 的类型、浏览器、内容修订与回退检查通过。发布时只允许使用与三端锁匹配的新包，先核验注册表再换源。见[联验](../integration/sdk.md#素材-sdk-三端联调)。
+2026-12-26 · 追加本地联调。旧 175 文件候选已被替代。新候选仍为未发布的 @myaiworld/assets 1.0.0，共 179 文件。sdk-package.mjs 从已审输入生成 /branding 六个 SVG 数据 URL 与 /gateway 星球入口，另导出 /council。Node 24.18.0、npm 11.16.0 本地及干净副本重建一致。该轮完整性 `sha512-0CH+9RND9MBHf3uKO2LvGIfNN5VTEf6WNi8VHnjYTyAHxhzT1CHZQaBNb53LQQ8nlpc81BLBnRbPFtTgFYA6Zw==`。npm run check 9/9、sdk:check 的类型、浏览器、内容修订与回退检查通过。发布时只允许使用与三端锁匹配的新包，先核验注册表再换源。见[联验](../integration/sdk.md#素材-sdk-三端联调)。
+
+## AST-0020
+
+2026-12-26 · [方案](../../development/assets/README.md#ast-0020) · [候选、三端和五视图数据](../integration/sdk.md#系统素材精修)。核对 assets/system 的受信源码和 sdk-inputs.json。复用原系统素材和公开样例，不增添第三方贴图或投稿。npm run check 14/14，sdk:check 完成独立审包、隔离工程安装、类型解析、浏览器构建、内容替换和回退，sdk:pack 重建摘要一致。
+
+- terrain 与 resources 共用 16 × 16 网格，逐一比对 512 个面的重心与绘图顶点。四边每 0.125 米抽样接平，坡雪不改变高度，整地后归零。松枫、板岩和赭石同场核对，根部、碎石和矿晶随近景细化，远景保留轮廓。另测静态命中几何与可见几何分离。
+- effects 与 terrain 的水面用河、湖、浅海、深海各测开放、冰量 999、1000、5000、10000 和解冻。Chrome 分别在 1.11、2.84 秒读取画布，满冰两次相同，其他阶段有变化，解冻与初始同相位逐像素一致。每轮释放后网格和材质归零。验证未揭晓方向无湿岸，雪只覆盖达到阈值的冰片。
+- characters 的 24 款编号及五类动作回落自动测试通过。固定相机对照林地、河岸、全员、峰形、人物及冬季树冠，在离线对照页复核正侧背转动和动作切换。村落、帆船、动物、粒子、地图与插画通过编译或消费端回归。证件、品牌、网络及信任标志保留原件。逐款审美、遮挡和所有天气组合仍待人工验收。

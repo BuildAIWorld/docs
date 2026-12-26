@@ -6,6 +6,14 @@
 
 ## 节点 SDK 迁移边界
 
+### WN-0013
+
+已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.0.1、@myaiworld/vara 1.0.1、@myaiworld/game-core 0.3.1、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
+
+节点 CI 只检出本仓并从锁文件安装。主仓 setup:game、check:game 仅对引用 game.json 固定旧包的历史检出复建、复制或检查旧包，当前版本验证 npm 锁。保留历史提交、摘要和重建能力。确认新依赖可用后只删除节点根两份 0.2.0 tgz。验收包括无归档 npm ci、类型、构建、测试、登录与网络读取、资源与存储隔离、主仓编排回归、全工作区归档扫描。不迁移数据，不部署，不改合约。
+
+### 首轮范围
+
 当前 `src/api/network.ts` 从旧包根入口使用 `varaConfig`、`VaraReader` 和 `varaIdentity`，对上提供 `ChainReader` 与 `IdentityProvider`。本轮不改 world-node 的代码、依赖、锁文件、配置和数据。保留原本地 0.2.0 归档、摘要及重建所需提交。
 
 拟在[共享 SDK](../../requirements/technical/README.md#三端共用链-sdk)的 `/node` 提供上述三项接口，链仓用无浏览器的独立 Node 样例校验配置、读取、身份验证和错误处理。登录挑战、会话、账户存储继续归节点。新包样例通过不代表后端已迁移。未来另行确认后才改依赖和入口，复验登录、网络查询及存储隔离。[验收边界](../../verification/integration/sdk.md#共享-sdk-分阶段验收)

@@ -6,9 +6,13 @@
 
 跨仓联合检查由本看板跟踪。
 
+## OPS-0020
+
+**Testing · 四包自动发布和回读均通过** · [四包 GitHub 自动发布](../../../development/devops/README.md#ops-0020) · [验收证据和未测路径](../../../verification/devops/builds.md#ops-0020)。
+
 ## OPS-0018
 
-**Testing · 本地素材 SDK 迁移**　[方案](../../../development/devops/README.md#ops-0018) · [验证，待验收](../../../verification/devops/builds.md#ops-0018)
+**Testing · 素材 SDK 已切换 npm 并回归**　[方案](../../../development/devops/README.md#ops-0018) · [验证，待验收](../../../verification/devops/builds.md#ops-0018)
 
 ## OPS-0017
 
@@ -87,3 +91,7 @@
 ## OPS-0016
 
 **Testing · 官网分享与五语搜索**　[方案](../../../development/devops/website.md#ops-0016) · 已发布，[公网验证](../../../verification/devops/website.md#ops-0016)通过，待验收。
+
+## OPS-0019
+
+**Testing · 官网河谷与星球**　[方案](../../../development/devops/README.md#ops-0019) · [本地验证](../../../verification/devops/README.md#ops-0019)通过，待用户验收，未发布。

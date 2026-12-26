@@ -2,6 +2,45 @@
 
 [返回跨模块联合验收](README.md) · ABI 29、升级与回退矩阵、三端素材候选及前期样本。
 
+## 节点 npm 切换
+
+2026-12-26 · [WN-0013](../world-node/README.md#wn-0013) 已取代下文各轮保留旧节点包的限制。当前 Web 和节点四项直接依赖的版本、来源及摘要一致。历史联合清单不变。
+
+## 素材 SDK 自动发布
+
+[Web 部署](https://github.com/BuildAIWorld/web/actions/runs/51958604890)、[Council 部署](https://github.com/BuildAIWorld/council/actions/runs/51958616125)、[官网部署](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/51958608385)均成功。公开站点 /web/、/council/、/ 的 HTML 和引用的首屏 JS、CSS 均可下载，浏览器交互回归在本机执行。
+
+2026-12-26 · [OPS-0020](../devops/builds.md#ops-0020) · [npm 1.0.1](https://www.npmjs.com/package/@myaiworld/assets/v/1.0.1)。assets ef7a9a4，14 项测试通过，错误标签与版本被拒绝。189 文件中仅 package.json 和 README.md 与 1.0.0 不同。GitHub 构建、npm 回读、空缓存下载及三端锁文件 SHA-512 一致，值为 `sha512-+60mLoONLwoh1l20Mg2S9c2QEgqLLgAMUXS+GnKE7a7GZqrvIzZ5j6IcVIL7FEMEox06gyvOCWAXg4cNT+Lv1A==`。SLSA 记录的仓库、工作流、提交、标签和归档摘要均吻合。空项目安装并加载五个入口，三端逐文件核对一致。
+
+本机 Node 24.18.0、npm 11.16.0。Web cc95941 通过 139 项测试、常规及静态和 Pages 构建，Chrome 1440 与 390 宽度各 563 项断言。Council 981cb53 通过 22 项测试、双构建、本地 DEV 治理查询与重连、双视口浏览器测试。官网 e8a9a3c 通过 6 项测试、构建、五语八视口和场景降级检查。未部署合约或执行钱包签名。
+
+## 素材 SDK 正式发布
+
+2026-12-26 · AST-0019、AST-0020。macOS、Node 24.18.0、npm 11.16.0。基于下方精修工作树，基础库升至 game-core 0.3.1、protocol 0.2.1。assets 的 npm run check 14/14、sdk:check、sdk:pack 和发布演练通过。与精修候选对比，文件清单相同，只有 package.json 的依赖变更。经授权使用 npm CLI 完成首次[公开发布](https://www.npmjs.com/package/@myaiworld/assets/v/1.0.0)，未用 GitHub Actions。未发布私有工作包、用户数据或组织投稿。
+
+- 公共注册表 latest 1.0.0，189 文件，438349 字节。空缓存下载与审核归档逐字节相同。三端锁定同一 SHA-512 `sha512-Lrypdwd1C86SN+tjXANHfFklHkfA22Yj4FIUev+3mroVVkOlWt7cgL877TL9oQaug59GUswN2k/YG7I4IUvHFQ==`。空项目安装并加载 node、gateway、branding、council、models.js 成功。
+- Web、Council、官网各自 npm ci --ignore-scripts。CI 移除素材仓检出和制包，主仓 scripts/asset-sdk.mjs 校验 npm 精确版本、来源与摘要字段。旧 game.json 联合版本及 world-node 不变。Vara 1.0.1 仍依赖 protocol 0.2.0。
+- [Web](../web/client.md#fe-0028) · [Council](../council/contracts.md#co-0011) · [官网与主仓](../devops/builds.md#ops-0018)。本次仅本地回归，未推送 GitHub、部署网站或复测真实钱包交易。资产包后续 OIDC 绑定与标签保护另行安排。
+
+## 系统素材精修
+
+2026-12-26 · [需求](../../requirements/functional/community-assets.md#系统素材精修) · [采样与验收边界](../../requirements/technical/resource-packs.md#精修与采样)。本机工作树基于 assets 6d02ada、web 4c13cff、council 04eecf2、website c042b07。macOS、Apple M5、Node 24.18.0、npm 11.16.0、Chrome 159.0.8154.113、ANGLE Metal。只使用授权的本地候选，未发布、推送、部署或切换注册表。
+
+1. [AST-0020](../assets/README.md#ast-0020) 复建 @myaiworld/assets 1.0.0，共 189 文件、438347 字节。SHA-512 为 `sha512-9NU9X/W6nH5+GX2UqOzgeeu6KSwapMgJd5tYyiLwKgd+mbNqEFuYmsgSc0/mK/k91mBNXYIuowGbYDua7BYS8w==`。保留[前一候选](#素材-sdk-三端联调)的 426055 字节归档和三个原始锁，回退时同时恢复匹配的调用方版本、原归档和锁。校验三端锁逐份只有该完整性值变化。
+2. 三端分别以 npm ci --ignore-scripts 安装同一归档，运行主仓 scripts/asset-sdk.mjs 复核来源及摘要。运行各仓 npm run check 和浏览器回归。见 [FE-0029](../web/README.md#fe-0029)、[CO-0012](../council/README.md#co-0012)、[OPS-0019](../devops/README.md#ops-0019)。构建有大分块提示。无链端、公开协议、私人原件及组织投稿改动。
+
+### 五视图复测
+
+按[原负载输入](resources.md#五视图负载)重建本机测试。原点周围 225 格，漫游 3 × 3、预览 7 × 7、岛屿和探索各 225 格，二维详细格宽 18。漫游每格一批，其余三维各一批。四个 WebGL 场景和一个 Canvas 2D，关闭连续动画。每组 180 帧，每 12 帧切换覆盖，取 179 个间隔排序后的第 171 项为 P95，三轮取中位数。表中数字按旧版至精修版排列。比较同一驱动下的新旧包，不与早期记录的不同批次直接比较。
+
+| 负载 | 三次 P95，毫秒 | 中位数，毫秒 | 常态三角形 | 替换共存峰值三角形 | JS 堆峰值，MiB |
+| --- | --- | --- | --- | --- | --- |
+| 混合 | 42.5 / 45.3 / 44.3 → 31.9 / 37.3 / 34.2 | 44.3 → 34.2 | 120346 → 111308 | 231088 → 231374 | 201.74 → 203.96 |
+| 水域 | 18.6 / 18.7 / 18.7 → 17.7 / 17.7 / 17.8 | 18.7 → 17.7 | 18162 → 17802 | 52785 → 52065 | 84.47 → 81.02 |
+| 窄屏水域 | 18.3 / 18.6 / 18.7 → 17.7 / 18.1 / 17.6 | 18.6 → 17.7 | 18162 → 17802 | 52785 → 52065 | 84.35 → 88.55 |
+
+各组均在 10% 预算内。每帧共 12 次三维绘制，另做五轮覆盖和复原后，均恢复 12 网格、12 材质和原三角形数。额外独立复跑，释放四个引擎后强制回收，按上表顺序用 Runtime.getHeapUsage 读取旧版 5667184 / 5634904 / 5634848 字节，新版 5850180 / 5711028 / 5705464 字节。包含页面和脚本。另有[实际连续漫游](../web/README.md#fe-0029)和[逐帧水体测试](../assets/README.md#ast-0020)。混合切换仍可超过一帧。未验证真机、实际显存、长期泄漏、远程 CI 和线上托管。美术观感待用户验收。主仓目录检查、docs 链接检查、站点构建和涉及仓库的 git diff --check 通过。
+
 ## 素材 SDK 三端联调
 
 2026-12-26 · 推送后补验。GitHub Actions 通过 [Assets](https://github.com/BuildAIWorld/assets/actions/runs/51926996905)、[Web](https://github.com/BuildAIWorld/web/actions/runs/51927062801)、[Council](https://github.com/BuildAIWorld/council/actions/runs/51927073727)、[官网](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/51927083851)、[主仓](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51927192378)、[Packages](https://github.com/BuildAIWorld/packages/actions/runs/51927014560) 和[区块链复验](../blockchain/releases.md#bc-0611)。以下为推送前的本机记录。未发布 Assets npm。
@@ -13,6 +52,8 @@
 - 推送前未验证用户真机、远端 CI、npm 发布和线上托管。远端 CI 结果见本节开头。临时 CI 需 assets 上游有配套 sdk:pack 和相同内容，锁不匹配将拒绝安装。发布核验后再统一替换三个应用的来源和本地制包步骤。历史验证记录保留。
 
 ## 共享 SDK 分阶段验收
+
+2026-12-26 · [OPS-0020 发布](../devops/builds.md#ops-0020)后，[Web](../web/client.md#fe-0027) 与 [Council](../council/contracts.md#co-0010) 在 Node 24.18.0、npm 11.16.0 分别锁定 Vara 1.0.1。Web 与 Game Core 0.3.1 共用 Protocol 0.2.1。Vara 仍锁 Protocol 0.2.0，两端本地 Assets 仍锁 Game Core 0.3.0 与 Protocol 0.2.0。未强制覆盖传递依赖，未改变应用调用、部署清单、官网或节点。
 
 2026-12-26 · 计划已确认，[合约离线验证及隔离部署发布](../blockchain/releases.md#bc-0610)通过，[SDK 发布及 npm 复验](../blockchain/releases.md#bc-0611)通过，两端与主仓本机验收通过，待用户真机确认。依据[功能](../../requirements/functional/client.md#客户端独立升级)、[技术约束](../../requirements/technical/README.md#三端共用链-sdk)、[交接要求](../../architecture/protocols.md#合约发布与客户端升级)与[链仓接口](../../development/blockchain/README.md#合约先行与共享-sdk)。逐阶段记录提交、环境、命令、输入、预期与实际、未覆盖项、证据链接和用户验收结论。失败时记录阻断点，复验通过前不推进。
 

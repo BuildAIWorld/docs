@@ -17,3 +17,7 @@
 <a name="ops-0003"></a><a name="ops-0004"></a><a name="ops-0007"></a><a name="ops-0008"></a><a name="ops-0010"></a><a name="星球展平后的空帧"></a><a name="ops-0011"></a><a name="ops-0012"></a><a name="ops-0014"></a><a name="ops-0015"></a><a name="ops-0016"></a>
 
 **[官网与 Pages 验收](website.md)**　入口、语言、首屏、动画、搜索与分享。
+
+## OPS-0019
+
+2026-12-26 · [官网河谷与星球](../../development/devops/README.md#ops-0019)使用[同一候选](../integration/sdk.md#系统素材精修)的 /gateway。npm run check 6/6，test:browser 通过。Chrome 检查星球至河谷投影、桥位、昼夜水面、播放暂停、切换语言、反复挂载、上下文丢失及降级。五语八尺寸、触控与入口检查通过。未部署 Pages 或验证实机。

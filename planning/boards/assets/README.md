@@ -99,4 +99,8 @@
 
 ## AST-0019
 
-**Testing · 业务仓独立分发**　[方案](../../../development/assets/README.md#ast-0019) · [候选验证](../../../verification/assets/README.md#ast-0019)。三端本地候选已联验，待用户验收与后续 npm 发布。
+**Testing · 业务仓独立分发**　[方案](../../../development/assets/README.md#ast-0019) · [候选验证](../../../verification/assets/README.md#ast-0019)。[npm 发布与三端回归](../../../verification/integration/sdk.md#素材-sdk-正式发布)通过，待用户验收。
+
+## AST-0020
+
+**Testing · 系统素材精修**　[方案](../../../development/assets/README.md#ast-0020) · [本地验证](../../../verification/assets/README.md#ast-0020)通过，已随 1.0.0 发布，待用户验收。

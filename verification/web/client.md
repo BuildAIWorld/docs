@@ -4,9 +4,15 @@
 
 ## FE-0028
 
+2026-12-26 · [Assets 1.0.1 自动发布与三端回归](../integration/sdk.md#素材-sdk-自动发布)通过。
+
+2026-12-26 · [Assets 1.0.0 正式包](../integration/sdk.md#素材-sdk-正式发布)。主仓 build:client 通过，139 项测试、常规、静态和 Pages 构建通过。Chrome 减少动画，1440 和 390 宽度各通过 563 项断言。
+
 2026-12-26 · Web 安装锁定候选。Vite 仅挂载 SDK 图标，离线测试改用公开 sample、packer、inspectOfficial 和 installOfficial。去除三份旧本地归档。npm run check 137/137，build:static 与 build:pages 通过。四种视口各通过 569 项浏览器断言。五组资源共 19 个文件的 SHA-256 与迁移前逐个一致。 [三端联调](../integration/sdk.md#素材-sdk-三端联调)。
 
 ## FE-0027
+
+2026-12-26 · [OPS-0020](../devops/builds.md#ops-0020) 发布后回归。Web 锁定 Protocol 0.2.1、Game Core 0.3.1、Vara 1.0.1。npm run check 139/139，通过 build:static。build:pages 首次缺少官网地址，按 README 设置 VITE_WEBSITE_URL=https://buildaiworld.github.io/ 后通过入口及静态资源检查。以工作树 package.json、package-lock.json 和本地 Assets 候选包在临时目录执行 npm ci --ignore-scripts 与 npm ls，依赖树通过。未复测钱包签名、广播或真实交易回执。
 
 2026-12-26 · [玩家入口](../../development/web/integration.md#玩家入口迁移) · [联合验收](../integration/sdk.md#共享-sdk-分阶段验收)。锁定 npm Vara 1.0.0、Game Core 0.3.0 和 assets 45cf296c，移除钱包别名和 CI 链仓检出。仓外仅 Web 与素材归档，npm ci、npm run check（137 项）、build:static 通过。修改公开清单后拒绝构建。Pages 离线检查通过。Chrome DEV 块 795，108 格，规则 1。五语分别在 1366 和 390 宽读取 12 个出生地，无横向溢出或页面异常。链仓 foundation-clients.mjs --running 验证错误世界、断网重连、余额与出生交易拒签。节点对退役地址返回 8000 队列错误，适配测试后重新连接成功。钱包成功签名、交易与交接由[隔离适配器](../blockchain/releases.md#bc-0611)另验。浏览器模拟用例 test/ui.html 覆盖交接、报价、出生地、钱包与五语，320×568、390×844、844×390、1280×800 各 569 项通过。真机待验。
 

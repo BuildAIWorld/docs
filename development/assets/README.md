@@ -6,9 +6,11 @@
 
 ## AST-0019
 
-按[业务 SDK 分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)实施。复用仓根的 models、interface、mapArt、islands、样式与 schemas 入口，不搬迁系统美术。保留私有工作包，单独生成 1.0.0 候选清单。以已审核的 45cf296c 素材为基线，限定文件及摘要，隔离编译，禁止夹带旧 dist、投稿和未审文件。提供 Node 公开入口定位图标、样例及打包器，浏览器继续按子路径使用模型与校验器。对齐 Web 所用 game-core 0.3.0。system/terrain 山体和水面返回的模型类型引用公开 landscape 声明，严格 NodeNext 消费不得依赖源码相对路径。
+2026-12-26 · 已授权将 AST-0020 审核内容随基础库补丁更新打包。先核对文件清单、摘要、类型和隔离安装，由维护者首次公开发布 @myaiworld/assets 1.0.0。只有 npm 归档与候选一致且安装通过，才将 Web、Council、官网锁定该精确版本，移除三端 CI 和主仓现行客户端的本地归档准备，保留历史重建和 world-node。分别回归构建、测试与浏览器入口。
 
-验收覆盖独立 npm 安装、严格声明检查、浏览器打包、预览校验及独立内容修订，另在隔离 Web 副本回归。本轮先用候选包替换旧 Web 私包，复用已审核输入导出 /council 场景与 /branding 六个 SVG 数据 URL 与 /gateway 官网星球入口，删除 Council 同字节副本。渲染交互留在应用。主仓与 CI 临时通过 sdk:pack 准备锁定归档，应用不得读取素材内部路径。正式发布核实后再移除本地来源与制包步骤。world-node 保留旧版。
+按[业务 SDK 分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)实施。复用仓根的 models、interface、mapArt、islands、样式与 schemas 入口，不搬迁系统美术。保留私有工作包，单独生成 1.0.0 候选清单。以已审核的 45cf296c 素材为基线，限定文件及摘要，隔离编译，禁止夹带旧 dist、投稿和未审文件。提供 Node 公开入口定位图标、样例及打包器，浏览器继续按子路径使用模型与校验器。对齐 Web 所用 game-core 0.3.1 和 protocol 0.2.1。system/terrain 山体和水面返回的模型类型引用公开 landscape 声明，严格 NodeNext 消费不得依赖源码相对路径。
+
+验收覆盖独立 npm 安装、严格声明检查、浏览器打包、预览校验及独立内容修订，另在隔离 Web 副本回归。本轮先用候选包替换旧 Web 私包，复用已审核输入导出 /council 场景与 /branding 六个 SVG 数据 URL 与 /gateway 官网星球入口，删除 Council 同字节副本。渲染交互留在应用。[正式发布](../../verification/integration/sdk.md#素材-sdk-正式发布)核实后，主仓和三端 CI 已移除本地制包步骤。应用不得读取素材内部路径。world-node 已按 [WN-0013](../world-node/README.md#wn-0013) 迁移。
 
 ## 按任务阅读
 
@@ -65,3 +67,7 @@
 ## AST-0018
 
 地图角标仅按自有或其他私有绘制旗与盾。当前无有效挂牌数据，去掉其余价签。保留 24 款角色编号与已有动作，追加地图专用重心变化供[Web](../web/map.md#fe-0023)使用，核对首售状态无角标和静止姿态。
+
+## AST-0020
+
+[已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。在 system 的 materials 与 geometry 复用色阶、面和枝干。terrain 按原地块构造分片线性坡面，按同一对角线取样。resources 分离命中与显示，characters 复用关节，effects 提供风和水纹。近景精修，远景压低面数。联验内置、目录、撤销与冰雪，按变更逐项审核 sdk-inputs.json，执行独立构建、审包及空项目复验。

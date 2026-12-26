@@ -57,3 +57,12 @@ src/api/resources.ts 在原有只读入口注册 tree-models.json。test/resourc
 2026-12-21 · src/api/resources.ts 从受信包加载校验器。17 项测试通过，含私有存储隔离、登录来源、资源服务和节点内部依赖。[联合证据和限制](../integration/repositories.md#m003-本地拆仓复验)
 
 2026-12-22 · [world-node 86f37cd](https://github.com/BuildAIWorld/world-node/commit/86f37cd) 公开 main 从 HTTPS 全新检出，17 项测试及[CI](https://github.com/BuildAIWorld/world-node/actions/runs/50839845172)通过。[联合交接](../integration/repositories.md#m003-公开交接复验)
+
+## WN-0013
+
+2026-12-26 · [迁移方案](../../development/world-node/README.md#wn-0013) · world-node 0a13a0f，主仓 27ee77f。macOS，Node 24.18.0，npm 11.16.0。直接依赖 assets 1.0.1、vara 1.0.1、game-core 0.3.1、protocol 0.2.1 的版本、npm 归档地址、完整性与 Web 一致。Vara 内部继续锁定 protocol 0.2.0。
+
+1. 在只有节点受版本控制文件的临时目录执行 npm ci --ignore-scripts 和 npm run check。删除节点根两份旧归档后在原工作树重复验证。类型、构建和 17 项测试均通过，包括登录挑战、网络失败隔离、资源更新、原件与缓存分离。已编译的 src/api/network.ts 通过 Vara /node 只读查询本机 DEV 成功，未使用真实钱包或迁移用户数据。
+2. 主仓 npm test 15 项通过，含混用归档与错误锁拒绝。npm run check:game 在当前工作树通过素材 14 项、节点 17 项及 Web 139 项。全工作区扫描未发现 tgz。主仓联合环境继续固定 repositories.json 的历史检出，不代表现行部署。
+
+[节点独立 CI](https://github.com/BuildAIWorld/world-node/actions/runs/51959772855)、[主仓脚本与历史联合 CI](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51959770267) 均通过。

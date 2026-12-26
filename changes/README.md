@@ -6,6 +6,28 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## WN-0013 节点 npm 迁移
+
+2026-12-26 · 用户确认取消此前暂缓节点升级的限制。原节点依赖两份本地 0.2.0 归档，现改为[与 Web 对齐](../development/world-node/README.md#wn-0013)，仅使用 SDK 公开入口。删除本地归档及节点 CI 跨仓制包，主仓只为历史检出重建。[复验](../verification/world-node/README.md#wn-0013)不含部署或数据迁移。
+
+## OPS-0020 素材 SDK 自动发布
+
+2026-12-26 · 经单独授权，Assets 从 1.0.0 人工首发过渡到[受保护标签触发 OIDC](../development/devops/README.md#ops-0020)。1.0.1 仅更新清单与发布说明，三端独立锁定 npm 新版。[正式回读及三端验收](../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+## AST-0019 素材 SDK 首发
+
+2026-12-26 · AST-0020 最新系统素材随 @myaiworld/assets 1.0.0 公开发布。基础库对齐 Web。三端从本地同版本候选改为精确 npm 依赖，移除编排与 CI 的临时制包。[验收结果](../verification/integration/sdk.md#素材-sdk-正式发布)。不变更节点、合约或历史归档。
+
+## OPS-0020 npm 自动发布
+
+2026-12-26 · 发布后经授权[升级两端依赖及锁文件](../verification/integration/sdk.md#共享-sdk-分阶段验收)。Web 和 Council 的 Vara 由 1.0.0 升至 1.0.1，Web 的 Protocol 由 0.2.0 升至 0.2.1、Game Core 由 0.3.0 升至 0.3.1。公开接口兼容，本机回归通过，未部署。
+
+2026-12-26 · 工程。为避免日常重复交互验证，四包从手动发布改为[授权标签触发 OIDC](../development/devops/README.md#ops-0020)。普通推送保持只读。保留包名与消费端依赖。本轮三个包已升级补丁版本并通过[正式发布和回读](../verification/devops/builds.md#ops-0020)，资产包另行安排。
+
+## AST-0020 系统素材精修
+
+2026-12-26 · [美术、漫游与兼容调整](delivery.md#系统素材精修) · [本地联验](../verification/integration/sdk.md#系统素材精修)，未发布。
+
 ## 历史记录
 
 <a name="m004-基础世界合约重构"></a><a name="bc-0504-合约职责"></a><a name="交通工具与地貌路费"></a><a name="签证与跨境通行"></a>

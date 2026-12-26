@@ -22,7 +22,7 @@
 SDK 适配 → 独立审包与安装测试 → npm 发布并复验
   ├─ /game     → Web 独立锁版、适配与回归
   ├─ /council  → Council 独立锁版、适配与回归
-  └─ /node     → 本轮仅验证入口，节点保留旧归档
+  └─ /node     → world-node 网络读取和身份验证
 ```
 
 [ABI 29 的部署和安装记录](../verification/blockchain/releases.md)与[两端兼容矩阵](../verification/integration/sdk.md#共享-sdk-分阶段验收)分别回答上游发布了什么、下游能否安全使用。
@@ -41,7 +41,7 @@ GitHub 发布失败时保留部署证据并核对原产物，禁止为重试发�
 
 - 玩家入口导出连接、地图和行程、规则与报价、签名和回执及其声明，替代 Web 的 `/wallet` 与 Vite 别名。治理入口提供已验证的角色、读取、业务动作、预览与状态。共用连接、精度、部署校验和编解码，不从聚合入口导入全部业务。
 - 首次迁移保留构建时信任绑定。链仓交付按环境区分的公开清单及摘要，由受信发布记录固定，构建时调用 SDK 校验，连接后复核实际链与程序绑定。前端不扫描 JS 或从 URL 选择合约。原 FE-0027 运行时热切换及 Council 第五期另验，不作为本次发布前提。
-- 主仓将 Web 新版注册表依赖与节点旧包分别编排。保留旧 `game.json` 对应提交、归档摘要和可复建路径，禁止用新包覆盖旧包或全局替换依赖。节点继续接入原兼容环境。详见[节点边界](../development/world-node/README.md#节点-sdk-迁移边界)与[联合验收](../verification/integration/sdk.md#共享-sdk-分阶段验收)。
+- Web 与当前节点分别锁定正式 npm 包。保留旧 `game.json` 对应提交、归档摘要和可复建路径，禁止用新包覆盖旧包或全局替换依赖。仅历史检出复建旧包。详见[节点边界](../development/world-node/README.md#节点-sdk-迁移边界)与[联合验收](../verification/integration/sdk.md#共享-sdk-分阶段验收)。
 
 ### 现有实现差距
 

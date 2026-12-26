@@ -6,7 +6,7 @@
 
 ## FE-0028
 
-Web 私有归档替换为本地锁定的 @myaiworld/assets 1.0.0 候选。Vite 图标与离线测试通过 /node 的 icons、sample、packer 和清单工具读取。过渡期 CI 单独制包，应用仅安装已锁归档。验收包括干净安装、类型、测试、直接与 Pages 构建及图标访问边界。见[同仓发布方案](../assets/README.md#ast-0019)。
+Web 从 npm 锁定 @myaiworld/assets 1.0.1。Vite 图标与离线测试通过 /node 的 icons、sample、packer 和清单工具读取。CI 从锁文件独立安装。验收包括干净安装、类型、测试、直接与 Pages 构建及图标访问边界。见[同仓发布方案](../assets/README.md#ast-0019)。
 
 ## 实现与依赖
 
@@ -35,3 +35,7 @@ Web 私有归档替换为本地锁定的 @myaiworld/assets 1.0.0 候选。Vite �
 <a name="浏览器工程"></a><a name="fe-0015-公开地图预览"></a><a name="fe-0001-游戏对齐"></a><a name="地块环境采样"></a><a name="居民服务"></a><a name="地表显示与核对"></a><a name="探索轮次与新地形接入"></a>
 
 **[早期地图与世界接入](baseline.md)**　保留代理、公开预览、FE-0001 和地形改造的原始范围。
+
+## FE-0029
+
+[已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。通过 models.js 适配 parcelScene、parcelStream 与附近居民，统一坡面采样、资源选择与相机定位。场景管理材质、时间和释放，平面及静帧回退。sceneTrees 挂载即传入已知公开环境，缺清单时也能替换内置地表与冰雪，仍按视图组撤销。验证地块过界、首次显示、拾取、更新、回退、缩放及减少动态效果。

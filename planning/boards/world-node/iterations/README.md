@@ -27,3 +27,5 @@
 2026-12-21 · [WN-0012](../README.md#wn-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/world-node/README.md#wn-0012)
 
 2026-12-22 · [WN-0012](../README.md#wn-0012) 公开版本 86f37cd 通过联合检查。[复验范围](../../../../verification/integration/repositories.md#m003-公开交接复验)
+
+2026-12-26 · [WN-0013](../README.md#wn-0013) 移除节点本地依赖并完成[安装、构建和存储隔离复测](../../../../verification/world-node/README.md#wn-0013)。

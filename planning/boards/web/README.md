@@ -6,9 +6,11 @@
 
 ## FE-0028
 
-**Testing · 本地素材 SDK 迁移**　[方案](../../../development/web/README.md#fe-0028) · [验证，待验收](../../../verification/web/client.md#fe-0028)
+**Testing · 素材 SDK 已切换 npm 并回归**　[方案](../../../development/web/README.md#fe-0028) · [验证，待验收](../../../verification/web/client.md#fe-0028)
 
 ## FE-0027
+
+[补丁升级与本机回归](../../../verification/web/client.md#fe-0027)通过，真机验收范围不变。
 
 **Testing · 玩家入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/web/integration.md#玩家入口迁移) · [联合验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。
 
@@ -167,3 +169,7 @@ Testing · 地图交易进度、购地与通勤到场回执　[验证，待验�
 ## FE-0026
 
 Testing · [World v4 玩家端适配](../../../development/web/integration.md#fe-0026-vara-world-v4-对齐) · [本地验证](../../../verification/web/client.md#fe-0026)。已在原 DEV 链并行部署 v4，直连客户端及拒签联验通过，待用户验收。
+
+## FE-0029
+
+**Testing · 地块表面与动态渲染**　[方案](../../../development/web/README.md#fe-0029) · [本地验证](../../../verification/web/README.md#fe-0029)通过，待用户验收，未发布。

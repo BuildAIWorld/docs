@@ -4,13 +4,33 @@
 
 协调根脚本与 CI，单链部署保留在对应链模块内。构建本身不授权发布。
 
+## OPS-0020
+
+2026-12-26 · 后续授权覆盖 Assets 1.0.1。由 assets/sdk-check.mjs 复用 sdk-package.mjs 的 pack 完成审核和隔离消费，publish.yml 先只读演练，再以 assets-sdk-v1.0.1 触发。限定 BuildAIWorld/assets、管理员创建、不可修改删除。正式回读按精确版本安装、核对归档及类型、浏览器构建后，三端独立更新，允许 Pages 部署。保留私有工作包版本，排除无关工作树修改。
+
+2026-12-26 首次授权范围为 protocol 0.2.1、game-core 0.3.1、vara 1.0.1，先发布 Protocol 并核验后再发锁定该版本的 Game Core。Vara 保留已验证的 Protocol 0.2.0 和 ABI 29，不改合约或消费端。两仓 .github/release.mjs 负责包校验与隔离消费，publish.yml 负责演练、制包、OIDC 发布与注册表回读。仅管理员可创建对应发布标签，禁止改写和删除。首次三包授权不含 Assets，后续接入范围见本节开头。
+
+[自动发布约束](../../requirements/technical/README.md#npm-自动发布) · [验收](../../verification/devops/builds.md#ops-0020)。各仓复用已有 .github/workflows 目录，文件名统一为 publish.yml。每个 npm 包只绑定自己所属的 BuildAIWorld 仓和该文件，使用直接发布权限。V 表示不含 v 的正式版本号。
+
+| 仓库 | 标签 | 包 | 构建边界 |
+| --- | --- | --- | --- |
+| packages | protocol-vV | @myaiworld/protocol | 仅打包 protocol |
+| packages | game-core-vV | @myaiworld/game-core | 仅打包 game-core，先验证其锁定的 protocol 已公开可用 |
+| blockchain | vara-sdk-vV | @myaiworld/vara | 保留历史 ABI 校验，用 vara/scripts/sdk-package.mjs 生成公开目录，不发布工具工作区 |
+| assets | assets-sdk-vV | @myaiworld/assets | 使用 sdk:pack 的审核归档，禁止发布私有工作包 |
+
+1. 普通 CI 照常运行。发布流程另设只读手动演练，演练无法升级为发布。按包串行，检查仓库、标签、main 提交及上游版本。对标签设置 GitHub 规则，限制未经授权的创建、重写和删除。
+2. 在干净执行器安装锁定依赖并运行仓库测试，检查包清单、仓库归属、导出、许可、敏感文件和生命周期脚本。隔离安装产物，验证类型和公开入口。记录提交、版本与 SHA-512。传递单一归档，发布作业重新核验，不执行仓库或包内脚本。
+3. 按 npm 官网或 npm trust 配置已有包。尚未注册的包先由维护者完成首次发布。新绑定需在两天内完成首次可信发布，按真实发版计划设置。使用 GitHub OIDC，无 token 回退，不要求开发者每次在 npm 网页确认。
+4. 发布前查公共注册表，已存在且摘要一致只做复验，冲突或查询异常则停止。新版本只提交一次，等待索引及归档可见。使用无凭证的新环境对比完整性并安装精确版本。超时记录待复核，禁止盲重试。成功后才允许消费端单独升级，不自动改应用、部署合约或递增版本。
+
 ## OPS-0018
 
-清理不兼容的 preview:client、build:direct 与临时复制链 SDK 的逻辑。preview:direct 仅面向既有固定 DEV，拒绝旧参数及公网。历史联合 game.json 和链仓自身离线验证独立保留。主仓从 Web 已安装的依赖中按包名解析 Vite 和 SDK。asset-sdk.mjs 验证本地锁并拒绝未知应用、错误来源与摘要，缺包才制包。
+清理不兼容的 preview:client、build:direct 与临时复制链 SDK 的逻辑。preview:direct 仅面向既有固定 DEV，拒绝旧参数及公网。历史联合 game.json 和链仓自身离线验证独立保留。主仓从 Web 已安装的依赖中按包名解析 Vite 和 SDK。asset-sdk.mjs 核对公开 SDK 精确版本、npm 归档地址与 SHA-512 字段，npm ci 验证下载字节。
 
 官网 website 移除 test/sync-art.mjs 和 src/art.ts 拼接副本，改用同包 /gateway 的种子生成、海洋、岛群及云层。首页、首帧与语言入口复用 /branding 中的游戏徽标、字标和议事厅徽标。保留官网独立 Babylon 场景与交互。验证五语构建、链接、首屏、浏览器场景与资源预算。
 
-主仓 build:client 校验 Vara 注册表锁和素材本地包锁及完整性。缺包时通过 assets 独立打包命令生成，三端相同摘要。preview:direct 从 Web 安装的素材 SDK 公开 /node 入口准备五组数据，通过原有离线预览后按摘要安装。当前 Web 不复制旧版跨仓归档。仅历史组合与 world-node 沿用 game.json 的归档。验证无 assets 兄弟仓构建与本地预览。见[同仓发布方案](../assets/README.md#ast-0019)。
+主仓 build:client 校验 Vara 和 Assets 注册表锁。三端由各自锁文件安装 npm 包，CI 不再检出 assets 制包。preview:direct 从 Web 安装的素材 SDK 公开 /node 入口准备五组数据，通过原有离线预览后按摘要安装。当前 Web 不复制旧版跨仓归档。[当前节点](../world-node/README.md#wn-0013)和 Web 从 npm 安装。仅历史检出使用 game.json 归档。验证无 assets 兄弟仓构建与本地预览。见[同仓发布方案](../assets/README.md#ast-0019)。
 
 ## 实现与依赖
 
@@ -41,3 +61,7 @@ OPS-0017 历史方式（已由 OPS-0018 取代）。Web 素材单独从 assets �
 <a name="两仓独立检出"></a><a name="世界议事厅独立检出"></a><a name="ops-0002-独立编排与实验"></a><a name="ops-0005-组织主仓更名"></a><a name="ops-0006"></a><a name="m003-公开交接"></a><a name="m003-个人仓退役"></a><a name="ops-0009-本地游戏联调构建"></a><a name="ops-0013"></a><a name="m005"></a>
 
 **[多仓拆分与构建交接](workspace.md)**　按原轮次复现检出、构建与预览。当前命令见[主仓指南](https://github.com/BuildAIWorld/my-ai-world/blob/main/scripts/README.md)。
+
+## OPS-0019
+
+[已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。通过 /gateway 共享河谷水流和星球外观，官网保留时间、灯光、投影和剧情，核对降落、过桥、暂停及响应式浏览器测试。

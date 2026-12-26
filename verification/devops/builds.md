@@ -2,7 +2,31 @@
 
 [返回工程运维验证](README.md) · 主仓编排、独立检出和各版 DEV 启动条件。
 
+## OPS-0020
+
+2026-12-26 · Assets 第二批接入。[只读演练](https://github.com/BuildAIWorld/assets/actions/runs/51957924529) 仅构建。[正式工作流](https://github.com/BuildAIWorld/assets/actions/runs/51958052528) 对 ef7a9a4 的 assets-sdk-v1.0.1 成功构建、OIDC 发布及回读。规则 30561797 仅管理员可创建，30561795 禁止更新与删除，匹配 assets-sdk-v*。npm 信任仅绑定 BuildAIWorld/assets 的 publish.yml，允许直接发布与暂存发布。未对远端执行破坏性改删测试。主仓 8def958 的[脚本与历史联合环境 CI](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51958051445) 均通过。[消费端验证](../integration/sdk.md#素材-sdk-自动发布)。
+
+2026-12-26 · [自动发布方案](../../development/devops/README.md#ops-0020)。本轮仅覆盖下表三个包。未发布 Assets，未修改消费端、合约或部署。两仓的 `.github/workflows/publish.yml` 调用 `.github/release.mjs`。本机 Node 24.18.0、npm 11.16.0，GitHub 托管 Ubuntu 使用相同 Node 版本。packages 20 项、blockchain 141 项测试通过。
+
+| 包与版本 | 提交 | 只读演练 | 标签发布与回读 | GitHub 与 npm 归档 SHA-512（Base64） |
+| --- | --- | --- | --- | --- |
+| protocol 0.2.1 | 03c049a | [演练](https://github.com/BuildAIWorld/packages/actions/runs/51953371910) | [protocol-v0.2.1](https://github.com/BuildAIWorld/packages/actions/runs/51953459119) | `UTz/2L4mB6QVuhvuTioRPB8khV5qNLxtdzSIPC5MyG/783AueM3Hfufcy/M//sY+V3eNBrZifhUF3Zx7Rqsajw==` |
+| game-core 0.3.1 | 03c049a | [演练](https://github.com/BuildAIWorld/packages/actions/runs/51953821991) | [game-core-v0.3.1](https://github.com/BuildAIWorld/packages/actions/runs/51953892779) | `nffRJSNWfAcDMFtd2Zx1FdlDAFKgZwsvELpQrQ4q/oGdGndDKvbzYMrjaMj5rOTSSzIE/tzpAyszgyrRCyx4RQ==` |
+| vara 1.0.1 | 12c3eba | [演练](https://github.com/BuildAIWorld/blockchain/actions/runs/51953393086) | [vara-sdk-v1.0.1](https://github.com/BuildAIWorld/blockchain/actions/runs/51953584079) | `2xc0UUjRj+cubTxbYKeqGUJyH3vghuMPLc8eQuzQOddHdA5JuCWuFJzWIA97RWA2hIMHbQq9oFVgYnghC8oBfA==` |
+
+三个正式工作流的构建、发布、回读均通过。npm latest 均为表列版本。回读作业在独立环境安装精确版本并验证运行时入口及严格类型。核对 npm 的 SLSA 记录，工作流、标签、提交及归档摘要均对应本轮发布。先验证 Protocol，再演练和发布锁定 Protocol 0.2.1 的 Game Core。Vara 保留 Protocol 0.2.0 和 ABI 29。
+
+两基础包本机候选归档摘要与正式包相同。Vara 本机候选为 `sha512-6T2osLP4guEkOaccKC69LKqKtfaM3kq0wlmxew/uTsANkuuIyTWWeQdcyMhKsHBwtb9mKVwOHdJ6hcSCMOAweQ==`，与正式包不同。解包比较 34 个文件，29 个字节一致，另外 5 个为 types 下的 genesis、councilCapabilities、foundationWallet、wallet、protocol 声明文件。用 TypeScript 语法树递归排序联合类型成员后文本一致。跨环境构建不能保证字节复现，发布以同次 GitHub 构建、上传和 npm 回读的摘要为准。
+
+两仓普通推送和标签 CI 均通过。演练仅构建，发布和回读作业跳过。只有发布作业有 OIDC 写权限。三个包的 npm 信任各自绑定表中仓库的 publish.yml，允许直接发布和暂存发布。GitHub 规则分别限制标签创建和防止改写、删除，管理员仅能绕过创建限制。packages 规则编号 30559925、30559921，blockchain 规则编号 30559936、30559931。
+
+本机拒绝错仓、非法标签和不匹配版本。另提取两仓工作流的发布判断，模拟注册表和命令执行，每包覆盖新版本、重复同摘要、重复不同摘要、错误标签、错误仓库、服务异常及版本回退，21 项通过。未向生产注册表注入故障或提交冲突包。未实测非管理员推送、改写和删除、非 main 历史、PR、测试失败及归档篡改等远端拒绝路径。
+
 ## OPS-0018
+
+2026-12-26 · [Assets 1.0.1 自动发布与三端回归](../integration/sdk.md#素材-sdk-自动发布)通过。
+
+2026-12-26 · [Assets 1.0.0 正式包](../integration/sdk.md#素材-sdk-正式发布)。主仓 14 项测试通过。官网 6 项测试、构建、Chrome 五语八视口、河流场景恢复和链接测试通过。
 
 2026-12-26 · 主仓 npm test 14/14，含三端文件锁、错误来源及篡改拒绝。移除旧临时部署与显式测试网入口，历史 game.json、world-node 与链仓独立工具保留。官网删除拼接器及同字节副本，npm run check 6/6。test:browser 通过五语八种视口、河谷加载、暂停、上下文丢失及降级。 [三端联调](../integration/sdk.md#素材-sdk-三端联调)。
 

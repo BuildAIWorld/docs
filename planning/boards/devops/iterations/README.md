@@ -2,6 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
+2026-12-26 · [OPS-0020](../README.md#ops-0020) 两仓三个包首次通过 OIDC 发布。[回读与差异核对](../../../../verification/devops/builds.md#ops-0020)。Assets 未接入。
+
 2026-12-26 · [OPS-0017 独立安装、旧包复建与服务重启](../../../../verification/devops/builds.md#ops-0017) 本机通过，待真机验收。
 
 [首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/repositories.md#首批独立仓)。
@@ -51,3 +53,9 @@
 2026-12-23 · [工作项](../README.md#ops-0013) · 4177 复用 9944 的新世界与本地链包，退出保留节点。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
 
 2026-12-26 · [OPS-0018 本地素材 SDK 联验](../../../../verification/devops/builds.md#ops-0018) 通过，未切换注册表。
+
+2026-12-26 · [OPS-0019](../README.md#ops-0019) 官网河谷与星球完成[本地回归](../../../../verification/devops/README.md#ops-0019)。与[精修候选](../../../../verification/integration/sdk.md#系统素材精修)一同待验收，未发布。
+
+2026-12-26 · [OPS-0018 素材 SDK 正式包](../../../../verification/devops/builds.md#ops-0018)。主仓 14 项测试通过。官网 6 项测试、构建、Chrome 五语八视口、河流场景恢复和链接测试通过。
+
+2026-12-26 · [OPS-0018](../README.md#ops-0018) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
