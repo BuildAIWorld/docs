@@ -21,3 +21,9 @@
 需求、讨论、计划、设计、验收和变更由 [docs](../README.md) 独立维护。源码目录 README 记录当前实现、依赖、目录职责、使用方法、限制与技术规范。测试命令留在模块，某次测试的结果归验收文档。合约与 SDK 依赖模块内的版本化接口锁，文档只参与[单独的一致性核对](../development/blockchain/vara/README.md#四轮-dev-交接校验)。
 
 [系统素材精修](../development/assets/README.md#ast-0020)由素材 SDK 输出可采样表面、运动曲线及可信着色器。Web 处理命中、相机和 GPU 资源。官网与 Council 只通过公开子路径使用对应场景。坡面不进入地形生成和行程结算。
+
+[分段关节与地貌](../development/assets/README.md#ast-0021)由素材定义。[漫游宿主](../development/web/README.md#fe-0030)根据实际位移、可见岸距与跳跃时间驱动姿态和水面，不发送动作交易。
+
+[居民造型与关节](../development/assets/README.md#ast-0022)定义步幅、摆臂与足迹。地块水平速度、实走距离和换挡过渡归[Web 漫游](../development/web/README.md#fe-0031)，不影响链上行程。
+
+[衣装](../development/assets/README.md#ast-0023)提供截面与关节动画。[Web](../development/web/README.md#fe-0032)更新网格并释放显存，保持旧调用兼容。

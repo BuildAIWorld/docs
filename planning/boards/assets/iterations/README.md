@@ -59,3 +59,9 @@
 2026-12-26 · [AST-0019 素材 SDK 正式包](../../../../verification/assets/README.md#ast-0019)。14 项测试与隔离消费通过，精修版首次发布 npm。
 
 2026-12-26 · [AST-0019](../README.md#ast-0019) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+2026-12-26 · [AST-0021 全身关节与地貌分层](../README.md#ast-0021) · [本地复验](../../../../verification/assets/README.md#ast-0021)与[联合运行](../../../../verification/integration/sdk.md#漫游姿态与地貌联验)。正式锁保持 1.0.1，候选待验收。
+
+2026-12-26 · [AST-0022](../README.md#ast-0022) 居民造型与平稳步态，复开 [AST-0021](../README.md#ast-0021) 的角色问题。[模块验证](../../../../verification/assets/README.md#ast-0022)与[本机联验](../../../../verification/integration/sdk.md#可爱居民与平稳步态联验)通过，未发布，待用户验收。
+
+2026-12-27 · [AST-0023](../README.md#ast-0023) 连贯衣装与协调步态。[模块验证](../../../../verification/assets/README.md#ast-0023)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。

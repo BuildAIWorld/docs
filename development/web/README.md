@@ -39,3 +39,15 @@ Web 从 npm 锁定 @myaiworld/assets 1.0.1。Vite 图标与离线测试通过 /n
 ## FE-0029
 
 [已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。通过 models.js 适配 parcelScene、parcelStream 与附近居民，统一坡面采样、资源选择与相机定位。场景管理材质、时间和释放，平面及静帧回退。sceneTrees 挂载即传入已知公开环境，缺清单时也能替换内置地表与冰雪，仍按视图组撤销。验证地块过界、首次显示、拾取、更新、回退、缩放及减少动态效果。
+
+## FE-0030
+
+[漫游动作](../../requirements/functional/web.md#漫游动作) · [素材约束](../../requirements/technical/resource-packs.md#居民关节与地表分层)。复开 FE-0029 的步态联调。engine 通过可选关节能力构造节点，用碰撞后位移推进相位，坐标换原点不计里程。控制 Space 边沿、跳跃时间、落地与水面过渡。阴影与视线独立取高，水面按原坐标接收扰动。正式包保持原入口，候选隔离构建。复验[跨格、输入、回收和侧面动作](../../notes/assets.md#交付范围与验收)。
+
+## FE-0031
+
+[平稳漫游](../../requirements/functional/web.md#平稳漫游)。在 engine 统一点地和键盘速度，按时间插值走跑权重，用碰撞后的位移和当前步幅推进相位，复用现有镜头与减弱动态。选人图集根据姿态后的实际头顶高度，等比缩放超出格子的造型，保持脚底对齐并检查相邻格。测试急停、跨格、换挡、起跳、游泳和旧版回退，用[隔离候选](../../requirements/technical/resource-packs.md#居民关节与地表分层)在游戏与样地复查。
+
+## FE-0032
+
+[确认稿](../../notes/assets.md#轻快步态与连贯衣装) · [技术](../../requirements/technical/resource-packs.md#居民关节与地表分层)。更新地块速度、步长与游泳周期。在 character 中把上下两段交界顶点转到关节夹角的中间平面，复用缓冲和现有节点。核对旧包、候选包、姿态接缝、跨格和回收。

@@ -125,3 +125,9 @@
 2026-12-26 · [FE-0028 素材 SDK 正式包](../../../../verification/web/client.md#fe-0028)。主仓 build:client 通过，139 项测试、常规、静态和 Pages 构建通过。Chrome 减少动画，1440 和 390 宽度各通过 563 项断言。
 
 2026-12-26 · [FE-0028](../README.md#fe-0028) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+2026-12-26 · [FE-0030 漫游跳跃与游泳](../README.md#fe-0030) · [本地复验](../../../../verification/web/README.md#fe-0030)与[联合运行](../../../../verification/integration/sdk.md#漫游姿态与地貌联验)。正式锁保持 1.0.1，候选待验收。
+
+2026-12-26 · [FE-0031](../README.md#fe-0031) 漫游步频与过渡，复开 [FE-0030](../README.md#fe-0030) 的角色问题。[模块验证](../../../../verification/web/README.md#fe-0031)与[本机联验](../../../../verification/integration/sdk.md#可爱居民与平稳步态联验)通过，未发布，待用户验收。
+
+2026-12-27 · [FE-0032](../README.md#fe-0032) 漫游提速与关节接缝。[模块验证](../../../../verification/web/README.md#fe-0032)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。

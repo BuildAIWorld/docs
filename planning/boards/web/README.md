@@ -172,4 +172,22 @@ Testing · [World v4 玩家端适配](../../../development/web/integration.md#fe
 
 ## FE-0029
 
-**Testing · 地块表面与动态渲染**　[方案](../../../development/web/README.md#fe-0029) · [本地验证](../../../verification/web/README.md#fe-0029)通过，待用户验收，未发布。
+**Testing · 步态问题重开，关联 [FE-0030](#fe-0030)**。原验证记录保留。
+
+**上轮 Testing · 地块表面与动态渲染**　[方案](../../../development/web/README.md#fe-0029) · [本地验证](../../../verification/web/README.md#fe-0029)通过，待用户验收，未发布。
+
+## FE-0030
+
+**Testing · 角色观感与步频复开后待验收**，见 [FE-0031](#fe-0031)。
+
+**上轮 Testing · 漫游跳跃与游泳**　[方案](../../../development/web/README.md#fe-0030) · [复验](../../../verification/web/README.md#fe-0030)，本地候选通过，待用户验收。
+
+## FE-0031
+
+**Testing · 角色联动复开后待验收**　[FE-0032](#fe-0032)
+
+**上轮 Testing · 漫游步频与过渡**　[复验](../../../verification/web/README.md#fe-0031)通过，待用户验收。　[方案](../../../development/web/README.md#fe-0031) · [确认稿](../../../notes/assets.md#可爱居民与平稳步态)
+
+## FE-0032
+
+**Testing · 漫游提速与关节接缝**　[本机复验](../../../verification/web/README.md#fe-0032)通过，待用户验收。　[方案](../../../development/web/README.md#fe-0032)

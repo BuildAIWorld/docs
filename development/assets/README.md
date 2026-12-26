@@ -71,3 +71,15 @@
 ## AST-0020
 
 [已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。在 system 的 materials 与 geometry 复用色阶、面和枝干。terrain 按原地块构造分片线性坡面，按同一对角线取样。resources 分离命中与显示，characters 复用关节，effects 提供风和水纹。近景精修，远景压低面数。联验内置、目录、撤销与冰雪，按变更逐项审核 sdk-inputs.json，执行独立构建、审包及空项目复验。
+
+## AST-0021
+
+[需求](../../requirements/functional/community-assets.md#居民动作与分层地貌) · [技术边界](../../requirements/technical/resource-packs.md#居民关节与地表分层)。复开 AST-0020 的倒步回归。models.js 的 drawExplorer 保留 limb，增加可选分段绘制和姿态驱动。用支撑区间及步长确定鞋底轨迹，逐足采样，反求髋膝角，踝部补偿，手臂对侧摆动。跳跃和水深控制连续混合。原坐标驱动地表分区，既有品种和环境覆盖独立应用。水纹在原坐标采样，宿主传入可选人物扰动。校验 24 款、首尾相位、旧手势、地貌、精确摘要和隔离安装。
+
+## AST-0022
+
+[角色修订](../../requirements/functional/community-assets.md#可爱居民与平稳步态)。在 explorer 生成连贯发层、圆脸与服饰细节，stride 和 gestures 调整步幅、支撑与上身节奏。利用膝部弯曲和骨盆前后转动满足落脚距离，限制上身起伏。保留可选参数与旧四肢调用。更新受审输入摘要，单独制包。验证 24 款轮廓、足底和头部轨迹、旧动作及[本地联调](../../notes/assets.md#可爱居民与平稳步态)。
+
+## AST-0023
+
+[确认稿](../../notes/assets.md#轻快步态与连贯衣装) · [技术](../../requirements/technical/resource-packs.md#居民关节与地表分层)。更换衣装与袖裤截面，由可选接缝回调关联肘膝两侧，旧宿主有静态包覆。分别求腿长限制，支撑足滚动，臂腕分相。审包，逐款测足迹、关节与头高。

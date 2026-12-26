@@ -6,6 +6,18 @@
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
 
+## 衣装衔接与漫游提速
+
+2026-12-27 · 已确认。上轮走路过慢，独立袖裤段屈伸生硬。[移速](../requirements/functional/web.md#平稳漫游)从 1.36、3.4 提高到 2、4.2 米每秒，水中同速，水平跳距增加。[服装](../requirements/functional/community-assets.md#轻快步态与连贯衣装)改为连续布面。[技术](../requirements/technical/resource-packs.md#居民关节与地表分层)支持可选关节接缝更新，兼容旧调用，无链上迁移。[本地联验](../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，待用户验收。
+
+## 居民造型与走跑节奏
+
+2026-12-26 · 已确认实施。此前[关节版](#居民动作与地貌分层)发片稀疏、步频高，髋部受伸腿限制下沉。[外观](../requirements/functional/community-assets.md#可爱居民与平稳步态)改用饱满发型和柔和表情，[移速](../requirements/functional/web.md#平稳漫游)从 3.65 与 6.6 降至 1.36 与 3.4 米每秒，水平跳距缩短。[技术](../requirements/technical/resource-packs.md#居民关节与地表分层)改为连续走跑混合并测量头部起伏。兼容旧接口，无链上迁移，[本地联调](../verification/integration/sdk.md#可爱居民与平稳步态联验)通过，待用户验收。
+
+## 居民动作与地貌分层
+
+2026-12-26 · 已确认本地实施。原四肢同段摆动导致侧视倒步，水面沿用地面站姿。[需求](../requirements/functional/community-assets.md#居民动作与分层地貌)改为按位移走跑、跳跃、涉水游泳，细化全身与各类地表。[技术](../requirements/technical/resource-packs.md#居民关节与地表分层)新增可选关节与动态水面参数。保留旧 SDK 调用和正式依赖锁，无链上迁移。[本地复验](../verification/integration/sdk.md#漫游姿态与地貌联验)通过，待验收。
+
 ## WN-0013 节点 npm 迁移
 
 2026-12-26 · 用户确认取消此前暂缓节点升级的限制。原节点依赖两份本地 0.2.0 归档，现改为[与 Web 对齐](../development/world-node/README.md#wn-0013)，仅使用 SDK 公开入口。删除本地归档及节点 CI 跨仓制包，主仓只为历史检出重建。[复验](../verification/world-node/README.md#wn-0013)不含部署或数据迁移。

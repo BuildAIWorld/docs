@@ -207,3 +207,15 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 ## M004 暂缓工坊和治理
 
 2026-12-22 · [游戏入口暂缓](../functional/world-contracts.md#工坊和治理暂缓开放) · [部署范围](../../architecture/world-contracts.md#部署组合与边界) · [变更](../../changes/README.md#m004-暂缓工坊和治理)
+
+## 漫游姿态与地貌
+
+2026-12-26 · [居民动作与分层地貌](../functional/community-assets.md#居民动作与分层地貌)与[技术边界](../technical/resource-packs.md#居民关节与地表分层)已确认。沿用原地块协议，新动作与水深只在客户端显示。
+
+## 居民外观和漫游速度
+
+2026-12-26 · 已确认[角色](../functional/community-assets.md#可爱居民与平稳步态)与[漫游](../functional/web.md#平稳漫游)同步调整，允许本机 Web 隔离候选联调，保留正式锁。
+
+## 轻快步态与连贯衣装
+
+2026-12-27 · 已确认[动作和衣装](../functional/community-assets.md#轻快步态与连贯衣装)与[移速](../functional/web.md#平稳漫游)及隔离候选本地联调。

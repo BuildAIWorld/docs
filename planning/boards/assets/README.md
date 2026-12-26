@@ -103,4 +103,22 @@
 
 ## AST-0020
 
-**Testing · 系统素材精修**　[方案](../../../development/assets/README.md#ast-0020) · [本地验证](../../../verification/assets/README.md#ast-0020)通过，已随 1.0.0 发布，待用户验收。
+**Testing · 步态问题重开，关联 [AST-0021](#ast-0021)**。原验证记录保留。
+
+**上轮 Testing · 系统素材精修**　[方案](../../../development/assets/README.md#ast-0020) · [本地验证](../../../verification/assets/README.md#ast-0020)通过，已随 1.0.0 发布，待用户验收。
+
+## AST-0021
+
+**Testing · 角色观感与步频复开后待验收**，见 [AST-0022](#ast-0022)。
+
+**上轮 Testing · 全身关节与地貌分层**　[方案](../../../development/assets/README.md#ast-0021) · [复验](../../../verification/assets/README.md#ast-0021)，本地候选通过，待用户验收。
+
+## AST-0022
+
+**Testing · 角色联动复开后待验收**　[AST-0023](#ast-0023)
+
+**上轮 Testing · 居民造型与平稳步态**　[复验](../../../verification/assets/README.md#ast-0022)通过，待用户验收。　[方案](../../../development/assets/README.md#ast-0022) · [确认稿](../../../notes/assets.md#可爱居民与平稳步态)
+
+## AST-0023
+
+**Testing · 连贯衣装与协调步态**　[本机复验](../../../verification/assets/README.md#ast-0023)通过，待用户验收。　[方案](../../../development/assets/README.md#ast-0023)

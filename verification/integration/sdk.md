@@ -94,3 +94,27 @@
 2026-12-26 · [素材候选](../assets/README.md#ast-0019)在临时目录复制当前 Web 的 src、test、构建配置、game-dev-v29.json、index.html 与 npm 清单及锁，排除 node_modules、归档和 .local。仅在副本 npm install --ignore-scripts 候选包，npm ls 确认 game-core 0.3.0 去重。npm run check 137/137、npm run build:static 通过。正式 Web、CI 和主仓预览仍走旧素材归档与目录，未宣称已完成注册表迁移。
 
 另跑 blockchain npm test 141/141 与 vara 下 node scripts/sdk-package.mjs（game、council、node），packages npm test 20/20 与双包隔离检查，council npm run check 22/22，my-ai-world npm test 13/13。Web 和 Council 构建均有体积警告。未重新部署或签名，未改 world-node。
+
+## 漫游姿态与地貌联验
+
+2026-12-26 · [AST-0021](../assets/README.md#ast-0021) 与 [FE-0030](../web/README.md#fe-0030) 的本地候选，待用户验收。macOS，Node 24.18.0。从受审输入制包，隔离副本保留 Web 正式锁，在该副本用 npm install --no-save --ignore-scripts 安装同一份 @myaiworld/assets 1.1.0 归档。SHA-512 为 `sha512-bvU5iwoHic/4HpsMReZ3cs6r/UKKBsH2Bly9mmbux1WSBUAbGDOlN1a9Qy4lRKDMFUVE49giSfJjgiQ9feELuA==`。未发布。常规安装仍为 1.0.1，重建正式客户端可回退。
+
+本机 4177 为候选直连构建，读回 ABI 29 原世界区块 12271。浏览器访问地块 11682 漫游与大陆地图，连接原 9944，地貌、山体和水面目录均为 verified-1。4179 单独运行样地，合成地形只在内存中，未写链。24 款居民渲染正面、背面、侧走、跑、跳、游及旧动作共 11 组，每组 336 个网格、63993 个三角形。修正初轮积雪改变草坡网格、无清单探索配色漂移、侧脸五官悬空和泳姿回臂过低。未覆盖真机、所有造型的全时序穿插、钱包签名和线上发布。
+
+沿用 AST-0020 的五视图地貌样本，Chrome 无头模式、ANGLE Metal / Apple M5、减少动态。每组跑 3 轮，每轮 180 帧，取各轮帧间隔 P95 的中位数。1.0.1 到 1.1.0 的混合地貌从 40.8 降至 35.1 毫秒，桌面水面保持 17.6 毫秒，390 × 844 水面保持 17.7 毫秒。每轮另外往返切换天气 5 次，网格与材质均恢复到各 12 个，三角形数恢复至该轮初始值。样本不含角色，窄屏为桌面浏览器模拟，结果仅用于同机比较。
+
+## 可爱居民与平稳步态联验
+
+2026-12-26 · [AST-0022](../assets/README.md#ast-0022) 与 [FE-0031](../web/README.md#fe-0031)。延续[上一轮](#漫游姿态与地貌联验)未发布的 1.1.0 本机候选，以摘要区分。此次 SHA-512 为 `sha512-DJ7szD2AjIDlGetEY5EUYElUiys0oqhYR7DNkAvZ4I2HUGaeaXkbXNceRmZg5o7adbtNsJQUxiuia0xP5yWPVg==`。审包后用 npm install --no-save --ignore-scripts --offline 安装在 Web 隔离副本，逐字节核对归档的 193 个文件。保留正式素材锁 1.0.1。副本用 Vara SDK 1.0.1、ABI 29，原 9944 读回区块 13043。未覆盖并行进行的 Vara 2.0.0 迁移。4177 地块 11682 与大陆地图读到 verified-1 的地表、山地与水体，4179 样地使用内存地形。未写链或发布。
+
+macOS、Chrome、ANGLE Metal / Apple M5。24 款居民各取每周期 360 次头部世界坐标，平地匀速走峰谷差由 9.87 至 10.92 厘米降至 1.14 至 1.27 厘米，跑由 12.70 至 14.05 厘米降至 3.18 至 3.52 厘米。24 款同屏每轮 180 帧，三轮 P95 中位数从 17.3 到 16.8 毫秒，336 网格、80719 个三角形，回收后网格和材质均为零。另按[五视图](../../requirements/technical/resource-packs.md#精修与采样)对比正式 1.0.1 到候选，混合、桌面水面与窄屏水面三组 P95 中位数由 39.3、17.5、17.6 变为 28.8、17.5、17.4 毫秒，每轮五次天气往返后均恢复初始数量。仅作本机比较。
+
+1 号居民在样地固定每秒 30 帧连续渲染 384 帧，向右走、加速、跳水、游泳后停下。平地匀速走 1.36 米每秒、跑 3.4 米每秒，两段跟随镜头高度不变。另留正背面与动作图集，抽查头饰、长发、不同肤色和坡面。390 × 844 为桌面模拟，未覆盖真机与所有服饰在全部动作帧的相交情况。待用户验收。
+
+## 轻快步态与连贯衣装联验
+
+2026-12-27 · [AST-0023](../assets/README.md#ast-0023) 与 [FE-0032](../web/README.md#fe-0032)。沿用[上一轮](#可爱居民与平稳步态联验)未发布的素材候选 1.1.0，本次摘要为 `sha512-D/7wFWmT+V6g3n/Z9Wtiuu0Qx33Cssx5zpSCUumEx+sKP4vdaViWGRg+fvMM/BbyGOAOVyPhIr5Ql3H1ikzf5w==`。审包后在 Web 隔离副本用 npm install --no-save --ignore-scripts --offline 安装，核对归档内 195 个文件与安装字节一致。正式素材锁仍为 1.0.1。沿用当前 Web 的 Vara SDK 2.0.0，verify-dev 从原 9944 读回区块 13457。4177 游客打开地块 11682 和大陆地图，均读到 seasonal-1 树木和 verified-1 地表、山地、水面。4179 运行同一候选的本地样地。未见页面或控制台错误。未登录钱包、写链或发布。
+
+macOS、Chrome、ANGLE Metal / Apple M5。1 号角色固定每秒 30 帧录制 354 帧，从站立向右走、加速、跳水、游泳再停下。轨迹第 70 至 130 帧走速 2 米每秒，第 143 至 149 帧跑速 4.2 米每秒，两段镜头高度恒定。每两步走 1.52 米、跑 2.28 米，每秒约 2.63 步、3.68 步。第 235 至 283 帧游速 2 米每秒。24 款各取 360 个相位，平地匀速头部峰谷差走 1.14 至 1.27 厘米、跑 3.18 至 3.52 厘米。
+
+三轮各 180 帧，取帧间隔 P95 的中位数。24 款同屏从上轮候选同机复测的 17.3 到 17.5 毫秒，仍为 336 个网格，三角形从 80719 降到 77645，释放后网格与材质均归零。另按[五视图](../../requirements/technical/resource-packs.md#精修与采样)复测正式 1.0.1 与候选，混合地貌、桌面水面和窄屏水面从 30.2、17.6、17.4 变为 27.4、17.6、17.6 毫秒，每轮切换天气往返五次均恢复原数量。仅作同机比较，390 × 844 为桌面模拟，未覆盖真机或所有服装在全部动作帧的相交情况。待用户验收。
