@@ -2,6 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/world-node/README.md)
 
+2026-12-27 · [WN-0013](../README.md#wn-0013) 节点锁定 Vara 2.0.0，沿用网络级 API。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。
+
 本地整理 · [WN-0001](../README.md#wn-0001)　合并链下服务与节点存储，保留访问隔离。见[联合核验](../../../../verification/integration/repositories.md#浏览器与世界节点)。
 
 [M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [WN-0002](../README.md#wn-0002)，已完成首页小屋[本地联验](../../../../verification/integration/resources.md#m002)，待用户验收。

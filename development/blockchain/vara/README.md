@@ -8,7 +8,7 @@
 
 | 主题 | 快照 |
 | --- | --- |
-| ABI 29 · 规则查询与实际窗口 | [接口](../README.md#合约先行与共享-sdk) · [七程序游戏和十一程序治理](../../../verification/blockchain/releases.md#bc-0610) · [三入口 SDK](../../../verification/blockchain/releases.md#bc-0611) |
+| ABI 29 · 规则查询与实际窗口 | [接口](../README.md#合约先行与共享-sdk) · [七程序游戏和十一程序治理](../../../verification/blockchain/releases.md#bc-0610) · [三入口 SDK 基线](../../../verification/blockchain/releases.md#bc-0611) · [2.0.0 单 DEV 地址簿](../../../verification/blockchain/releases.md#bc-0612) |
 | DEV v28 · 探索生成与到场购地 | [回放与恢复](../M005.md#dev-v28-接口与回放) · [八项验收](../../../verification/blockchain/M005.md#八项核对) |
 | M004 · 拆分程序 | [部署组合](../M004.md#按程序组合核验游戏入口) · [七程序与十程序对照](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口) |
 | 注册、人物、居民 | [v13](vara-v13-abi.md) · [v14](vara-v14-abi.md) · [v15](vara-v15-abi.md) |

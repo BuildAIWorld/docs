@@ -4,6 +4,10 @@
 
 [基础世界四轮](../../../verification/blockchain/handoff.md)记录早期隔离 DEV 的交付范围。按[版本索引](../../../development/blockchain/vara/README.md)区分新旧世界。正式创世另查[冻结评审](../../../verification/blockchain/round-4.md#bc-0408-冻结评审)。
 
+## BC-0612
+
+**Testing · 单 DEV 与网络地址簿**　[设计](../../../development/blockchain/deployments.md) · [验证](../../../verification/blockchain/releases.md#bc-0612) · [联合验收](../../../verification/integration/sdk.md#网络与世界地址簿验收)。复用 ABI 29，四个子路径由同一个 2.0.0 包交付。GitHub Actions 演练、发布、npm 回读和三端本地迁移通过，待用户验收。无合约变更。
+
 ## BC-0610
 
 **Testing · 合约规则公开查询与独立发布验证**　[合约设计](../../../development/blockchain/README.md#合约先行与共享-sdk) · [验证](../../../verification/blockchain/releases.md#bc-0610) · [分阶段验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。用户已确认按序实施，先核对十一程序基线，再修改只读接口及链仓工具。SDK 与客户端在上游交付后分别推进。

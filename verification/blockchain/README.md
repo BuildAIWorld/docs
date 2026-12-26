@@ -25,7 +25,7 @@
 
 <a name="bc-0611"></a><a name="bc-0610"></a>
 
-**[ABI 29 与三入口 SDK 发布](releases.md)**　BC-0610 合约、BC-0611 发布包和独立安装。
+**[ABI 29 与 Vara SDK 发布](releases.md)**　BC-0610 合约、BC-0611 三入口 SDK、[BC-0612 地址簿发布与回读](releases.md#bc-0612)。
 
 <a name="fe-0026"></a><a name="fe-0026-持久-dev-部署"></a><a name="合约管理台"></a><a name="多人世界同块只读核验"></a>
 

@@ -4,7 +4,7 @@
 
 记录已进入设计或开发的实现路径、数据流、接口、取舍、运行与复测步骤。区分设计目标、当前构建和历史版本。尚未确认的想法先进入[草稿](../notes/README.md)。实际验收结果见[模块验证](../verification/README.md)。
 
-- **架构和顺序**　[工程边界](../architecture/overview.md) · [基础接口](blockchain/foundations.md) · [Vara 交付顺序](blockchain/vara/vara-contracts.md) · [本机操作](blockchain/vara/vara.md)
+- **架构和顺序**　[工程边界](../architecture/overview.md) · [基础接口](blockchain/foundations.md) · [Vara 网络与世界地址簿（BC-0612）](blockchain/deployments.md) · [Vara 交付顺序](blockchain/vara/vara-contracts.md) · [本机操作](blockchain/vara/vara.md)
 - **治理与财务**　[项目收款与职权交接](blockchain/vara/vara-project-control.md) · [第四轮出口](blockchain/vara/vara-contracts.md#第四轮收尾与出口)
 - **世界与资源**　[地形及行程](blockchain/frontier.md) · [气候](blockchain/climate.md) · [公共素材发布](assets/community-assets.md) · [庄园检查示例](packages/estate-example.md)
 

@@ -23,7 +23,7 @@
 
 <a name="静态游戏与居民互动"></a><a name="客户端独立升级"></a>
 
-**[静态游戏与客户端升级](client.md)**　[直连约束](../technical/client.md) · [客户端验收](../../verification/integration/sdk.md#共享-sdk-分阶段验收)
+**[静态游戏与客户端升级](client.md)**　[选择网络与世界](client.md#选择网络与世界) · [直连约束](../technical/client.md) · [客户端验收](../../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
 <a name="游戏共享控件"></a><a name="fe-0019"></a><a name="连续漫游与渐进加载"></a><a name="大陆居民标记与俯瞰操作"></a><a name="钱包分区"></a><a name="居民档案出生证常显"></a><a name="漫游面板与色系"></a><a name="fe-0021"></a><a name="fe-0022"></a><a name="fe-0023"></a><a name="fe-0024"></a><a name="fe-0025"></a>
 

@@ -12,6 +12,8 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0010
 
+2026-12-27 · Testing · 移除 Council 双配置，读取同一世界。[本地复验](../../../verification/council/contracts.md#co-0010)通过，待用户验收。未推送。
+
 [补丁升级与本机回归](../../../verification/council/contracts.md#co-0010)通过，真机验收范围不变。
 
 **Testing · 治理入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/council/README.md#治理入口迁移) · [联合验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。

@@ -22,7 +22,7 @@ BC-0501 使用[时钟](vara/vara-v18-clock.md)和[气候](climate.md)。在部�
 
 ## BC-0502 Council 浏览器适配
 
-当前 [ABI 28 管理台](../council/project-council.md#合约管理台)按生成头建目录，逐项匹配 Rust 类型。只读游戏清单和含章程的可写部署分开，演练构建固定 19946，交易预览及程序回复与效果复核见[验证](../../verification/blockchain/clients.md#合约管理台)。
+历史 [ABI 28 管理台](../council/project-council.md#合约管理台)按生成头建目录，逐项匹配 Rust 类型。只读游戏清单和含章程的可写部署分开，演练构建固定 19946，交易预览及程序回复与效果复核见[验证](../../verification/blockchain/clients.md#合约管理台)。
 
 [六轮实施](../council/project-council.md#六轮-dev-实施)复用部署 23、ABI 26 的单席章程、程序绑定和原生代理策略。独立演练，不改游戏部署或合约。SDK 负责查询、签名和提交，脚本管理节点生命周期与分发。
 

@@ -32,6 +32,10 @@
 
 主仓 build:client 校验 Vara 和 Assets 注册表锁。三端由各自锁文件安装 npm 包，CI 不再检出 assets 制包。preview:direct 从 Web 安装的素材 SDK 公开 /node 入口准备五组数据，通过原有离线预览后按摘要安装。当前 Web 不复制旧版跨仓归档。[当前节点](../world-node/README.md#wn-0013)和 Web 从 npm 安装。仅历史检出使用 game.json 归档。验证无 assets 兄弟仓构建与本地预览。见[同仓发布方案](../assets/README.md#ast-0019)。
 
+### 主仓直连预览与地址簿（BC-0612）
+
+接入 [Vara 2.0.0](../blockchain/deployments.md) 后，`my-ai-world/scripts/preview-client.mjs` 继续委托 Web 做预检和构建。预检与构建使用相同的导出条件。显示 SDK 实际核验的 RPC、世界标识与区块，拒绝空网络、非 dev 及强制指定世界。预检失败不得启动预览，也不得起第二条链、自动重置或改端口。遵守[单节点规则](../../requirements/technical/README.md#本地只运行一套-dev)。主仓只核对版本、锁文件和预检结果，不复制网络表或部署清单，不改变历史 `game.json` 的重建路径。按 [OPS-0020](#ops-0020) 核对正式 npm 包后再升级消费端，按[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)复测。
+
 ## 实现与依赖
 
 已有启动编排、目录职责检查与 CI 配置。文档与链仓分别维护本仓检查。

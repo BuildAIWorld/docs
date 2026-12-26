@@ -10,11 +10,13 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 ## Delivery and integration
 
-接入前先确认网络、世界、程序绑定与接口版本。公开预览、隔离 DEV 和正式网络的权限与验收范围各自独立。
+接入前先确认网络、世界、程序绑定与接口版本。公开预览、本机唯一 DEV 和正式网络的权限与验收范围各自独立。
 
 | 要核对的版本 | 入口 |
 | --- | --- |
-| Vara ABI 29 与 SDK 1.0.0 | [合约及 npm 发布证据](verification/blockchain/releases.md) · [客户端兼容矩阵](verification/integration/sdk.md#共享-sdk-分阶段验收) |
+| 本地唯一 DEV（9944） | [开发约束](requirements/technical/README.md#本地只运行一套-dev) · [操作](development/blockchain/vara/vara.md#本地单节点操作) · [当前验证](verification/integration/sdk.md#本地单节点复核) |
+| Vara 2.0.0 网络与世界地址簿（BC-0612） | [主方案与接口选择](development/blockchain/deployments.md) · [职责](architecture/protocols.md#网络与世界的部署绑定) · [发布](verification/blockchain/releases.md#bc-0612) · [本地验收](verification/integration/sdk.md#网络与世界地址簿验收) |
+| Vara ABI 29 与 SDK 1.0.1 基线 | [首次自动发布](verification/devops/builds.md#ops-0020) · [合约及 npm 发布证据](verification/blockchain/releases.md) · [客户端兼容矩阵](verification/integration/sdk.md#共享-sdk-分阶段验收) |
 | 素材 SDK 1.0.1 npm 正式包 | [自动发布与三端回归](verification/integration/sdk.md#素材-sdk-自动发布) · [首次发布](verification/integration/sdk.md#素材-sdk-正式发布) · [精修候选与三端联验](verification/integration/sdk.md#系统素材精修) · [前一版](verification/integration/sdk.md#素材-sdk-三端联调) · [发布条件](requirements/technical/resource-packs.md#业务-sdk-分发) |
 | 早期 DEV | [Vara 版本索引](development/blockchain/vara/README.md) · [里程碑](planning/milestones/README.md) · [主网冻结评审](verification/blockchain/round-4.md#bc-0408-冻结评审) |
 

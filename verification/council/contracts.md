@@ -12,6 +12,8 @@
 
 ## CO-0010
 
+2026-12-27 · [BC-0612 联验](../integration/sdk.md#网络与世界地址簿验收)。本地 `build:council` 与浏览器只访问同一 DEV。`src/liveProject.ts` 与 `src/Dashboard.tsx` 按 SDK 目标和已验证能力开放入口。23 项、公开站和直连浏览器通过。七程序未开放治理登录或写入。本地通过，待用户验收。
+
 2026-12-26 · [OPS-0020](../devops/builds.md#ops-0020) 发布后回归。Council 直接依赖仅升级 Vara 至 1.0.1。npm run check 22/22，build:council、test:browser、test:dev 通过。Chrome 覆盖桌面与移动布局、加载失败和恢复、ABI 29 本地治理世界六区查询、五语及断线重连。以工作树 package.json、package-lock.json 和本地 Assets 候选包在临时目录执行 npm ci --ignore-scripts 与 npm ls，依赖树通过。未复测钱包签名、广播或真实交易回执。
 
 2026-12-26 · [迁移方案](../../development/council/README.md#治理入口迁移) · [联合结果](../integration/sdk.md#共享-sdk-分阶段验收)。锁定 npm Vara 1.0.0。npm ci、npm run check（22 项）、build:council、test:browser、test:dev 通过。静态站五语十种视口、刷新与 WebGL 降级通过，产物无回环 RPC、世界标识和 injectedWeb3。COUNCIL_PROFILE=game 复验七程序无登录，默认十一程序演练验证金库查询、六栏、固定块只读、非法世界、订单查询、窄屏五语和断线恢复。SDK 负责判断动作、期限、输入及结果结构。数字链接 0、10 和账本 4 保持兼容，未知账本拒绝。

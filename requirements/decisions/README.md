@@ -4,6 +4,14 @@
 
 按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
 
+## 本地共用一个 DEV
+
+2026-12-26 · 已确认。Web、Council、world-node 共用 [9944 上的单个节点](../technical/README.md#本地只运行一套-dev)，不保留独立演练链。按同链合约部署区分版本，重置需另行明确提出。取代此前本机双节点安排。见[本地单节点复核](../../verification/integration/sdk.md#本地单节点复核)。
+
+## Vara 部署地址归属
+
+2026-12-26 · 按[业务 SDK 同仓维护](#业务-sdk-同仓维护)方向采纳[地址簿方案](../../development/blockchain/deployments.md)。由链仓在同一 Vara 包内交付可信部署记录，应用只选网络，SDK 核验该网络当前部署。具体链地址不进 protocol，不增设独立 npm 包。参见[职责和版本边界](../../architecture/protocols.md#网络与世界的部署绑定)。已确认实施 [BC-0612](../../development/blockchain/deployments.md#评审项)，授权链仓推送、自动发布 2.0.0 及回读后本地迁移，不授权合约变更或应用推送。
+
 ## 世界节点采用公开 SDK
 
 2026-12-26 · [WN-0013](../../development/world-node/README.md#wn-0013) 取代此前保留当前节点本地包的决定。保留历史联合检出的可复建能力。

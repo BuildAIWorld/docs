@@ -10,6 +10,8 @@
 
 ## FE-0027
 
+2026-12-27 · Testing · 移除 Web 部署清单，直连只选环境。[本地复验](../../../verification/web/client.md#fe-0027)通过，待用户验收。未推送。
+
 [补丁升级与本机回归](../../../verification/web/client.md#fe-0027)通过，真机验收范围不变。
 
 **Testing · 玩家入口迁移**　依赖 [BC-0611](../blockchain/README.md#bc-0611) 发布复验。[实施范围](../../../development/web/integration.md#玩家入口迁移) · [联合验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。

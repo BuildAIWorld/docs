@@ -4,7 +4,7 @@
 
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
-普通静态站保留公开预览。本机 build:council 默认选择隔离治理演练，COUNCIL_PROFILE=game 使用游戏只读配置。原方案见 [M004 当前世界](../blockchain/M004.md#web-与-council-当前合约接入)。[六轮 DEV 实施](project-council.md#六轮-dev-实施)已接入独立回环节点，浏览器覆盖范围见[本机联调](../../verification/council/contracts.md#六轮-dev-联调)。其余流程为设计目标。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
+普通静态站保留公开预览。本机只使用与 Web 共用的 DEV 9944。现行构建命令见[治理入口迁移](#治理入口迁移)。原方案见 [M004 当前世界](../blockchain/M004.md#web-与-council-当前合约接入)。[六轮 DEV 实施](project-council.md#六轮-dev-实施)曾接入独立回环节点，浏览器覆盖范围见[本机联调](../../verification/council/contracts.md#六轮-dev-联调)。其余流程为设计目标。合约现状、字段和测试值以[基础合约与公开查询对照](../blockchain/contract-domains.md#公开查询与行权对照)为准。
 
 [工程边界](../../architecture/boundaries.md#链实现与文档归属)适用于两个入口。提案和岗位授权即使仅由议事厅使用，合约、原生代理、签名载荷编码、回执解析及其测试也全部由 blockchain 维护。浏览器通过公开 SDK 直连节点，页面只组织展示、确认和调用。
 
@@ -14,9 +14,19 @@
 
 ## 治理入口迁移
 
+**当前本机操作。** [单节点规则](../../requirements/technical/README.md#本地只运行一套-dev)已生效。使用 `npm run build:council`。复用 4178 预览，未启动时用 `npm run preview:council`。另一个终端运行 `npm run test:dev`。与 Web 共用 9944 的 ABI 29 七程序。无章程，只读。无需演练开关，不启动其他节点。
+
 按[三端协议](../../requirements/technical/README.md#三端共用链-sdk)和[原分期](../../notes/council-integration.md#分期与交付门槛)第 1–4 期执行。SDK 先提供具名角色、最终块、能力、缺失条件、金额单位、期限、结构化差异及不可编辑的预览引用。SDK 将原始方法映射为业务动作，未知查询可诊断，未知写操作不生成表单。签名及广播前重新核对世界、岗位、任期与账户。
 
 npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只读结果，再替换岗位表单与诊断页，保留旧链接映射，禁止双提交。移除本地类型副本、仅转发类型的空壳模块和 dist 注入。测试与应用直接导入 @myaiworld/vara/council。静态站、回环演练、固定块只读限制不变。[验收](../../verification/integration/sdk.md#共享-sdk-分阶段验收)
+
+### 地址簿迁移（BC-0612）
+
+[Vara 2.0.0](../blockchain/deployments.md) 经 npm 回读已在本地接入。普通静态站保持关闭直连。本地构建只连接同一 DEV，继续限制回环来源。不得从 URL 或站点存储选择其他部署。
+
+- 移除 `COUNCIL_PROFILE` 对游戏、治理的分流和旧演练默认值。与 Web 一样只选择 `VARA_NETWORK`，SDK 解析同一世界。旧参数不得选择已退役的节点。
+- 移除 `deployment.ts` 的文件读取与两份摘要、`game-dev-v29.json` 和 `council-dev-v29.json`。替换 Vite 的 `__councilWorlds`、`__councilRehearsal`、`__councilManagement` 注入。构建模式只限制入口，不决定权限。
+- `src/liveProject.ts`、`src/Dashboard.tsx` 与 `test/dev.mjs` 改用 SDK 选择接口与已验证描述，去掉 `open(pin)` 和按演练标志推断 RPC 的逻辑。按[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)对照独立部署证据确认实际连接目标。当前七程序只读。以后共享链具备治理能力时仍按岗位和账户核验。切换历史块后不得提交。
 
 ## 工程划分与导航
 
@@ -39,14 +49,14 @@ npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只�
 
 ## 直连链的读取顺序
 
-1. 加载公开部署清单，区分持久 DEV、隔离演练与未来正式链。核对网络和目标代码。未知版本保留可验证信息，关闭不匹配的写入口。不能让链接参数直接指定签名目标。
+1. 加载公开部署清单，区分本机唯一 DEV、测试网与主网。核对网络和目标代码。未知版本保留可验证信息，关闭不匹配的写入口。不能让链接参数直接指定签名目标。
 2. 固定最终块哈希，读取注册、主账本、岗位与代理。每个模块独立显示加载、空数据、未启用或不可用。缓存键至少包含链、世界、程序、版本及块哈希。换链或切换世界时丢弃迟到响应。
 3. 先取汇总，再按可见范围加载地图片和历史页。使用 Latest、Current 返回的末序号倒序分页，对已知编号重读实时状态。历史记录缺失时显示覆盖范围，不能将缺页当成无提案。
 4. 平台调用浏览器可用的链适配接口。为治理、原生财务和世界查询分别准备适配入口，避免依赖 Node 文件系统、开发密钥和游戏登录 API。需要链端新增能力时由 BC 维护。
 
 ## 从临时演练走向日常使用
 
-第一批工作先确定可持续访问的 DEV 目标。当前单人演练使用一次性节点与公开测试钱包。个人钱包创世需链模块提供可核对的部署流程、清单和签名调用，不能将脚本中的 Alice 换成浏览器保管的私钥。只读看板可先对临时世界验证。个人钱包操作在具备授权的世界上单独验收。
+日常 DEV 复用 9944，测试不得另起节点。个人钱包创世需链模块提供可核对的部署流程、清单和签名调用，不能将脚本中的 Alice 换成浏览器保管的私钥。只读看板在共享部署验证。个人钱包操作在具备授权的世界上单独验收。
 
 静态发布时验证仓库子路径、深链接刷新、HTTPS 页面连接可用 RPC、钱包扩展和历史查询降级。生产站不能依赖本机节点。开发入口与生产环境分别构建。官网只负责介绍及导航。临时公开地址与工作流见 [CO-0006](home.md#co-0006-临时公开预览)。正式独立域名和钱包支持待定。
 

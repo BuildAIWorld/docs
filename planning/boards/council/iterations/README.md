@@ -2,6 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/council/README.md)
 
+2026-12-27 · [CO-0010](../README.md#co-0010) 移除 Council 双配置，读取同一世界。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。
+
 2026-12-26 · [CO-0010 治理 SDK、两种世界及浏览器权限](../../../../verification/council/contracts.md#co-0010) 本机通过，待真机验收。 已复验 Vara 1.0.1。
 
 [第一轮](round-01.md)已完成静态导航与[项目厅六轮 DEV 自检](../../../../verification/council/contracts.md#六轮-dev-联调)，待验收。与基础合约四轮独立计数。

@@ -8,6 +8,15 @@
 
 日常开发使用 dev。功能在本机验证通过后，用 test 执行公共网络联调。完成测试后才进入 main 发布阶段。三个环境的账户余额、合约地址、区块和交易记录分别管理。相同的钱包地址可以出现在不同网络，切换环境不会迁移资产。
 
+## 本地单节点操作
+
+[本地只运行一套 DEV](../../../requirements/technical/README.md#本地只运行一套-dev)。以下步骤优先于本页及历史演练中的节点启动说明。
+
+1. 在共同工作目录检查 `pgrep -x gear` 与 `lsof -nP -iTCP:9944 -sTCP:LISTEN`，按进程核对实际数据目录和 RPC。一个进程同时监听 IPv4、IPv6 仍是一套节点。已运行时直接复用，不重复启动。端口占用或身份不符时先查明原因。
+2. 现有 ABI 29 节点监听 9944。重启应使用原数据目录，勿按目录名猜端口或切换到空数据库。原独立治理节点已停，原数据库保留，不作为备用 RPC。Web 与 [Council 只读构建](../../council/README.md#治理入口迁移)使用 [Vara 2.0.0](../deployments.md) 内置的同一绑定，world-node 使用 `VARA_NETWORK=dev`。
+3. 仅需验证调用方时，使用现有部署或离线记录。旧版 `council:sandbox`、`contract-release.mjs`、`contract-evidence.mjs` 及要求两个节点的烟测流程均不能直接用于此次单节点联调。需要部署新合约时先核对脚本的端点、签名和作用范围，在获授权后按同链发布流程执行。
+4. 合约换版时保留旧地址和区块证据，核验新绑定后再切换。只有用户明确要求重置时才停止并备份当前库、重建唯一节点和重验部署。停服、重启、重新发布合约均不自动清库。
+
 ## 1. 首次准备
 
 在仓库根目录用 Node.js 24 和 npm 运行 `npm ci`。macOS 和 Linux 的 arm64、x64 可自动安装 [Gear 2.2.1](https://github.com/gear-tech/gear/releases/tag/v2.2.1)，需要 curl 和能解压 xz 的 tar。无需全局安装 Gear、Rust 或 Docker。

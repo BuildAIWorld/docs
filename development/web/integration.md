@@ -4,7 +4,17 @@
 
 ## 玩家入口迁移
 
-[本次交付](../../verification/integration/sdk.md#共享-sdk-分阶段验收)已执行下节第 1 项及报价、会话失效和错误处理。npm 复验后用 `@myaiworld/vara/game` 替换本地包与钱包别名，保留构建绑定，配置由 SDK 验证。下节同一 JS 切换签名清单、发布密钥和回退序号属于独立后续评审。
+[首次交付](../../verification/integration/sdk.md#共享-sdk-分阶段验收)已执行 FE-0027 第 1 项及报价、会话失效和错误处理。npm 复验后用 `@myaiworld/vara/game` 替换本地包与钱包别名，保留构建绑定，配置由 SDK 验证。FE-0027 的同一 JS 切换签名清单、发布密钥和回退序号属于独立后续评审。
+
+### 地址簿迁移（BC-0612）
+
+[Vara 2.0.0](../blockchain/deployments.md) 经 npm 回读已在本地接入。保留普通站点、Pages 与直连构建的区别。直连模式仅选择 `dev`。预检与实际构建使用同一配置，连接与 Council 共用的唯一节点。
+
+1. `vite.config.ts` 移除 `devWorld()`、文件摘要和 `__foundationWorld` 注入。改由 SDK 校验配置并选取所需的世界模块。删除对应的 `web/game-dev-v29.json`，不改成环境变量地址或远程下载。
+2. `test/verify-dev.mjs` 不再读取 Vite 定义并写入全局变量。通过与应用相同的玩家入口连接、核验并读取快照，结束时关闭连接。预检失败不启动直连预览。
+3. `src/features/genesis/useGenesis.ts`、网络订阅与钱包操作共用 SDK 核验过的目标。会话失效后丢弃旧世界的迟到响应、报价和待签请求。保留普通站点与节点的现有交互。
+
+按[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)分别复测三类产物、连接失败及重连。普通构建不得因设置了网络环境就启用直连。
 
 ## FE-0027 玩家端解耦（待确认）
 
@@ -31,7 +41,7 @@
 
 ## FE-0016
 
-本机 build:static 使用 @myaiworld/vara/game 与核验后的 game-dev-v29.json 七程序游戏清单，输出 .local/foundation。经主仓预览时使用同一目录并附公开素材。旧的开启开关不再是必要条件。Pages 继续为独立公开地图，World Node 会话和显式测试网配置保持隔离。
+本机 `build:static` 通过 `@myaiworld/vara/networks` 选择直连导出条件，由 `/game` 的 `createGameClient` 核对七程序部署，输出 .local/foundation。经主仓预览时使用同一目录并附公开素材。旧的开启开关不再是必要条件。Pages 继续为独立公开地图，World Node 会话和显式测试网配置保持隔离。
 
 [静态游戏](../../requirements/functional/client.md#静态游戏与居民互动) · [链](../blockchain/integrations.md#bc-0503) · [构建](../devops/workspace.md#ops-0013)
 

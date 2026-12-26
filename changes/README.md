@@ -18,6 +18,22 @@
 
 2026-12-26 · 已确认本地实施。原四肢同段摆动导致侧视倒步，水面沿用地面站姿。[需求](../requirements/functional/community-assets.md#居民动作与分层地貌)改为按位移走跑、跳跃、涉水游泳，细化全身与各类地表。[技术](../requirements/technical/resource-packs.md#居民关节与地表分层)新增可选关节与动态水面参数。保留旧 SDK 调用和正式依赖锁，无链上迁移。[本地复验](../verification/integration/sdk.md#漫游姿态与地貌联验)通过，待验收。
 
+## BC-0612 单节点 SDK 2.0.0
+
+2026-12-26 · [接口变更](../development/blockchain/deployments.md#评审项)已确认。链仓接管游戏清单与摘要，新增 `/networks` 和显式直连构建条件。移除应用传入的 `open(pin)`、世界全局变量与演练分流，版本升至 2.0.0。保留 ABI 29 和节点网络级接口。按[链仓验证](../verification/blockchain/releases.md#bc-0612)与[联合验收](../verification/integration/sdk.md#网络与世界地址簿验收)分步交付。授权范围为链仓推送与发布、三端和主仓本地迁移，不发布应用或改动合约。
+
+## 本地统一为一套 DEV
+
+2026-12-26 · 已确认。此前本机同时运行游戏和治理演练节点，两个前端可能读到不同的余额、居民和治理状态。现要求[三端共用一条 DEV 链](../requirements/technical/README.md#本地只运行一套-dev)，合约版本在同链以部署和绑定区分。重置需用户另行明确提出。
+
+已停用 19946，保留原数据库，9944 继续出块。[Council 使用现有只读配置](../development/council/README.md#治理入口迁移)。[运行复核](../verification/integration/sdk.md#本地单节点复核)不含合约重发、数据迁移或治理写入。下方地址簿评审稿已改为只按网络解析，SDK 与旧构建默认值尚未修改。
+
+## Vara 部署地址簿评审
+
+2026-12-26 · 需求与架构，已确认。此前 Web 与 Council 分别固定部署清单和摘要，同一游戏世界可能出现两个版本。现由链仓随 Vara SDK 交付受审记录，应用只[选择网络环境](../requirements/functional/client.md#选择网络与世界)，保留既有来源和签名限制。节点网络查询无需绑定世界。
+
+[技术约束](../requirements/technical/README.md#部署地址簿与信任边界)要求将受信起点与链上可刷新状态分开。固定绑定变化须更新 SDK 并重建受影响的客户端。兼容版本和旧接口退场方式见[迁移计划](../development/blockchain/deployments.md#迁移与发布)。2.0.0 已经 GitHub Actions 发布。2026-12-27 [本地联验](../verification/integration/sdk.md#网络与世界地址簿验收)通过。三端锁定正式包，移除调用方清单及旧配置入口。未推送应用，未部署合约。
+
 ## WN-0013 节点 npm 迁移
 
 2026-12-26 · 用户确认取消此前暂缓节点升级的限制。原节点依赖两份本地 0.2.0 归档，现改为[与 Web 对齐](../development/world-node/README.md#wn-0013)，仅使用 SDK 公开入口。删除本地归档及节点 CI 跨仓制包，主仓只为历史检出重建。[复验](../verification/world-node/README.md#wn-0013)不含部署或数据迁移。

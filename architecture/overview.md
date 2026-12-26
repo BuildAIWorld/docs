@@ -26,7 +26,7 @@ SDK 提交 → Land 接单 → Resident 核对控制权
 | --- | --- | --- |
 | 公开 Pages | 同源静态预览，只提供公开展示与导航，关闭钱包和链调用 | [临时来源](../requirements/technical/sites.md#pages-临时来源) |
 | 独立游戏 | Web 经 `/game` 直连已核验的世界。公开浏览无需服务端会话，交易由钱包确认 | [玩家入口](../development/web/integration.md#玩家入口迁移) |
-| 议事厅演练 | `/council` 复核世界、岗位和任期。游戏配置只读，治理操作使用隔离部署 | [治理入口](../development/council/README.md#治理入口迁移) |
+| 议事厅直连 | `/council` 与 Web 使用[同一 DEV](../requirements/technical/README.md#本地只运行一套-dev)。当前七程序只读，治理操作须核验同链部署、岗位与任期 | [治理入口](../development/council/README.md#治理入口迁移) |
 | 世界节点 | 旧版会话、私人原件和公共缓存独立隔离。保留原归档，`/node` 迁移另验 | [节点边界](../development/world-node/README.md#节点-sdk-迁移边界) |
 
 主仓编排构建、公开配置和经审核资源。应用从素材 SDK 的公开入口取用模型，动态数据在运行时复验。私钥、私人原件和登录库不进入静态产物。见[资源切换与停用](../development/assets/resource-lifecycle.md)。

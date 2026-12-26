@@ -2,6 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/web/README.md)
 
+2026-12-27 · [FE-0027](../README.md#fe-0027) 移除 Web 部署清单，直连只选环境。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。
+
 2026-12-26 · [FE-0027 玩家 SDK、五语界面与重连](../../../../verification/web/client.md#fe-0027) 本机通过，待真机验收。 已复验 Vara 1.0.1。
 
 2026-12-23 · FE-0019 [出生证常显及所属钱包复测](../../../../verification/web/map.md#居民档案出生证常显)通过。真实钱包及手机真机待回归。

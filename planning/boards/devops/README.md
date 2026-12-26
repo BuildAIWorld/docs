@@ -12,6 +12,8 @@
 
 ## OPS-0018
 
+2026-12-27 · Testing · 主仓预览改用 SDK 预检结果。[本地复验](../../../verification/devops/builds.md#ops-0018)通过，待用户验收。未推送。
+
 **Testing · 素材 SDK 已切换 npm 并回归**　[方案](../../../development/devops/README.md#ops-0018) · [验证，待验收](../../../verification/devops/builds.md#ops-0018)
 
 ## OPS-0017

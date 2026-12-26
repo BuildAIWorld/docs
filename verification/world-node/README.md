@@ -60,6 +60,8 @@ src/api/resources.ts 在原有只读入口注册 tree-models.json。test/resourc
 
 ## WN-0013
 
+2026-12-27 · [BC-0612 联验](../integration/sdk.md#网络与世界地址簿验收)。更新 `package.json` 和锁文件，继续从 `/node` 读取网络与身份。独立 `npm ci --ignore-scripts` 与 `npm run check` 通过 17 项。未改服务实现、会话范围或持久数据。本地通过，待用户验收。
+
 2026-12-26 · [迁移方案](../../development/world-node/README.md#wn-0013) · world-node 0a13a0f，主仓 27ee77f。macOS，Node 24.18.0，npm 11.16.0。直接依赖 assets 1.0.1、vara 1.0.1、game-core 0.3.1、protocol 0.2.1 的版本、npm 归档地址、完整性与 Web 一致。Vara 内部继续锁定 protocol 0.2.0。
 
 1. 在只有节点受版本控制文件的临时目录执行 npm ci --ignore-scripts 和 npm run check。删除节点根两份旧归档后在原工作树重复验证。类型、构建和 17 项测试均通过，包括登录挑战、网络失败隔离、资源更新、原件与缓存分离。已编译的 src/api/network.ts 通过 Vara /node 只读查询本机 DEV 成功，未使用真实钱包或迁移用户数据。

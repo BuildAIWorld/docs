@@ -2,6 +2,8 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
+2026-12-27 · [OPS-0018](../README.md#ops-0018) 主仓预览改用 SDK 预检结果。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。
+
 2026-12-26 · [OPS-0020](../README.md#ops-0020) 两仓三个包首次通过 OIDC 发布。[回读与差异核对](../../../../verification/devops/builds.md#ops-0020)。Assets 未接入。
 
 2026-12-26 · [OPS-0017 独立安装、旧包复建与服务重启](../../../../verification/devops/builds.md#ops-0017) 本机通过，待真机验收。
