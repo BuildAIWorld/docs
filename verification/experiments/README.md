@@ -1,6 +1,6 @@
 # 实验验证
 
-[验证索引](../README.md) · [看板](../../planning/boards/experiments/README.md) · 复现指南（`experiments/README.md`） · [变更](../../changes/README.md#第四轮准备--独立实验工作区)
+[验证索引](../README.md) · [看板](../../planning/boards/experiments/README.md) · 复现指南（`experiments/README.md`） · [变更](../../changes/foundations.md#第四轮准备--独立实验工作区)
 
 ## 独立工作区迁移
 

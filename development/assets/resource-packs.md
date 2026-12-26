@@ -2,7 +2,7 @@
 
 [创作需求](../../requirements/functional/community-assets.md) · [强制约束](../../requirements/technical/resource-packs.md) · [组织发布](community-assets.md) · [实施顺序](../../planning/boards/assets/README.md) · [验收](../../verification/assets/assets.md#资源包验收)
 
-**通用包设计稿。** 仅[本地首页预览](resource-lifecycle.md#m002)已接入。 运行代码由项目组交付，创作者只填写数据。下文的 JSON、包名和目录布局用于评审。示例未登记真实国家，没有可安装的素材 npm 包。
+**通用包设计稿。** 仅[本地首页预览](M002.md#m002)已接入。 运行代码由项目组交付，创作者只填写数据。下文的 JSON、包名和目录布局用于评审。示例未登记真实国家，没有可安装的素材 npm 包。
 
 ## 现有基础与缺口
 

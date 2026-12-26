@@ -2,6 +2,8 @@
 
 [看板](../../planning/boards/experiments/README.md#exp-0001) · 运行与源码（`experiments/simulation/world-evolution/README.md`） · [验证记录](../../verification/experiments/README.md#exp-0001)
 
+> 本实验保留填满中心区后扩张的对照条件。实际游戏已允许沿共边提前扩区，详见[现行规则](../../requirements/functional/world/continent.md)和[跨区测试](../../verification/packages/README.md#fe-0026)。
+
 **假设**　从多个聚落沿共边前沿扩散，填满初始区域后解除边界限制，可以让探索路径影响外围轮廓。
 
 ## 可复现输入

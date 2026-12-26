@@ -8,6 +8,9 @@
 
 | 主题 | 快照 |
 | --- | --- |
+| ABI 29 · 规则查询与实际窗口 | [接口](../README.md#合约先行与共享-sdk) · [七程序游戏和十一程序治理](../../../verification/blockchain/releases.md#bc-0610) · [三入口 SDK](../../../verification/blockchain/releases.md#bc-0611) |
+| DEV v28 · 探索生成与到场购地 | [回放与恢复](../M005.md#dev-v28-接口与回放) · [八项验收](../../../verification/blockchain/M005.md#八项核对) |
+| M004 · 拆分程序 | [部署组合](../M004.md#按程序组合核验游戏入口) · [七程序与十程序对照](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口) |
 | 注册、人物、居民 | [v13](vara-v13-abi.md) · [v14](vara-v14-abi.md) · [v15](vara-v15-abi.md) |
 | 半球与时钟 | [v16](vara-v16-abi.md) · [v17](vara-v17-clock.md) · [v18](vara-v18-clock.md) |
 | 地表、工坊、扩展资产 | [v19](vara-v19-abi.md) · [v20](vara-v20-abi.md) · [v21](vara-v21-abi.md) |
@@ -23,4 +26,4 @@
 
 验收从不含 docs、运行时密钥和旧构建产物的临时源码副本开始。使用项目工具链、已锁定依赖和 protocol 分发包，核对五个程序、单独的扩展演练、SDK 与测试。记录构建差异及不能单独交付的依赖，不据此宣布已发布或完成实际拆仓。
 
-在工作区根运行 `npm run check:docs -w @myaiworld/vara` 比对[本地锁](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.lock)，再运行 `npm run check:foundations -w @myaiworld/vara` 核对[候选清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/foundations.json)。见[脚本说明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/README.md#接口与候选构建校验)与[四轮交接单](../../../verification/blockchain/handoff.md)。
+复现第四轮时在当时的链仓版本运行 `npm run check:docs -w @myaiworld/vara` 比对[本地锁](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/abi.lock)，再运行 `npm run check:foundations -w @myaiworld/vara` 核对[候选清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/foundations.json)。见[脚本说明](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/README.md#接口与候选构建校验)与[四轮交接单](../../../verification/blockchain/handoff.md)。

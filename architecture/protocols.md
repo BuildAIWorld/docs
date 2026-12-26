@@ -12,7 +12,20 @@
 
 ## 合约发布与客户端升级
 
-[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)适用于两个前端。以下为已确认的实施方案。沿用 blockchain/vara/sdk 和现有仓库，拟以公共 npm 包 `@myaiworld/vara` 分入口导出玩家与治理业务接口和类型。共享包 protocol 继续负责通用数据，game-core 负责纯计算。首次迁移也按下表核实前置证据。
+[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)适用于两个前端。Vara 由链仓维护 SDK，通过 `@myaiworld/vara` 分入口导出玩家与治理业务接口和类型。共享包 protocol 继续负责通用数据，game-core 负责纯计算。每个阶段以实际交付物为准。
+
+```text
+确认需求、接口差异与验收范围
+  ↓
+合约测试 → 目标链部署并读回 → GitHub 发布对应合约版本
+  ↓ 两项交付均可核验
+SDK 适配 → 独立审包与安装测试 → npm 发布并复验
+  ├─ /game     → Web 独立锁版、适配与回归
+  ├─ /council  → Council 独立锁版、适配与回归
+  └─ /node     → 本轮仅验证入口，节点保留旧归档
+```
+
+[ABI 29 的部署和安装记录](../verification/blockchain/releases.md)与[两端兼容矩阵](../verification/integration/sdk.md#共享-sdk-分阶段验收)分别回答上游发布了什么、下游能否安全使用。
 
 | 阶段 | 交接物与通过条件 |
 | --- | --- |
@@ -28,16 +41,13 @@ GitHub 发布失败时保留部署证据并核对原产物，禁止为重试发�
 
 - 玩家入口导出连接、地图和行程、规则与报价、签名和回执及其声明，替代 Web 的 `/wallet` 与 Vite 别名。治理入口提供已验证的角色、读取、业务动作、预览与状态。共用连接、精度、部署校验和编解码，不从聚合入口导入全部业务。
 - 首次迁移保留构建时信任绑定。链仓交付按环境区分的公开清单及摘要，由受信发布记录固定，构建时调用 SDK 校验，连接后复核实际链与程序绑定。前端不扫描 JS 或从 URL 选择合约。原 FE-0027 运行时热切换及 Council 第五期另验，不作为本次发布前提。
-- 主仓将 Web 新版注册表依赖与节点旧包分别编排。保留旧 `game.json` 对应提交、归档摘要和可复建路径，禁止用新包覆盖旧包或全局替换依赖。节点继续接入原兼容环境。详见[节点边界](../development/world-node/README.md#节点-sdk-迁移边界)与[联合验收](../verification/integration/README.md#共享-sdk-分阶段验收)。
+- 主仓将 Web 新版注册表依赖与节点旧包分别编排。保留旧 `game.json` 对应提交、归档摘要和可复建路径，禁止用新包覆盖旧包或全局替换依赖。节点继续接入原兼容环境。详见[节点边界](../development/world-node/README.md#节点-sdk-迁移边界)与[联合验收](../verification/integration/sdk.md#共享-sdk-分阶段验收)。
 
 ### 现有实现差距
 
-以下为迁移前基线。当前实现与旧版本回退限制见[联合验收](../verification/integration/README.md#共享-sdk-分阶段验收)。2026-12-26 本地工作树静态核对，含未提交修改。原 [Web 复测](../verification/web/README.md#本机-dev-切换复测)与 [Council 管理台](../verification/blockchain/README.md#合约管理台)未覆盖上述发布流程。
+迁移前 Web 依赖本地链包，两个前端需读取链仓构建结果，部分报价按创世默认值补齐。ABI 29 增加[规则与实际窗口查询](../development/blockchain/README.md#合约先行与共享-sdk)，Web 和 Council 已分别锁定 npm 1.0.0。节点仍用原归档。
 
-- **链仓工具。** `vara/scripts/contract.mjs` 生成头写入 sdk，`scripts/genesis.mjs` 可回写部署文件。需将合约验证和部署所需的生成件与对外 SDK 分开，合约阶段不得依赖提前修改消费端 SDK。
-- **链上查询。** 已有轮次、出生、交接和通勤读取。`vara/sdk/foundationRules.ts` 仍按初始条件补出探索与购地价格、分成、优先期和发言窗口。按[查询方案](../development/blockchain/README.md#fe-0027-玩家-sdk待确认)补足权威数据，再让 SDK 读取，覆盖非默认、零值、跨版本订单和部分账本未生效情形。
-- **分发。** `vara/package.json` 已有钱包与治理导出，但标为 private，混有节点入口。需验证浏览器发布范围、类型导出、兼容矩阵和独立安装。主仓 `game.json` 固定本地包摘要，`scripts/preview-client.mjs` 判断部署 28，需改为编排已发布依赖。
-- **两端。** Web 锁定本地 tgz，Council 未声明 SDK 依赖。两端 Vite 仍读取链仓 dist、判断 ABI 和程序数并扫描源码。Web 的 travel、climate 等按部署号分支。Council 复制两份类型，Duties 按 ABI 开关，浏览器按方法签名解释字段。分别对照[玩家端](../development/web/README.md#fe-0027-玩家端解耦待确认)和[治理端草案](../notes/README.md#council-业务与合约-abi-解耦计划)改为消费能力、限额、动作与具名字段。
+[首次交付](../verification/integration/sdk.md#共享-sdk-分阶段验收)验证了独立升级和拒绝不兼容绑定。尚未证明两个不同 npm 版本可在同一世界双向写入。运行时切换仍属[讨论稿](../notes/deployment.md)。
 
 ### 本轮边界
 
@@ -45,6 +55,6 @@ GitHub 发布失败时保留部署证据并核对原产物，禁止为重试发�
 
 ## FE-0027 游戏分发（待确认）
 
-链仓维护三个独立版本：SDK 业务接口、部署清单修订、链上规则版本。地址不编进玩家 JS，兼容部署更新清单即可；新代码超出信任集合或底层 ABI 不兼容时发布适配器并重建客户端，保持业务调用不变。仅规则值变化不发布 SDK。原本地打包仅用于隔离验证，正式交付按[合约发布与客户端升级](#合约发布与客户端升级)执行。链仓负责交易编码与验证；共享包仅接收已验证的纯计算参数。[玩家端验收](../development/web/README.md#fe-0027-玩家端解耦待确认)
+链仓维护三个独立版本：SDK 业务接口、部署清单修订、链上规则版本。地址不编进玩家 JS，兼容部署更新清单即可；新代码超出信任集合或底层 ABI 不兼容时发布适配器并重建客户端，保持业务调用不变。仅规则值变化不发布 SDK。原本地打包仅用于隔离验证，正式交付按[合约发布与客户端升级](#合约发布与客户端升级)执行。链仓负责交易编码与验证；共享包仅接收已验证的纯计算参数。[玩家端验收](../development/web/integration.md#fe-0027-玩家端解耦待确认)
 
 修改公共接口前明确生产方、调用方、数据版本、失败语义和兼容范围。交接时同时记录各模块构建、目标程序地址与实际部署环境，保留可复现样本。区分接口修订、世界版本与存储 schema，单凭版本号大小无法确认接入情况。

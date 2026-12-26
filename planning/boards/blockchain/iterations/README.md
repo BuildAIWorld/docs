@@ -6,9 +6,9 @@
 
 ## 合约与 SDK 发布
 
-2026-12-26 · BC-0611 修复浅检出导致的历史 ABI 测试失败，[复验](../../../../verification/blockchain/README.md#bc-0611)通过。
+2026-12-26 · BC-0611 修复浅检出导致的历史 ABI 测试失败，[复验](../../../../verification/blockchain/releases.md#bc-0611)通过。
 
-[BC-0610](../README.md#bc-0610) · [ABI 29 只读接口与独立基线](../../../../verification/blockchain/README.md#bc-0610)。隔离链复验和 GitHub 预发布完成，[BC-0611 候选包与钱包回归](../../../../verification/blockchain/README.md#bc-0611)通过，npm 安装复验独立记录。
+[BC-0610](../README.md#bc-0610) · [ABI 29 只读接口与独立基线](../../../../verification/blockchain/releases.md#bc-0610)。隔离链复验和 GitHub 预发布完成，[BC-0611 候选包与钱包回归](../../../../verification/blockchain/releases.md#bc-0611)通过，npm 安装复验独立记录。
 
 ## M004 重构
 
@@ -35,19 +35,19 @@
 
 正式随机源、规模化验证、正式治理和主账本迁移仍见[未完成项](../../../../verification/blockchain/foundations.md#冻结顺序与验收)。
 
-[BC-0501](../README.md#bc-0501) · [本地验证进度](../../../../verification/blockchain/README.md#bc-0501) · [隔离 DEV](../../../../verification/integration/README.md#fe-0001-隔离世界)
+[BC-0501](../README.md#bc-0501) · [本地验证进度](../../../../verification/blockchain/adapters.md#bc-0501) · [隔离 DEV](../../../../verification/integration/world.md#fe-0001-隔离世界)
 
-2026-12-22 · [BC-0501 居民业务、通勤、气候接入](../README.md#bc-0501) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/README.md#fe-0001-五轮联验)。
+2026-12-22 · [BC-0501 居民业务、通勤、气候接入](../README.md#bc-0501) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/world.md#fe-0001-五轮联验)。
 
-2026-12-22 · [BC-0502](../README.md#bc-0502) 完成隔离节点、浏览器 API、按岗签名和原生代理[本机回归](../../../../verification/blockchain/README.md#bc-0502)，不改基础合约。
+2026-12-22 · [BC-0502](../README.md#bc-0502) 完成隔离节点、浏览器 API、按岗签名和原生代理[本机回归](../../../../verification/blockchain/adapters.md#bc-0502)，不改基础合约。
 
-2026-12-22 · [BC-0503](../README.md#bc-0503) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/blockchain/README.md#bc-0503) · [六轮联验与测试网缺项](../../../../verification/integration/README.md#静态游戏直连)。
+2026-12-22 · [BC-0503](../README.md#bc-0503) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/blockchain/adapters.md#bc-0503) · [六轮联验与测试网缺项](../../../../verification/integration/world.md#静态游戏直连)。
 
-2026-12-22 · [BC-0503](../README.md#bc-0503) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/README.md#独立-message-联验)。旧世界保留，公网待验。
+2026-12-22 · [BC-0503](../README.md#bc-0503) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/world.md#独立-message-联验)。旧世界保留，公网待验。
 
-2026-12-22 · [BC-0503](../README.md#bc-0503) 构建前验证最终块订阅和快照进展，[本机实测和错误环境回归](../../../../verification/blockchain/README.md#bc-0503)通过，公开测试网仍待验。
+2026-12-22 · [BC-0503](../README.md#bc-0503) 构建前验证最终块订阅和快照进展，[本机实测和错误环境回归](../../../../verification/blockchain/adapters.md#bc-0503)通过，公开测试网仍待验。
 
-2026-12-22 · [BC-0504](../README.md#bc-0504) 完成 Genesis 登记和公共操作的源码拆分。[本地回归与摘要对照](../../../../verification/blockchain/README.md#首轮拆分结果)记录两种构建差异，待评审。
+2026-12-22 · [BC-0504](../README.md#bc-0504) 完成 Genesis 登记和公共操作的源码拆分。[本地回归与摘要对照](../../../../verification/blockchain/adapters.md#首轮拆分结果)记录两种构建差异，待评审。
 - BC-0605 · [地权与资源](../../../../verification/blockchain/M004.md#bc-0605-地权与资源)完成首轮七程序实链联验，工坊与治理继续联测。逐笔验权的高频成本超标。
 - BC-0606 · [治理和工坊](../../../../verification/blockchain/M004.md#bc-0606-治理和工坊)十程序首段联验通过。双代工坊、完整性能和客户端切换分开核验。
 - BC-0607 · [消息成本与保留锁对照](../../../../verification/blockchain/M004.md#bc-0607-性能诊断)定位高频操作超支。继续隔离验证，未降低验收标准。
@@ -75,12 +75,12 @@
 
 2026-12-22 · BC-0608 恢复已连接钱包出生前的原生可用余额查询。[验证记录](../../../../verification/blockchain/M004.md#bc-0608-直连钱包可用余额)
 
-2026-12-22 · BC-0608 新建持久游戏限七程序，已有部署不变，未实际部署。[复测](../../../../verification/integration/README.md#暂缓工坊和治理)
+2026-12-22 · BC-0608 新建持久游戏限七程序，已有部署不变，未实际部署。[复测](../../../../verification/integration/world.md#暂缓工坊和治理)
 
-2026-12-22 · BC-0608 统一直连地址格式，保留原签名账户。[复测](../../../../verification/integration/README.md#直连钱包地址对齐)
+2026-12-22 · BC-0608 统一直连地址格式，保留原签名账户。[复测](../../../../verification/integration/world.md#直连钱包地址对齐)
 
 ## M005 · BC-0609
 
 2026-12-23 · [工作项](../README.md#bc-0609) · 七程序、跨块生成、逐格购地、恢复与链包。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
 
-2026-12-26 · [ABI 28 管理台](../../../../verification/blockchain/README.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。
+2026-12-26 · [ABI 28 管理台](../../../../verification/blockchain/clients.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。

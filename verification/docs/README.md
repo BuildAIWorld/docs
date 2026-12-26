@@ -2,7 +2,7 @@
 
 [验收索引](../README.md) · [看板](../../planning/boards/docs/README.md) · [实现边界](../../development/docs/README.md) · [文档首页](../../README.md)
 
-从工作区根运行 `node scripts/check-directories.mjs` 作为基础检查。专项复测按具体记录执行，标明环境、版本、结果和未验证项。
+在 `docs/` 运行 `python3 .github/check-links.py`。各次复测的版本、环境和未覆盖项见对应记录。
 
 ## 文档迁移与目录检查
 
@@ -10,7 +10,7 @@
 
 ## 模块化整理
 
-[DOC-0001](../../planning/boards/docs/README.md#doc-0001) · [迁移范围](../../changes/README.md#第四轮准备--按模块拆分规划与验收)
+[DOC-0001](../../planning/boards/docs/README.md#doc-0001) · [迁移范围](../../changes/foundations.md#第四轮准备--按模块拆分规划与验收)
 
 - 在当前工作区确认八个模块均有看板、待办池、迭代、开发指南和验证入口。逐项核对文档目录说明、站内文件、标题锚点、图片及旧路径引用。运行 `node scripts/check-directories.mjs` 和 `git diff --check`。
 - Node.js 24.18.0 执行 `npm run check`，构建和 137 项测试通过，包含 [ABI 快照比对](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/vara/test/abi.test.mjs)。迁移后[庄园示例](../../development/packages/estate-example.md#可复核的最小检查)的 8 项断言通过。
@@ -25,7 +25,7 @@
 
 逐语言比对计划功能迁移前后的正文，核对本地链接、标题锚点、目录职责和 Git 空白检查。仅文档及静态检查，没有重新部署、重跑链上场景或验证独立发布。
 
-独立仓在根执行 python3 .github/check-links.py。迁移证据见[首批独立仓](../integration/README.md#首批独立仓)。
+独立仓在根执行 python3 .github/check-links.py。迁移证据见[首批独立仓](../integration/repositories.md#首批独立仓)。
 
 ## 仓库首页
 
@@ -42,3 +42,12 @@
 Node 24.18.0，site/ 下 npm run build 验证静态页面、资源、片段与搜索收录。Chrome 桌面 1360 和手机宽度 390 检查品牌、河谷、菜单、深色主题、快捷键、中文章节刷新及「土地」「世界议事厅」「Vara」「OPS-0003」检索。保留连字符后工作项编号可直接定位。讨论稿和实验不入索引。官网 website/src/ 新增五语入口，npm run check 与 npm run test:browser 通过，覆盖五语和五种视口。未覆盖真机和其他浏览器。
 
 [文档站 ceb87ea](https://github.com/BuildAIWorld/docs/actions/runs/50925450840)与[官网 445ffcf](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/50925727767)均已通过 Pages 构建和部署。文档独立快照验证 159 页、33,104 个站内链接与资源引用，139 页进入搜索。Chrome 在上述两种宽度复测[公网首页](https://buildaiworld.github.io/docs/)，四组检索均命中，点击 OPS-0003 进入变更记录对应章节。中文片段直达并刷新、主题切换、快捷键及手机抽屉通过。从[官网](https://buildaiworld.github.io/)切换五语，确认已有 /web/ 和 /council/ 地址保留，点击文档链接再进入世界规则页成功。
+
+## DOC-0005
+
+2026-12-26 · [工作项](../../planning/boards/docs/README.md#doc-0005) · [目录约定](../../development/docs/README.md#目录与专题页)
+
+- 从文档仓根执行 `python3 .github/check-links.py`、`git diff --check` 和 `npm run build --prefix site`。从共同目录执行 `node my-ai-world/scripts/check-directories.mjs --siblings`。
+- 复查[游戏入口](../../architecture/overview.md)、[购地退款](../../development/blockchain/M005.md#行程与结算)、[在场证明](../../requirements/technical/client.md#同格发言的核验顺序)和[素材切换](../../development/assets/resource-lifecycle.md#版本选择与增量加载)。旧目录页保留章节锚点，新链接直达正文。
+- 本地 Node.js 24.18.0。独立构建提交清单并核对旧章节锚点、流程图和站内跳转。主要检查路径为根导航 → 模块目录 → 专题 → 对应验收。
+- 本次只核对文档与构建产物，未重新执行合约部署、钱包交易或历史性能试验。原验证仍以各自的程序、区块和版本为准。

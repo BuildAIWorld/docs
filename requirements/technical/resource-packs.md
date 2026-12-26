@@ -12,6 +12,18 @@
 
 素材需求或协议变化先确认文档。审核权属、校验格式与摘要、预览最终字节后才发布版本化内容。兼容的树种、地表、矿石等纯数据经审核切换清单，回退时恢复已验证内容并遵守修订号约束。新增绘制代码、内置纹理或协议能力须构建 SDK 并回归客户端。禁止动态执行素材代码。SDK 独立测试、打包、隔离安装与类型验证通过后方可经授权发布和复验。
 
+### 内容修订与 SDK 升级
+
+```text
+确认需求或格式 → 权属和格式校验 → 预览最终字节 → 验收并发布内容
+  ├─ 兼容的纯数据 → 更新受审清单 → 客户端复核并整组切换
+  └─ 新代码或新接口 → SDK 构建、审包和独立安装
+                          ↓ 经授权发布并复验 npm
+                      受影响应用分别锁版、适配、回归
+```
+
+[本地候选联调](../../verification/integration/sdk.md#素材-sdk-三端联调)只覆盖本轮 1.0.0 素材包。版本号相同也要核实来源与完整性，切换注册表前保留当前锁。
+
 ## 谁提供能力
 
 1. 项目组维护并发布应用级建模引擎、协议、校验器、构件库、渲染适配和交互代码。未来由议事厅参与制定规则，开发者与 AI 按项目评审流程实现。新增构件行为必须走正式程序发布。任何组织授权、投票或素材签名均不能放宽代码执行边界。
@@ -105,26 +117,26 @@
 
 ### M002 树木配色
 
-[树木外观](../functional/community-assets.md#m002-树木配色)使用独立 catalog/2 目录，限定官方用途、tree-palette/1 能力与单项 wood-tree。清单与内容分别不超过 4096 字节。基础配色必需，允许已有画法覆盖，缺项回到本版基础色。只接受每组六个不透明 RGB 十六进制颜色，拒绝未知字段、脚本、坐标和外部依赖。版本下限、监听与缓存独立于小屋，沿用摘要校验与激活前二次复查。见[实现](../../development/assets/resource-lifecycle.md#m002-第四轮)。
+[树木外观](../functional/community-assets.md#m002-树木配色)使用独立 catalog/2 目录，限定官方用途、tree-palette/1 能力与单项 wood-tree。清单与内容分别不超过 4096 字节。基础配色必需，允许已有画法覆盖，缺项回到本版基础色。只接受每组六个不透明 RGB 十六进制颜色，拒绝未知字段、脚本、坐标和外部依赖。版本下限、监听与缓存独立于小屋，沿用摘要校验与激活前二次复查。见[实现](../../development/assets/M002.md#m002-第四轮)。
 
 ### M002 树木造型与品种
 
-[官方品种](../functional/community-assets.md#m002-树木造型与品种)使用独立 catalog/2 清单，沿用 official/vara/trees 用途。tree-model/1 能力仅接受固定图元、六色、树干粗细、高度和分层树冠。每组 1 至 16 个稳定 ID，每个文件与清单各限 4096 字节。基础轮廓必需，近远轮廓可选，缺失回到同版基础。每个轮廓至多八层，不接受网格、路径、数量、坐标或行为。版本与缓存和旧配色分离，首次未采用新清单且其不存在时才可使用旧配色。完整校验后切换，损坏不混用，拒绝回放。命中与碰撞不读下载造型。[实现方案](../../development/assets/resource-lifecycle.md#m002-第五轮)
+[官方品种](../functional/community-assets.md#m002-树木造型与品种)使用独立 catalog/2 清单，沿用 official/vara/trees 用途。tree-model/1 能力仅接受固定图元、六色、树干粗细、高度和分层树冠。每组 1 至 16 个稳定 ID，每个文件与清单各限 4096 字节。基础轮廓必需，近远轮廓可选，缺失回到同版基础。每个轮廓至多八层，不接受网格、路径、数量、坐标或行为。版本与缓存和旧配色分离，首次未采用新清单且其不存在时才可使用旧配色。完整校验后切换，损坏不混用，拒绝回放。命中与碰撞不读下载造型。[实现方案](../../development/assets/M002.md#m002-第五轮)
 
 ### M002 树木季节与林冠积雪
 
-[季节表现](../functional/community-assets.md#m002-树木季节与林冠积雪)使用独立 tree-models-v2.json，沿用 catalog/2、official/vara/trees 和原数量与字节上限。tree-model/2 沿用第一版全部形状约束，新增可选 seasons 与 snow，最大嵌套深度四。seasons 只允许 spring、summer、autumn、winter，单季可整组覆盖六色 colors 或用布尔 bare 表示落叶。snow 为不透明 #RRGGBB。缺少覆盖取该件基础，未声明雪色不加雪。拒绝其他字段、脚本、坐标、外链与不合法值。季节随品种一次下载，许可与版本下限分开按能力保存。按[第七轮方案](../../development/assets/resource-lifecycle.md#m002-第七轮)兼容旧目录，禁止降版。
+[季节表现](../functional/community-assets.md#m002-树木季节与林冠积雪)使用独立 tree-models-v2.json，沿用 catalog/2、official/vara/trees 和原数量与字节上限。tree-model/2 沿用第一版全部形状约束，新增可选 seasons 与 snow，最大嵌套深度四。seasons 只允许 spring、summer、autumn、winter，单季可整组覆盖六色 colors 或用布尔 bare 表示落叶。snow 为不透明 #RRGGBB。缺少覆盖取该件基础，未声明雪色不加雪。拒绝其他字段、脚本、坐标、外链与不合法值。季节随品种一次下载，许可与版本下限分开按能力保存。按[第七轮方案](../../development/assets/M002.md#m002-第七轮)兼容旧目录，禁止降版。
 
 ### M002 地表与矿石外观
 
-[地表与矿石](../functional/community-assets.md#m002-地表与矿石外观)共用 landscape.json，catalog/2、official/vara/landscape、landscape/1。清单与单件各限 4096 字节，必须有一件 ground 和 1 至 15 个独立 ID 的岩石品种。校验 ID 对应的数据类别。仅限固定 RGB 色组、有限整数比例与图元参数，拒绝坐标、数量、脚本、外链和未知字段。按[第八轮](../../development/assets/resource-lifecycle.md#m002-第八轮)独立检查版本与缓存，整组更新。只消费宿主公开状态，兼容旧版树木和小屋。
+[地表与矿石](../functional/community-assets.md#m002-地表与矿石外观)共用 landscape.json，catalog/2、official/vara/landscape、landscape/1。清单与单件各限 4096 字节，必须有一件 ground 和 1 至 15 个独立 ID 的岩石品种。校验 ID 对应的数据类别。仅限固定 RGB 色组、有限整数比例与图元参数，拒绝坐标、数量、脚本、外链和未知字段。按[第八轮](../../development/assets/M002.md#m002-第八轮)独立检查版本与缓存，整组更新。只消费宿主公开状态，兼容旧版树木和小屋。
 
 ### M002 山体与坡面积雪
 
-[山体](../functional/community-assets.md#m002-山体与坡面积雪)单独使用 mountains.json，catalog/2、official/vara/mountains、mountain/1。1 至 16 个稳定 ID，清单和每件各限 4096 字节。仅限固定不透明 RGB 色组与有限整数比例、棱面和岩层参数，不允许未知字段、脚本、外链、位置和数量。与地表、库存和其他用途分开核验、缓存和记录修订。公开环境扩展可选布尔值 slopeSnow，整组交付，失败撤销，换环境零下载。旧版清单与客户端兼容。见[方案](../../development/assets/resource-lifecycle.md#m002-第九轮)。
+[山体](../functional/community-assets.md#m002-山体与坡面积雪)单独使用 mountains.json，catalog/2、official/vara/mountains、mountain/1。1 至 16 个稳定 ID，清单和每件各限 4096 字节。仅限固定不透明 RGB 色组与有限整数比例、棱面和岩层参数，不允许未知字段、脚本、外链、位置和数量。与地表、库存和其他用途分开核验、缓存和记录修订。公开环境扩展可选布尔值 slopeSnow，整组交付，失败撤销，换环境零下载。旧版清单与客户端兼容。见[方案](../../development/assets/M002.md#m002-第九轮)。
 
 ### M002 水域与冰雪覆盖
 
 [水域外观](../functional/community-assets.md#m002-水域与冰雪覆盖)使用独立 water.json、catalog/2、official/vara/water、water/1。1 至 16 个稳定样式 ID，必须有 default。每件及清单各限 4096 字节。固定不透明 RGB 色组、可选季节配色、枚举波纹样式与受限整数。拒绝其他字段、脚本、坐标和外链。沿用按用途分开的核验、版本、缓存和同步撤销。
 
-完整公开快照按原坐标扩展可选 waterStyle、waterIce、iceSnow。样式 ID 语法与清单一致，只在已核验的组内选择，不拼接路径。覆盖量为 0 至 10000 整数，缺省为零。与[覆盖量约定](../../development/blockchain/vara/vara-v22-abi.md)对齐。无气候查询和推算，切换环境不下载。[第十轮方案](../../development/assets/resource-lifecycle.md#m002-第十轮)
+完整公开快照按原坐标扩展可选 waterStyle、waterIce、iceSnow。样式 ID 语法与清单一致，只在已核验的组内选择，不拼接路径。覆盖量为 0 至 10000 整数，缺省为零。与[覆盖量约定](../../development/blockchain/vara/vara-v22-abi.md)对齐。无气候查询和推算，切换环境不下载。[第十轮方案](../../development/assets/M002.md#m002-第十轮)

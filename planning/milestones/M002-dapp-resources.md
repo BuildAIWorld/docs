@@ -37,7 +37,7 @@
 
 ## 第三轮加载性能
 
-按[下载与缓存](../../requirements/technical/resource-packs.md#a15-下载与缓存)和[运行方案](../../development/assets/resource-lifecycle.md#m002-第三轮)落实已确认的第三轮。范围为 [FE-0005](../boards/web/README.md#fe-0005) 与 [WN-0004](../boards/world-node/README.md#wn-0004)。不变更美术、季节规则、入场动画、钱包流程和资源目录协议。
+按[下载与缓存](../../requirements/technical/resource-packs.md#a15-下载与缓存)和[运行方案](../../development/assets/M002.md#m002-第三轮)落实已确认的第三轮。范围为 [FE-0005](../boards/web/README.md#fe-0005) 与 [WN-0004](../boards/world-node/README.md#wn-0004)。不变更美术、季节规则、入场动画、钱包流程和资源目录协议。
 
 - Web 生产构建预压缩，节点按请求协商，只有带内容指纹的构建资源可长期缓存。HTML 与目录保持可复查，普通客户端仍可取原文件。
 - 分场景按需加载，页面共用版本复查。退出时释放订阅、进行中的请求与场景资源。持久内容按摘要复用、复核和淘汰。保留后续精度、环境与解码器选择位置。
@@ -49,30 +49,30 @@
 
 ## 第五轮树木造型与品种
 
-[AST-0005](../boards/assets/README.md#ast-0005)、[WN-0006](../boards/world-node/README.md#wn-0006)、[FE-0007](../boards/web/README.md#fe-0007) 按[运行方案](../../development/assets/resource-lifecycle.md#m002-第五轮)实现官方库存树木造型与品种。仅用已有目录和松树、枫树代表样本复测 [M002-01、02、04](../../verification/assets/resource-packs.md#m002-最终验收)，不改首页装饰、季节、经济规则或链仓。
+[AST-0005](../boards/assets/README.md#ast-0005)、[WN-0006](../boards/world-node/README.md#wn-0006)、[FE-0007](../boards/web/README.md#fe-0007) 按[运行方案](../../development/assets/M002.md#m002-第五轮)实现官方库存树木造型与品种。仅用已有目录和松树、枫树代表样本复测 [M002-01、02、04](../../verification/assets/resource-packs.md#m002-最终验收)，不改首页装饰、季节、经济规则或链仓。
 
 ## 第六轮更新可靠性
 
-[FE-0008](../boards/web/README.md#fe-0008) 按[加载与切换方案](../../development/assets/resource-lifecycle.md#m002-第六轮)补测前五轮未覆盖的同步渲染失败、弱网和目录竞态。复用原有清单、只读服务和现有目录，保持五秒期限与原采集行为。核对[素材实现清单](../../verification/assets/assets.md)。
+[FE-0008](../boards/web/README.md#fe-0008) 按[加载与切换方案](../../development/assets/M002.md#m002-第六轮)补测前五轮未覆盖的同步渲染失败、弱网和目录竞态。复用原有清单、只读服务和现有目录，保持五秒期限与原采集行为。核对[素材实现清单](../../verification/assets/assets.md)。
 
 ## 第七轮树木季节与积雪
 
-[AST-0007](../boards/assets/README.md#ast-0007)、[WN-0007](../boards/world-node/README.md#wn-0007)、[FE-0009](../boards/web/README.md#fe-0009) 按[第七轮方案](../../development/assets/resource-lifecycle.md#m002-第七轮)接入树木四季与林冠积雪。沿用现有目录，不接链、不计算气候、不扩展至其他素材。
+[AST-0007](../boards/assets/README.md#ast-0007)、[WN-0007](../boards/world-node/README.md#wn-0007)、[FE-0009](../boards/web/README.md#fe-0009) 按[第七轮方案](../../development/assets/M002.md#m002-第七轮)接入树木四季与林冠积雪。沿用现有目录，不接链、不计算气候、不扩展至其他素材。
 
 ## 第八轮地表与矿石
 
-[AST-0008](../boards/assets/README.md#ast-0008)、[WN-0008](../boards/world-node/README.md#wn-0008)、[FE-0010](../boards/web/README.md#fe-0010) 按[第八轮方案](../../development/assets/resource-lifecycle.md#m002-第八轮)实现地面、矿石外观与环境组合，保持原采集和五视图兼容。
+[AST-0008](../boards/assets/README.md#ast-0008)、[WN-0008](../boards/world-node/README.md#wn-0008)、[FE-0010](../boards/web/README.md#fe-0010) 按[第八轮方案](../../development/assets/M002.md#m002-第八轮)实现地面、矿石外观与环境组合，保持原采集和五视图兼容。
 
 ## 第九轮山体与坡面积雪
 
-[AST-0009](../boards/assets/README.md#ast-0009)、[WN-0009](../boards/world-node/README.md#wn-0009)、[FE-0011](../boards/web/README.md#fe-0011) 按[第九轮方案](../../development/assets/resource-lifecycle.md#m002-第九轮)接入可独立更新的山体及坡雪，复用现有目录和交互。
+[AST-0009](../boards/assets/README.md#ast-0009)、[WN-0009](../boards/world-node/README.md#wn-0009)、[FE-0011](../boards/web/README.md#fe-0011) 按[第九轮方案](../../development/assets/M002.md#m002-第九轮)接入可独立更新的山体及坡雪，复用现有目录和交互。
 
 ## 第十轮水域与冰雪覆盖
 
-[AST-0010](../boards/assets/README.md#ast-0010)、[WN-0010](../boards/world-node/README.md#wn-0010)、[FE-0012](../boards/web/README.md#fe-0012) 按[第十轮方案](../../development/assets/resource-lifecycle.md#m002-第十轮)接入水面独立更新和冰雪覆盖，复用现有目录和交互。
+[AST-0010](../boards/assets/README.md#ast-0010)、[WN-0010](../boards/world-node/README.md#wn-0010)、[FE-0012](../boards/web/README.md#fe-0012) 按[第十轮方案](../../development/assets/M002.md#m002-第十轮)接入水面独立更新和冰雪覆盖，复用现有目录和交互。
 
 ## 第十一至十二轮收尾
 
-按[收尾方案](../../development/assets/resource-lifecycle.md#m002-第十一至十二轮)落实[最终验收](../../verification/assets/resource-packs.md#m002-最终验收)。第十一轮完成官方成品独立校验、离线样稿和批量更新，第十二轮固定构建复查性能、缓存、资源释放、交互与目录边界。对应[AST-0011](../boards/assets/README.md#ast-0011)、[FE-0013](../boards/web/README.md#fe-0013)、[WN-0011](../boards/world-node/README.md#wn-0011)。
+按[收尾方案](../../development/assets/M002.md#m002-第十一至十二轮)落实[最终验收](../../verification/assets/resource-packs.md#m002-最终验收)。第十一轮完成官方成品独立校验、离线样稿和批量更新，第十二轮固定构建复查性能、缓存、资源释放、交互与目录边界。对应[AST-0011](../boards/assets/README.md#ast-0011)、[FE-0013](../boards/web/README.md#fe-0013)、[WN-0011](../boards/world-node/README.md#wn-0011)。
 
-[逐项核对](../../verification/assets/resource-packs.md#m002-逐项核对) · [成品联验](../../verification/integration/README.md#m002-第十一轮) · [性能与边界](../../verification/integration/README.md#m002-第十二轮)。
+[逐项核对](../../verification/assets/resource-packs.md#m002-逐项核对) · [成品联验](../../verification/integration/resources.md#m002-第十一轮) · [性能与边界](../../verification/integration/resources.md#m002-第十二轮)。

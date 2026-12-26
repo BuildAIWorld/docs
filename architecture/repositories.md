@@ -18,7 +18,7 @@
 
 ## 本地目录与候选仓库
 
-保留共同父目录。候选边界共九个，分别为 my-ai-world（项目主仓与编排）、docs、blockchain、packages、assets、web、world-node、council、experiments。各模块共用一份 docs。[docs](https://github.com/BuildAIWorld/docs) 和 [blockchain](https://github.com/BuildAIWorld/blockchain) 由 BuildAIWorld 独立维护，默认分支 main。另见[共享包独立仓](#共享包独立仓)和[世界议事厅独立检出](../development/devops/README.md#世界议事厅独立检出)。[实验与编排](../development/devops/README.md#ops-0002-独立编排与实验)也已迁到同级仓。原 workspace 已按 [OPS-0005](../development/devops/README.md#ops-0005-组织主仓更名) 更名为 my-ai-world。M003 已由 BuildAIWorld 公开维护 web、assets、world-node。个人远端已归档。共同目录不设父 Git，另有组织主页 [.github](https://github.com/BuildAIWorld/.github) 和官网 [website](https://github.com/BuildAIWorld/buildaiworld.github.io) 两个独立仓。[移交验证](../verification/devops/README.md#m003-个人仓归档与本地切换)。
+共同父目录不设父 Git。主仓与八个配套仓共九个，分别为 my-ai-world（项目主仓与编排）、docs、blockchain、packages、assets、web、world-node、council、experiments。各模块共用一份 docs。[docs](https://github.com/BuildAIWorld/docs) 和 [blockchain](https://github.com/BuildAIWorld/blockchain) 由 BuildAIWorld 独立维护，默认分支 main。另见[共享包独立仓](#共享包独立仓)和[世界议事厅独立检出](../development/devops/workspace.md#世界议事厅独立检出)。[实验与编排](../development/devops/workspace.md#ops-0002-独立编排与实验)也已迁到同级仓。原 workspace 已按 [OPS-0005](../development/devops/workspace.md#ops-0005-组织主仓更名) 更名为 my-ai-world。M003 已由 BuildAIWorld 公开维护 web、assets、world-node。个人远端已归档。另有组织主页 [.github](https://github.com/BuildAIWorld/.github) 和官网 [website](https://github.com/BuildAIWorld/buildaiworld.github.io) 两个独立仓。[移交验证](../verification/devops/builds.md#m003-个人仓归档与本地切换)。
 
 浏览器游戏使用 web，沿用 FE 编号。原服务端并入 world-node，后续统一使用 WN 编号。桌面应用若立项可用 desktop，目前不建目录。仓库边界与运行实例数独立，世界节点可按部署地点运行同一套程序。历史拆分时需同时追溯旧目录，见[原仓只读预演](../notes/repository-split.md)。
 
@@ -29,15 +29,15 @@
 3. [Vara 快照](../development/blockchain/vara/README.md)的可执行接口与固定向量随 BC 一起锁定。BC 独立构建、Rust 和 TypeScript 测试只读取模块内文件。合仓时另查 DOC 与本地锁一致，拆仓后从固定版本的 DOC 导出复核，禁止构建时拉取远程文档。
 4. 共享包分别核对 protocol 和 game-core 的版本与消费方，素材核对公开授权和内容标识。先在干净检出中独立构建，再跑跨仓集成和链接核验，最后切换入口。
 
-[M001 复测](../verification/blockchain/handoff.md#收尾复测)已验证 BC 的 Vara 候选在没有 DOC 和应用源码时可构建。使用本机依赖和 protocol 分发内容。本轮验收见[首批独立仓](../verification/integration/README.md#首批独立仓)。
+[M001 复测](../verification/blockchain/handoff.md#收尾复测)已验证 BC 的 Vara 候选在没有 DOC 和应用源码时可构建。使用本机依赖和 protocol 分发内容。本轮验收见[首批独立仓](../verification/integration/repositories.md#首批独立仓)。
 
-EXP 维护[固定输入](https://github.com/BuildAIWorld/experiments/blob/main/art.json)和独立构建，仅用于重现实验。OPS 维护[同级仓版本](https://github.com/BuildAIWorld/my-ai-world/blob/main/repositories.json)和检出工具。两个仓由 BuildAIWorld 维护，版本与证据见[交接记录](../verification/devops/README.md#ops-0002)。
+EXP 维护[固定输入](https://github.com/BuildAIWorld/experiments/blob/main/art.json)和独立构建，仅用于重现实验。OPS 维护[同级仓版本](https://github.com/BuildAIWorld/my-ai-world/blob/main/repositories.json)和检出工具。两个仓由 BuildAIWorld 维护，版本与证据见[交接记录](../verification/devops/builds.md#ops-0002)。
 
-[世界议事厅](../development/council/README.md)由 [BuildAIWorld/council](https://github.com/BuildAIWorld/council) 公开仓独立维护，采用可在浏览器使用的版本化链适配。合约、ABI 和原生财务规则仍由 BC 维护。CO 与游戏 FE 独立部署，不依赖 WN 或官网上线。本地路径仍为 council，临时发布范围见[公开预览](../requirements/functional/README.md#购域名前的公开预览)。
+[世界议事厅](../development/council/README.md)由 [BuildAIWorld/council](https://github.com/BuildAIWorld/council) 公开仓独立维护，采用可在浏览器使用的版本化链适配。合约、ABI 和原生财务规则仍由 BC 维护。CO 与游戏 FE 独立部署，不依赖 WN 或官网上线。本地路径仍为 council，临时发布范围见[公开预览](../requirements/functional/sites.md#购域名前的公开预览)。
 
 ## 官网独立仓
 
-原九仓拆分范围之外新增 [BuildAIWorld/buildaiworld.github.io](https://github.com/BuildAIWorld/buildaiworld.github.io)，本地为 website。仅提供两站入口，不改变游戏和议事厅各自的构建、登录与发布。工程初始化见 [OPS-0003](../planning/boards/devops/README.md#ops-0003)。临时地址由组织和实际仓名确定。见 [Pages 路径与购域名后迁移](../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)。
+原九仓拆分范围之外新增 [BuildAIWorld/buildaiworld.github.io](https://github.com/BuildAIWorld/buildaiworld.github.io)，本地为 website。仅提供两站入口，不改变游戏和议事厅各自的构建、登录与发布。工程初始化见 [OPS-0003](../planning/boards/devops/README.md#ops-0003)。临时地址由组织和实际仓名确定。见 [Pages 路径与购域名后迁移](../development/devops/website.md#ops-0007-pages-临时入口与域名迁移)。
 
 ## 素材独立仓规划
 
@@ -55,11 +55,11 @@ EXP 维护[固定输入](https://github.com/BuildAIWorld/experiments/blob/main/a
 
 ## 共享包独立仓
 
-[BuildAIWorld/packages](https://github.com/BuildAIWorld/packages) 为公开仓库，主分支 main，使用[共享包分发方案](../development/packages/README.md#pkg-0001-公共分发)。docs 和 blockchain 仍为私有。父工程 repositories.json 固定 docs、blockchain、packages 与可选的 council。
+[BuildAIWorld/packages](https://github.com/BuildAIWorld/packages) 为公开仓库，主分支 main，使用[共享包分发方案](../development/packages/README.md#pkg-0001-公共分发)。主仓的 `repositories.json` 固定八个配套仓的联合版本。各工作树的当前提交可能不同，复现时先核对目标版本。
 
 ### M003 本地候选
 
-assets 输出受信美术和校验接口，节点服务只读成品，Web 消费程序包与受限 JSON。组织主仓负责组合和验证，采用[公开版本清单](https://github.com/BuildAIWorld/my-ai-world/blob/main/repositories.json)。[交接步骤](../development/devops/README.md#ops-0006)
+assets 输出受信美术和校验接口，节点服务只读成品，Web 消费程序包与受限 JSON。组织主仓负责组合和验证，采用[公开版本清单](https://github.com/BuildAIWorld/my-ai-world/blob/main/repositories.json)。[交接步骤](../development/devops/workspace.md#ops-0006)
 
 ## 业务 SDK 同仓维护
 

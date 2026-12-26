@@ -1,5 +1,9 @@
 # 需求决策记录
 
+[需求目录](../README.md) · [功能](../functional/README.md) · [技术](../technical/README.md) · [变更](../../changes/README.md)
+
+按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
+
 ## 业务 SDK 同仓维护
 
 2026-12-26 · 本轮明确授权本地候选联调。Web、Council、官网可先用同一份经校验的 1.0.0 本地包及完整性锁，完成代码与测试。仅本次素材 SDK 适用。npm 发布并核实远端版本、摘要和可安装性后才切换来源。合约流程不变。
@@ -8,19 +12,15 @@
 
 2026-12-26 追加授权正式发布 1.0.0 和消费端迁移。复核 npm 完整性、独立安装后切换 Web，主仓从 Web 锁定的 /node 入口生成预览清单。保留 game.json 历史组合与节点原归档。验收包括无兄弟素材仓构建、静态预览与五组清单。
 
-2026-12-26 · 已确认下列两项分阶段实施方案及[验收计划](../../verification/integration/README.md#共享-sdk-分阶段验收)，从 [BC-0610](../../planning/boards/blockchain/README.md#bc-0610) 开始。后端保持原状，运行时换部署另议。
+## 链 SDK 与分阶段发布
 
-2026-12-26 · world-node 未来共用链 SDK，本轮保持后端不变。[三端入口](../technical/README.md#三端共用链-sdk)与[验收计划](../../verification/integration/README.md#共享-sdk-分阶段验收)待确认。
+2026-12-26 · 已确认[合约、SDK、两个前端的发布顺序](../technical/README.md#合约与客户端发布顺序)、[三端入口](../technical/README.md#三端共用链-sdk)、[交接方案](../../architecture/protocols.md#合约发布与客户端升级)和[验收计划](../../verification/integration/sdk.md#共享-sdk-分阶段验收)。从 [BC-0610](../../planning/boards/blockchain/README.md#bc-0610) 开始。world-node 保留原版本，运行时换部署另议。
 
-2026-12-26 · [合约、SDK 与两个前端分阶段发布](../technical/README.md#合约与客户端发布顺序)。顺序由用户指定，[具体交接方案](../../architecture/protocols.md#合约发布与客户端升级)待确认。
+## 世界一致性与治理入口
 
 2026-12-26 · 确认[多人世界一致性](../functional/world/climate.md#多人世界一致性)及[链上唯一基准](../technical/architecture.md#物理世界的链上唯一基准)。天气允许预测，客户端无物理规则裁决权。
 
 2026-12-26 · [Council 管理台](../functional/governance/project-console.md#合约管理台)按[技术边界](../technical/project-console.md#合约管理台)区分公开查询、岗位操作、游戏行为和程序回调。普通站离线，演练不改共享链。
-
-[需求目录](../README.md) · 项目首页（`README.md`）
-
-这里保留跨领域决策和历史取舍。现行规则见[功能](../functional/README.md)和[技术](../technical/README.md)需求，后续修订见[变更记录](../../changes/README.md)。
 
 ## 到场购地与部分成交
 
@@ -36,21 +36,21 @@
 
 ## 购域名前的 Pages 路径
 
-[临时预览](../functional/README.md#购域名前的公开预览)采用同源的组织站和两个项目站，只展示公开内容。使用 [Pages 临时来源](../technical/README.md#pages-临时来源)，正式登录、签名和游戏后端需完成[独立来源迁移](../../development/devops/README.md#ops-0007-pages-临时入口与域名迁移)。
+[临时预览](../functional/sites.md#购域名前的公开预览)采用同源的组织站和两个项目站，只展示公开内容。使用 [Pages 临时来源](../technical/sites.md#pages-临时来源)，正式登录、签名和游戏后端需完成[独立来源迁移](../../development/devops/website.md#ops-0007-pages-临时入口与域名迁移)。
 
 ## 官网与两站
 
-[官网双入口](../functional/README.md#官网双入口)独立于游戏和 Council，两厅选择仍由 Council 负责。[工程方案](../../development/devops/README.md#ops-0003-官网独立初始化)覆盖公开仓库和静态首版，后续已确认[保持组织站上线](../../development/devops/README.md#ops-0004-官网公开发布与玩法黑板)。
+[官网双入口](../functional/sites.md#官网双入口)独立于游戏和 Council，两厅选择仍由 Council 负责。[工程方案](../../development/devops/website.md#ops-0003-官网独立初始化)覆盖公开仓库和静态首版，后续已确认[保持组织站上线](../../development/devops/website.md#ops-0004-官网公开发布与玩法黑板)。
 
 ## 官方引擎与第三方资源
 
-2026-12-21 · 项目组交付程序与标准，社区、第三方和 AI 按公开接口产出数据。动态资源包不能提供执行能力。维护权、展示权限与链上实例权利分别核对。见[创作体验](../functional/community-assets.md#创作者可以做什么)、[技术边界](../technical/resource-packs.md)和[变更](../../changes/README.md#ast-0001-资源包安全与升级)。
+2026-12-21 · 项目组交付程序与标准，社区、第三方和 AI 按公开接口产出数据。动态资源包不能提供执行能力。维护权、展示权限与链上实例权利分别核对。见[创作体验](../functional/community-assets.md#创作者可以做什么)、[技术边界](../technical/resource-packs.md)和[变更](../../changes/delivery.md#ast-0001-资源包安全与升级)。
 
 首期开放受限的外观、动画与声音表达，具体媒体按格式逐项验收。程序贡献与资源更新分开。发布授权、内容摘要、安全检查和运行预算独立判断。停用风险素材不改变存证或产权。见[六项设计](../../development/assets/README.md#按任务阅读)。
 
 ## 共享包初次开源
 
-[PKG-0001](../../changes/README.md#pkg-0001-公开共享包与本地文档)采用公开单仓与两个独立版本的 npm 包，保留原名及许可。本地读文档，仓库网页保留跨仓链接。
+[PKG-0001](../../changes/repositories.md#pkg-0001-公开共享包与本地文档)采用公开单仓与两个独立版本的 npm 包，保留原名及许可。本地读文档，仓库网页保留跨仓链接。
 
 ## 浏览器游戏与链下节点
 
@@ -58,7 +58,7 @@
 
 ## 世界议事厅 · 两个公开入口
 
-沿用 council 工程与「世界议事厅」总名，采用[公众议事厅与项目议事厅](../functional/governance/project-console.md#一个平台两个公开入口)。所有人均可浏览两厅，未出生用户也能用普通钱包签名建议。项目方按授权钱包对应的岗位分别行权。公开建议不产生执行权。[建议发布渠道、正式回应资格与门槛](../../notes/open-questions.md#公众建议与项目回应)待确认。
+沿用 council 工程与「世界议事厅」总名，采用[公众议事厅与项目议事厅](../functional/governance/project-console.md#一个平台两个公开入口)。所有人均可浏览两厅，未出生用户也能用普通钱包签名建议。项目方按授权钱包对应的岗位分别行权。公开建议不产生执行权。[建议发布渠道、正式回应资格与门槛](../../notes/council.md#公众建议与项目回应)待确认。
 
 ## 第四轮后 · 公开管理与游戏分工
 
@@ -124,9 +124,11 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 
 2026-12-22 · [交通工具与地貌路费](../functional/land/frontier.md#交通工具与地貌路费)以步行为最高价，持有交通工具可按地貌减免路费。减免不改变探索费、网络费和实收路费的销毁规则。
 
-2026-12-20 · [通勤与边界探索](../functional/land/frontier.md)确认即时到达。通勤有效而登记失败仍抵达，只退探索预付。路费全额用于销毁。首期全部揭晓后，外围随玩家实际发现逐格生长。
+2026-12-20 · [通勤与边界探索](../functional/land/frontier.md)确认即时到达。通勤有效而登记失败仍抵达，只退探索预付。该版采用全额销毁路费和填满中心区后扩区。后续改为按[有效费表](../../development/blockchain/README.md#合约先行与共享-sdk)分账，允许[沿共边提前扩区](../functional/world/continent.md)。
 
 ## 已确定的探索收费方案
+
+以下金额和分成是创世初始值。后续调整依[规则版本](../../development/blockchain/README.md#合约先行与共享-sdk)核验。
 
 2026-12-19 · **替代方案 C。** 无护照也可从中立中心向外探索。Vara 按成功格收 0.01 VARA，[全额销毁](../functional/economy/economy.md#探索费销毁)，不进入金库或参与分成，购地独立付款。创世已揭晓可售地直接公开，后来探索出的可售地先由发现者限时优先购买，到期公开。国家管辖与定价仍待评审。详见[探索和购地](../functional/land/exploration.md)。
 
@@ -166,11 +168,11 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 
 ## 早期游戏无自建服务
 
-2026-12-22 · 采用[静态游戏与居民互动](../functional/README.md#静态游戏与居民互动)和[链上同步约束](../technical/README.md#游戏直连)。保留 World Node 供旧入口和未来私人服务使用。发言独立部署，见 [Message 与 Genesis 分工](../../development/blockchain/README.md#bc-0503)。
+2026-12-22 · 采用[静态游戏与居民互动](../functional/client.md#静态游戏与居民互动)和[链上同步约束](../technical/client.md#游戏直连)。保留 World Node 供旧入口和未来私人服务使用。发言独立部署，见 [Message 与 Genesis 分工](../../development/blockchain/integrations.md#bc-0503)。
 
 ## 在线文档入口
 
-2026-12-22 · 官网页头增加[文档入口](../functional/README.md#在线文档站)，文档仓[独立发布](../technical/README.md#在线文档发布)。保留官网双卡与仓库 Markdown 阅读方式。
+2026-12-22 · 官网页头增加[文档入口](../functional/sites.md#在线文档站)，文档仓[独立发布](../technical/sites.md#在线文档发布)。保留官网双卡与仓库 Markdown 阅读方式。
 
 ## 签证与跨境通行
 

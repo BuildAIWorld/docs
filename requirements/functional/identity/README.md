@@ -6,3 +6,4 @@
 
 - [世界、大陆、国家与 Passport](world-passport.md)
 - [签证与跨境通行](world-passport.md#签证与跨境通行)
+- [居民与钱包交接](../world/continent.md) · [项目职务与玩家授权](../governance/project-roles.md#玩家交接与项目授权)

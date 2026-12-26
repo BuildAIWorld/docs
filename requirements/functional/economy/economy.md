@@ -2,6 +2,8 @@
 
 [需求目录](../../README.md) · [国家护照](../identity/world-passport.md) · [结算验收](phase-c-economy.md)
 
+> 对账时先分清初始示例和生效版本。探索、通勤、首售、出生与交接的费率和分成按[订单绑定的规则](../../../development/blockchain/README.md#合约先行与共享-sdk)读取。旧版固定金额或全额销毁的示例不能用于推算当前账单。DEV 锁存额与有链级凭证的实际销毁额分开核对。
+
 ## 支付与结算资产
 
 [对话创作](../land/phase-b-building.md#和-ai-agent-一起设计与铸造)的模型服务与实际制造分账。模型服务以独立的 AI Token 结算，制造按物品配方结算。

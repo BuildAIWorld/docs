@@ -1,6 +1,6 @@
 # 公众议事厅 · Public Forum
 
-[共享导航](README.md) · [项目议事厅](project-council.md) · [参与规则](../../requirements/functional/governance/project-console.md#一条建议如何流转) · [待议问题](../../notes/open-questions.md#公众建议与项目回应)
+[共享导航](README.md) · [项目议事厅](project-council.md) · [参与规则](../../requirements/functional/governance/project-console.md#一条建议如何流转) · [待议问题](../../notes/council.md#公众建议与项目回应)
 
 ## 访客和普通钱包
 

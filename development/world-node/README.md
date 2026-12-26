@@ -8,7 +8,7 @@
 
 当前 `src/api/network.ts` 从旧包根入口使用 `varaConfig`、`VaraReader` 和 `varaIdentity`，对上提供 `ChainReader` 与 `IdentityProvider`。本轮不改 world-node 的代码、依赖、锁文件、配置和数据。保留原本地 0.2.0 归档、摘要及重建所需提交。
 
-拟在[共享 SDK](../../requirements/technical/README.md#三端共用链-sdk)的 `/node` 提供上述三项接口，链仓用无浏览器的独立 Node 样例校验配置、读取、身份验证和错误处理。登录挑战、会话、账户存储继续归节点。新包样例通过不代表后端已迁移。未来另行确认后才改依赖和入口，复验登录、网络查询及存储隔离。[验收边界](../../verification/integration/README.md#共享-sdk-分阶段验收)
+拟在[共享 SDK](../../requirements/technical/README.md#三端共用链-sdk)的 `/node` 提供上述三项接口，链仓用无浏览器的独立 Node 样例校验配置、读取、身份验证和错误处理。登录挑战、会话、账户存储继续归节点。新包样例通过不代表后端已迁移。未来另行确认后才改依赖和入口，复验登录、网络查询及存储隔离。[验收边界](../../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
 ## 实现与依赖
 
@@ -24,4 +24,4 @@
 
 ## 对接前核对
 
-[登录与数据边界](../../architecture/overview.md#登录验收) · [现有模块与实验](../../verification/assets/assets.md#独立模块和实验) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+[登录与数据边界](../../architecture/legacy.md#登录验收) · [现有模块与实验](../../verification/assets/assets.md#独立模块和实验) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。

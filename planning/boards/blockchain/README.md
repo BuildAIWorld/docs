@@ -2,17 +2,17 @@
 
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/blockchain/README.md) · [验证](../../../verification/blockchain/README.md)
 
-[基础世界四轮](../../../verification/blockchain/handoff.md)已完成隔离 DEV 交付，本阶段无剩余实施项。[上层业务接入](../../../development/blockchain/vara/vara-v26-abi.md#上层业务接入清单)限新建实例，正式创世与发布仍受阻。
+[基础世界四轮](../../../verification/blockchain/handoff.md)记录早期隔离 DEV 的交付范围。按[版本索引](../../../development/blockchain/vara/README.md)区分新旧世界。正式创世另查[冻结评审](../../../verification/blockchain/round-4.md#bc-0408-冻结评审)。
 
 ## BC-0610
 
-**Testing · 合约规则公开查询与独立发布验证**　[合约设计](../../../development/blockchain/README.md#合约先行与共享-sdk) · [验证](../../../verification/blockchain/README.md#bc-0610) · [分阶段验收](../../../verification/integration/README.md#共享-sdk-分阶段验收)。用户已确认按序实施，先核对十一程序基线，再修改只读接口及链仓工具。SDK 与客户端在上游交付后分别推进。
+**Testing · 合约规则公开查询与独立发布验证**　[合约设计](../../../development/blockchain/README.md#合约先行与共享-sdk) · [验证](../../../verification/blockchain/releases.md#bc-0610) · [分阶段验收](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。用户已确认按序实施，先核对十一程序基线，再修改只读接口及链仓工具。SDK 与客户端在上游交付后分别推进。
 
 ## BC-0611
 
-2026-12-26 · 已修复 CI 缺失历史快照，[本地与远端复验通过](../../../verification/blockchain/README.md#bc-0611)。
+2026-12-26 · 已修复 CI 缺失历史快照，[本地与远端复验通过](../../../verification/blockchain/releases.md#bc-0611)。
 
-**Testing · Vara 三入口 npm SDK**　[BC-0610](#bc-0610) 的部署与 GitHub 发布复验后才实施。[接口与兼容性](../../../requirements/technical/README.md#三端共用链-sdk) · [独立样例与 npm 复验](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
+**Testing · Vara 三入口 npm SDK**　[BC-0610](#bc-0610) 的部署与 GitHub 发布复验后才实施。[接口与兼容性](../../../requirements/technical/README.md#三端共用链-sdk) · [独立样例与 npm 复验](../../../verification/integration/sdk.md#共享-sdk-分阶段验收)。
 
 ## 基础世界待办
 
@@ -64,21 +64,21 @@
 
 ## BC-0501
 
-**Testing · Web 游戏接入**　[方案](../../../development/blockchain/README.md#bc-0501) · [FE-0001](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/blockchain/README.md#bc-0501)
+**Testing · Web 游戏接入**　[方案](../../../development/blockchain/integrations.md#bc-0501) · [FE-0001](../web/README.md#fe-0001) · [本地验证，待验收](../../../verification/blockchain/adapters.md#bc-0501)
 
 ## BC-0502
 
-2026-12-26 · ABI 28 [合约管理台](../../../verification/blockchain/README.md#合约管理台)已接入，隔离联验通过，未逐笔验完全部权限，待用户验收。
+2026-12-26 · ABI 28 [合约管理台](../../../verification/blockchain/clients.md#合约管理台)已接入，隔离联验通过，未逐笔验完全部权限，待用户验收。
 
-In Progress · [Council 浏览器适配](../../../development/blockchain/README.md#bc-0502-council-浏览器适配)，隔离 DEV 查询、岗位与原生财务已完成[本机回归](../../../verification/blockchain/README.md#bc-0502)，个人扩展和用户验收待办。
+In Progress · [Council 浏览器适配](../../../development/blockchain/integrations.md#bc-0502-council-浏览器适配)，隔离 DEV 查询、岗位与原生财务已完成[本机回归](../../../verification/blockchain/adapters.md#bc-0502)，个人扩展和用户验收待办。
 
 ## BC-0503
 
-**Testing · 分区居民、公开留言和直连 SDK**　[实施与验收](../../../development/blockchain/README.md#bc-0503) · [独立 Message 与构建前订阅检查已在 DEV 通过，待验收](../../../verification/blockchain/README.md#bc-0503)。测试网联验受外部节点和部署限制。
+**Testing · 分区居民、公开留言和直连 SDK**　[实施与验收](../../../development/blockchain/integrations.md#bc-0503) · [独立 Message 与构建前订阅检查已在 DEV 通过，待验收](../../../verification/blockchain/adapters.md#bc-0503)。测试网联验受外部节点和部署限制。
 
 ## BC-0504
 
-**In Review · Genesis 内部职责拆分**　[首轮范围与验收](../../../development/blockchain/contract-domains.md#首轮范围与验收)已确认。[源码回归和构建对照](../../../verification/blockchain/README.md#bc-0504)。首轮摘要差异已在后续 DEV 重构中复编并更新单一清单。见[后续复核](../../../verification/blockchain/README.md#bc-0504-后续复核)。新部署设计另归 M004。
+**In Review · Genesis 内部职责拆分**　[首轮范围与验收](../../../development/blockchain/contract-domains.md#首轮范围与验收)已确认。[源码回归和构建对照](../../../verification/blockchain/adapters.md#bc-0504)。首轮摘要差异已在后续 DEV 重构中复编并更新单一清单。见[后续复核](../../../verification/blockchain/adapters.md#bc-0504-后续复核)。新部署设计另归 M004。
 
 ## M004 新世界合约
 
@@ -114,11 +114,11 @@ In Progress · [Council 浏览器适配](../../../development/blockchain/README.
 
 ## BC-0608
 
-**In Progress · 新世界切换与旧路径退役**　[本机候选](../../../verification/blockchain/M004.md#bc-0608-本机-dev-候选部署)已部署，[双端联验](../../../verification/integration/README.md#m004-客户端联验)已验证同块读取、拒签及两次临时世界实签。[通勤回执](../../../verification/blockchain/M004.md#bc-0608-行程回执与订单查询)已区分全退与仅退登记费。[同块详情和错误清单](../../../verification/blockchain/M004.md#bc-0608-地块详情与错误清单)已复测。[静态七程序与完整十程序](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口)已分开核验。注册库与部署入口共用注册及准入实现。[同机干净检出与空链复建](../../../verification/blockchain/M004.md#同机干净检出与空链复建)已通过。[Web、Council 与主仓本机预览](../../../verification/integration/README.md#m004-本地入口统一)已统一到十程序。待完成其余 A11、全套回放和用户验收。依赖 [BC-0607](#bc-0607)。
+**In Progress · 新世界切换与旧路径退役**　[本机候选](../../../verification/blockchain/M004.md#bc-0608-本机-dev-候选部署)已部署，[双端联验](../../../verification/integration/world.md#m004-客户端联验)已验证同块读取、拒签及两次临时世界实签。[通勤回执](../../../verification/blockchain/M004.md#bc-0608-行程回执与订单查询)已区分全退与仅退登记费。[同块详情和错误清单](../../../verification/blockchain/M004.md#bc-0608-地块详情与错误清单)已复测。[静态七程序与完整十程序](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口)已分开核验。注册库与部署入口共用注册及准入实现。[同机干净检出与空链复建](../../../verification/blockchain/M004.md#同机干净检出与空链复建)已通过。[Web、Council 与主仓本机预览](../../../verification/integration/world.md#m004-本地入口统一)已统一到十程序。待完成其余 A11、全套回放和用户验收。依赖 [BC-0607](#bc-0607)。
 
 [直连钱包可用余额](../../../verification/blockchain/M004.md#bc-0608-直连钱包可用余额)已恢复并与节点对账。
 
-新建持久游戏限七程序，已有部署不变，未实际部署。[暂缓开放验证](../../../verification/integration/README.md#暂缓工坊和治理)
+新建持久游戏限七程序，已有部署不变，未实际部署。[暂缓开放验证](../../../verification/integration/world.md#暂缓工坊和治理)
 
 直连游戏已统一 Vara 地址的选择、展示和复制。[多钱包模拟与浏览器核验](../../../verification/blockchain/M004.md#bc-0608-直连钱包地址)
 
@@ -126,4 +126,4 @@ In Progress · [Council 浏览器适配](../../../development/blockchain/README.
 
 Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 轮次、地貌、到场交割、SDK 与 DEV 联验 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)
 
-[FE-0026 配套](../web/README.md#fe-0026) · World v4 玩家 SDK [接口验证](../../../verification/blockchain/README.md#fe-0026)，不改变原 M005 验收范围。
+[FE-0026 配套](../web/README.md#fe-0026) · World v4 玩家 SDK [接口验证](../../../verification/blockchain/clients.md#fe-0026)，不改变原 M005 验收范围。

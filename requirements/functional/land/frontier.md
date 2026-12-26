@@ -1,6 +1,6 @@
 # 无主之地 · 通勤、边界探索与连续地形
 
-2026-12-20 · [DEV v23](../../../development/blockchain/vara/vara-v23-abi.md) 实现链上位置、通勤和连续探索登记。合约阶段仅做隔离测试。[Web 五轮联验](../../../verification/integration/README.md#fe-0001-五轮联验)记录后续客户端接入范围。[需求目录](../../README.md) · [现有合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) · [竞探与购买](exploration.md) · [土地网格](land-grid.md)
+2026-12-20 · [DEV v23](../../../development/blockchain/vara/vara-v23-abi.md) 实现链上位置、通勤和连续探索登记。合约阶段仅做隔离测试。[Web 五轮联验](../../../verification/integration/world.md#fe-0001-五轮联验)记录后续客户端接入范围。[需求目录](../../README.md) · [现有合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) · [竞探与购买](exploration.md) · [土地网格](land-grid.md)
 
 本轮只覆盖无主之地。[本地 DEV v28](../../../verification/blockchain/M005.md) 已接入探索、批量通勤与渐进地形。保留已有竞探、优先购买及资源总账。探索只需到达已知边界，购地须[逐格到场](exploration.md#到场购地与部分成交)。采集、开荒的到场要求不变。行政归属留待另案。[技术方案与验收](../../../development/blockchain/frontier.md) · [实现进度](../../../verification/blockchain/frontier.md)
 
@@ -33,6 +33,8 @@
 
 ## 2. 到达与登记独立结算
 
+初始费表示例中路费全额用于销毁。World v4 的路费和分成以[实际订单版本](../../../development/blockchain/README.md#合约先行与共享-sdk)为准。
+
 以下沿用无主之地规则。建国后另按[签证与跨境通行](../identity/world-passport.md#签证与跨境通行)检查实际路线。缺少所需签证属于通勤本身无效。
 
 - **即时抵达。** 通勤确认即更新位置，无现实时间倒计时。选择已知目的地可以单独通勤，选择未知格可以一次签名先通勤到边界再登记。路线记录上链。
@@ -58,6 +60,10 @@
 **待确认。** 汽车、自行车和马各自适用的地貌及单价、飞机的统一最低档是否也为 0，以及持有多种工具时如何选择和换乘。
 
 ## 3. 首期与外围
+
+**World v4 的边界判定**见[大陆开放](../world/continent.md)和[跨区复测](../../../verification/packages/README.md#fe-0026)。例如 (127, 0) 已揭晓，(128, 0) 仍未知，只要坐标有效、容量未满且符合登记条件，就可以向东申请。中心区的空缺不影响这条共边。
+
+**版本对照**　早期版本（含 v28）回放使用“填满后才能扩区”的限制，World v4 已取消此条件。
 
 首期 256 × 256 共 65,536 格必须全部揭晓，包括深海、公共地和孤立的内部空缺。无需售完、入住或开荒。最后一格结算后的下一轮才允许从四周共边向外推进。不得同批跨出首期。
 

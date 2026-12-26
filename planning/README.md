@@ -2,13 +2,7 @@
 
 [文档首页](../README.md) · [路线图](roadmap.md) · [未分配工作](backlog.md) · [里程碑](milestones/README.md) · [看板规则](boards/README.md) · [模块映射](../architecture/repositories.md)
 
-[M005 探索生成与到场购地](milestones/M005-exploration-and-purchase.md) · [八项 P0 本地 DEV 验收](../verification/blockchain/M005.md)
-
-[M004 基础世界合约重构与性能提升](milestones/M004-world-contracts.md) · [链仓分轮工作项](boards/blockchain/README.md#bc-0601)
-
-**当前 DApp 开发**　[M002 资源独立更新](milestones/M002-dapp-resources.md) · [验收对照](../verification/assets/resource-packs.md#m002-逐项核对) · [素材](boards/assets/README.md#ast-0011) · [世界节点](boards/world-node/README.md#wn-0011) · [Web](boards/web/README.md#fe-0013)
-
-**阶段交接**　[四轮 DEV 复测与接手条件](../verification/blockchain/handoff.md) · [M001 基础世界](milestones/M001-world-foundations.md) · [基础四轮 DEV 记录](boards/blockchain/iterations/README.md#基础世界已完成) · [世界议事厅筹备](boards/council/iterations/round-01.md) · [下一步前端准备](boards/web/README.md#fe-0001)
+按交付目标查[里程碑与依赖](roadmap.md)，按编号查下面的主责看板。尚未编号的候选归待办池，已结束轮次保留当时的交接范围。跨模块实测集中在[联合验收](../verification/integration/README.md)。
 
 | 模块 | 工作项 | 候选 | 轮次 | 设计 | 验收 |
 | --- | --- | --- | --- | --- | --- |
@@ -21,5 +15,3 @@
 | 实验 | [EXP 看板](boards/experiments/README.md) | [待办池](boards/experiments/backlog.md) | [迭代](boards/experiments/iterations/README.md) | [方案](../development/experiments/README.md) | [验证](../verification/experiments/README.md) |
 | 工程运维 | [OPS 看板](boards/devops/README.md) | [待办池](boards/devops/backlog.md) | [迭代](boards/devops/iterations/README.md) | [方案](../development/devops/README.md) | [验证](../verification/devops/README.md) |
 | 文档 | [DOC 看板](boards/docs/README.md) | [待办池](boards/docs/backlog.md) | [迭代](boards/docs/iterations/README.md) | [方案](../development/docs/README.md) | [验证](../verification/docs/README.md) |
-
-任务状态只在所属模块看板更新。这里按模块导航，轮次页保留当时的范围、结论和证据。查看跨模块结果请前往[联合验收](../verification/integration/README.md)。

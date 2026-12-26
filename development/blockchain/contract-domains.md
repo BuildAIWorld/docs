@@ -28,7 +28,7 @@
 
 ## BC-0504 合约分工与首轮重构
 
-[工作项](../../planning/boards/blockchain/README.md#bc-0504) · [验证](../../verification/blockchain/README.md#bc-0504) · [基础协议](../../requirements/technical/protocol-foundations.md) · [居民与国家护照](../../requirements/functional/identity/world-passport.md#身份与编号)
+[工作项](../../planning/boards/blockchain/README.md#bc-0504) · [验证](../../verification/blockchain/adapters.md#bc-0504) · [基础协议](../../requirements/technical/protocol-foundations.md) · [居民与国家护照](../../requirements/functional/identity/world-passport.md#身份与编号)
 
 每项事实只允许一个账本写入。以下按业务归类，部署仍遵循上文的解耦次序。普通游戏使用 WorldRegistry、Genesis、Birth，启用分区留言时另接 Message。Workshop 与 VotingBond 分别供制造和治理场景使用。Extension 限协议演练，旧 Passport、Land、Gather 只作历史回归。未来地权和国家护照不能直接复用旧程序的授权。
 

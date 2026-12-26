@@ -16,44 +16,44 @@
 
 ## WN-0003
 
-**Testing · 多资源只读分发与首轮兼容**　[M002 第二轮](../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第二轮)。 [待验收](../../../verification/world-node/README.md#wn-0003)
+**Testing · 多资源只读分发与首轮兼容**　[M002 第二轮](../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [实现方案](../../../development/assets/M002.md#m002-第二轮)。 [待验收](../../../verification/world-node/README.md#wn-0003)
 
 ## WN-0004
 
-**Testing · 构建资源压缩协商与指纹缓存**　[M002 第三轮](../../milestones/M002-dapp-resources.md#第三轮加载性能) · [加载方案](../../../development/assets/resource-lifecycle.md#m002-第三轮)。 [待验收](../../../verification/world-node/README.md#wn-0004)
+**Testing · 构建资源压缩协商与指纹缓存**　[M002 第三轮](../../milestones/M002-dapp-resources.md#第三轮加载性能) · [加载方案](../../../development/assets/M002.md#m002-第三轮)。 [待验收](../../../verification/world-node/README.md#wn-0004)
 
 ## WN-0005
 
-**Testing · 树木清单与只读内容隔离**　[M002 第四轮](../../milestones/M002-dapp-resources.md#第四轮跨视图素材) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第四轮)。 [待验收](../../../verification/world-node/README.md#wn-0005)
+**Testing · 树木清单与只读内容隔离**　[M002 第四轮](../../milestones/M002-dapp-resources.md#第四轮跨视图素材) · [实现方案](../../../development/assets/M002.md#m002-第四轮)。 [待验收](../../../verification/world-node/README.md#wn-0005)
 
 ## WN-0006
 
-**Testing · 树木品种清单与内容验证**　[M002 第五轮](../../milestones/M002-dapp-resources.md#第五轮树木造型与品种) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第五轮)。 [待验收](../../../verification/world-node/README.md#wn-0006)
+**Testing · 树木品种清单与内容验证**　[M002 第五轮](../../milestones/M002-dapp-resources.md#第五轮树木造型与品种) · [实现方案](../../../development/assets/M002.md#m002-第五轮)。 [待验收](../../../verification/world-node/README.md#wn-0006)
 
 ## WN-0007
 
-**Testing · 季节树形只读分发**　[M002 第七轮](../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第七轮) · [待验收](../../../verification/world-node/README.md#wn-0007)
+**Testing · 季节树形只读分发**　[M002 第七轮](../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [实现方案](../../../development/assets/M002.md#m002-第七轮) · [待验收](../../../verification/world-node/README.md#wn-0007)
 
 ## WN-0008
 
-**Testing · 地表与矿石只读分发**　[M002 第八轮](../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第八轮) · [待验收](../../../verification/world-node/README.md#wn-0008)
+**Testing · 地表与矿石只读分发**　[M002 第八轮](../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [实现方案](../../../development/assets/M002.md#m002-第八轮) · [待验收](../../../verification/world-node/README.md#wn-0008)
 
 ## WN-0009
 
-**Testing · 山体只读分发**　[M002 第九轮](../../milestones/M002-dapp-resources.md#第九轮山体与坡面积雪) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第九轮) · [待验收](../../../verification/world-node/README.md#wn-0009)
+**Testing · 山体只读分发**　[M002 第九轮](../../milestones/M002-dapp-resources.md#第九轮山体与坡面积雪) · [实现方案](../../../development/assets/M002.md#m002-第九轮) · [待验收](../../../verification/world-node/README.md#wn-0009)
 
 ## WN-0010
 
-**Testing · 水域只读分发**　[M002 第十轮](../../milestones/M002-dapp-resources.md#第十轮水域与冰雪覆盖) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第十轮) · [待验收](../../../verification/world-node/README.md#wn-0010)
+**Testing · 水域只读分发**　[M002 第十轮](../../milestones/M002-dapp-resources.md#第十轮水域与冰雪覆盖) · [实现方案](../../../development/assets/M002.md#m002-第十轮) · [待验收](../../../verification/world-node/README.md#wn-0010)
 
 ## WN-0011
 
-**Testing · 固定构建批量更新联验**　[M002 收尾](../../milestones/M002-dapp-resources.md#第十一至十二轮收尾) · [实现方案](../../../development/assets/resource-lifecycle.md#m002-第十一至十二轮) · [待验收](../../../verification/world-node/README.md#wn-0011)
+**Testing · 固定构建批量更新联验**　[M002 收尾](../../milestones/M002-dapp-resources.md#第十一至十二轮收尾) · [实现方案](../../../development/assets/M002.md#m002-第十一至十二轮) · [待验收](../../../verification/world-node/README.md#wn-0011)
 
 ## WN-0012
 
-**Testing · 独立节点与校验依赖**　[M003 本地方案](../../../development/devops/README.md#ops-0006)
+**Testing · 独立节点与校验依赖**　[M003 本地方案](../../../development/devops/workspace.md#ops-0006)
 
 [本地验证](../../../verification/world-node/README.md#wn-0012) · 本地验证已完成，后续公开交接见下。
 
-2026-12-22 · [world-node 86f37cd](https://github.com/BuildAIWorld/world-node/commit/86f37cd) 已公开，[CI](https://github.com/BuildAIWorld/world-node/actions/runs/50839845172) 通过。[交接复验](../../../verification/integration/README.md#m003-公开交接复验) · 待验收。
+2026-12-22 · [world-node 86f37cd](https://github.com/BuildAIWorld/world-node/commit/86f37cd) 已公开，[CI](https://github.com/BuildAIWorld/world-node/actions/runs/50839845172) 通过。[交接复验](../../../verification/integration/repositories.md#m003-公开交接复验) · 待验收。

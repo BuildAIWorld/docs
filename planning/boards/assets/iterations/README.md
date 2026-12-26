@@ -4,7 +4,7 @@
 
 [AST-0001](../README.md#ast-0001) · A1 已确认[六项设计边界](../../../../development/assets/README.md#按任务阅读)，补齐[升级与安全流程](../../../../development/assets/resource-lifecycle.md)及[验收计划](../../../../verification/assets/resource-packs.md)。仅完成文档，未实施 A2 至 A6。
 
-[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [AST-0002](../README.md#ast-0002)，已完成首页小屋[本地联验](../../../../verification/integration/README.md#m002)，待用户验收。
+[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [AST-0002](../README.md#ast-0002)，已完成首页小屋[本地联验](../../../../verification/integration/resources.md#m002)，待用户验收。
 
 [M002 第二轮](../../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [AST-0003](../README.md#ast-0003)　[多变体联验](../../../../verification/assets/README.md#ast-0003)。
 
@@ -16,9 +16,9 @@
 
 [M002 第七轮](../../../milestones/M002-dapp-resources.md#第七轮树木季节与积雪) · [AST-0007](../README.md#ast-0007)　[季节树形数据与绘制](../../../../verification/assets/README.md#ast-0007)。固定公开输入，未接真实气候。
 
-2026-12-21 · [AST-0006](../README.md#ast-0006) 补充 Council 专用太阳徽标、字标、人物与建筑细节，见[联验](../../../../verification/integration/README.md#议事厅场景)。
+2026-12-21 · [AST-0006](../README.md#ast-0006) 补充 Council 专用太阳徽标、字标、人物与建筑细节，见[联验](../../../../verification/integration/resources.md#议事厅场景)。
 
-2026-12-21 · [AST-0006](../README.md#ast-0006) 更新暖金地块、字标、双厅插画和人物与神殿细节。[发布副本联验](../../../../verification/integration/README.md#议事厅场景)完成，待验收。
+2026-12-21 · [AST-0006](../README.md#ast-0006) 更新暖金地块、字标、双厅插画和人物与神殿细节。[发布副本联验](../../../../verification/integration/resources.md#议事厅场景)完成，待验收。
 
 2026-12-21 · [M002 第八轮](../../../milestones/M002-dapp-resources.md#第八轮地表与矿石) · [AST-0008](../README.md#ast-0008)　[地表与矿石数据及绘制](../../../../verification/assets/README.md#ast-0008)完成本机联验，待验收。
 
@@ -32,13 +32,13 @@
 
 2026-12-21 · [AST-0012](../README.md#ast-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/assets/README.md#ast-0012)
 
-2026-12-22 · [AST-0012](../README.md#ast-0012) 公开版本 9190f96 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
+2026-12-22 · [AST-0012](../README.md#ast-0012) 公开版本 9190f96 通过联合检查。[复验范围](../../../../verification/integration/repositories.md#m003-公开交接复验)
 
 - 2026-12-22 · [官网河谷](../README.md#ast-0013) 本地实施完成，[验证](../../../../verification/assets/README.md#ast-0013)待验收，未发布。
 
 - 2026-12-22 · [官网星球开场](../README.md#ast-0014) 本地完成，[验证及限制](../../../../verification/assets/README.md#ast-0014)待验收，未发布。
 
-2026-12-22 · [AST-0015 游戏天气与球面](../README.md#ast-0015) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/README.md#fe-0001-五轮联验)。
+2026-12-22 · [AST-0015 游戏天气与球面](../README.md#ast-0015) 已完成隔离验证，待验收。见[五轮证据与限制](../../../../verification/integration/world.md#fe-0001-五轮联验)。
 
 2026-12-23 · AST-0002 [地块地界](../../../../verification/assets/README.md#地块地界)已接入，待验收和真机回归。
 
@@ -52,4 +52,4 @@
 
 2026-12-26 · [AST-0019](../README.md#ast-0019) 同仓 SDK 候选通过[隔离验证](../../../../verification/assets/README.md#ast-0019)，保留原应用锁。发布与迁移另行授权。
 
-2026-12-26 · [AST-0019](../README.md#ast-0019) 补齐三端入口，179 文件本地候选通过[联验](../../../../verification/integration/README.md#素材-sdk-三端联调)。
+2026-12-26 · [AST-0019](../README.md#ast-0019) 补齐三端入口，179 文件本地候选通过[联验](../../../../verification/integration/sdk.md#素材-sdk-三端联调)。

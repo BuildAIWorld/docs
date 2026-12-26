@@ -6,3 +6,6 @@
 
 - [国家货币、DeFi 与财政](economy.md)
 - [阶段 C｜经济结算与系统联调](phase-c-economy.md)
+- [国家财政与投票](../governance/fiscal-governance.md) · [逐格购地与退款](../land/exploration.md#到场购地与部分成交)
+
+对账时区分原生币、国家货币、模型服务和制造支出。历史费率按[订单版本](../../../development/blockchain/README.md#合约先行与共享-sdk)复核。

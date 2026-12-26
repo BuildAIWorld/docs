@@ -12,7 +12,7 @@
 ## 模块指南
 
 - [区块链](blockchain/README.md)　Vara 合约、链适配与权威结算
-- [世界议事厅](council/README.md)　[公众建议](council/public-forum.md)与[项目治理](council/project-council.md)，共享静态站（筹备）
+- [世界议事厅](council/README.md)　[公众建议](council/public-forum.md)与[项目治理](council/project-council.md)，共享静态站与隔离治理演练
 - [Web 前端](web/README.md)　浏览器交互、三维场景与钱包操作
 - [世界节点](world-node/README.md)　链下 API、登录、玩家记录、原件与公共缓存
 - [游戏素材](assets/README.md)　系统模型、公共素材与组织投稿边界
@@ -21,4 +21,11 @@
 - [工程运维](devops/README.md)　工作区编排、构建与 CI
 - [文档](docs/README.md)　决策、设计、进度与交付证据
 
-[Vara 版本快照](blockchain/vara/README.md#vara-版本快照)
+## 跨模块阅读路径
+
+| 从哪里入手 | 下一步 |
+| --- | --- |
+| [Vara 版本快照](blockchain/vara/README.md#vara-版本快照) | [合约与 SDK](blockchain/README.md#合约先行与共享-sdk) → [玩家端](web/integration.md)或[治理端](council/README.md#治理入口迁移) |
+| [购地与退款](blockchain/M005.md#行程与结算) | [离线算法](packages/README.md#m005) → [地图反馈](web/map.md) → [逐格核对](../verification/blockchain/M005.md#八项核对) |
+| [资源校验](assets/resource-lifecycle.md) | [动态内容](assets/M002.md)与[构建依赖](assets/README.md#ast-0019)分别验收 |
+| [官网入口](devops/website.md) | [文档转换](docs/README.md#doc-0004)与[官网验收](../verification/devops/website.md) |

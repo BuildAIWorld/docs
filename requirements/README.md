@@ -1,12 +1,16 @@
 # MyAIWorld｜需求目录
 
-[文档总导航](../README.md) · 返回项目首页（`README.md`）
+[文档总导航](../README.md) · [项目首页](https://github.com/BuildAIWorld/my-ai-world)
 
 [功能需求](functional/README.md) · [技术需求](technical/README.md) · [已确认决策](decisions/README.md) · [待评审问题](../notes/open-questions.md) · [变更记录](../changes/README.md)
 
 本目录按需求主责归类。产品行为与系统约束同时变化时，分别更新并互链。下文保留早期产品阶段划分，具体实现以[当前进度](../planning/README.md)为准。
 
-需求 v0.9 · 2026-12-19 · [无主之地现状与合约计划](../development/blockchain/vara/vara-contracts.md)
+| 阅读目的 | 从这里进入 |
+| --- | --- |
+| 了解玩家权益 | [居民身份](functional/identity/README.md) · [土地与建造](functional/land/README.md) · [经济](functional/economy/README.md) · [治理](functional/governance/README.md) |
+| 核对客户端行为 | [静态游戏](functional/client.md) · [地图与钱包](functional/web.md) · [官网和文档站](functional/sites.md) |
+| 核对技术限制 | [同块事实](technical/architecture.md#物理世界的链上唯一基准) · [发言证明](technical/client.md) · [发布顺序](technical/README.md#合约与客户端发布顺序) |
 
 ## 人类与 AI 共同书写世界历史
 
@@ -35,7 +39,7 @@
 
 ## 世界设计
 
-- 创世前先核对[基础设施检查表](../verification/blockchain/foundations.md)，逐项对照[长期合约接口](../development/blockchain/foundations.md)与[现有程序接口](../development/blockchain/vara/vara-v13-abi.md)。
+- 创世前先核对[基础设施检查表](../verification/blockchain/foundations.md)，逐项对照[长期合约接口](../development/blockchain/foundations.md)与[各版本程序接口](../development/blockchain/vara/README.md#vara-版本快照)。
 - [大陆基础协议与实施计划](technical/protocol-foundations.md)记录 P1–P11 的依赖顺序、实现边界和未决问题。
 - [P4 世界注册、合约继任与规则版本](technical/world-registry.md)讨论创世后哪些约束永久保持、哪些参数允许调整，以及如何验证交接。
 
@@ -45,7 +49,7 @@
 
 ## 按阶段阅读
 
-每个阶段的验收用例都放在对应文档末尾，阶段划分沿用原稿的 A、B、C。首版同时验证独立链上交易与共享三维世界。日常开发先在本机 Vara 私有链验证钱包、创世限额和资产交割，再在公共测试网联调，正式发布时才使用主网。详见[开发步骤](../development/blockchain/vara/vara.md)。24 项为早期验收清单，庄园示例只验证局部几何规则。
+每个阶段的验收用例都放在对应文档末尾，阶段划分沿用原稿的 A、B、C。首版同时验证独立链上交易与共享三维世界。日常开发先在本机 Vara 私有链验证钱包、创世限额和资产交割，再在公共测试网联调，正式发布时才使用主网。详见[开发步骤](../development/blockchain/vara/vara.md)。三张表共 25 项，含明确标注的建议，庄园示例只验证局部几何规则。
 
 | 阶段 | 主要问题 | 验收 |
 | --- | --- | --- |
@@ -72,14 +76,14 @@
 
 **已确定**是本轮产品与架构约束。**建议**是满足约束的一种方案。**待定**需要继续评审。旧文档中的候选参数须逐项核实。已验收范围见[归档](../verification/README.md)。
 
-| 主题 | 已确定 | 建议或待定 |
+| 主题 | 规则摘要 | 建议或待定 |
 | --- | --- | --- |
 | 架构 | 前后端分离，浏览器可视化、游戏业务和资产交易彻底解耦。交易由浏览器钱包插件签名，一条链对应一个大陆，首发 [Vara Network](https://vara.network/) | 建议三层采用版本化接口，独立发布与恢复 |
 | 资产规则 | 游戏元素与玩法映射到链上 Token、NFT 及其状态。游戏表现与一般玩法可升级，土地、房屋等资产的类型、使用和交易规则固定在 Vara 智能合约中，已确认历史不可篡改 | 资产编码与合约部署方案待评审 |
 | 身份 | 钱包签名登录，无护照也能探索，购照取得相应国家身份，无需邮箱、手机号或 Google 账号 | 建议优先验证 SubWallet、Talisman、Polkadot.js 浏览器插件 |
 | 世界 | 正式世界不重开，土地与有限资源在大陆创世时封顶，分批开放。创世时确定地图大小和基础网格，玩家自选购买或挖掘的位置，系统按气候和已揭晓邻边在[首次探索](functional/land/frontier.md#4-地形与资源)随机生成山海、生态与资源。多节点独立复算后链上永久确权 | 挖地资格机制、随机数方案与验证门槛待定 |
-| 探索 | 无护照可从多个已揭晓中心沿边探索。Vara 成功每格 0.01 VARA，[全额销毁](functional/economy/economy.md#探索费销毁)，发现者享有[限时优先购买权](functional/land/exploration.md#土地购买与优先期) | 链上销毁实现、优先区块数、国家管辖规则待定 |
-| 土地 | 探索与购买分开，购买成交后取得产权。创世中心可售地直接开放购买。相邻地块可拼接 | 无主之地首售价、政府出让和私人挂牌规则见[土地购买](functional/land/exploration.md#土地购买与优先期)，早期赠地重新评审 |
+| 探索 | 无护照可从多个已揭晓中心沿边探索。按[订单版本](../development/blockchain/README.md#合约先行与共享-sdk)核对探索费和分成，发现者享有[限时优先购买权](functional/land/exploration.md#土地购买与优先期) | 链上销毁实现、优先区块数、国家管辖规则待定 |
+| 土地 | 探索与购买分开，购买成交后取得产权。创世中心可售地直接开放，购买仍须[到场并逐格交割](functional/land/exploration.md#到场购地与部分成交)。相邻地块可拼接 | 无主之地首售价、政府出让和私人挂牌规则见[土地购买](functional/land/exploration.md#土地购买与优先期)，早期赠地重新评审 |
 | 产权 | [房地一体](functional/land/phase-a-world.md#房地一体与交易交付)。固定建筑随地过户，改建权和拆除返料权归新地主。可移动物品独立交易 | 组件归类细则、跨界建筑的交割与挂牌冻结方式待定 |
 | 自然资源 | 木材、矿石随地块生成，初始记录不可改，采尽不再生。公共矿区永久开放，无主地谁采到归谁，私地由地主决定开放与分成 | 分成精度、取整方式待定 |
 | 经济 | 护照和新地探索用链原生币，无主之地交易建议用原生币，国内转售用国家货币。玩家用原生币购买 [AI Token](functional/economy/economy.md#ai-token-与模型服务)，按模型实际用量支付 AI Token。建造必须同时消耗原料和国家货币。拆除可回收原料，比例按建筑类型浮动 | 建议一次链上结算扣料与收费。配方、费率、各建筑类型的具体回收比例及空投政策待定 |

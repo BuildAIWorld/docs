@@ -2,7 +2,7 @@
 
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/packages/README.md) · [验证](../../../verification/packages/README.md)
 
-已有共享类型、路径编码与离线算法。正在对齐连续探索。
+协议编码由 protocol 维护，寻路、估价与地貌回放归 game-core。见[连续探索与购地](#pkg-0004)。
 
 ## PKG-0002
 

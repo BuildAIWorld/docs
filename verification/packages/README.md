@@ -2,7 +2,7 @@
 
 [验收索引](../README.md) · [看板](../../planning/boards/packages/README.md) · [实现边界](../../development/packages/README.md) · [源码说明](https://github.com/BuildAIWorld/packages/blob/main/README.md)
 
-从工作区根运行 `npm test` 作为基础检查。专项复测按具体记录执行，标明环境、版本、结果和未验证项。
+在 `packages/` 运行 `npm test`。各次复测的版本、环境和未覆盖项见对应记录。
 
 protocol [测试](https://github.com/BuildAIWorld/packages/blob/main/protocol/test/README.md)核对固定编码、边界与还原。game-core [测试](https://github.com/BuildAIWorld/packages/blob/main/game-core/test/README.md)核对离线选路与通行成本。对接链上验证时需使用相同输入逐项对照。
 
@@ -25,7 +25,7 @@ protocol [测试](https://github.com/BuildAIWorld/packages/blob/main/protocol/te
 
 ## PKG-0003
 
-Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议、游戏核心顺序构建，16 项测试和双包安装检查通过。含 512 种地形、分叉和连续十格、部分退款、海深与坡度阈值。未发布 npm。实际路费见[隔离联调](../integration/README.md#fe-0001-隔离世界)。
+Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议、游戏核心顺序构建，16 项测试和双包安装检查通过。含 512 种地形、分叉和连续十格、部分退款、海深与坡度阈值。未发布 npm。实际路费见[隔离联调](../integration/world.md#fe-0001-隔离世界)。
 
 补充多途经点与重复经过计费后共 17 项通过，打包声明复验通过。
 
@@ -35,4 +35,4 @@ Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议�
 
 ## FE-0026
 
-2026-12-26 · Node 24.18.0，`npm --prefix packages test` 通过 20 项及双包分发检查。`game-core/src/frontier.ts` 和 `game-core/test/frontier.test.ts` 在工作树现有改动基础上验证中心未满可跨界、容量耗尽、地表权重、基价整除及零价可达性。未发布。[Web 联验](../web/README.md#fe-0026)
+2026-12-26 · Node 24.18.0，`npm --prefix packages test` 通过 20 项及双包分发检查。`game-core/src/frontier.ts` 和 `game-core/test/frontier.test.ts` 在工作树现有改动基础上验证中心未满可跨界、容量耗尽、地表权重、基价整除及零价可达性。未发布。[Web 联验](../web/client.md#fe-0026)

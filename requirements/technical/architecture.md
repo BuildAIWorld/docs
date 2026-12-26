@@ -1,6 +1,6 @@
 # 前后端架构与三层边界
 
-[需求目录](../README.md) · 项目首页（`README.md`）
+[技术需求](README.md) · [模块分工](../../architecture/boundaries.md) · [直连游戏](client.md)
 
 ## 物理世界的链上唯一基准
 
@@ -108,7 +108,7 @@
 
 ## 当前代码边界
 
-[工程边界与玩家流程](../../architecture/overview.md)记录各端目录和接口。世界入口不连接钱包或区块链。进入大陆后，浏览器通过适配器核验网络并读取链上数据，玩家可选择签名登录。后端按网络和钱包地址管理会话，WebSocket 只同步连接数。本机 Vara 的[无主之地程序](../../development/blockchain/vara/vara-contracts.md)支持探索、独立买地和采集。固定两国的护照签发只用于旧版回归。多人房间、DEX 和 AI 生成仍待开发。
+[工程边界与玩家流程](../../architecture/overview.md)区分共源预览、游戏直连、议事厅和节点会话。静态游戏使用[直连约束](client.md)，后端会话与 WebSocket 连接数仅用于[原有节点路径](../../architecture/legacy.md#登录验收)。双国护照只供旧版回归。多人房间、DEX 和 AI 生成另行验收。
 
 ## 技术依据
 

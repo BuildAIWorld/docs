@@ -1,104 +1,42 @@
 # 工程边界与玩家流程
 
-项目首页（`README.md`） · [本机开发链](../development/blockchain/vara/vara.md) · [产品架构](../requirements/technical/architecture.md)
-
-本页保留已有 DEV 流程和当时的交付范围。后续轮次见[模块看板](../planning/README.md)，已验证环境见[验收记录](../verification/README.md)。
-
-## 按玩家流程交付
-
-| 顺序 | 玩家操作 | 本轮状态与验收 |
-| --- | --- | --- |
-| 1 | 浏览世界、连接钱包、签名登录 | 本轮已实现。未登录可浏览。按链和钱包地址恢复身份，签名不触发付款 |
-| 2 | 进入 /vara，选择创世中心 | DEV 可切换悬浮地块和全域地图，无需护照 |
-| 3 | 共边探索、独立购买 | DEV 支持竞探、退款和优先购买，也可直接买创世可售地 |
-| 4 | 采集与开荒 | 公共地和自有土地可采木材与矿石。自有合格地块可用 2 木材和 1 矿石开荒 |
-| 5 | [进入地块](#地块经营阶段目标) | DEV 可进入已揭晓格，切换俯瞰与第三人称，查看相邻土地，点选资源与开荒 |
-| 6 | 建国、治理、交易与 AI 建造 | 依[合约重构计划](../development/blockchain/vara/vara-contracts.md)分阶段验收 |
-
-每轮先在 dev 验证，交付可审查的改动与下一步建议，确认后再继续下一个玩家流程。公开网络联调和主网发布分别进行。
-
-## 可独立迁出的工作区
-
-| 工作区 | 职责 | 可依赖的内部包 |
-| --- | --- | --- |
-| `packages/protocol` | 共享数据类型、钱包与验签接口、登录消息格式 | 无 |
-| `packages/game-core` | 探索边界、沙盘计费与结构描述，不依赖渲染引擎 | @myaiworld/protocol |
-| experiments（`experiments/README.md`） | 独立沙盘、邻里与蓝图实验，不进入正式构建 | 仅使用获准的系统绘图与标志，可按需引入公开接口 |
-| [blockchain/vara](https://github.com/BuildAIWorld/blockchain/tree/main/vara) | Vara 节点和配置、RPC、钱包插件、验签、链上测试、[合约目录](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts) | @myaiworld/protocol |
-| `world-node` | 签名登录、会话存储、大陆配置、WebSocket、账户原件与公共缓存 | 协议包、游戏规则包及 network.ts（`world-node/src/api/network.ts`） 选用的链服务端入口 |
-| `web` | 全大陆共用的界面、多语言、三维场景和登录交互 | 协议包、游戏规则包及 networks.ts（`web/src/networks.ts`） 注册的浏览器钱包入口 |
-
-链包通过 `@myaiworld/vara/wallet` 提供纯浏览器适配器，通过包主入口提供链查询和服务端验签，通过 `/runtime` 提供开发节点启动能力。根目录 `scripts/run.mjs` 组装这些组件。前端和后端各自构建，通过 HTTP 和 WebSocket 通信。只有运行构建版时，根启动器才传入 `WEB_DIST` 让 API 兼任静态文件服务。
-
-先构建协议包，再构建游戏规则包和各链适配包。`@myaiworld/protocol` 和 `@myaiworld/game-core` 已[公开发布到 npm](../verification/packages/README.md#pkg-0002)，父工程开发时仍链接本地源码。链适配包沿用原有分发方式。拆分后前后端各自安装匹配版本，保留各自的源码、测试、package.json 和 tsconfig.json，分别维护锁文件和 CI。未发布的版本可用 `npm pack` 输出本地压缩包，再在独立目录以 `file:` 引用。新增链时在 `blockchain/<网络名>/` 实现相同接口，注册适配器并补充对应网络文案，不复制游戏界面。
-
-## 数据隔离
-
-- `blockchain/vara/.local/` 保存本机节点程序、链数据和独立脚本使用的测试文件。链上资产规则、产权和余额由对应网络管理。
-- `world-node/.local/<dev|test|main>/postgres/` 在首次访问会话库时创建，存储网络、规范化公开地址、创世哈希、来源、会话令牌摘要和到期时间。旧版会话在事务中按原玩家记录回填网络和地址，再删除自增编号及其引用。开发期采用单进程嵌入式 [PGlite](https://pglite.dev/docs/)。登录挑战暂存在当前进程，重启后未签署的挑战失效。多实例部署前需改用共享 PostgreSQL 和原子消费的一次性挑战存储。
-- 浏览器保存语言、余额可见偏好、上次访问的国家路径、标签页视角和服务端签发的会话 Cookie。私钥由钱包管理。各工作区均忽略 `.local/`，Vite 拒绝读取该目录。
-
-## 登录验收
-
-1. 在根目录运行 `npm run dev`。打开[开发页](http://127.0.0.1:5173/)，选择 Vara 后顶部应为 Vara DEV，部署合约后未登录也能浏览各国真实地图。
-2. 连接支持 [signRaw](https://polkadot.js.org/docs/extension/cookbook/) 的浏览器钱包，选择可用于本机链的账户。当前适配 sr25519 和 ed25519。连接只读取账户，点击“签名登录”才会请求签名。
-3. 前端向 `POST /api/auth/challenge` 提交公开地址。服务端发出五分钟有效的随机数并绑定浏览器。前后端按共享协议各自生成登录消息，包含站点、用途、网络、创世哈希、钱包地址和到期时间。签名前在钱包核对内容。拒签后可重试。
-4. `POST /api/auth/login` 消费挑战并验签。成功后发放 24 小时有效的 HttpOnly、SameSite=Strict 会话 Cookie，HTTPS 开启 Secure。刷新页面后通过 `GET /api/auth/session` 恢复当前链的钱包会话。服务端对钱包地址做规范化，同一公钥的不同 SS58 前缀不会产生多个玩家。
-5. 点击“退出登录”调用 `POST /api/auth/logout`。“切换账户”会先注销当前会话，再显示钱包选择界面。若已连接的钱包通知当前账户不再可用，页面也会退出。刷新恢复会话不会重新授权插件。切换网络须重新登录。登录不购买护照，也不授予挖地权限。
-6. 运行 `npm run check` 验证构建、重放拦截、跨站与跨网络隔离、会话恢复和注销。插件弹窗及真机兼容性另行验收。
-
-本地默认接受 127.0.0.1 或 localhost 的前端和 API 端口。独立部署时用同一公共源反向代理 `/api` 和 `/ws`，设置 `APP_ORIGIN` 并保留原始 Host。应用端口只供可信代理访问。
-
-
-## 世界导航验收
-
-从世界入口进入 `/vara`，按[无主之地创世测试](../development/blockchain/vara/vara.md#无主之地创世测试)核对中心、真实格号、探索与首售。浏览不要求登录。签名和付款分开，切换钱包后重读库存与优先权。生产静态服务对浏览器访问的 `/vara` 返回应用入口，API 和静态资源未命中仍返回 404。
-
-## 旧版国别地图回归
-
-下文涉及两国导航、护照和国别土地的数据流仅供旧版回归。
-
-1. 打开 `/`，确认右上角只有带国旗的语言菜单，浏览器尚未查询会话、连接链节点或游戏 WebSocket。分别访问 `/vara/aurora` 和 `/vara/solara` 验证旧地图。大陆模型只用于导航。应用入口（`web/src/main.tsx`） 通过场景接口分别注入世界地图和国家地图。
-2. 游客通过 [Vara 只读适配器](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/atlas.ts) 获取国家、创世格与已确认地块。该接口不提供报价或签名。账户恢复后按国家核对护照，持照玩家再使用带交易功能的土地客户端。
-3. 用同一地块链接分别以游客和地主身份访问，地形及余量应一致，操作权限应不同。刷新后保持位置。切换钱包、退出登录或会话失效后，旧护照与个人库存应消失。未签名的选格和交易报价不恢复。
-4. 在大陆个人中心核对可用余额、钱包地址和各国护照，在国家个人中心核对本国护照、土地和库存。点击左上角标志返回世界，确认页面连接释放，再次进入大陆后恢复有效会话。
-5. 生产静态服务对浏览器访问的 `/vara` 路径返回应用入口，API 和静态资源未命中时仍应返回 404。独立托管前端时需配置等效的 HTML 回退。
-
-## 旧版国家与护照验收
-
-1. 浏览器在 features/passport（`web/src/features/passport`） 内完成资料填写、公开确认和付款预览。UI（`web/src/ui`） 通过 应用层（`web/src/app`） 切换国家，三维引擎（`web/src/engine`） 只接收公开场景数据。
-2. [Vara SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passport.ts) 按需加载，核验本机链身份，以同一最终区块读取两国和护照，报价使用原生币最小单位。登录会话恢复后，可直接查看已有护照，支付时重新授权相同公钥的钱包。
-3. 只有点击签名付款才请求交易签名。消息入队后继续读取最终确认状态，核对护照资料和序号对应的持有人。超时、拒签或断线时先刷新查验，避免重复提交。后端不保存、颁发或撤销护照。
-4. 大陆页和国家个人中心点选护照均只查看证件，关闭后保留当前位置。大陆页点击“进入国家”后清空之前的选格。进入本机链上地图后，[土地合约](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/land/README.md)向签发合约核验消息发送者的本国护照。导航记录和后端会话均不能授权过户或探索。
-
-
-## 扩展头像与护照
-
-- 头像与版式目录（`web/src/features/passport/catalog.ts`）将链上头像代号映射到动物，将网络和签发国代号映射到版式，并核对国家标识。新增动物使用未分配的代号，同步补齐五种语言的名称。代号 0、1、2、3 已分别分配给猫、鸟、鱼、兔。鱼退出新选项后仍可显示，未知代号显示通用图标。
-- 在护照模板目录（`assets/system/templates/passport/README.md`）维护旧版样例，由资源映射（`assets/system/templates/passport/artwork.ts`）装载。版式由封面、内页风景和印章组成。未来正式国家按[公共素材发布方案](../development/assets/community-assets.md)登记，不占用样例目录。未知版式退回文字封面。仅改插画、布局或列表顺序时无需更改链上记录或后端。
-- 护照组件（`web/src/features/passport/PassportBook.tsx`）管理开合状态和凭证入口。装订与动画（`web/src/features/passport/binding.css`）通过同一进度控制证件旋转和上页翻折，合上时反向播放。封面（`web/src/features/passport/PassportCover.tsx`）响应点击、键盘和滑动，资料页（`web/src/features/passport/PassportPages.tsx`）渲染预览和已签发记录。首次切换到链上凭证（`web/src/features/passport/PassportProof.tsx`）才查询历史区块。链特有的[代号编解码和指纹](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportCodes.ts)及[交易查询](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/passportReceipt.ts)由 Vara SDK 负责。
-
-## 旧版国别土地探索的数据流
-
-- [土地 SDK](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/land.ts) 先验证本机网络、程序地址与护照，再按最终区块读取地块、当前轮次和本人的登记与最近结算。后端的 `GET /api/atlas` 仅提供网络配置。
-- [游戏规则](https://github.com/BuildAIWorld/packages/blob/main/game-core/src/index.ts) 以已知格计算可选边界。探索界面（`web/src/features/land`） 收集选格和签名意愿。合约独立验证边界和金额，按轮次执行结算。
-- 场景（`assets/system/scenes/island.ts`） 读取公开地形与资源。红旗表示已私有，公共地不插旗。刷新国家页会恢复当前地图并重新核验链上结果。游戏服务器与玩家节点无需保存权属副本。
-
-## 地块经营阶段目标
-
-1. **进入土地。** 本轮实现 16 × 16 米地块、俯瞰与漫游、点击资源、交易确认、相邻访问和连片面积。地图选择单个已揭晓格后点“进入地块”，也能直接打开 `/vara/land/{x}/{z}`。链接按当前 DEV 实例解释。游客可以浏览，未揭晓格无场景。
-2. **资源与库存。** 下一阶段定义资源分类、可再生规则及资源对象的持久标识，验证同一资源多人争抢、耗尽和恢复。先核算供应与消耗，再调整合约。
-3. **建造与生产。** 在已整备的连片区域验证建筑占地、材料消耗、拆除和产物入库。建国前的基础建筑如何计费仍需确定。
-4. **交易与聚落。** 依次验证资源挂牌交割、土地连同建筑过户、AI 辅助设计和居民建国。
-
-### 第一阶段验收
-
-- 在悬浮地图或全域地图选地，进入后刷新页面，坐标和链上储量保持一致。点击返回，核对当前坐标仍被选中。
-- 在陆地点击空地或用 WASD、方向键移动，拖动环视，滚轮或双指缩放。水域只供俯瞰。点击已揭晓邻地或用方向按钮切换，角色活动范围限于当前格。
-- 只有同一非空产权人共边连接的格子才累计面积。视口加载当前格与周围最多八格。边界的视觉合并不改变链上格号或产权。
-- 在公共地或自有地点击树、矿石，核对报价并签名。收到链上快照后再减少模型数量。拒签或失败不会提前扣减。符合条件的自有地可消耗 2 木材及 1 矿石完成开荒。
-- 场景接口（`web/src/app/sceneParcel.ts`）只传入公开地形、资源及连片关系。资源布局（`web/src/engine/parcelLayout.ts`）根据坐标和初始储量生成。合约只记录每格余量，单个模型的位置在重新进入后可能重排。角色位置也不写链。
+[架构目录](README.md) · [模块职责](boundaries.md) · [协议与版本](protocols.md) · [仓库映射](repositories.md)
 
 ## 静态游戏
 
-[直连要求](../requirements/technical/README.md#游戏直连)。主仓编排可信构建与资源。Web 在独立静态站中协调钱包选择、分区观察和场景，Vara SDK 识别网络、订阅最终块、核对清单、估费和提交，Genesis 裁定交接、位置、库存与结算，并按需提供居民在场证明。独立 Message 程序只读核验在场证明，保存公开发言和频率控制状态。静态浏览器不创建服务端身份。官方公开样品在构建时审核、运行时复验，私人原件和账号库不进入产物。原世界节点、旧版登录与公开预览保留独立入口。
+从玩家选地到付款，浏览器先读取已确认的地图，离线规划行程，再让玩家核对路线和费用。签名后由链上各账本验证，客户端按回执更新位置、地权和余额。
+
+```text
+已确认快照 → Web 选格 → game-core 离线规划
+                           ↓ 路径与估价
+钱包确认 ← Web 展示 ← SDK 复核网络、程序与报价
+   ↓ 签名
+SDK 提交 → Land 接单 → Resident 核对控制权
+               ↓ 获准
+           World 验路并记录行程
+               ↓ 单次结果
+           Land 逐格交割 → SDK 读回 → Web 更新
+```
+
+[直连边界](../requirements/technical/client.md)限定了可用输入。地图焦点和漫游位置只影响画面。购买资格取决于本次链上行程，详见[到场与部分成交](../requirements/functional/land/exploration.md#到场购地与部分成交)。同格发言由独立 Message 程序核对在场证明，保存公开发言和频率控制状态。
+
+## 入口与信任边界
+
+| 入口 | 读取和操作 | 对照 |
+| --- | --- | --- |
+| 公开 Pages | 同源静态预览，只提供公开展示与导航，关闭钱包和链调用 | [临时来源](../requirements/technical/sites.md#pages-临时来源) |
+| 独立游戏 | Web 经 `/game` 直连已核验的世界。公开浏览无需服务端会话，交易由钱包确认 | [玩家入口](../development/web/integration.md#玩家入口迁移) |
+| 议事厅演练 | `/council` 复核世界、岗位和任期。游戏配置只读，治理操作使用隔离部署 | [治理入口](../development/council/README.md#治理入口迁移) |
+| 世界节点 | 旧版会话、私人原件和公共缓存独立隔离。保留原归档，`/node` 迁移另验 | [节点边界](../development/world-node/README.md#节点-sdk-迁移边界) |
+
+主仓编排构建、公开配置和经审核资源。应用从素材 SDK 的公开入口取用模型，动态数据在运行时复验。私钥、私人原件和登录库不进入静态产物。见[资源切换与停用](../development/assets/resource-lifecycle.md)。
+
+## 可独立迁出的工作区
+
+各模块现已分仓。[仓库映射](repositories.md)给出交付责任和版本组合。[协议](protocols.md)定义调用方和失败处理。新增链在 `blockchain/<网络名>` 实现相同公开接口并补齐网络文案，共用游戏界面。协议类型和稳定编码归 protocol，离线算法归 game-core。
+
+## 历史流程
+
+<a name="按玩家流程交付"></a><a name="数据隔离"></a><a name="登录验收"></a><a name="世界导航验收"></a><a name="旧版国别地图回归"></a><a name="旧版国家与护照验收"></a><a name="扩展头像与护照"></a><a name="旧版国别土地探索的数据流"></a><a name="地块经营阶段目标"></a><a name="第一阶段验收"></a>
+
+**[早期 DEV 与国别地图](legacy.md)**　原有服务端登录、护照、国别探索与地块回归，仅供历史对照。

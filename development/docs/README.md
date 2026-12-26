@@ -20,12 +20,18 @@
 
 [文档检查证据](../../verification/docs/README.md#模块化整理) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
 
-独立仓以本仓为相对路径根，工作区本地路径从共同父目录起算。每次推送和拉取请求检查内部链接、标题锚点与目录说明。见[联合方案](../devops/README.md#两仓独立检出)。
+独立仓以本仓为相对路径根，工作区本地路径从共同父目录起算。每次推送和拉取请求检查内部链接、标题锚点与目录说明。见[联合方案](../devops/workspace.md#两仓独立检出)。
 
-未拆出的代码模块在文中按共同工作区相对路径标注。两仓互链使用 BuildAIWorld 下的地址，私有仓需有组织访问权限。
+链接到源码时按[仓库映射](../../architecture/repositories.md)选择 BuildAIWorld 下的地址。历史证据使用固定提交，当前用法指向维护分支。
+
+## 目录与专题页
+
+目录 README 说明本层职责、阅读入口和相邻模块。规则、方案与实验记录各自保留适用条件，验收按版本和环境归档。工作项的状态只改主责看板。专题拆分时同步改写相对链接，在原页保留旧章节锚点和新入口。
+
+GitHub 和 Pages 共用同一份 Markdown。流程图可用 `text` 代码块表示分支，在正文写明前置条件、异常结果和证据。站点没有 Mermaid 渲染插件。发布前对照[构建说明](../../site/README.md)，确认新文件进入 Git 清单，旧章节链接仍能定位。
 
 ## DOC-0004
 
-[功能](../../requirements/functional/README.md#在线文档站) · [技术](../../requirements/technical/README.md#在线文档发布) · [验证](../../verification/docs/README.md#doc-0004)
+[功能](../../requirements/functional/sites.md#在线文档站) · [技术](../../requirements/technical/sites.md#在线文档发布) · [验证](../../verification/docs/README.md#doc-0004)
 
 在 site/ 用 Astro Starlight 与 Pagefind 构建中文站。从 Git 文件清单生成临时 Markdown、标题、导航和源码映射，根索引保留在 reference，子目录 README 转为目录首页。按 Markdown 语法树处理链接、锚点和配图，限制原始 HTML。复用 assets 中的品牌和横幅。先检查源码，再验证构建结果的页面、链接和片段，桌面及手机实测搜索、主题和跳转。Pages 工作流仅发布 dist，异常时重新部署已验证版本。官网 src/ 添加常驻五语链接，test/ 覆盖各语言及窄屏。站点先上线，再发布官网。

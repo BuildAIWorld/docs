@@ -2,9 +2,9 @@
 
 [模块看板](../README.md) · [验收记录](../../../../verification/world-node/README.md)
 
-本地整理 · [WN-0001](../README.md#wn-0001)　合并链下服务与节点存储，保留访问隔离。见[联合核验](../../../../verification/integration/README.md#浏览器与世界节点)。
+本地整理 · [WN-0001](../README.md#wn-0001)　合并链下服务与节点存储，保留访问隔离。见[联合核验](../../../../verification/integration/repositories.md#浏览器与世界节点)。
 
-[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [WN-0002](../README.md#wn-0002)，已完成首页小屋[本地联验](../../../../verification/integration/README.md#m002)，待用户验收。
+[M002 · DApp 资源独立更新](../../../milestones/M002-dapp-resources.md) · [WN-0002](../README.md#wn-0002)，已完成首页小屋[本地联验](../../../../verification/integration/resources.md#m002)，待用户验收。
 
 [M002 第二轮](../../../milestones/M002-dapp-resources.md#第二轮与最终出口) · [WN-0003](../README.md#wn-0003)　[多变体联验](../../../../verification/world-node/README.md#wn-0003)。
 
@@ -26,4 +26,4 @@
 
 2026-12-21 · [WN-0012](../README.md#wn-0012) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/world-node/README.md#wn-0012)
 
-2026-12-22 · [WN-0012](../README.md#wn-0012) 公开版本 86f37cd 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
+2026-12-22 · [WN-0012](../README.md#wn-0012) 公开版本 86f37cd 通过联合检查。[复验范围](../../../../verification/integration/repositories.md#m003-公开交接复验)

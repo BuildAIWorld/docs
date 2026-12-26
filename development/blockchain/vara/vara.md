@@ -1,5 +1,7 @@
 # Vara 开发与切网步骤
 
+> 本页保留早期 Genesis 与双国 DEV 的命令和测试参数。当前部署先查[版本索引](README.md#vara-版本快照)与[独立游戏入口](https://github.com/BuildAIWorld/my-ai-world/blob/main/scripts/README.md#standalone-game)。旧版整批成交和扩区条件只用于旧世界回归。
+
 [合约重构与交付顺序](vara-contracts.md) · [无主之地接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md)
 
 返回项目首页（`README.md`） · 配置示例（`.env.example`） · [网络与创世哈希](https://github.com/BuildAIWorld/blockchain/blob/main/vara/sdk/config.ts)

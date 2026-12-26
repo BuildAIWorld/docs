@@ -2,7 +2,7 @@
 
 [文档首页](../README.md) · [运行指南](https://github.com/BuildAIWorld/experiments/blob/main/README.md) · [技术边界](../development/experiments/README.md) · [看板](../planning/boards/experiments/README.md) · [复测](../verification/experiments/README.md)
 
-在独立 experiments 仓根执行 npm ci，再执行下表命令。模拟和脚本均保持本地运行。
+在独立 experiments 仓根执行 npm ci，再执行下表命令。模拟和脚本均保持本地运行。模拟参数仅用于复现，现行行为查[功能需求](../requirements/functional/README.md)，是否采纳查对应实验记录。
 
 | 编号 | 研究问题 | 复现入口 |
 | --- | --- | --- |

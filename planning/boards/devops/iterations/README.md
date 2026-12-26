@@ -1,53 +1,53 @@
 # 工程运维迭代
 
-2026-12-26 · [OPS-0017 独立安装、旧包复建与服务重启](../../../../verification/devops/README.md#ops-0017) 本机通过，待真机验收。
-
 [模块看板](../README.md) · [验收记录](../../../../verification/devops/README.md)
 
-[首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/README.md#首批独立仓)。
+2026-12-26 · [OPS-0017 独立安装、旧包复建与服务重启](../../../../verification/devops/builds.md#ops-0017) 本机通过，待真机验收。
 
-[OPS-0002](../README.md#ops-0002) 已拆出编排和实验仓。原父工程保留 M002 联调职责。[复测范围](../../../../verification/devops/README.md#ops-0002)。
+[首批拆仓](../README.md#ops-0001) · [独立检查](../../../../verification/integration/repositories.md#首批独立仓)。
 
-[OPS-0003](../README.md#ops-0003) 已推送官网独立首版。[本机与发布边界](../../../../verification/devops/README.md#ops-0003)。实时模拟和正式上线另议。
+[OPS-0002](../README.md#ops-0002) 已拆出编排和实验仓。原父工程保留 M002 联调职责。[复测范围](../../../../verification/devops/builds.md#ops-0002)。
 
-[OPS-0004](../README.md#ops-0004) 已切换为构建产物上线，增加独立的五语玩法黑板。[公开部署复测](../../../../verification/devops/README.md#ops-0004)。未配置两站正式地址。
+[OPS-0003](../README.md#ops-0003) 已推送官网独立首版。[本机与发布边界](../../../../verification/devops/website.md#ops-0003)。实时模拟和正式上线另议。
 
-[OPS-0005](../README.md#ops-0005) 完成主仓原地改名及五语入口整理。[远端与隔离复测](../../../../verification/devops/README.md#ops-0005)通过，未撤下原游戏工程。
+[OPS-0004](../README.md#ops-0004) 已切换为构建产物上线，增加独立的五语玩法黑板。[公开部署复测](../../../../verification/devops/website.md#ops-0004)。未配置两站正式地址。
 
-2026-12-21 · [OPS-0006](../README.md#ops-0006) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/devops/README.md#ops-0006)
+[OPS-0005](../README.md#ops-0005) 完成主仓原地改名及五语入口整理。[远端与隔离复测](../../../../verification/devops/builds.md#ops-0005)通过，未撤下原游戏工程。
 
-2026-12-22 · [OPS-0006](../README.md#ops-0006) 公开版本 c37b3df 通过联合检查。[复验范围](../../../../verification/integration/README.md#m003-公开交接复验)
+2026-12-21 · [OPS-0006](../README.md#ops-0006) M003 隔离候选已复验，待验收。[证据与限制](../../../../verification/devops/builds.md#ops-0006)
 
-2026-12-22 · [OPS-0006](../README.md#ops-0006) 旧远端归档，父目录改为 11 个同级独立仓。[切换与恢复证据](../../../../verification/devops/README.md#m003-个人仓归档与本地切换) · 待验收。
+2026-12-22 · [OPS-0006](../README.md#ops-0006) 公开版本 c37b3df 通过联合检查。[复验范围](../../../../verification/integration/repositories.md#m003-公开交接复验)
 
-[OPS-0007](../README.md#ops-0007) 按实际仓名启用临时入口。[联合记录](../../../../verification/devops/README.md#ops-0007)保留购域名前的限制与后续迁移路径。
+2026-12-22 · [OPS-0006](../README.md#ops-0006) 旧远端归档，父目录改为 11 个同级独立仓。[切换与恢复证据](../../../../verification/devops/builds.md#m003-个人仓归档与本地切换) · 待验收。
 
-- 2026-12-22 · [官网河谷](../README.md#ops-0008) 本地实施完成，[验证](../../../../verification/devops/README.md#ops-0008)待验收，未发布。
+[OPS-0007](../README.md#ops-0007) 按实际仓名启用临时入口。[联合记录](../../../../verification/devops/website.md#ops-0007)保留购域名前的限制与后续迁移路径。
 
-2026-12-22 · [OPS-0009](../README.md#ops-0009) 本地联合构建、隔离启动、浏览器检查、退出清理及原清单重建通过。[证据与限制](../../../../verification/devops/README.md#ops-0009)待验收。
+- 2026-12-22 · [官网河谷](../README.md#ops-0008) 本地实施完成，[验证](../../../../verification/devops/website.md#ops-0008)待验收，未发布。
 
-- 2026-12-22 · [官网星球开场](../README.md#ops-0010) 本地完成，[验证及限制](../../../../verification/devops/README.md#ops-0010)待验收，未发布。
+2026-12-22 · [OPS-0009](../README.md#ops-0009) 本地联合构建、隔离启动、浏览器检查、退出清理及原清单重建通过。[证据与限制](../../../../verification/devops/builds.md#ops-0009)待验收。
 
-- 2026-12-22 · [河谷的一天](../README.md#ops-0011) 完成独立建模、三处房产、交易及夜雨的本地实现。已随官网 000574c 发布，包含 OPS-0008 与 OPS-0010。[验证与限制](../../../../verification/devops/README.md#ops-0011)待验收。
+- 2026-12-22 · [官网星球开场](../README.md#ops-0010) 本地完成，[验证及限制](../../../../verification/devops/website.md#ops-0010)待验收，未发布。
 
-- 2026-12-22 · [官网加载与缩放](../README.md#ops-0012)及 [OPS-0010 手机回归](../README.md#ops-0010)本地完成。修复过顶翻转，补齐等待提示、跳过和重试。官网 645dcad 已发布，[公网复测](../../../../verification/devops/README.md#ops-0012)通过，待验收。
+- 2026-12-22 · [河谷的一天](../README.md#ops-0011) 完成独立建模、三处房产、交易及夜雨的本地实现。已随官网 000574c 发布，包含 OPS-0008 与 OPS-0010。[验证与限制](../../../../verification/devops/website.md#ops-0011)待验收。
 
-- 2026-12-22 · [OPS-0014](../README.md#ops-0014) 官网新增 GitHub 组织入口，手机以图标显示两个链接。[验证与范围](../../../../verification/devops/README.md#ops-0014)。
+- 2026-12-22 · [官网加载与缩放](../README.md#ops-0012)及 [OPS-0010 手机回归](../README.md#ops-0010)本地完成。修复过顶翻转，补齐等待提示、跳过和重试。官网 645dcad 已发布，[公网复测](../../../../verification/devops/website.md#ops-0012)通过，待验收。
 
-2026-12-22 · [OPS-0013](../README.md#ops-0013) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/devops/README.md#ops-0013) · [六轮联验与测试网缺项](../../../../verification/integration/README.md#静态游戏直连)。
+- 2026-12-22 · [OPS-0014](../README.md#ops-0014) 官网新增 GitHub 组织入口，手机以图标显示两个链接。[验证与范围](../../../../verification/devops/website.md#ops-0014)。
 
-2026-12-22 · [OPS-0013](../README.md#ops-0013) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/README.md#独立-message-联验)。旧世界保留，公网待验。
+2026-12-22 · [OPS-0013](../README.md#ops-0013) 静态游戏完成独立 DEV 验证。[模块记录](../../../../verification/devops/builds.md#ops-0013) · [六轮联验与测试网缺项](../../../../verification/integration/world.md#静态游戏直连)。
 
-- 2026-12-22 · [手机双入口与紧凑黑板](../README.md#ops-0015)已随官网 0cfdbcd 发布。黑板改为逐字轮播和双向翻页，[公网复测](../../../../verification/devops/README.md#ops-0015)通过，待验收。
+2026-12-22 · [OPS-0013](../README.md#ops-0013) 从合并版迁至独立程序，[双合约联验通过](../../../../verification/integration/world.md#独立-message-联验)。旧世界保留，公网待验。
 
-- 2026-12-22 · [官网分享与五语搜索](../README.md#ops-0016)随官网 84a0d97 发布。[本地及公网验证](../../../../verification/devops/README.md#ops-0016)通过，待验收。
+- 2026-12-22 · [手机双入口与紧凑黑板](../README.md#ops-0015)已随官网 0cfdbcd 发布。黑板改为逐字轮播和双向翻页，[公网复测](../../../../verification/devops/website.md#ops-0015)通过，待验收。
 
-- 2026-12-22 · 重开 [OPS-0010 星球开场](../README.md#ops-0010)。修复球面展平后地表材质未就绪造成的蓝色空帧。官网 604e2e3 已发布，[本地与公网逐帧回归](../../../../verification/devops/README.md#星球展平后的空帧)通过，待验收。
+- 2026-12-22 · [官网分享与五语搜索](../README.md#ops-0016)随官网 84a0d97 发布。[本地及公网验证](../../../../verification/devops/website.md#ops-0016)通过，待验收。
 
-2026-12-22 · OPS-0013 的 preview:direct 已复用当前 9944，保留五组素材，退出不关闭节点。[验证与限制](../../../../verification/integration/README.md#m004-本地入口统一)
+- 2026-12-22 · 重开 [OPS-0010 星球开场](../README.md#ops-0010)。修复球面展平后地表材质未就绪造成的蓝色空帧。官网 604e2e3 已发布，[本地与公网逐帧回归](../../../../verification/devops/website.md#星球展平后的空帧)通过，待验收。
+
+2026-12-22 · OPS-0013 的 preview:direct 已复用当前 9944，保留五组素材，退出不关闭节点。[验证与限制](../../../../verification/integration/world.md#m004-本地入口统一)
 
 ## M005 · OPS-0013
 
 2026-12-23 · [工作项](../README.md#ops-0013) · 4177 复用 9944 的新世界与本地链包，退出保留节点。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
 
-2026-12-26 · [OPS-0018 本地素材 SDK 联验](../../../../verification/devops/README.md#ops-0018) 通过，未切换注册表。
+2026-12-26 · [OPS-0018 本地素材 SDK 联验](../../../../verification/devops/builds.md#ops-0018) 通过，未切换注册表。

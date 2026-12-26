@@ -1,12 +1,12 @@
 # My AI World 在线文档站
 
-2026-12-22 · 已采纳并授权开发发布，现行规则见[功能](../requirements/functional/README.md#在线文档站)与[技术方案](../development/docs/README.md#doc-0004)。以下保留原方案。 [草稿目录](README.md) · [文档开发指南](../development/docs/README.md) · [文档看板](../planning/boards/docs/README.md)
+2026-12-22 · 已采纳并授权开发发布，现行规则见[功能](../requirements/functional/sites.md#在线文档站)与[技术方案](../development/docs/README.md#doc-0004)。以下保留原方案。 [草稿目录](README.md) · [文档开发指南](../development/docs/README.md) · [文档看板](../planning/boards/docs/README.md)
 
 ## 从哪里进入
 
 读者直接打开 `https://buildaiworld.github.io/docs/`，也能从搜索结果进入任一章节。作者继续在原目录写 Markdown，GitHub 和在线站共用同一份正文。
 
-[GitHub Pages 项目站](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)按仓库名提供子路径。由 docs 仓单独发布，官网根站无需代理、复制文件或重新构建。首版从 docs 仓首页链接到在线站，站内可返回官网。[官网双入口](../requirements/functional/README.md#官网双入口)限定了页头内容。若要从官网直接进入，建议另行确认在语言菜单旁增加五语「文档」文字链接，保留两张主卡。
+[GitHub Pages 项目站](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)按仓库名提供子路径。由 docs 仓单独发布，官网根站无需代理、复制文件或重新构建。首版从 docs 仓首页链接到在线站，站内可返回官网。[官网双入口](../requirements/functional/sites.md#官网双入口)限定了页头内容。若要从官网直接进入，建议另行确认在语言菜单旁增加五语「文档」文字链接，保留两张主卡。
 
 ## 首页与阅读页
 
@@ -30,9 +30,9 @@
 
 ## 构建与发布
 
-1. 独立构建，站点根为组织域名，base 为 `/docs`。按[文档树](../README.md#directory-map)列出公开内容目录，仅处理已跟踪的 Markdown 和获准配图。排除 AGENTS、自动化文件、站点工程及本地产物。禁用正文脚本、事件属性和可执行组件，保留安全的锚点和表格。遵守[同源公开展示约束](../requirements/technical/README.md#官网公开发布与轮播)。
+1. 独立构建，站点根为组织域名，base 为 `/docs`。按[文档树](../README.md#directory-map)列出公开内容目录，仅处理已跟踪的 Markdown 和获准配图。排除 AGENTS、自动化文件、站点工程及本地产物。禁用正文脚本、事件属性和可执行组件，保留安全的锚点和表格。遵守[同源公开展示约束](../requirements/technical/sites.md#官网公开发布与轮播)。
 2. 生成临时内容副本，从首个一级标题提取标题并避免重复显示。根 README 映射到 `/docs/reference/`，首页单独生成。其他 README 映射到目录首页，普通文档按文件名生成目录式 URL。路径冲突或缺失目标时构建失败。
-3. 先建源文件到网址的映射，再按原文件位置解析链接和图片。保留查询串、中文片段和手写锚点，兼容 GitHub 标题编号。比如 [功能需求](../requirements/functional/README.md#官网双入口) 进入 `/docs/requirements/functional/#官网双入口`。指向工作流等未展示文件的链接回到 GitHub 源文件。代码示例不改写。
+3. 先建源文件到网址的映射，再按原文件位置解析链接和图片。保留查询串、中文片段和手写锚点，兼容 GitHub 标题编号。比如 [功能需求](../requirements/functional/sites.md#官网双入口) 进入 `/docs/requirements/functional/#官网双入口`。指向工作流等未展示文件的链接回到 GitHub 源文件。代码示例不改写。
 4. 保留[原 CI](../.github/workflows/README.md)的只读离线检查。另设 Pages 工作流，拉取请求仅构建和检查，main 推送或从 main 手动触发才可部署。锁定依赖，仅上传静态产物，部署任务单独授予 Pages 与 OIDC 权限。首次发布前确认 docs 仓 Pages 来源为 GitHub Actions，检查公开文件清单。失败时保留上次站点，回退时重新部署已验证版本。
 
 ## 验收与待确认项
@@ -43,7 +43,7 @@
 
 ## 官网页头图标
 
-2026-12-22 · 已采纳，见[功能](../requirements/functional/README.md#官网页头图标)与[实现](../development/devops/README.md#ops-0014)。沿用[已发布的文档入口](../verification/docs/README.md#doc-0004)，在语言选择左侧依次放置 [GitHub 组织](https://github.com/BuildAIWorld)和[文档站](https://buildaiworld.github.io/docs/)。品牌、语言选择、游戏和议事厅双卡保持原有功能。只改组织官网。
+2026-12-22 · 已采纳，见[功能](../requirements/functional/sites.md#官网页头图标)与[实现](../development/devops/website.md#ops-0014)。沿用[已发布的文档入口](../verification/docs/README.md#doc-0004)，在语言选择左侧依次放置 [GitHub 组织](https://github.com/BuildAIWorld)和[文档站](https://buildaiworld.github.io/docs/)。品牌、语言选择、游戏和议事厅双卡保持原有功能。只改组织官网。
 
 - 桌面端显示 GitHub 标志和 GitHub 字样、文档图标和本地化文字。手机仅显示两个约 20 像素的图标，保留可访问名称、键盘焦点和至少 44 × 44 像素的点击区域。在宽度不足 768 像素或触屏横屏高度不超过 500 像素时隐藏文字。
 - website/src/ 内使用本地 SVG 和响应式样式。沿用同页跳转，不附加参数。website/test/ 验证五语、320 和 390 像素窄屏、手机横屏、断点两侧及桌面布局。检查图标与文字、跳转地址、语言切换和无横向溢出。无需新目录。
