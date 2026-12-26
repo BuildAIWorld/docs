@@ -63,3 +63,7 @@
 2026-12-27 · Testing · 节点锁定 Vara 2.0.0，沿用网络级 API。[本地复验](../../../verification/world-node/README.md#wn-0013)通过，待用户验收。未推送。
 
 **Testing · 节点与 Web 同源同版**　[方案](../../../development/world-node/README.md#wn-0013) · [无归档安装及网络回归](../../../verification/world-node/README.md#wn-0013)。保留历史检出重建入口。
+
+## WN-0014
+
+Done · 节点锁定正式 SDK 与游戏核心并回归。[六阶段方案](../../../development/blockchain/capacity.md) · [验证](../../../verification/integration/capacity.md)。

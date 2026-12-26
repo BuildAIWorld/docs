@@ -97,3 +97,7 @@
 ## OPS-0019
 
 **Testing · 官网河谷与星球**　[方案](../../../development/devops/README.md#ops-0019) · [本地验证](../../../verification/devops/README.md#ops-0019)通过，待用户验收，未发布。
+
+## OPS-0021
+
+Done · 核验多仓制品、单节点预览和应用交付。[六阶段方案](../../../development/blockchain/capacity.md) · [验证](../../../verification/integration/capacity.md)。

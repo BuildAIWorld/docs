@@ -133,3 +133,7 @@
 2026-12-26 · [FE-0031](../README.md#fe-0031) 漫游步频与过渡，复开 [FE-0030](../README.md#fe-0030) 的角色问题。[模块验证](../../../../verification/web/README.md#fe-0031)与[本机联验](../../../../verification/integration/sdk.md#可爱居民与平稳步态联验)通过，未发布，待用户验收。
 
 2026-12-27 · [FE-0032](../README.md#fe-0032) 漫游提速与关节接缝。[模块验证](../../../../verification/web/README.md#fe-0032)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。
+
+## FE-0033
+
+2026-12-27 · [工作项](../README.md#fe-0033) · 动态额度、保留选择、延迟报价和八目标购地已验证，公开预览已部署。 [联验及限制](../../../../verification/integration/capacity.md)。

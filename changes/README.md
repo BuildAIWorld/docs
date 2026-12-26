@@ -1,5 +1,8 @@
 # 需求与技术变更记录
 
+## BC-0613 批量限额
+
+2026-12-27 · 已确认实施。[需求](../requirements/functional/land/frontier.md#可治理的批量限额)由固定 10 / 32 / 8 / 4 改为可治理的单人、整轮、人数及购地额度，DEV 验收档位 20 / 64 / 8 / 8。[技术](../development/blockchain/capacity.md)引入分批交付、按受理时点锁版和扩大寻路状态空间。ABI 30 已在同链新部署，Vara 3.0.0、game-core 0.4.0 及三端已交付，原 ABI 29 不迁移资产。[验收](../verification/integration/capacity.md)。
 [总导航](../README.md) · [需求决策](../requirements/decisions/README.md) · [当前进度](../planning/README.md) · [验收证据](../verification/README.md)
 
 [按需求查找](requirements/README.md) · [按架构查找](architecture/README.md) · [按模块查找](modules/README.md)

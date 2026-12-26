@@ -29,3 +29,7 @@
 2026-12-26 · [CO-0011 素材 SDK 正式包](../../../../verification/council/contracts.md#co-0011)。22 项测试、普通和治理构建、test:dev、test:browser 均通过。覆盖 ABI 29 本地治理查询、断线重连、桌面与移动布局及 WebGL 后备。
 
 2026-12-26 · [CO-0011](../README.md#co-0011) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+## CO-0013
+
+2026-12-27 · [工作项](../README.md#co-0013) · 五语限额、G1 预览拒签、G2/G3 离线差异及历史回读通过，公开预览已部署。 [联验及限制](../../../../verification/integration/capacity.md)。

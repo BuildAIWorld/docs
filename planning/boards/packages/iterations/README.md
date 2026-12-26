@@ -13,3 +13,7 @@
 ## M005 · PKG-0004
 
 2026-12-23 · [工作项](../README.md#pkg-0004) · game-core 多目标行程与地貌回放。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
+
+## PKG-0005
+
+2026-12-27 · [工作项](../README.md#pkg-0005) · game-core 0.4.0 已发布并复验。23 项测试、独立安装与大小图计时通过。 [联验及限制](../../../../verification/integration/capacity.md)。

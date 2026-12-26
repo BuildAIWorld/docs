@@ -21,3 +21,7 @@
 ## OPS-0019
 
 2026-12-26 · [官网河谷与星球](../../development/devops/README.md#ops-0019)使用[同一候选](../integration/sdk.md#系统素材精修)的 /gateway。npm run check 6/6，test:browser 通过。Chrome 检查星球至河谷投影、桥位、昼夜水面、播放暂停、切换语言、反复挂载、上下文丢失及降级。五语八尺寸、触控与入口检查通过。未部署 Pages 或验证实机。
+
+## OPS-0021
+
+2026-12-27 · 六仓固定版本、单 DEV 双端检查、主仓独立及联合 CI 通过。 [执行记录、环境与未覆盖项](../integration/capacity.md) · [工作项](../../planning/boards/devops/README.md#ops-0021)。

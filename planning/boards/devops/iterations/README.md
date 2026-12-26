@@ -61,3 +61,7 @@
 2026-12-26 · [OPS-0018 素材 SDK 正式包](../../../../verification/devops/builds.md#ops-0018)。主仓 14 项测试通过。官网 6 项测试、构建、Chrome 五语八视口、河流场景恢复和链接测试通过。
 
 2026-12-26 · [OPS-0018](../README.md#ops-0018) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+## OPS-0021
+
+2026-12-27 · [工作项](../README.md#ops-0021) · 六仓固定版本、单 DEV 双端检查、主仓独立及联合 CI 通过。 [联验及限制](../../../../verification/integration/capacity.md)。

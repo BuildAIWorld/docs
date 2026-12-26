@@ -31,3 +31,7 @@
 2026-12-22 · [WN-0012](../README.md#wn-0012) 公开版本 86f37cd 通过联合检查。[复验范围](../../../../verification/integration/repositories.md#m003-公开交接复验)
 
 2026-12-26 · [WN-0013](../README.md#wn-0013) 移除节点本地依赖并完成[安装、构建和存储隔离复测](../../../../verification/world-node/README.md#wn-0013)。
+
+## WN-0014
+
+2026-12-27 · [工作项](../README.md#wn-0014) · 四包直接依赖、网络、会话、存储和资源回归通过，未迁移数据。 [联验及限制](../../../../verification/integration/capacity.md)。

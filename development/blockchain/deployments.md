@@ -1,6 +1,8 @@
 # Vara SDK 多网络与世界地址簿
 
-**BC-0612 · 2026-12-27 · 已发布，三端本地回归通过。** [本地只运行一套 DEV](../../requirements/technical/README.md#本地只运行一套-dev)，复用 ABI 29 七程序。`@myaiworld/vara@2.0.0` 已通过 Actions 演练、发布和回读。应用及主仓变更只在本地，未重置或部署合约。[实施记录](../../verification/blockchain/releases.md#bc-0612)
+**当前绑定 · BC-0613**　[ABI 30](../../verification/blockchain/releases.md#bc-0613) 使用同一条本地链上的十一程序，Vara SDK 3.0.0 地址簿修订 2。新世界使用新地址和独立账本。历史世界仍由对应版本的 SDK 解释。新 SDK 不能继承旧世界的订单、缓存和预览。节点身份验证继续按网络生效。
+
+**历史首次迁移 · BC-0612 · 2026-12-27。** [本地只运行一套 DEV](../../requirements/technical/README.md#本地只运行一套-dev)，复用 ABI 29 七程序。`@myaiworld/vara@2.0.0` 已通过 Actions 演练、发布和回读。应用及主仓变更只在本地，未重置或部署合约。[实施记录](../../verification/blockchain/releases.md#bc-0612)
 
 [链仓开发指南](README.md) · [使用行为](../../requirements/functional/client.md#选择网络与世界) · [技术约束](../../requirements/technical/README.md#部署地址簿与信任边界) · [职责与版本](../../architecture/protocols.md#网络与世界的部署绑定) · [联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)
 
@@ -21,7 +23,7 @@
 
 | 网络 | 目标 | 当前可用范围 |
 | --- | --- | --- |
-| `dev` | 唯一本地节点，HTTP 与 WS 均使用回环 9944 | ABI 29 七程序。Web 直连游戏，Council 只读，节点沿用网络查询与身份验证 |
+| `dev` | 唯一本地节点，HTTP 与 WS 均使用回环 9944 | ABI 30 十一程序。Web 直连游戏，Council 按章程和账户能力管理，节点沿用网络查询与身份验证 |
 | `test` | 公共测试网 | 仅保留已支持的网络级能力。未核验游戏部署前，拒绝游戏和治理连接 |
 | `main` | 主网 | 同样需要独立部署、核验与上线授权。不得回退到 DEV |
 
@@ -61,7 +63,7 @@ Web /game 和 Council /council 选择 dev
 import { createGameClient } from '@myaiworld/vara/game'
 const game = await createGameClient({ environment: 'dev' })
 
-// Council 本地构建。相同环境，当前仅支持只读
+// Council 本地构建。相同环境，固定历史块仅支持只读
 import { createCouncilClient } from '@myaiworld/vara/council'
 const council = await createCouncilClient({ environment: 'dev' })
 
@@ -72,7 +74,7 @@ const reader = new VaraReader(varaConfig())
 
 - 受信构建或服务启动配置只读 `VARA_NETWORK`，不新增世界选择变量。显式本地直连模式未指定环境时仅使用 `dev`。空值、未知键或不支持的环境必须报错。普通 Web、Pages 和普通 Council 不因该变量开启直连。
 - SDK 返回受限客户端和可展示的已验证信息，包括网络、世界、注册表、区块、版本、RPC 来源、可用动作和不可用原因。允许治理诊断展示公开地址。应用不得把展示值回填为信任输入。目录返回的是可选择范围，最终操作资格由当前链上证据决定。
-- Node 保留 `varaConfig`、`VaraReader`、`varaIdentity`。若新增世界级 `createNodeClient({ environment })`，仅提供受验只读能力。现有服务没有世界级需求时不为登录或健康检查强制连接世界，不改变身份作用域或迁移会话。2.0.0 不导出世界级 Node 工厂。
+- Node 保留 `varaConfig`、`VaraReader`、`varaIdentity`。若新增世界级 `createNodeClient({ environment })`，仅提供受验只读能力。现有服务没有世界级需求时不为登录或健康检查强制连接世界，不改变身份作用域或迁移会话。2.0.0 与 3.0.0 都不导出世界级 Node 工厂。
 
 ### 按构建隔离世界数据
 
@@ -89,6 +91,8 @@ const reader = new VaraReader(varaConfig())
 5. 世界绑定未通过时不展示未经核验的链数据。已核验世界仅缺少某项能力时保留独立可验证的只读内容。七程序世界不开放治理登录、预览和提交。固定历史块不可写。
 
 ## 迁移与发布
+
+本节记录 BC-0612 首次迁移。变更合约、治理范围及地址时按[BC-0613](capacity.md#六阶段顺序)执行，先核验部署和 Release，再发布 SDK，消费方回读后升级。
 
 1. **核对上游。** 复用 [ABI 29 发布证据](../../verification/blockchain/releases.md#bc-0610)，复核唯一 DEV 的当前部署与两端所用游戏清单的摘要。只迁移配置归属，无需为此重部署。合约或部署发生变化时按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)取得相应证据后才更新 SDK。
 2. **先改链仓。** 统一网络解析与公开记录生成，接通客户端工厂、声明和独立样例。先解除验证脚本对双节点的依赖。不得启动第二条链或把旧演练的写入改投 9944。检查 `scripts/sdk-package.mjs`、`scripts/sdk-smoke.mjs`、`scripts/foundation-clients.mjs`、`.github/release.mjs` 对导出、旧全局变量、归档白名单和部署 ID 的假设。新增 `/networks` 时同步调整导出、文件白名单和隔离安装测试。仅纳入已公开且获准分发的字段，继续排除旧部署源码、原始日志、密钥、签名账户和部署工具。验证各入口产物隔离。不得通过关闭泄漏检查让新包通过。

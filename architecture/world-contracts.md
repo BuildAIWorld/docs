@@ -36,7 +36,7 @@
 
 ## 部署组合与边界
 
-[当前阶段](../requirements/functional/world-contracts.md#工坊和治理暂缓开放)新建游戏世界选无章程七程序。下列完整组合只用于已有部署及专项验证，游戏钱包统一隐藏未开放功能。
+[ABI 30 单一 DEV](../development/blockchain/capacity.md)使用十一程序，独立 Council 核验章程和权限，游戏钱包仍按[已开放范围](../requirements/functional/world-contracts.md#工坊和治理暂缓开放)展示。下列七程序和十程序组合保留为此前阶段的部署记录。
 
 - 新世界共用 WorldRegistry、Environment、World、Resident、Land、Catalog 六个基础程序。静态游戏增加 Message。有章程的 Council 场景增加 Governance，启用质押时绑定 VotingBond。制造场景按清单接入 Workshop。综合验收跑齐十个程序，并另测无章程最小组合，缺少可选程序须明确展示不可用能力。
 - Genesis 的创世编排下沉到链仓部署工具，永久起源由 WorldRegistry 锚定。Birth 并入 Resident。目标清单无常驻 Genesis、Birth 或通用转发程序。新 Land 不导入旧国家地图程序的授权。Extension 和旧程序仅留离线参考。

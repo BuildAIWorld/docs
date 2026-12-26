@@ -1,5 +1,7 @@
 # 区块链验证
 
+[BC-0613 批量限额与十一程序](releases.md#bc-0613)
+
 [M005 五轮验收](M005.md) · [原始记录](M005-evidence.json) · [地图](M005-map.png) · [行程](M005-offer.png) · [成交](M005-done.png) · [刷新](M005-reload.png)
 
 [验收索引](../README.md) · [看板](../../planning/boards/blockchain/README.md) · [实现边界](../../development/blockchain/README.md) · [源码说明](https://github.com/BuildAIWorld/blockchain/blob/2b7656bae2c8806648fd4f8346d9cef78b0cb9df/README.md)

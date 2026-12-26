@@ -36,3 +36,7 @@ Node 24.18.0，packages 根执行 `npm ci --offline` 与 `npm test`，按协议�
 ## FE-0026
 
 2026-12-26 · Node 24.18.0，`npm --prefix packages test` 通过 20 项及双包分发检查。`game-core/src/frontier.ts` 和 `game-core/test/frontier.test.ts` 在工作树现有改动基础上验证中心未满可跨界、容量耗尽、地表权重、基价整除及零价可达性。未发布。[Web 联验](../web/client.md#fe-0026)
+
+## PKG-0005
+
+2026-12-27 · game-core 0.4.0 已发布并复验。23 项测试、独立安装与大小图计时通过。 [执行记录、环境与未覆盖项](../integration/capacity.md) · [工作项](../../planning/boards/packages/README.md#pkg-0005)。

@@ -51,3 +51,7 @@ Web 从 npm 锁定 @myaiworld/assets 1.0.1。Vite 图标与离线测试通过 /n
 ## FE-0032
 
 [确认稿](../../notes/assets.md#轻快步态与连贯衣装) · [技术](../../requirements/technical/resource-packs.md#居民关节与地表分层)。更新地块速度、步长与游泳周期。在 character 中把上下两段交界顶点转到关节夹角的中间平面，复用缓冲和现有节点。核对旧包、候选包、姿态接缝、跨格和回收。
+
+## FE-0033
+
+按[可治理的批量限额](../../requirements/functional/land/frontier.md#可治理的批量限额)消费 Vara 3 的世界、开轮版本、余量和购地上限。地图与交易确认显示已选、个人上限、整轮使用及剩余、人数、个人可报数量。剩余土地也约束可选范围。额度变化保留选择、清除无效报价，超出购地限额的发现列表须手选。动态上限显式传给 [game-core](../packages/README.md#pkg-0005)，大图购地计算移到工作线程，最终路径仍由 SDK 复验。回归普通、直连和 Pages 构建及[联合验收](../../verification/integration/capacity.md)。

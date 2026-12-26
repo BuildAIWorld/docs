@@ -1,6 +1,21 @@
-# ABI 29 与 Vara SDK 发布
+# 合约与 Vara SDK 发布
 
 [返回区块链验证](README.md) · BC-0610 合约、BC-0611 三入口发布、BC-0612 地址簿与独立安装。
+
+## BC-0613
+
+[合约提交 4eb5d3d](https://github.com/BuildAIWorld/blockchain/commit/4eb5d3d9f16dcf6cdbd149d2042af236d6554843) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/51983487567) · [ABI 30 Release](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v30)。标签与 main 提交一致。远端清单、游戏及治理共用绑定、部署证据、容量实测和十一份 Wasm 的归档均核对 SHA-256。
+
+2026-12-27 · [六阶段方案](../../development/blockchain/capacity.md) · [联合验收](../integration/capacity.md)。Node 24.18.0、npm 11.16.0。单一 9944 DEV 沿用 ABI 29 首块，ABI 30 新建独立注册表和十一程序，未迁移用户。World、Land、Governance、Registry 的代码摘要变化。World 装载 424963 / 524288 字节，剩余 99325，超过项目体积预警线。实测仅代表本次状态和运行时，不能据此推算长期容量。
+
+- 合约构建逐项对照十一份清单、服务顺序和调用头。链仓 144 项、历史 ABI 快照、World 42 项（另有一项既有诊断未跑）、Land 12 项、Governance 15 项通过。离线覆盖 21 格、65 格次、第九人和九格购地拒绝，变更时已开轮与已收款订单保留原约束。G2/G3 用真实决策服务、测试时钟和消息记录器验到派发，检查技术复核、双票、任期、公示、目标与防重。没有推进共享世界的治理阶段。
+- 读回所有上传、初始化参数、反向绑定、权限、三账本价格和公示版本。G1 于 Gear 14681、14708 排期，分别在 14702、14729 切换到 10/32/4/4 和 20/64/8/8。各检查切换前、当块和后一块。模拟拒绝越权入口、越界和负责人直接写 World。
+- 八名开发居民分别报 20、12、8、8、4、4、4、4 格。14757 读回 8 人 64 格次，14766 结算，Land 从 108 增至 172 格，木矿由 1324/548 增至 1955/783。逐格核摘要且重发两批不重复入账。下一轮 8 格次争 6 格，退回 20000000000 基础单位，累计 178 格、2024/801 木矿。
+- 256 步八目标、优先位 255，路费 59050000000。错价一单位全退 8059050000001，正确报价 8059050000000 全部成交。重试不再移动或重复扣款。14766、14789 两个结算块的实际 Gas 分别为 32230675633、8951428760，对应 22、9 条消息。14794、14798 两个购地块分别为 12695112281、14953475451，对应 10、11 条消息。Gas 按整块银行到财政的转账及倍率折算，可能包含同块其他操作。没有验证八人各 20 格同时准入、公网或旧账本迁移。
+
+[SDK 提交 956bf28](https://github.com/BuildAIWorld/blockchain/commit/956bf28a3e0c69c888de49eabadff3c409bdb2f2) 的 CI 与 [Actions 演练](https://github.com/BuildAIWorld/blockchain/actions/runs/51984539691) 已通过。147 项测试及普通、直连条件类型样例通过。增量编译和干净构建的五份声明文件排序不同。用 git archive 从相同提交全新安装构建，与演练归档逐字节一致。独立安装后 Game 和 Council 在同一最终块读取 178 格、现行配置及限额版本，未登录预览拒绝。SDK 读回满轮 8 人、64 格次、余量 0。最早的排期块已被本机节点裁剪，无法在此次 SDK 检查中重放其完整状态。改用当前账本按版本逐项对照合约发布时保存的前后块记录，两个版本均一致。
+
+[vara-sdk-v3.0.0 正式发布](https://github.com/BuildAIWorld/blockchain/actions/runs/51984923418)与公共注册表复验通过。独立安装 `@myaiworld/vara@3.0.0`，回读来源证明、锁文件和 SHA-512 `sha512-a5dXmXJ783pZABj6aozbQhSPHa8qoMifmQdgR08KmEWG/RGfbRd9bG/qJb4jQH6I7ONHp9d25ylwXAyK1GVrww==`，普通与 DEV 入口类型及执行检查通过，区块 15147 双入口核对同一世界。
 
 ## BC-0612
 

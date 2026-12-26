@@ -10,11 +10,11 @@
 
 [链仓方案](../blockchain/deployments.md)首期保留 `src/api/network.ts` 使用的 `@myaiworld/vara/node` 网络级接口。按 `VARA_NETWORK` 获取网络状态，验证身份时不要求部署信息。DEV 与 Web、Council 共用回环 9944，测试网与主网分别使用 `VARA_TEST_RPC_URL` 和 `VARA_MAIN_RPC_URL` 的 HTTPS 约束。继续拒绝旧的 `VARA_RPC_URL` 和 `VARA_GENESIS_HASH` 覆盖。节点能读公网状态不代表可接入该网游戏。
 
-2.0.0 经 npm 回读已在本地接入。独立核对锁文件与接口兼容性，回归网络、身份、会话与隔离存储，不迁移数据。将来有世界级读取需求时另行确认只读接口、权限和验收条件，不提前引入浏览器配置、钱包或世界清单。见[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)。
+2.0.0 首次接入后已按 [WN-0014](#wn-0014) 升级。独立核对锁文件与接口兼容性，回归网络、身份、会话与隔离存储，不迁移数据。将来有世界级读取需求时另行确认只读接口、权限和验收条件，不提前引入浏览器配置、钱包或世界清单。见[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)。
 
 ### WN-0013
 
-已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.0.1、@myaiworld/vara 2.0.0、@myaiworld/game-core 0.3.1、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
+已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.0.1、@myaiworld/vara 3.0.0、@myaiworld/game-core 0.4.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
 
 节点 CI 只检出本仓并从锁文件安装。主仓 setup:game、check:game 仅对引用 game.json 固定旧包的历史检出复建、复制或检查旧包，当前版本验证 npm 锁。保留历史提交、摘要和重建能力。确认新依赖可用后只删除节点根两份 0.2.0 tgz。验收包括无归档 npm ci、类型、构建、测试、登录与网络读取、资源与存储隔离、主仓编排回归、全工作区归档扫描。不迁移数据，不部署，不改合约。
 
@@ -49,3 +49,7 @@
 ## 对接前核对
 
 [登录与数据边界](../../architecture/legacy.md#登录验收) · [现有模块与实验](../../verification/assets/assets.md#独立模块和实验) · [模块边界](../../architecture/boundaries.md)。改动对外接口时记录生产方、消费方、版本和兼容范围，并在对应工作项链接验收结果。
+
+## WN-0014
+
+[批量限额](../blockchain/capacity.md)只需升级 npm 直接依赖和锁文件，与 Web 保持四包同版。使用 Vara 的 /node 进行网络和身份验证，避免世界地址、额度计算、签名与数据迁移。回归网络、登录、资源、会话和存储，参见[联合验收](../../verification/integration/capacity.md)。

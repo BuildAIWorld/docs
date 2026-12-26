@@ -86,3 +86,7 @@
 2026-12-23 · [工作项](../README.md#bc-0609) · 七程序、跨块生成、逐格购地、恢复与链包。见[本地验收及限制](../../../../verification/blockchain/M005.md)。
 
 2026-12-26 · [ABI 28 管理台](../../../../verification/blockchain/clients.md#合约管理台)覆盖查询、治理、金库及恢复操作。隔离自检完成，个人扩展和其余写入分支待验证。
+
+## BC-0613
+
+2026-12-27 · [工作项](../README.md#bc-0613) · 单 DEV 新世界十一程序与 Vara 3.0.0 已发布并复验。G1 真链执行，G2/G3 离线验证。 [联验及限制](../../../../verification/integration/capacity.md)。

@@ -68,3 +68,7 @@ src/api/resources.ts 在原有只读入口注册 tree-models.json。test/resourc
 2. 主仓 npm test 15 项通过，含混用归档与错误锁拒绝。npm run check:game 在当前工作树通过素材 14 项、节点 17 项及 Web 139 项。全工作区扫描未发现 tgz。主仓联合环境继续固定 repositories.json 的历史检出，不代表现行部署。
 
 [节点独立 CI](https://github.com/BuildAIWorld/world-node/actions/runs/51959772855)、[主仓脚本与历史联合 CI](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51959770267) 均通过。
+
+## WN-0014
+
+2026-12-27 · 四包直接依赖、网络、会话、存储和资源回归通过，未迁移数据。 [执行记录、环境与未覆盖项](../integration/capacity.md) · [工作项](../../planning/boards/world-node/README.md#wn-0014)。

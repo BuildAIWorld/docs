@@ -131,3 +131,7 @@ In Progress · [Council 浏览器适配](../../../development/blockchain/integra
 Done · 本地 DEV · [M005](../../milestones/M005-exploration-and-purchase.md) · 轮次、地貌、到场交割、SDK 与 DEV 联验 · [方案](../../../development/blockchain/M005.md) · [五轮验证](../../../verification/blockchain/M005.md)
 
 [FE-0026 配套](../web/README.md#fe-0026) · World v4 玩家 SDK [接口验证](../../../verification/blockchain/clients.md#fe-0026)，不改变原 M005 验收范围。
+
+## BC-0613
+
+Done · ABI 30 限额、同链交付、Vara SDK 与发布。[六阶段方案](../../../development/blockchain/capacity.md) · [验证](../../../verification/integration/capacity.md)。

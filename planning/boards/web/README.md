@@ -193,3 +193,7 @@ Testing · [World v4 玩家端适配](../../../development/web/integration.md#fe
 ## FE-0032
 
 **Testing · 漫游提速与关节接缝**　[本机复验](../../../verification/web/README.md#fe-0032)通过，待用户验收。　[方案](../../../development/web/README.md#fe-0032)
+
+## FE-0033
+
+Done · 显示实时可报额度、动态购地与过期预览。[六阶段方案](../../../development/blockchain/capacity.md) · [验证](../../../verification/integration/capacity.md)。

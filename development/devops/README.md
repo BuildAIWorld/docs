@@ -69,3 +69,7 @@ OPS-0017 历史方式（已由 OPS-0018 取代）。Web 素材单独从 assets �
 ## OPS-0019
 
 [已确认范围](../../requirements/functional/community-assets.md#系统素材精修) · [约束](../../requirements/technical/resource-packs.md#精修与采样)。通过 /gateway 共享河谷水流和星球外观，官网保留时间、灯光、投影和剧情，核对降落、过桥、暂停及响应式浏览器测试。
+
+## OPS-0021
+
+[六阶段方案](../blockchain/capacity.md)使用唯一 9944 的 ABI 30 十一程序。按 OPS-0020 分别核对两包发布、SHA-512、独立安装和消费端锁。主仓核对 Web 与节点四包同版，保留历史 game.json 规则。在已验证应用提交可从各自 main 获取后，更新联合清单的对应 SHA 和实际配套的素材版本。历史文档和实验固定版本不随之改写。复验单节点预检、两端预览、静态隔离与整套安装，见[联合记录](../../verification/integration/capacity.md)。
