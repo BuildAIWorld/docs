@@ -10,6 +10,8 @@
 
 ## BC-0611
 
+2026-12-26 · 已修复 CI 缺失历史快照，[本地与远端复验通过](../../../verification/blockchain/README.md#bc-0611)。
+
 **Testing · Vara 三入口 npm SDK**　[BC-0610](#bc-0610) 的部署与 GitHub 发布复验后才实施。[接口与兼容性](../../../requirements/technical/README.md#三端共用链-sdk) · [独立样例与 npm 复验](../../../verification/integration/README.md#共享-sdk-分阶段验收)。
 
 ## 基础世界待办

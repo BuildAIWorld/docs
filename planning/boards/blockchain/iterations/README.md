@@ -6,6 +6,8 @@
 
 ## 合约与 SDK 发布
 
+2026-12-26 · BC-0611 修复浅检出导致的历史 ABI 测试失败，[复验](../../../../verification/blockchain/README.md#bc-0611)通过。
+
 [BC-0610](../README.md#bc-0610) · [ABI 29 只读接口与独立基线](../../../../verification/blockchain/README.md#bc-0610)。隔离链复验和 GitHub 预发布完成，[BC-0611 候选包与钱包回归](../../../../verification/blockchain/README.md#bc-0611)通过，npm 安装复验独立记录。
 
 ## M004 重构

@@ -2,6 +2,8 @@
 
 ## 素材 SDK 三端联调
 
+2026-12-26 · 推送后补验。GitHub Actions 通过 [Assets](https://github.com/BuildAIWorld/assets/actions/runs/51926996905)、[Web](https://github.com/BuildAIWorld/web/actions/runs/51927062801)、[Council](https://github.com/BuildAIWorld/council/actions/runs/51927073727)、[官网](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/51927083851)、[主仓](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51927192378)、[Packages](https://github.com/BuildAIWorld/packages/actions/runs/51927014560) 和[区块链复验](../blockchain/README.md#bc-0611)。以下为推送前的本机记录。未发布 Assets npm。
+
 2026-12-26 · 本地通过，待用户验收。Node 24.18.0、npm 11.16.0、Chrome。本次授权覆盖本地包接入，不发版。[AST-0019](../assets/README.md#ast-0019) 的最终 179 文件候选取代此前归档。Web、Council 与官网锁定同一份 file:myaiworld-assets-1.0.0.tgz。通过主仓 scripts/asset-sdk.mjs 为三端分别准备归档，在应用外移走素材源码后逐仓 npm ci --ignore-scripts、npm run check，复验主仓 build:client、Web 静态和 Pages、Council 本地构建。篡改归档会被拒绝。未跟踪 tgz 不入库。
 
 - [Web](../web/README.md#fe-0028)、[Council](../council/README.md#co-0011)、[主仓和官网](../devops/README.md#ops-0018) 均完成。移动视口 390×844 本机 Chrome 访问 4177、4178，分别只连接 9944 和 19946。区块从 3384 到 3389 和 3388，无页面错误和 HTTP 失败。
