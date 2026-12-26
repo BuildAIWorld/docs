@@ -15,7 +15,7 @@
 - [在线文档站](docs-pages.md) · GitHub Pages、阅读布局、搜索与发布范围已采纳。[官网页头图标](docs-pages.md#官网页头图标)已采纳
 - [多仓拆分草案与只读预演](repository-split.md) · 单人多窗口、共享文档、根文件归属和切换条件
 - [历史评审问题](open-questions.md) · [资源包](assets.md) · [M003 交接](handoff.md) · [议事厅](council.md) · [建国讨论](founding.md) · [经济推演](economy.md)
-- [AI Token 与模型节点结算](economy.md#ai-token-与模型节点结算) · 独立代币与按量计费已采纳，质押扣费、上下文核对、销毁与流动性待评审。
+- [Agent Token 与模型节点结算](economy.md#agent-token-与模型节点结算) · 独立 Agent Token、按量计费与四道边路安全防线已采纳；积分模式 vs 可赎回统一代币经济模型待评审。
 - [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
 - [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)
 

@@ -10,6 +10,16 @@
 
 拟在[共享 SDK](../../requirements/technical/README.md#三端共用链-sdk)的 `/node` 提供上述三项接口，链仓用无浏览器的独立 Node 样例校验配置、读取、身份验证和错误处理。登录挑战、会话、账户存储继续归节点。新包样例通过不代表后端已迁移。未来另行确认后才改依赖和入口，复验登录、网络查询及存储隔离。[验收边界](../../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
+## Provider 节点与 Agent 服务
+
+**设计目标，尚未接入。** 现有登录会话只标识玩家，不能代替服务预算、账单签名或制造授权。见[多节点架构图](../../architecture/world-contracts.md#ai-agent-边路生产与四道安全防线)。
+
+1. **受理请求**。节点核对玩家选择的 Provider、服务版本、报价、授权范围及可用预算。同一逻辑请求的各次尝试分别留痕。多个实例共用一笔授权时须共同约束在途预留并去重，现有每实例独立存储不能提供这项保证。
+2. **执行与对账**。Agent 调用模型或工具，按请求归集用量和结果，向玩家返回输出、可复算账单和签名回执。节点保留核账所需的授权记录，不将私有上下文放入公开资产。玩家钱包核账签署累计凭证后，Provider 可按批次结算。聊天流程到此结束。
+3. **按订单交付**。生产角色额外核对设计来源、玩家批准版本、规格、用料和接收人。签发组件从已确认的节点记录构造订单，通过链模块公开接口向对应 Factory 提交，按订单核对最终结果。超时先查原订单，避免重试重复扣料。禁止接受客户端替换的生产原件或让模型直接接触签名密钥。
+
+验证时分别回放[重试与服务对账](../../requirements/functional/economy/phase-c-economy.md#模型服务对账)和[制造越权、重放](../../requirements/functional/land/phase-b-building.md#阶段验收)。节点发现、跨实例一致性方案和签发接口尚未选定。
+
 ## 实现与依赖
 
 进程入口（`world-node/src/index.ts`）启动 Fastify（`world-node/src/api/server.ts`），提供签名登录（`world-node/src/api/auth.ts`）、玩家与会话记录（`world-node/src/api/players.ts`）、网络查询（`world-node/src/api/network.ts`）与在线人数。调用链适配与共享算法，数据库和缓存不能覆盖权威链上状态。

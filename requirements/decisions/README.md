@@ -12,6 +12,10 @@
 
 2026-12-26 追加授权正式发布 1.0.0 和消费端迁移。复核 npm 完整性、独立安装后切换 Web，主仓从 Web 锁定的 /node 入口生成预览清单。保留 game.json 历史组合与节点原归档。验收包括无兄弟素材仓构建、静态预览与五组清单。
 
+## Provider 节点与制造权限
+
+2026-12-26 · 已确认设计边界，尚未实施。所有服务 Agent 在 [Provider 节点](../../architecture/world-contracts.md#ai-agent-边路生产与四道安全防线)执行。玩家按[服务用量](../functional/economy/economy.md#agent-token-与模型服务)核账，另行确认制造。只有对应生产角色可提交成品，Factory 负责[核验权限与用料](../technical/architecture.md#服务授权与制造授权)。聊天无需生产资格。本决定细化[原有四级分工](#按签名主体的四级合约分级金库焚毁与-agent-边路)，未决定 AT 赎回机制。
+
 ## 链 SDK 与分阶段发布
 
 2026-12-26 · 已确认[合约、SDK、两个前端的发布顺序](../technical/README.md#合约与客户端发布顺序)、[三端入口](../technical/README.md#三端共用链-sdk)、[交接方案](../../architecture/protocols.md#合约发布与客户端升级)和[验收计划](../../verification/integration/sdk.md#共享-sdk-分阶段验收)。从 [BC-0610](../../planning/boards/blockchain/README.md#bc-0610) 开始。world-node 保留原版本，运行时换部署另议。
@@ -22,13 +26,17 @@
 
 2026-12-26 · [Council 管理台](../functional/governance/project-console.md#合约管理台)按[技术边界](../technical/project-console.md#合约管理台)区分公开查询、岗位操作、游戏行为和程序回调。普通站离线，演练不改共享链。
 
+## 按签名主体的四级合约分级、金库焚毁与 Agent 边路
+
+2026-12-23 · 确认[按签名主体的四级职能合约分级](../../architecture/world-contracts.md#按签名主体的四级职能合约分级)：创世物理规则不可改；Council 可发起新业务合约准入（如动物、交通工具、建筑 Factory）、废除非基础世界合约与调整有界参数；玩家仅签名个人资产与行为；AI Agent 持专属密钥在 `world-node` 侧完成生产计量，经 Factory 合约铸造交付产权给玩家，禁止玩家直接提交自定义素材或低代码。确认[官方金库软硬结合焚毁](../functional/economy/economy.md#官方金库焚毁软硬结合)与 Agent 边路四道安全防线。统一将原 `AI Token` 更名为 `Agent Token`，其究竟采用不可逆积分模式还是可赎回统一代币经济模型留在[经济草稿](../../notes/economy.md#agent-token-与模型节点结算)待决。
+
 ## 到场购地与部分成交
 
 2026-12-23 · 确认[购地逐格到场](../functional/land/exploration.md#到场购地与部分成交)。交通可达且实际到达的分散地块可同批购买，允许部分成交。见[链上约束](../technical/architecture.md#购地到场与逐格交割)和[变更](../../changes/README.md#购地须到场)。[M005](../../development/blockchain/M005.md) 采用有效行程独立计费、逐格交割和封单后分两块取样。
 
 ## 对话创作与铸造
 
-2026-12-22 · [平台 Agent](../functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)通过聊天和三维预览完成设计，玩家签名确认铸造。[模型调用与制造分账](../technical/architecture.md#创作接口与模型计量)。确认使用原生币购买独立的 [AI Token](../functional/economy/economy.md#ai-token-与模型服务)，按实际模型用量结算。
+2026-12-22 · [平台 Agent](../functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)通过聊天和三维预览完成设计，玩家验收确认后由 Agent 写入 Factory 合约并交付产权。[模型调用与制造分账](../technical/architecture.md#创作接口与模型计量)。确认使用原生币购买独立的 [Agent Token](../functional/economy/economy.md#agent-token-与模型服务)（原称 AI Token，2026-12-23 更名），按实际模型用量结算。
 
 ## M004 以业务结果验收新世界
 

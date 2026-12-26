@@ -4,11 +4,14 @@
 
 此处索引用户行为、治理规则与验收条件。跨类别变更只写一次，其他入口链接原记录。
 
+- [Provider 节点与资产交付](../README.md#provider-节点与资产交付)
 - [Council 合约管理台](../README.md#council-合约管理台)
+- [基础世界规则三项调整（扩区、时钟参数化、全费率分成可调与金库焚毁）](../README.md#基础世界规则三项调整扩区时钟参数化全费率分成可调与金库焚毁)
 - [购地须到场](../README.md#购地须到场)
 
 - [M004 · 暂缓工坊和治理](../README.md#m004-暂缓工坊和治理)
-- [AI Token 与模型用量](../README.md#ai-token-与模型用量)
+- [Agent Token 更名与四级合约分级](../README.md#agent-token-更名与四级合约分级)
+- [AI Token 与模型用量（已更名为 Agent Token）](../README.md#ai-token-与模型用量)
 - [探索跨区块取样与世界活动](../README.md#探索跨区块取样与世界活动)
 - [山海随探索生成](../README.md#山海随探索生成)
 - [未知大陆的轮廓](../README.md#未知大陆的轮廓)

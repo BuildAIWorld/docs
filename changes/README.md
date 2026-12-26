@@ -36,6 +36,14 @@
 
 2026-12-26 · 技术与架构。为独立迭代，素材从私有归档向[业务仓独立发包](../requirements/technical/resource-packs.md#业务-sdk-分发)迁移。兼容清单允许单独换内容。保留原应用依赖，限[候选验证](../verification/assets/README.md#ast-0019)。
 
+## Provider 节点与资产交付
+
+2026-12-26 · [已确认范围](../requirements/decisions/README.md#provider-节点与制造权限)，未实施。沿用[四级合约分工](#agent-token-更名与四级合约分级)，补充多服务场景。
+
+- **功能**。此前以设计和制造为主，现明确通用聊天只结算服务，设计可在不制造时独立结算。分别验收[服务账单](../requirements/functional/economy/phase-c-economy.md#模型服务对账)与[制造授权](../requirements/functional/land/phase-b-building.md#阶段验收)，避免把付款当作同意建造。
+- **架构与技术**。原先按单个中心化节点描述，现按[多节点与独立角色](../architecture/world-contracts.md#ai-agent-边路生产与四道安全防线)划分服务。为防止越权和少报用料，由获准角色提交，业务 Factory [复核订单和材料](../requirements/technical/architecture.md#服务授权与制造授权)。签发不能证明私有图纸与清单完全一致。
+- **兼容与迁移**。本次只更新文档。无合约、SDK、客户端版本或存量数据变动。后续涉及 Web 确认、节点签发和链上校验，接口与发布版本未定。
+
 ## BC-0611 共享 SDK 候选
 
 2026-12-26 · [三端消费](#sdk-三端消费与首次迁移)和[分阶段发布](#合约与双前端分阶段发布)已确认，本次在隔离 DEV 实施。合约 v29 已部署及发布，旧环境保留。SDK 从私有工作区生成独立发行包，按三个子路径公开业务接口，旧的世界绑定单独保留，节点旧包可复建。[链仓验证](../verification/blockchain/releases.md#bc-0611) · [联合结果](../verification/integration/sdk.md#共享-sdk-分阶段验收)。npm 1.0.0 已发布，Web、Council 已分别接入。Web 使用独立素材包，节点仍保留 game.json 两份旧包。运行时更换签名清单仍待独立评审。
@@ -63,6 +71,16 @@
 ## Council 合约管理台
 
 2026-12-26 · 已实施，隔离 DEV 部分实测，待用户验收。[需求](../requirements/functional/governance/project-console.md#合约管理台)从六轮查看扩展至按程序检索和治理、金库履职。[技术](../requirements/technical/project-console.md#合约管理台)因最新新增金库、游戏部署与治理部署分离，取消固定十程序假设，需重建 SDK 与本机站，不迁移链上状态。普通站不开放签名。[实施](../development/council/project-council.md#合约管理台)。
+
+## 基础世界规则三项调整（扩区、时钟参数化、全费率分成可调与金库焚毁）
+
+2026-12-23 · 需求与技术方案已对齐，待用户确认后修改合约。
+
+- **需求变更**：
+  1. [首期与外围](../requirements/functional/land/frontier.md#3-首期与外围)取消“首期 256 × 256 共 65,536 格全部揭晓后才允许扩区”的门控限制，探索到达任意已揭晓边界即可在有效坐标域与总容量上限内直接向外共边延伸。
+  2. [官方金库焚毁与经济规则](../requirements/functional/economy/economy.md#官方金库焚毁软硬结合)将探索、通勤、首售、出生、交接全部费用及各自即时销毁/官方金库分成比例（0%–100%）统一归为 L2 Council 可调参数；官方金库同时接收分账收入与外部/Council 主动注资，支持软硬结合焚毁，并明确 G1 创始人兼任治理与财务时按同一流程 1 票通过后财务立签即刻焚毁。
+- **技术约束**：[规则分级与时钟参数化](../requirements/technical/world-registry.md#一先确定创世以后还允许改什么)将原源码硬编码的 DEV 治理与安全底线时钟迁入创世 `Spec` 配置注入，业务时限与上下界归 L2 规则表管理，不再写死在合约源码中。
+- **影响与状态**：涉及 `World`、`Land`、`Resident`、`Governance`、`VotingBond`、`Message`、新增或接入官方金库焚毁路径及 `game-core` 选格检查。仅更新文档，尚未修改合约代码。
 
 ## 地图交易进度与回执
 
@@ -120,9 +138,13 @@
 
 2026-12-22 · 技术变更，已确认。原先将项目自拟的 P01 至 P05 数字列为放行条件，容易把成本差异误判为链上故障。现按[工程预算](../requirements/technical/world-contracts.md#工程预算)保留测量和比较，仅实际节点约束、功能正确性与恢复等必要检查阻止部署。性能改动合约前须另报实测依据并确认。[复审](../development/blockchain/M004.md#性能目标与发布条件复审) · [验收](../verification/blockchain/M004.md#放行)。不改玩法、权限、代码 ID 与数据，无需迁移。
 
+## Agent Token 更名与四级合约分级
+
+2026-12-23 · 已确认，尚未实施。明确[按签名主体的四级职能合约分级](../architecture/world-contracts.md#按签名主体的四级职能合约分级)、[官方金库软硬结合焚毁](../requirements/functional/economy/economy.md#官方金库焚毁软硬结合)及 AI Agent 边路生产四道安全防线（非托管链上金库、用户验收双签结算、节点失联逃生舱、Factory 限流与内容摘要溯源）。全仓将原 `AI Token` 统一更名为 `Agent Token`；Agent Token 属于不可逆消耗积分还是可赎回统一代币经济模型留在[经济讨论稿](../notes/economy.md#agent-token-与模型节点结算)待评审。无存量余额迁移。见[决策](../requirements/decisions/README.md#按签名主体的四级合约分级金库焚毁与-agent-边路)。
+
 ## AI Token 与模型用量
 
-2026-12-22 · 已确认，尚未实施。为让玩家核对实际推理消费，[模型服务](../requirements/functional/economy/economy.md#ai-token-与模型服务)从国家货币统一计价改为用原生币购买 AI Token 并按量支付。建造仍扣国家货币和原料。[计量要求](../requirements/technical/architecture.md#创作接口与模型计量)从平台成本记录扩展到独立代币余额、购买与用量对账。无存量余额迁移。见[决策](../requirements/decisions/README.md#对话创作与铸造)。
+2026-12-22 · 已确认，尚未实施（2026-12-23 已更名为 Agent Token）。为让玩家核对实际推理消费，[模型服务](../requirements/functional/economy/economy.md#agent-token-与模型服务)从国家货币统一计价改为用原生币购买 Agent Token 并按量支付。建造仍扣国家货币和原料。[计量要求](../requirements/technical/architecture.md#创作接口与模型计量)从平台成本记录扩展到独立代币余额、购买与用量对账。无存量余额迁移。见[决策](../requirements/decisions/README.md#对话创作与铸造)。
 
 ## 探索跨区块取样与世界活动
 
@@ -154,4 +176,4 @@
 2026-12-22 · 已确认创作目标，尚未实施，无数据迁移。
 
 - 功能从单次提示建造庄园扩展到[聊天设计房屋、车辆等物品](../requirements/functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)，让不使用建模工具的玩家也能看图改稿并选择铸造版本。
-- 技术沿用声明式素材接口，新增[模型调用、任务和铸造分账要求](../requirements/technical/architecture.md#创作接口与模型计量)，避免改稿或重试重复结算。[质押和流动性](../notes/economy.md#ai-token-与模型节点结算)仍在讨论，不改变现有建造配方与收费。
+- 技术沿用声明式素材接口，新增[模型调用、任务和铸造分账要求](../requirements/technical/architecture.md#创作接口与模型计量)，避免改稿或重试重复结算。[质押和流动性](../notes/economy.md#agent-token-与模型节点结算)仍在讨论，不改变现有建造配方与收费。
