@@ -1,6 +1,16 @@
 # Vara SDK 多网络与世界地址簿
 
-**当前绑定 · BC-0613**　[ABI 30](../../verification/blockchain/releases.md#bc-0613) 使用同一条本地链上的十一程序，Vara SDK 3.0.0 地址簿修订 2。新世界使用新地址和独立账本。历史世界仍由对应版本的 SDK 解释。新 SDK 不能继承旧世界的订单、缓存和预览。节点身份验证继续按网络生效。
+## BC-0616
+
+**当前绑定** · [Vara 4.0.0](../../verification/blockchain/releases.md#bc-0616) 使用地址簿修订 4，唯一 DEV 选择 ABI 31 十一程序单钱包世界。沿用 [BC-0614](#bc-0614) 的签名与角色约束。应用只指定环境。旧版居民、产权、订单及授权留在原世界，禁止跨世界重播。回退需共同恢复相应锁文件和构建。见[限额迁移](capacity.md#bc-0616)与[三端读回](../../verification/integration/capacity.md#bc-0616)。
+
+## BC-0614
+
+2026-12-27 · [确认方案](../../notes/deployment.md#单钱包创世与各端同步启用) · [链仓验证](../../verification/blockchain/releases.md#bc-0614)。沿用 ABI 30 十一程序，复用原 9944，地址簿升级至修订 3。链仓命令行在签名前核对 DEV、首块、预期公开地址和受限文件权限。创建单人延迟 Pure Proxy，将公开创世输入与进度保存在本机独立日志，遇不明回执停止核对，禁止重建第二份。空委员会，G1 与技术岗位同一人，初始 20 / 64 / 8 / 8，无需为演练调参。核对十一笔部署签名、代码、正反绑定、岗位、代理与越权拒绝。只发布白名单内的公开清单和证据。链仓完成部署与 GitHub Release 后再更新 SDK 对单人代理的识别、发布输入及测试。按 [OPS-0020](../devops/README.md#ops-0020) 发布 3.0.1，回读通过再升级三端，在主仓编排下同块验证后同时开放。应用仅本地测试，旧发布留作历史核验。
+
+**历史绑定 · BC-0614**　[3.0.1 已发布](../../verification/blockchain/releases.md#bc-0614)，当时本机 DEV 选择修订 3 的唯一部署。旧部署与旧角色留在历史账本。详见[联合验证](../../verification/integration/sdk.md#单钱包联合启用)。
+
+**历史绑定 · BC-0613**　[ABI 30](../../verification/blockchain/releases.md#bc-0613) 使用同一条本地链上的十一程序，Vara SDK 3.0.0 地址簿修订 2。新世界使用新地址和独立账本。历史世界仍由对应版本的 SDK 解释。新 SDK 不能继承旧世界的订单、缓存和预览。节点身份验证继续按网络生效。
 
 **历史首次迁移 · BC-0612 · 2026-12-27。** [本地只运行一套 DEV](../../requirements/technical/README.md#本地只运行一套-dev)，复用 ABI 29 七程序。`@myaiworld/vara@2.0.0` 已通过 Actions 演练、发布和回读。应用及主仓变更只在本地，未重置或部署合约。[实施记录](../../verification/blockchain/releases.md#bc-0612)
 

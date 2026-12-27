@@ -1,5 +1,13 @@
 # 世界议事厅验收计划
 
+## CO-0015
+
+2026-12-27 · [188c4da](https://github.com/BuildAIWorld/council/commit/188c4da26b0f5596182a8fd14427c18a0c49257f) · [CI 与 Pages](https://github.com/BuildAIWorld/council/actions/runs/52053961556)。26 项测试、公开和直连构建、五语十尺寸、test:dev 通过。读取五项上限、当前版本、历史与治理，覆盖断线和重连。见[联合验收](../integration/capacity.md#bc-0616)。
+
+## CO-0014
+
+2026-12-27 · [单钱包联合启用](../integration/sdk.md#单钱包联合启用)。26 项测试、类型检查、普通与直连构建、test:dev 通过，覆盖六栏、五语、固定快照、错误世界、断线重连与普通站隔离。待用户验收。
+
 [验证索引](../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [看板](../../planning/boards/council/README.md) · [开发方案](../../development/council/README.md)
 
 **[六轮 DEV 联调](contracts.md#六轮-dev-联调)完成本机自检，待用户验收。** [第四轮](../blockchain/round-4.md)仅证明部分链端能力。以下是未来 CO 的验收条件。每次记录构建版本、网络、程序摘要、钱包类型、最终块与公开凭证。不得上传助记词、会话材料或私人钱包文件。

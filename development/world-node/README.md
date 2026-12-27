@@ -1,5 +1,9 @@
 # 世界节点开发指南
 
+## WN-0016
+
+[BC-0616](../blockchain/capacity.md#bc-0616) · 仅升级 npm 精确版本与锁文件。/node 保持网络和身份边界，不引入部署选择、订单、浏览器条件或会话迁移。见[验收](../../verification/world-node/README.md#wn-0016)。
+
 [技术方案](../README.md) · 源码说明（`world-node/README.md`） · [看板](../../planning/boards/world-node/README.md) · [验证](../../verification/world-node/README.md)
 
 原件与公开缓存使用独立存储边界。清除缓存须保留原件，不能将原件同步至公共仓库。
@@ -14,7 +18,7 @@
 
 ### WN-0013
 
-已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.0.1、@myaiworld/vara 3.0.0、@myaiworld/game-core 0.4.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
+已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.1.0、[@myaiworld/vara 4.0.0](../blockchain/deployments.md#bc-0616)、@myaiworld/game-core 0.5.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
 
 节点 CI 只检出本仓并从锁文件安装。主仓 setup:game、check:game 仅对引用 game.json 固定旧包的历史检出复建、复制或检查旧包，当前版本验证 npm 锁。保留历史提交、摘要和重建能力。确认新依赖可用后只删除节点根两份 0.2.0 tgz。验收包括无归档 npm ci、类型、构建、测试、登录与网络读取、资源与存储隔离、主仓编排回归、全工作区归档扫描。不迁移数据，不部署，不改合约。
 

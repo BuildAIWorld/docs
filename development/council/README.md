@@ -1,6 +1,10 @@
 # 世界议事厅开发方案
 
-当前使用 [ABI 30 限额与治理](#co-0013)和 [Vara SDK 3.0.0](../../verification/blockchain/releases.md#bc-0613)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
+## CO-0015
+
+[BC-0616](../blockchain/capacity.md#bc-0616) · Council 由 /council 同块读回上限、当前、开轮、排程和历史。五语展示购地格数、单次通勤步数和三项探索额度。按快照动态限制输入，五项纳入提案、差异和执行结果。见[验收](../../verification/council/README.md#co-0015)。
+
+当前使用 [ABI 31 五项限额](#co-0015)和 [Vara SDK 4.0.0 单钱包部署](../../verification/blockchain/releases.md#bc-0616)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
 
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
@@ -14,7 +18,7 @@
 
 ## 治理入口迁移
 
-**当前本机操作。** [单节点规则](../../requirements/technical/README.md#本地只运行一套-dev)已生效。使用 `npm run build:council`。复用 4178 预览，未启动时用 `npm run preview:council`。另一个终端运行 `npm run test:dev`。与 Web 共用 9944 的 ABI 30 十一程序。按章程、连接状态及岗位核验权限。无需演练开关，不启动其他节点。
+**当前本机操作。** [单节点规则](../../requirements/technical/README.md#本地只运行一套-dev)已生效。使用 `npm run build:council`。复用 4178 预览，未启动时用 `npm run preview:council`。另一个终端运行 `npm run test:dev`。与 Web 共用 9944 的 ABI 31 十一程序。按章程、连接状态及岗位核验权限。无需演练开关，不启动其他节点。
 
 按[三端协议](../../requirements/technical/README.md#三端共用链-sdk)和[原分期](../../notes/council-integration.md#分期与交付门槛)第 1–4 期执行。SDK 先提供具名角色、最终块、能力、缺失条件、金额单位、期限、结构化差异及不可编辑的预览引用。SDK 将原始方法映射为业务动作，未知查询可诊断，未知写操作不生成表单。签名及广播前重新核对世界、岗位、任期与账户。
 
@@ -22,7 +26,7 @@ npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只�
 
 ### 地址簿迁移（BC-0612）
 
-[Vara 3.0.0](../blockchain/deployments.md) 经 npm 回读已在本地接入。普通静态站保持关闭直连。本地构建只连接同一 DEV，继续限制回环来源。不得从 URL 或站点存储选择其他部署。
+[Vara 4.0.0](../blockchain/deployments.md#bc-0616) 经 npm 回读已在本地接入。普通静态站保持关闭直连。本地构建只连接同一 DEV，继续限制回环来源。不得从 URL 或站点存储选择其他部署。
 
 - 移除 `COUNCIL_PROFILE` 对游戏、治理的分流和旧演练默认值。与 Web 一样只选择 `VARA_NETWORK`，SDK 解析同一世界。旧参数不得选择已退役的节点。
 - 移除 `deployment.ts` 的文件读取与两份摘要、`game-dev-v29.json` 和 `council-dev-v29.json`。替换 Vite 的 `__councilWorlds`、`__councilRehearsal`、`__councilManagement` 注入。构建模式只限制入口，不决定权限。
@@ -76,4 +80,4 @@ v28 清单识别与常规检查，七程序无治理入口。[v28 实现与调�
 
 ## CO-0013
 
-按[治理边界](../../requirements/technical/project-console.md#世界运行限额)接入[批量限额](../blockchain/capacity.md)。提案与规则页从同一最终块分别呈现硬上限、当前版本、开轮版本、待生效版本、已用量、历史与决策依据。G1 按父版本填写四项和 Gear 生效高度，G2/G3 同一表单发起动议，审批沿用 SDK 资格、任期、技术复核和投票流程。过期或版本改变废弃预览。执行记录和 World 匹配的排期、激活分列。无权限、断线、固定块及公开构建不得提交。按[联合验收](../../verification/integration/capacity.md)复测。
+按[治理边界](../../requirements/technical/project-console.md#世界运行限额)接入[批量限额](../blockchain/capacity.md)。提案与规则页从同一最终块分别呈现硬上限、当前版本、开轮版本、待生效版本、已用量、历史与决策依据。G1 按父版本填写限额和 Gear 生效高度（已发布 ABI 30 为四项，[ABI 31](../blockchain/capacity.md#bc-0616) 为五项），G2/G3 同一表单发起动议，审批沿用 SDK 资格、任期、技术复核和投票流程。过期或版本改变废弃预览。执行记录和 World 匹配的排期、激活分列。无权限、断线、固定块及公开构建不得提交。按[联合验收](../../verification/integration/capacity.md)复测。

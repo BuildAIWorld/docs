@@ -1,5 +1,9 @@
 # Web 前端迭代
 
+2026-12-27 · [FE-0035](../README.md#fe-0035) 动态步数与大单路线通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
+
+2026-12-27 · [FE-0034](../README.md#fe-0034) 游戏直连、出生预览与旧世界隔离，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/web/README.md)
 
 2026-12-27 · [FE-0027](../README.md#fe-0027) 移除 Web 部署清单，直连只选环境。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。

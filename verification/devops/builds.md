@@ -1,5 +1,13 @@
 # 构建、拆仓与联调
 
+## OPS-0023
+
+2026-12-27 · 主仓 15 项测试和目录检查通过。check:game 通过，Assets 17 项、节点 17 项、Web 145 项。直连预检、Web 与 Council 联合浏览器回归通过。Web 与节点共用 Assets 1.1.0、Protocol 0.2.1、Vara 4.0.0、Game Core 0.5.0。见[联合验收](../integration/capacity.md#bc-0616)。
+
+## OPS-0022
+
+2026-12-27 · [单钱包联合启用](../integration/sdk.md#单钱包联合启用)。主仓 15 项测试、共享 DEV 预检和两个入口的同链检查通过。使用主仓 preview:direct、治理 preview:council 和节点 start，全部仅回环监听。待用户验收。
+
 [返回工程运维验证](README.md) · 主仓编排、独立检出和各版 DEV 启动条件。
 
 ## OPS-0020

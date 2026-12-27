@@ -1,5 +1,9 @@
 # 世界议事厅迭代
 
+2026-12-27 · [CO-0015](../README.md#co-0015) 五项限额治理通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
+
+2026-12-27 · [CO-0014](../README.md#co-0014) 治理直连、单人权限及空委员会，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/council/README.md)
 
 2026-12-27 · [CO-0010](../README.md#co-0010) 移除 Council 双配置，读取同一世界。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。

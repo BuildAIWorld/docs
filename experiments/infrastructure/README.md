@@ -6,3 +6,4 @@
 
 - [EXP-0002 邻里副本](neighborhood.md)
 - [EXP-0003 模块化蓝图](blueprint.md)
+- [EXP-0004 批量购地与寻路](purchase.md)

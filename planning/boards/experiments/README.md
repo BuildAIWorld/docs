@@ -2,7 +2,11 @@
 
 [项目看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [实验目录](../../../experiments/README.md) · [运行边界](../../../development/experiments/README.md) · [验证](../../../verification/experiments/README.md)
 
-本轮的 Done 仅涵盖既有实验的迁移和本地复测。正式采纳由用户另行确认，接收模块另建工作项。
+Done 仅涵盖各条列明的实验与复测范围。正式采纳由用户另行确认，接收模块另建工作项。
+
+## EXP-0004
+
+**Done** · [批量购地与精确寻路](../../../experiments/infrastructure/purchase.md)已完成[离线与浏览器测量](../../../verification/experiments/README.md#exp-0004)。[迭代](iterations/README.md#批量购地) · 单链交割由 [BC-0615](../blockchain/README.md#bc-0615) 验证。正式采纳另行确认。
 
 ## EXP-0001
 

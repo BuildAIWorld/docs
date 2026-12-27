@@ -1,5 +1,9 @@
 # 共享包验证
 
+## PKG-0006
+
+2026-12-27 · [758f97e](https://github.com/BuildAIWorld/packages/commit/758f97e59a741540da9201118330a2706a686d44) · [CI](https://github.com/BuildAIWorld/packages/actions/runs/52052994862) · [演练](https://github.com/BuildAIWorld/packages/actions/runs/52052996238) · [game-core-v0.5.0 发布及回读](https://github.com/BuildAIWorld/packages/actions/runs/52053109319)。25 项通过，覆盖 12/13 格、1024/1025 格、257 步和 4096/4097 步，独立安装通过。[npm 0.5.0](https://www.npmjs.com/package/@myaiworld/game-core/v/0.5.0) 的 SHA-512 为 `dg8g4/Wx113q9pfNYva11AV9D8lKWnmT013bgPTbIDOH1Hsefq0SM6bljSAagVbDro477vLeD23ak/D8tIXGpw==`。见[联合验收](../integration/capacity.md#bc-0616)。
+
 [验收索引](../README.md) · [看板](../../planning/boards/packages/README.md) · [实现边界](../../development/packages/README.md) · [源码说明](https://github.com/BuildAIWorld/packages/blob/main/README.md)
 
 在 `packages/` 运行 `npm test`。各次复测的版本、环境和未覆盖项见对应记录。

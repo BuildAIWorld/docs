@@ -1,5 +1,13 @@
 # Web 前端看板
 
+## FE-0035
+
+**Testing** · [动态步数与大单路线](../../../development/web/README.md#fe-0035) · [验证](../../../verification/web/README.md#fe-0035)。待联合体验验收。
+
+## FE-0034
+
+**Testing** · 游戏直连、出生预览与旧世界隔离，见 [BC-0614](../../../development/blockchain/deployments.md#bc-0614) 和[联合验证](../../../verification/integration/sdk.md#单钱包联合启用)。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/web/README.md) · [验证](../../../verification/web/README.md)
 
 [玩家入口](../../../development/web/integration.md#玩家入口迁移)使用链 SDK 的 `/game`。FE-0001 的五轮联调保留为早期接入记录。

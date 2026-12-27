@@ -1,5 +1,13 @@
 # 世界议事厅看板
 
+## CO-0015
+
+**Testing** · [五项限额治理](../../../development/council/README.md#co-0015) · [验证](../../../verification/council/README.md#co-0015)。待联合体验验收。
+
+## CO-0014
+
+**Testing** · 治理直连、单人权限及空委员会，见 [BC-0614](../../../development/blockchain/deployments.md#bc-0614) 和[联合验证](../../../verification/integration/sdk.md#单钱包联合启用)。
+
 2026-12-26 · CO-0001 至 CO-0006 [合约管理台](../../../development/council/project-council.md#合约管理台)已实施，[双构建与隔离联验](../../../verification/council/contracts.md#合约管理台)待用户验收。CO-0007、0008 未开放正式发布。
 
 [全部看板](../../README.md) · [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [开发方案](../../../development/council/README.md) · [验收](../../../verification/council/README.md)

@@ -1,5 +1,13 @@
 # 世界节点验证
 
+## WN-0016
+
+2026-12-27 · [db89069](https://github.com/BuildAIWorld/world-node/commit/db890695b4285eda21e7470dd5688caf9dd3d2f3) · [CI](https://github.com/BuildAIWorld/world-node/actions/runs/52053962277)。17 项测试、构建、健康接口和 DEV 创世哈希通过。未改后台业务或数据库。见[联合验收](../integration/capacity.md#bc-0616)。
+
+## WN-0015
+
+2026-12-27 · [单钱包联合启用](../integration/sdk.md#单钱包联合启用)。17 项测试、类型检查及构建通过。3001 实测健康、网络状态、挑战、错误签名与重放拒绝，未创建用户会话。待用户验收。
+
 [验收索引](../README.md) · [看板](../../planning/boards/world-node/README.md) · [实现边界](../../development/world-node/README.md) · 源码说明（`world-node/README.md`）
 
 在 `world-node/` 运行 `npm test`。各次复测的版本、环境和未覆盖项见对应记录。

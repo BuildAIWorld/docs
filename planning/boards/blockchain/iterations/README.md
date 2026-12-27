@@ -1,5 +1,11 @@
 # 区块链迭代
 
+2026-12-27 · [BC-0616](../README.md#bc-0616) 已实现 ABI 31 购地和通勤五项调参，按[验证记录](../../../../verification/blockchain/README.md#bc-0616)区分原生边界测试与 DEV 实单。同链新世界已通过[发布与应用联验](../../../../verification/integration/capacity.md#bc-0616)，旧部署保留。
+
+2026-12-27 · [BC-0615](../README.md#bc-0615) 同链独立候选评估购地容量、退款和调参。[实单回执](../../../../verification/blockchain/README.md#bc-0615)与[自动寻路测量](../../../../verification/experiments/README.md#exp-0004)分开记录，产品限额和发行包保持原样。
+
+2026-12-27 · [BC-0614](../README.md#bc-0614) 单钱包创世与 SDK 3.0.1 发布，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/blockchain/README.md)
 
 [第一轮](round-01.md) · [第二轮](round-02.md) · [第三轮](round-03.md) · [第四轮](round-04.md)

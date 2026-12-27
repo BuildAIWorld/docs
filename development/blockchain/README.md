@@ -1,6 +1,8 @@
 # 区块链开发指南
 
-[BC-0613 探索与购地限额](capacity.md) · [M005 探索生成与到场购地](M005.md)
+[ABI 31 与地址簿修订 4](deployments.md#bc-0616) · [五项限额与交付顺序](capacity.md#bc-0616) · [发布验证](../../verification/blockchain/releases.md#bc-0616)
+
+[BC-0616 探索、购地与通勤限额](capacity.md) · [M005 探索生成与到场购地](M005.md)
 
 [技术方案](../README.md) · [源码说明](https://github.com/BuildAIWorld/blockchain/blob/main/README.md) · [看板](../../planning/boards/blockchain/README.md) · [验证](../../verification/blockchain/README.md)
 

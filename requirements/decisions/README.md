@@ -230,4 +230,8 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 
 ## 批量限额分层
 
+2026-12-27 · [BC-0616](../../development/blockchain/capacity.md#bc-0616) 购地初始 12 格，治理最多 1024 格。通勤初始 256 步，最多 4096 步。探索不变。
+
 2026-12-27 · [BC-0613](../../development/blockchain/capacity.md) 区分合约硬上限、可治理运营值和实时剩余容量，保留按链上受理顺序竞争。
+
+2026-12-27 · [BC-0614](../../development/blockchain/deployments.md#bc-0614) 采纳[本机联合入口](../functional/client.md#本机联合入口)，同链新建单人创世世界，停用旧预览，不迁移账本。

@@ -1,5 +1,9 @@
 # 世界节点迭代
 
+2026-12-27 · [WN-0016](../README.md#wn-0016) 对齐网络和身份依赖通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
+
+2026-12-27 · [WN-0015](../README.md#wn-0015) 网络身份、服务健康与签名校验，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/world-node/README.md)
 
 2026-12-27 · [WN-0013](../README.md#wn-0013) 节点锁定 Vara 2.0.0，沿用网络级 API。[BC-0612 联验](../../../../verification/integration/sdk.md#网络与世界地址簿验收)通过，待用户验收。

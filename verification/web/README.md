@@ -1,5 +1,13 @@
 # Web 前端验证
 
+## FE-0035
+
+2026-12-27 · [9d019f3](https://github.com/BuildAIWorld/web/commit/9d019f3b4f21ebf40c4f5f0772ec92eaa56b99fb) · [CI 与 Pages](https://github.com/BuildAIWorld/web/actions/runs/52053966362)。干净安装、类型、145 项测试、普通构建、指定官网地址的 Pages 构建和直连预检通过。覆盖精确 12 格、按顺序 13 格、步数超限和降额拒绝。见[联合验收](../integration/capacity.md#bc-0616)。
+
+## FE-0034
+
+2026-12-27 · [单钱包联合启用](../integration/sdk.md#单钱包联合启用)。类型检查、普通构建、145 项测试、直连构建、DEV 预检及 Chrome 游客选点通过。出生签名只验证预览与拒签。待用户验收。
+
 [验收索引](../README.md) · [看板](../../planning/boards/web/README.md) · [实现边界](../../development/web/README.md) · 源码说明（`web/README.md`）
 
 在 `web/` 运行 `npm run check`。各次复测的版本、环境和未覆盖项见对应记录。

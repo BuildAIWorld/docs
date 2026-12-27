@@ -1,5 +1,9 @@
 # 共享包开发指南
 
+## PKG-0006
+
+[BC-0616](../blockchain/capacity.md#bc-0616) · Game Core 0.5.0 在 planPurchase 第五参数接收当前购地限额，最多 1024。步数最多 4096。目标数至多 12 时可精确规划，超过时第六参数须为含起点、访问所有目标且以目标结束的完整路径。拒绝越界、缺访、错位或不相邻。显式路线只复算并计费，不声称最优。见[验收](../../verification/packages/README.md#pkg-0006)。
+
 [技术方案](../README.md) · [源码说明](https://github.com/BuildAIWorld/packages/blob/main/README.md) · [看板](../../planning/boards/packages/README.md) · [验证](../../verification/packages/README.md)
 
 先构建 protocol，再构建 game-core。协议定义稳定数据和编码，游戏核心负责离线选格、寻路和估价。两者不发起链上操作。
@@ -34,6 +38,6 @@ game-core 多目标行程与地貌回放。[v28 实现与调用](../blockchain/M
 
 ## PKG-0005
 
-按[批量限额方案](../blockchain/capacity.md)和[验收条件](../../verification/integration/capacity.md)扩充 game-core。Protocol 的坐标、方向和路径编码保持不变。调用方把同一快照的可报数量传入 `planRoute` 的探索目标，把购地上限传入 `planPurchase` 的第五个参数。拆账用原订单的限额。省略上限时保留每次 10 格探索与 4 格购地，禁止超过 20 和 8。
+按[批量限额方案](../blockchain/capacity.md)和[验收条件](../../verification/integration/capacity.md)扩充 game-core。Protocol 的坐标、方向和路径编码保持不变。调用方把同一快照的可报数量传入 `planRoute` 的探索目标，把购地上限传入 `planPurchase` 的第五个参数。拆账用原订单的限额。省略上限时保留每次 10 格探索与 4 格购地，已发布 0.4.0 的上限为 20 和 8。[PKG-0006](#pkg-0006) 扩充购地与步数范围。
 
 购地按非负入格费逐步扩展起点及各个目标间的路径。对同一到达格，只有在已有路径步数和费用都不大于当前路径时才能丢弃当前路径。保留短而贵、长而便宜的不同方案，走过起点或已访问目标继续计费。随后按已访问目标集合及最后到达目标组合各段，在 256 步内先比较总价再比较总步数。格号与集合分别索引，不把大坐标压成位运算的 32 位整数。任意可行路线都能按首次访问顺序拆段，替换为步数和费用均不增加的段后仍覆盖全部目标。回传前按原地图重新验路并计价。测试以小图穷举核对总价及步数，大图计时另记。

@@ -1,5 +1,7 @@
 # 共享包迭代
 
+2026-12-27 · [PKG-0006](../README.md#pkg-0006) 购地寻路和指定路线验算通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/packages/README.md)
 
 [PKG-0002](../README.md#pkg-0002) 两个共享包首次上架 npm · [公开安装验证](../../../../verification/packages/README.md#pkg-0002)。

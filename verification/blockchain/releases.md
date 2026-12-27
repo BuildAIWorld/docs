@@ -1,5 +1,30 @@
 # 合约与 Vara SDK 发布
 
+## BC-0616
+
+2026-12-27 · 单钱包 DEV，复用 9944，未重置。先完成[候选验收](README.md#bc-0616)，再以原单钱包创世身份启用全新 ABI 31 世界。Gear 26985 激活，11 个程序、签名、代码、反向绑定与单人治理核验通过。初始 108 格，无实验订单。旧世界及数据保留。
+
+- [合约 c89f2c3](https://github.com/BuildAIWorld/blockchain/commit/c89f2c3f83e0f5fc0afd8874c9d876770e324beb) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52052047879) · [vara-contracts-v31-solo](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v31-solo)。四份附件 SHA-256 均与本机原件一致。
+- 世界 `0xc6a2f5d661341baecd6069f8d73429cda9345512e5e5a8843d96963688e702f3`，注册表 `0x31d9a77323ac295227e2092aef0a85016a4b07639678de75f025fbd05e58f386`。地址只作为链仓验收证据。
+- [SDK 91c8243](https://github.com/BuildAIWorld/blockchain/commit/91c82436914ecc534475fb9001d77e0bd1e30e59) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52052884979) · [演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52052887723) · [vara-sdk-v4.0.0 发布及回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52053057900)。152 项测试通过。核对旧 ABI 拒绝、位图字节与零尾位、限额历史、15 字节动议和回执。
+- [npm 4.0.0](https://www.npmjs.com/package/@myaiworld/vara/v/4.0.0) 的 SHA-512 为 `/oPq8VUy2QYWZzDnXXrtQYuyW1orbWFcSQmDFG2E2uHOiIj+SxsCRKBZ/LxyixKkJH4c+xOMDBSYHS6X8HPLrA==`。以 Actions 归档为准。正式包在空项目复装，三个入口共用 DEV。游戏与议事厅在 Gear 27231 同块读到 108 格、限额版本 1、同一注册表。[联合验收](../integration/capacity.md#bc-0616)。
+
+| Release 附件 | SHA-256 |
+| --- | --- |
+| game-dev-v31-solo.json | `be30752fe4d1aea3493ef84d8f94d7d1f5d1869e42be3ac977eba7dac6d4ec8c` |
+| foundation-contracts-v31.json | `b45db84290746fecefee6bac73f8c4e2d0e0c3b3939beb5aabe6f7c6f693c418` |
+| dev-evidence-v31-solo.json | `87eb410491ad55dbdb817c575835d193bc28d4625801a6b1b8810024d79372a1` |
+| vara-contracts-v31.tar.gz | `b69e45e3b152b746b00002496be80e6275620d2964bbb922f14b81ffa0eb5b5d` |
+
+## BC-0614
+
+[方案](../../development/blockchain/deployments.md#bc-0614) · 2026-12-27，[部署工具](https://github.com/BuildAIWorld/blockchain/commit/ba15ec93b0fe1c734f3215c04a901e90e46c0f1c)和[部署证据](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v30-solo)。沿用原 DEV 节点与 ABI 30 十一份 Wasm，未清链。部署工具阶段 148 项测试、基础清单、文档核对与本机离线签名通过。
+
+- 创世公钥 `0xfad5248675d65c9dd468cca9d889463c5cf40a707a2646493e65e5321522601a`。同一签名人完成 15 笔交易，包括区块 24784 索引 1 创建 Pure、十一程序部署、24832 核验、24836 启用、24840 初始库存。单人代理延迟 30 块，G1、技术审核、财务 1/1 均核对通过。委员会为空。
+- Release 四项附件回读摘要通过。game-dev-v30-solo.json 的 SHA-256 为 `ece88688a0815195e9317cc4bf7341158cb53045f4d98672bbcaf21ea3184f70`，dev-evidence-v30-solo.json 为 `985f416f1e7f6fc7ed0739e1f1963915a1f72a25d89bddb7e1a28ec58e8e51fd`。
+- [SDK 提交](https://github.com/BuildAIWorld/blockchain/commit/f0bb254a637cd97c9513ac05d6b9360f49db602f) 149 项测试通过。[CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52041417222) 和[只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52041418919) 同一提交。两包 38 个文件，5 个类型声明因联合类型及属性排序而不同，按 TypeScript 语法树核对等价，其余字节一致。演练包独立安装在块 24986 核对两个业务入口。
+- [Actions 发布与回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52041867772) · [npm 3.0.1](https://www.npmjs.com/package/@myaiworld/vara/v/3.0.1)。首次 verify 遇到 tarball 404，确认同一版本的归档可下载且与演练摘要一致后仅重跑 verify，通过。核对公开来源证明的标签与提交、独立安装、严格类型、普通和 DEV 导出。SHA-512 为 `sha512-z7maF35PBPRbb1ytMPNLntwS1q3Zh4dipEx7tjufwwu5OFET5JBD6jYVBAK+cG9JrozEd5F/OzLfgpy7jZK1Cg==`。正式包同块核对见[联合验证](../integration/sdk.md#单钱包联合启用)。
+
 [返回区块链验证](README.md) · BC-0610 合约、BC-0611 三入口发布、BC-0612 地址簿与独立安装。
 
 ## BC-0613

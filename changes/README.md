@@ -1,5 +1,13 @@
 # 需求与技术变更记录
 
+## BC-0616 购地与通勤
+
+2026-12-27 · [合约与本机验证通过](../verification/blockchain/README.md#bc-0616)，已[发布](../verification/blockchain/releases.md#bc-0616)并[切换应用](../verification/integration/capacity.md#bc-0616)。[功能](../requirements/functional/land/frontier.md#可治理的批量限额)从购地初始及上限 8 格、固定 256 步改为 12/1024 格与 256/4096 步。按[实验](../experiments/infrastructure/purchase.md)和用户选值保留大单余量。[技术](../development/blockchain/capacity.md#bc-0616)升级到 ABI 31，拓宽位图、订单和治理限额。原 ABI 30 不兼容，旧部署与锁版保留，新世界按发布顺序启用。
+
+## BC-0614 本机单钱包创世
+
+2026-12-27 · 已确认。[功能](../requirements/functional/client.md#本机联合入口)从旧临时游戏与另一治理实例并存改为共同启用。[技术](../development/blockchain/deployments.md#bc-0614)以同一签名人创建新 ABI 30 世界和延迟收款代理，替代默认测试创始人及预置多签，保留原链和旧资产，不迁移。已发布 SDK 3.0.1 并重建三个本机应用，见[联验结果](../verification/integration/sdk.md#单钱包联合启用)。
+
 ## BC-0613 批量限额
 
 2026-12-27 · 已确认实施。[需求](../requirements/functional/land/frontier.md#可治理的批量限额)由固定 10 / 32 / 8 / 4 改为可治理的单人、整轮、人数及购地额度，DEV 验收档位 20 / 64 / 8 / 8。[技术](../development/blockchain/capacity.md)引入分批交付、按受理时点锁版和扩大寻路状态空间。ABI 30 已在同链新部署，Vara 3.0.0、game-core 0.4.0 及三端已交付，原 ABI 29 不迁移资产。[验收](../verification/integration/capacity.md)。

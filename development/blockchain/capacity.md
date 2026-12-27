@@ -1,5 +1,32 @@
 # 探索与购地限额
 
+## BC-0616
+
+2026-12-27 · 用户采纳[购地实验](../../experiments/infrastructure/purchase.md)中的默认档，将购地硬上限改为 1024 格。按[玩家规则](../../requirements/functional/land/frontier.md#可治理的批量限额)和[治理约束](../../requirements/technical/project-console.md#世界运行限额)实施。复用下方六阶段交付顺序。旧版本记录保留供回退。本轮[合约和本机 DEV 验证已通过](../../verification/blockchain/README.md#bc-0616)。使用公开开发账户签名的测试部署，该验证阶段保留原默认世界。[正式发布](../../verification/blockchain/releases.md#bc-0616)和[应用切换](../../verification/integration/capacity.md#bc-0616)已完成，原默认世界保留。合约阶段的兼容性测试以原 SDK 的 ABI 30 为基准，仅允许新清单中已核对的签名差异，并对其余接口、顺序和权限逐项比较。
+
+| ABI 31 字段顺序 | 初始 | 硬上限 |
+| --- | ---: | ---: |
+| 每居民探索格数 | 20 | 20 |
+| 每轮格次 | 64 | 64 |
+| 每轮人数 | 8 | 8 |
+| 单笔购地格数 | 12 | 1024 |
+| 单次通勤步数 | 256 | 4096 |
+
+- 合约 shared/limits 分开定义默认值与上限。World 版本、Usage、Governance.UpdateLimits 和 WorldExploration.UpdateLimits 共用 SCALE `(u8,u8,u8,u16,u16)`。G2/G3 动议为父版本与生效高度两个 u32 加五项，共 15 字节，余下 17 字节必须全零。保持 G1、表决、公示和开轮锁定权限不变。
+- WorldMobility.TravelManifest 与 QuoteRoute 按查询块的有效步数。移动及移动并探索按请求受理高度验步，登记仍按轮次。Land 购买由 World.Visit 同时按原单打开高度验数量和步数，重试不改版。每字节四步，最多 1024 字节。禁止超量、非法尾位和重复目标，保留原地单买、逐格成交和退款语义。
+- Operations.Buy 改为 Vec<u8> 优先位图，按目标顺序从低位开始，必须恰为格数除以 8 向上取整，末字节空位全零。Settlement.OrderTerms 最后字段统一按字节向量完整留存，不截取低八位。非购地的原单字节标志保留原值。三个账本共用 Settlement 调用头。按服务顺序逐个核对 Wasm、跨程序调用和清单。
+- 链仓 scripts 和 test 独立核验 ABI 31，不复用旧日志或改写 SDK 3.0.1 的 ABI 30 清单。先在既有 9944 验证新程序与旧绑定隔离。正式创世、外发和客户端切换按授权逐步执行。GitHub Release 后 Vara SDK 适配五项、签名、订单、回读和地址簿。game-core 区分精确规划与已给定路线的验算，禁止按 1024 格枚举目标子集。npm 回读后 Web、Council 和 world-node 再按职责锁版。旧世界、旧账本不迁移。
+- 验收覆盖 12/13 格、1024/1025 格、256/257 步和 4096/4097 步，含 1024 格走满 4096 步、跨字节优先权、部分成交、退款、重试、公示前后、降额跨期与治理越权。验证工具要区分实单、模拟、单测，实验夹具不得写入正式创世。
+
+### ABI 31 发布与应用切换
+
+1. 沿用 [BC-0614 单钱包](deployments.md#bc-0614) 的已确认创世地址和同一 DEV，独立日志、全新世界，不带测试订单。复核单人代理、签名、11 份代码及默认值后发布 vara-contracts-v31-solo。保留 ABI 30 原部署、标签和 SDK。
+2. 仅在合约 Release 回读后更新链仓 SDK、ABI 清单及测试。@myaiworld/vara 4.0.0 地址簿修订 4，锁定新世界，拒绝旧 ABI。校验五项限额、旅行步数、逐字节优先权、收据与历史，保留原权限和会话边界。
+3. @myaiworld/game-core 0.5.0 显式选择 12 格以内精确寻路，超过时使用给定的合法路线复算，不以目标数量构造无界子集。验算最长 4096 步和 1024 目标。两包各自通过 CI、Actions 演练、保护标签、npm 发布与回读。
+4. Web、Council、world-node 回读后以 npm 锁版。Web 从快照读取目标和步数，超出精确寻路范围时给出明确操作或失败提示，禁止截断或误报最优。Council 全语言呈现并校验五项，节点核对网络及身份。验证三端、Pages 与本机直连，主仓同步联合版本和预览。旧版本只作历史重建，不迁移旧账本。
+
+## BC-0613 历史基线
+
 2026-12-27 · BC-0613。按用户授权实施六阶段，首发档位须以验证结果为准。[玩家规则](../../requirements/functional/land/frontier.md#可治理的批量限额) · [治理边界](../../requirements/technical/project-console.md#世界运行限额) · [联验](../../verification/integration/capacity.md)
 
 ## 约束和职责

@@ -1,5 +1,13 @@
 # 世界节点看板
 
+## WN-0016
+
+**Testing** · [对齐网络和身份依赖](../../../development/world-node/README.md#wn-0016) · [验证](../../../verification/world-node/README.md#wn-0016)。待联合体验验收。
+
+## WN-0015
+
+**Testing** · 网络身份、服务健康与签名校验，见 [BC-0614](../../../development/blockchain/deployments.md#bc-0614) 和[联合验证](../../../verification/integration/sdk.md#单钱包联合启用)。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/world-node/README.md) · [验证](../../../verification/world-node/README.md)
 
 链下 API 与存储模块统一维护。跨节点同步与新版合约对齐另行安排。

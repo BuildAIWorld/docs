@@ -1,5 +1,9 @@
 # Web 前端开发指南
 
+## FE-0035
+
+[BC-0616](../blockchain/capacity.md#bc-0616) · Web 使用 /game 快照中的单笔格数和通勤步数。12 格内精确规划，超过时明示按选地顺序逐段寻路并复核整条路径。超限保留选择，可调整顺序或拆单。目标多于 8 或已知地图至少 1024 格时优先使用工作线程。见[验收](../../verification/web/README.md#fe-0035)。
+
 [技术方案](../README.md) · 源码说明（`web/README.md`） · [看板](../../planning/boards/web/README.md) · [验证](../../verification/web/README.md)
 
 核对链版本和可见地块快照后渲染。界面状态不能授予资产或交易权限。系统模型由素材模块维护。
@@ -54,4 +58,4 @@ Web 从 npm 锁定 @myaiworld/assets 1.0.1。Vite 图标与离线测试通过 /n
 
 ## FE-0033
 
-按[可治理的批量限额](../../requirements/functional/land/frontier.md#可治理的批量限额)消费 Vara 3 的世界、开轮版本、余量和购地上限。地图与交易确认显示已选、个人上限、整轮使用及剩余、人数、个人可报数量。剩余土地也约束可选范围。额度变化保留选择、清除无效报价，超出购地限额的发现列表须手选。动态上限显式传给 [game-core](../packages/README.md#pkg-0005)，大图购地计算移到工作线程，最终路径仍由 SDK 复验。回归普通、直连和 Pages 构建及[联合验收](../../verification/integration/capacity.md)。
+按[可治理的批量限额](../../requirements/functional/land/frontier.md#可治理的批量限额)消费当前 Vara SDK 的世界、开轮版本、余量和购地上限。地图与交易确认显示已选、个人上限、整轮使用及剩余、人数、个人可报数量。剩余土地也约束可选范围。额度变化保留选择、清除无效报价，超出购地限额的发现列表须手选。动态上限显式传给 [game-core](../packages/README.md#pkg-0005)，大图购地计算移到工作线程，最终路径仍由 SDK 复验。回归普通、直连和 Pages 构建及[联合验收](../../verification/integration/capacity.md)。

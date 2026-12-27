@@ -1,5 +1,9 @@
 # 工程运维开发指南
 
+## OPS-0023
+
+[BC-0616](../blockchain/capacity.md#bc-0616) · 主仓在各仓已推送并验证后更新 repositories.json。保留历史 game.json。复用 9944，使用 npm run preview:direct 和 Council 预览，核对 3001 接口及普通公开构建隔离。见[验收](../../verification/devops/builds.md#ops-0023)。
+
 [技术方案](../README.md) · 源码说明（`scripts/README.md`） · 工作流（`.github/workflows/README.md`） · [看板](../../planning/boards/devops/README.md) · [验证](../../verification/devops/README.md)
 
 协调根脚本与 CI，单链部署保留在对应链模块内。构建本身不授权发布。

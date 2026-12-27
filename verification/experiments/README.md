@@ -2,6 +2,18 @@
 
 [验证索引](../README.md) · [看板](../../planning/boards/experiments/README.md) · 复现指南（`experiments/README.md`） · [变更](../../changes/foundations.md#第四轮准备--独立实验工作区)
 
+## EXP-0004
+
+2026-12-27 · [批量购地实验](../../experiments/infrastructure/purchase.md) · macOS arm64、Node 24.18.0、Chrome 159.0.8154.113 无头模式。计时受同机负载影响。实验仓原有五项测试及 Vite 构建通过，寻路以下列独立实验为准。
+
+| 分散目标 | 浏览器样本数 | 中位耗时 | P95 | 最慢 |
+| ---: | ---: | ---: | ---: | ---: |
+| 12 | 20 | 264 ms | 346 ms | 388 ms |
+| 14 | 20 | 1037 ms | 1529 ms | 1597 ms |
+| 16 | 20 | 4130 ms | 6135 ms | 6550 ms |
+
+固定费用样本中，Chrome 三次计算 16 个集中目标的中位耗时为 160 ms，分散时为 2576 ms。Node 工作线程的老生代堆限制设为 512 MiB，集中目标 17 格通过、18 格触及保护，分散目标 15 格通过、16 格触及保护。该实验不代表浏览器的硬性内存上限。原算法为每个目标子集建立状态，并使用 32 位移位，不能直接放开到 32 格。没有移动设备或万人并发实测。
+
 ## 独立工作区迁移
 
 在本地 Node.js 24.18.0、Vite 8.4.4 环境执行。迁移前先运行原沙盘测试和两个示例。迁移后从根目录运行 `npm run experiments:test`，共 4 项通过，含下列三个样本和服务边界测试（`experiments/isolation.test.js`）。`npm run experiments:build` 单独打包成功。

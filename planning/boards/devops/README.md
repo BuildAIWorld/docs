@@ -1,5 +1,13 @@
 # 工程运维看板
 
+## OPS-0023
+
+**Testing** · [单 DEV 联合版本](../../../development/devops/README.md#ops-0023) · [验证](../../../verification/devops/builds.md#ops-0023)。待联合体验验收。
+
+## OPS-0022
+
+**Testing** · 单节点与游戏治理联合启用，见 [BC-0614](../../../development/blockchain/deployments.md#bc-0614) 和[联合验证](../../../verification/integration/sdk.md#单钱包联合启用)。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/devops/README.md) · [验证](../../../verification/devops/README.md)
 
 已有启动编排、目录职责检查与 CI 配置。文档与链仓分别维护本仓检查。

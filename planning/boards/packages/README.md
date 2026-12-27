@@ -1,5 +1,9 @@
 # 共享包看板
 
+## PKG-0006
+
+**Testing** · [购地寻路和指定路线验算](../../../development/packages/README.md#pkg-0006) · [验证](../../../verification/packages/README.md#pkg-0006)。待联合体验验收。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/packages/README.md) · [验证](../../../verification/packages/README.md)
 
 协议编码由 protocol 维护，寻路、估价与地貌回放归 game-core。见[连续探索与购地](#pkg-0004)。

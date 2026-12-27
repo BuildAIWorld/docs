@@ -1,5 +1,17 @@
 # 区块链看板
 
+## BC-0616
+
+**Testing** · [购地与通勤限额](../../../development/blockchain/capacity.md#bc-0616) · [验证](../../../verification/blockchain/README.md#bc-0616)。[发布与联验](../../../verification/integration/capacity.md#bc-0616)通过，待用户体验验收。
+
+## BC-0615
+
+**Done** · [批量购地候选压测](../../../experiments/infrastructure/purchase.md) · [实单与边界](../../../verification/blockchain/README.md#bc-0615) · [迭代](iterations/README.md)。仅覆盖候选验证，未更改正式配置或地址簿。
+
+## BC-0614
+
+**Testing** · [单钱包创世与联合启用](../../../development/blockchain/deployments.md#bc-0614) · [验证](../../../verification/blockchain/releases.md#bc-0614)。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/blockchain/README.md) · [验证](../../../verification/blockchain/README.md)
 
 [基础世界四轮](../../../verification/blockchain/handoff.md)记录早期隔离 DEV 的交付范围。按[版本索引](../../../development/blockchain/vara/README.md)区分新旧世界。正式创世另查[冻结评审](../../../verification/blockchain/round-4.md#bc-0408-冻结评审)。
