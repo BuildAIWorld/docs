@@ -1,5 +1,15 @@
 # 世界议事厅验收计划
 
+## CO-0017
+
+2026-12-27 · [世界规则和项目厅布局](../../development/council/project-council.md#co-0017) · [看板](../../planning/boards/council/README.md#co-0017)。基于 Council `35b7510` 的本地工作树，macOS、Node.js 24.18.0、Chrome、ABI 31、npm Vara 4.0.0。复用本机单节点 9944 及 Council 4178，待用户体验验收。
+
+- `npm run check` 38 项测试、类型检查、普通构建通过。额外的 TypeScript 未使用项检查与 `npm run build:council` 通过。公开入口约 402 kB，治理构建中的 Dashboard 约 266 kB，三维分块约 609 kB，直连入口约 1491 kB。后两者保留 Vite 体积提示。新增 Radix Dialog 1.3.8 和 React Hook Form 7.94.0，许可 MIT，已检查 React 19 对等依赖和锁文件。
+- `test/rules.test.tsx` 核对零金额、精度边界、0–10000 基点互转、两组同时等待与独立恢复、权限收窄、直排消息与 World 五项和生效版本匹配。已接受且版本号相同的费用回执不能直接显示本次生效。
+- `npm run test:dev` 只读联调通过，含固定块、六栏、世界与程序绑定、土地、结算、三账本、两种版本检索、无钱包打开与关闭面板、焦点和筛选恢复、断线重连。五语在 320、390、768、1024、1440 宽检查规则页，390 × 844 和 1440 × 900 首屏覆盖两组。按查询控件上下沿误差不超过 1 CSS 像素检查，改前偏移见[问题实测](../../notes/council-integration.md#问题实测)。
+- `npm run test:browser` 通过五语十尺寸、公开子路径、加载与降级、触摸、缩放和键盘回归。内存测试 `test/duties.fixture.tsx` 与 `test/duties.mjs` 覆盖单改探索费、追加销毁比例、核对两项差异及另 13 项、拒签和未知结果防重复提交。
+- 未请求个人扩展授权、真实签名或提交链上交易。G2/G3、延迟生效、跨账本异常、实际设备软键盘及辅助技术仍需按环境验证。费用与时间需手填标识和 Gear 高度，三账本记录由 SDK 目录查询，无法关联原请求时保留待核验。
+
 ## CO-0016
 
 2026-12-27 · [目录与治理操作](../../development/council/project-council.md#co-0016) · [工作项](../../planning/boards/council/README.md#co-0016) · Council 本地提交 `35b7510`，基于 `188c4da`，待用户体验验收。macOS、Node.js 24.18.0、Chrome 159、Vara SDK 4.0.0。沿用[单节点部署](../../development/blockchain/deployments.md#bc-0616)，回环 9944 与 4178。无链端改版。

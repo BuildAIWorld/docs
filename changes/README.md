@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## CO-0017 世界规则和项目厅布局
+
+2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0017)由通用任务长表改为参数旁编辑，解决入口消失、等待不明确及控件错位。[技术](../requirements/technical/project-console.md#co-0017)采用独立表单面板与字段校验，保留既有路由、权限与回执存储，无链端迁移。
+
 ## CO-0016 议事厅目录与治理操作
 
 2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0016)从全局操作列表改为按记录和岗位办理，让访客先看到阶段、待办和核验依据。[技术](../requirements/technical/project-console.md#co-0016)从平铺目录拆为路由、业务、会话与公共展示，保留链接、SDK、静态与本地构建隔离，无数据迁移。[进度](../planning/boards/council/README.md#co-0016)

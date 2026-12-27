@@ -1,5 +1,7 @@
 # 世界议事厅开发方案
 
+[CO-0017 世界规则与项目厅表单](project-council.md#co-0017) · [本机核验](../../verification/council/README.md#co-0017)
+
 ## CO-0016
 
 [按业务拆分 React 目录与治理操作](project-council.md#co-0016) · [工作项](../../planning/boards/council/README.md#co-0016) · [本机核验](../../verification/council/README.md#co-0016)。沿用下方 CO-0015 的 SDK 与单节点。

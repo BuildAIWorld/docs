@@ -1,5 +1,9 @@
 # 世界议事厅看板
 
+## CO-0017
+
+**Testing** · [世界规则和项目厅布局](../../../development/council/project-council.md#co-0017) · [本机核验](../../../verification/council/README.md#co-0017)。限额与费用分组、按行办理、进度和公共查询布局已实现，待体验验收。排程信息自动准备仍待 SDK 独立评审。
+
 ## CO-0016
 
 **Testing** · [目录重构与治理操作](../../../development/council/project-council.md#co-0016) · [本机核验](../../../verification/council/README.md#co-0016)。14 个目录完成迁移，33 项测试、双构建、五语浏览器和 ABI 31 只读联调通过。签署及异常回执用测试替身验证。待用户体验验收。

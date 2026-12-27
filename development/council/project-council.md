@@ -1,5 +1,11 @@
 # 项目议事厅 · Project Council
 
+## CO-0017
+
+[功能](../../requirements/functional/governance/project-console.md#co-0017) · [约束](../../requirements/technical/project-console.md#co-0017) · [看板](../../planning/boards/council/README.md#co-0017)
+
+采用[界面与流程](../../notes/council-integration.md#页面布局)、[字段与提交](../../notes/council-integration.md#参数与提交边界)、[状态核对](../../notes/council-integration.md#等待生效)、[组件](../../notes/council-integration.md#组件选型)及[第一、二、四步和验收矩阵](../../notes/council-integration.md#落地顺序与验收)。shared 提供字段控件，project/ui 统一布局，governance 管理版本与清单，duties 复用钱包、预览及提交。保留 ABI 31、Vara 4.0.0 和两种构建。限额按 World 记录核对，费用与时间只展示 SDK 可证明的状态和原有查询结果，缺少请求关联时保留待查。自动准备 H256 和推荐高度、扩展 SDK 核对接口单列待评审。
+
 ## CO-0016
 
 2026-12-27 · 已确认的实施范围。[功能](../../requirements/functional/governance/project-console.md#co-0016) · [技术](../../requirements/technical/project-console.md#co-0016) · [基线证据和目录授权](../../notes/council-integration.md#council-目录与治理操作) · [进度](../../planning/boards/council/README.md#co-0016)

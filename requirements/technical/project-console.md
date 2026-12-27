@@ -1,5 +1,11 @@
 # 公开管理平台的技术边界
 
+## CO-0017
+
+[功能](../functional/governance/project-console.md#co-0017) · [办理方案](../../development/council/project-council.md#co-0017)
+
+复用 CO-0016 信任边界。Radix Dialog 负责面板，React Hook Form 管理内存字段。金额以字符串保真，百分比精确转换为整数基点。从同一快照的完整父版本建立草稿，版本冲突、失权或过期禁止提交。预览及签署仅经 SDK。区分交易收录、程序回复、已排期、实际生效、证据不足。版本核对与 Message 实况分列。未确定的交易禁止自动重发。URL 只作定位，不接收写入值。保留既有回执存储范围。
+
 ## CO-0016
 
 2026-12-27 · [按记录办理](../functional/governance/project-console.md#co-0016)沿用 ABI 31 和已发布的 Vara 4.0.0，公开站不携带 DEV 连接与写入能力。只由 /council 建立可信连接、验证资格与提交，/networks 只供构建选择。调用范围见[接口对照](../../development/council/project-council.md#co-0016)。
