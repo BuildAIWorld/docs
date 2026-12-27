@@ -83,3 +83,15 @@
 ## AST-0023
 
 [确认稿](../../notes/assets.md#轻快步态与连贯衣装) · [技术](../../requirements/technical/resource-packs.md#居民关节与地表分层)。更换衣装与袖裤截面，由可选接缝回调关联肘膝两侧，旧宿主有静态包覆。分别求腿长限制，支撑足滚动，臂腕分相。审包，逐款测足迹、关节与头高。
+
+## AST-0024
+
+[功能](../../requirements/functional/community-assets.md#ast-0024) · [约束](../../requirements/technical/resource-packs.md#ast-0024) · [七轮交付](../../notes/assets.md#制作顺序)。复用 Geometry、现有分段关节和 Babylon.js 9 WebGL 受信材质钩子。系统素材集中在 system，客户端保留现有灯光、相机、拾取和时钟。已发布兼容补丁 1.1.1。公开入口、声明式格式和游戏规则不变。
+
+1. 以 1.1.0 为基准在仓外用原漫游样地留存对照。parcel 的最大轴偏移超过 16 米时抽稀细小地表装饰，保留主形与原随机位置，内置矿石按 near、far、hit 分绘。先比造型、面色和接触阴影，再比受信水纹与风动。样板通过后才推广。
+2. 在 resources、terrain、materials、effects 和 characters 按原坐标、稳定槽位和时钟驱动外观，保留雪线、冰量、满冰与减弱动态回退。按原接缝和脚底验证 24 款。建筑、船、动物、群岛、神殿和二维表现复用既有构件、传入的图元和宿主变换。
+3. 按[验收与交付](../../notes/assets.md#验收与交付)用 assets.test.mjs 复测稳定性、预算和兼容，审核 sdk-inputs.json，独立构建、打包、隔离安装。记录最终归档摘要、浏览器截图和计时。失败则停用候选，保留旧正式包与原锁。
+
+当前系统图元、材质、插画、动作与细节分级已按上述方案接入 1.1.1。姿势和光点在已有时钟内变化，客户端继续控制采集、出生、淡出和拾取。见[七轮交付](../../verification/assets/README.md#ast-0024)及[跨仓验证](../../verification/integration/sdk.md#ast-0024)。
+
+2026-12-27 · 按后续授权完成 [1.1.1 正式发布与应用引入](../devops/README.md#ops-0020)。保持验收包内容与公开接口。测试说明放在 system 指南，避免根 README 进入归档后改变已核验摘要。

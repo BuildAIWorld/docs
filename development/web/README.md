@@ -14,7 +14,7 @@
 
 ## FE-0028
 
-Web 从 npm 锁定 @myaiworld/assets 1.0.1。Vite 图标与离线测试通过 /node 的 icons、sample、packer 和清单工具读取。CI 从锁文件独立安装。验收包括干净安装、类型、测试、直接与 Pages 构建及图标访问边界。见[同仓发布方案](../assets/README.md#ast-0019)。
+Web 从 npm 锁定 @myaiworld/assets 1.1.1。Vite 图标与离线测试通过 /node 的 icons、sample、packer 和清单工具读取。CI 从锁文件独立安装。验收包括干净安装、类型、测试、直接与 Pages 构建及图标访问边界。见[同仓发布方案](../assets/README.md#ast-0019)。
 
 ## 实现与依赖
 

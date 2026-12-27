@@ -122,3 +122,7 @@
 ## AST-0023
 
 **Testing · 连贯衣装与协调步态**　[本机复验](../../../verification/assets/README.md#ast-0023)通过，待用户验收。　[方案](../../../development/assets/README.md#ast-0023)
+
+## AST-0024
+
+**Testing · 系统素材与建模全面优化**　[七轮本地复验](../../../verification/assets/README.md#ast-0024)与[正式发布与四仓引入](../../../verification/integration/sdk.md#ast-0024)通过。1.1.1 已发布，用户目视验收待记录。　[七轮计划](../../../notes/assets.md#制作顺序) · [开发方案](../../../development/assets/README.md#ast-0024)。

@@ -144,6 +144,8 @@
 
 2026-12-27 · [FE-0032](../README.md#fe-0032) 漫游提速与关节接缝。[模块验证](../../../../verification/web/README.md#fe-0032)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。
 
+2026-12-27 · [FE-0032](../README.md#fe-0032) Web e8aa823 锁定素材 1.1.1，146 项测试和三种构建通过。46 张固定镜头、拾取与 DEV 地图和漫游复验通过。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
+
 ## FE-0033
 
 2026-12-27 · [工作项](../README.md#fe-0033) · 动态额度、保留选择、延迟报价和八目标购地已验证，公开预览已部署。 [联验及限制](../../../../verification/integration/capacity.md)。

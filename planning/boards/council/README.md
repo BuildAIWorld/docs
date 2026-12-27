@@ -90,6 +90,8 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 
 ## CO-0012
 
+2026-12-27 · [素材 1.1.1 发布与应用复验](../../../verification/council/README.md#co-0012)通过。
+
 **Testing · 守望者与神殿**　[方案](../../../development/council/README.md#co-0012) · [本地验证](../../../verification/council/README.md#co-0012)通过，待用户验收，未发布。
 
 ## CO-0013

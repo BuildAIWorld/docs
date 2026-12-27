@@ -22,7 +22,7 @@
 
 ### WN-0013
 
-已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.1.0、[@myaiworld/vara 4.1.0](../blockchain/README.md#bc-0617)、@myaiworld/game-core 0.5.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
+已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.1.1、[@myaiworld/vara 4.1.0](../blockchain/README.md#bc-0617)、@myaiworld/game-core 0.5.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
 
 节点 CI 只检出本仓并从锁文件安装。主仓 setup:game、check:game 仅对引用 game.json 固定旧包的历史检出复建、复制或检查旧包，当前版本验证 npm 锁。保留历史提交、摘要和重建能力。确认新依赖可用后只删除节点根两份 0.2.0 tgz。验收包括无归档 npm ci、类型、构建、测试、登录与网络读取、资源与存储隔离、主仓编排回归、全工作区归档扫描。不迁移数据，不部署，不改合约。
 

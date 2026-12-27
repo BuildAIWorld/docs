@@ -44,6 +44,8 @@
 
 2026-12-26 · [CO-0011](../README.md#co-0011) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
 
+2026-12-27 · [CO-0012](../README.md#co-0012) Council 835fab0 锁定素材 1.1.1，干净副本 44 项测试、双构建及浏览器通过。含并行改动的工作树另过 47 项和只读 DEV。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
+
 ## CO-0013
 
 2026-12-27 · [工作项](../README.md#co-0013) · 五语限额、G1 预览拒签、G2/G3 离线差异及历史回读通过，公开预览已部署。 [联验及限制](../../../../verification/integration/capacity.md)。

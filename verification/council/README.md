@@ -84,6 +84,8 @@
 
 ## CO-0012
 
+2026-12-27 · Council 835fab0 锁定素材 1.1.1，干净副本 44 项测试、双构建及浏览器通过。含并行改动的工作树另过 47 项和只读 DEV。见[正式包联验](../integration/sdk.md#ast-0024)。
+
 2026-12-26 · [守望者与神殿](../../development/council/README.md#co-0012)使用[同一候选](../integration/sdk.md#系统素材精修)的 /council。npm run check 22/22、build:council 和 test:browser 通过。Chrome 1440、375 宽检查场景加载、暂停、双厅导航与刷新，五语十尺寸无滚动溢出。WebGL 不可用、重试、超时、延迟完成与首页缩放降级通过。未连接治理网络，未替换静态海报。
 
 ## CO-0013

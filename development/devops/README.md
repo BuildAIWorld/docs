@@ -10,6 +10,8 @@
 
 ## OPS-0020
 
+2026-12-27 · 本次授权提交并发布 [AST-0024 的 @myaiworld/assets 1.1.1](../../verification/integration/sdk.md#ast-0024)，随后在应用引入。以已验收归档为准，按下方受保护标签流程核对 main 的 CI、只读演练和 SHA-512，使用 assets-sdk-v1.1.1 发布。通过 npm 回读、独立安装和归档比对后，Web、Council、官网及 world-node 分别精确锁版、干净安装、构建和回归。保留 1.1.0 回退，不涉及链、节点部署或联合版本清单。
+
 2026-12-26 · 后续授权覆盖 Assets 1.0.1。由 assets/sdk-check.mjs 复用 sdk-package.mjs 的 pack 完成审核和隔离消费，publish.yml 先只读演练，再以 assets-sdk-v1.0.1 触发。限定 BuildAIWorld/assets、管理员创建、不可修改删除。正式回读按精确版本安装、核对归档及类型、浏览器构建后，三端独立更新，允许 Pages 部署。保留私有工作包版本，排除无关工作树修改。
 
 2026-12-26 首次授权范围为 protocol 0.2.1、game-core 0.3.1、vara 1.0.1，先发布 Protocol 并核验后再发锁定该版本的 Game Core。Vara 保留已验证的 Protocol 0.2.0 和 ABI 29，不改合约或消费端。两仓 .github/release.mjs 负责包校验与隔离消费，publish.yml 负责演练、制包、OIDC 发布与注册表回读。仅管理员可创建对应发布标签，禁止改写和删除。首次三包授权不含 Assets，后续接入范围见本节开头。

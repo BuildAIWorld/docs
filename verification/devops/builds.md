@@ -12,6 +12,8 @@
 
 ## OPS-0020
 
+2026-12-27 · 素材 1.1.1 经受保护标签发布，独立安装与四仓回读通过。官网 576462f 通过 6 项测试与浏览器检查，未部署 Pages。见[正式包联验](../integration/sdk.md#ast-0024)。
+
 2026-12-26 · Assets 第二批接入。[只读演练](https://github.com/BuildAIWorld/assets/actions/runs/51957924529) 仅构建。[正式工作流](https://github.com/BuildAIWorld/assets/actions/runs/51958052528) 对 ef7a9a4 的 assets-sdk-v1.0.1 成功构建、OIDC 发布及回读。规则 30561797 仅管理员可创建，30561795 禁止更新与删除，匹配 assets-sdk-v*。npm 信任仅绑定 BuildAIWorld/assets 的 publish.yml，允许直接发布与暂存发布。未对远端执行破坏性改删测试。主仓 8def958 的[脚本与历史联合环境 CI](https://github.com/BuildAIWorld/my-ai-world/actions/runs/51958051445) 均通过。[消费端验证](../integration/sdk.md#素材-sdk-自动发布)。
 
 2026-12-26 · [自动发布方案](../../development/devops/README.md#ops-0020)。本轮仅覆盖下表三个包。未发布 Assets，未修改消费端、合约或部署。两仓的 `.github/workflows/publish.yml` 调用 `.github/release.mjs`。本机 Node 24.18.0、npm 11.16.0，GitHub 托管 Ubuntu 使用相同 Node 版本。packages 20 项、blockchain 141 项测试通过。

@@ -66,6 +66,8 @@
 
 2026-12-26 · [OPS-0018](../README.md#ops-0018) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
 
+2026-12-27 · [OPS-0020](../README.md#ops-0020) 素材 1.1.1 经受保护标签发布，独立安装与四仓回读通过。官网 576462f 通过 6 项测试与浏览器检查，未部署 Pages。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
+
 ## OPS-0021
 
 2026-12-27 · [工作项](../README.md#ops-0021) · 六仓固定版本、单 DEV 双端检查、主仓独立及联合 CI 通过。 [联验及限制](../../../../verification/integration/capacity.md)。

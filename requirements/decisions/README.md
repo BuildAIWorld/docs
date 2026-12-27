@@ -239,3 +239,7 @@ G1、G2 仅对已预留业务双重批准，治理可独立缩减未来授权。
 2026-12-27 · [BC-0613](../../development/blockchain/capacity.md) 区分合约硬上限、可治理运营值和实时剩余容量，保留按链上受理顺序竞争。
 
 2026-12-27 · [BC-0614](../../development/blockchain/deployments.md#bc-0614) 采纳[本机联合入口](../functional/client.md#本机联合入口)，同链新建单人创世世界，停用旧预览，不迁移账本。
+
+## 系统素材分级精修
+
+2026-12-27 · [画面范围](../functional/community-assets.md#ast-0024)与[性能和隔离要求](../technical/resource-packs.md#ast-0024)同步生效。复用既有引擎和资源协议，[AST-0024](../../development/assets/README.md#ast-0024)负责制作并用四仓隔离副本验收。

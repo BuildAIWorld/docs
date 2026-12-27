@@ -270,3 +270,9 @@
 
 - 功能从单次提示建造庄园扩展到[聊天设计房屋、车辆等物品](../requirements/functional/land/phase-b-building.md#和-ai-agent-一起设计与铸造)，让不使用建模工具的玩家也能看图改稿并选择铸造版本。
 - 技术沿用声明式素材接口，新增[模型调用、任务和铸造分账要求](../requirements/technical/architecture.md#创作接口与模型计量)，避免改稿或重试重复结算。[质押和流动性](../notes/economy.md#agent-token-与模型节点结算)仍在讨论，不改变现有建造配方与收费。
+
+## AST-0024 系统素材分级精修
+
+2026-12-27 · 已确认。为保留近景材质层次并减少外圈细碎几何，[画面要求](../requirements/functional/community-assets.md#ast-0024)从逐类精修扩展到同镜头分步对照、全库造型和动态回归。[技术要求](../requirements/technical/resource-packs.md#ast-0024)新增外圈、全景和角色网格预算，将原五视图帧间隔限制扩展到角色、跨格与动态水岸。[方案](../development/assets/README.md#ast-0024)采用兼容补丁，无链、协议或存储迁移。
+
+[AST-0024](../verification/assets/README.md#ast-0024) 已完成七轮制作和隔离验证。按后续授权发布 @myaiworld/assets 1.1.1，Web、Council、官网及 world-node 从 1.1.0 升级并在本地提交。见[正式发布、回归与回退](../verification/integration/sdk.md#ast-0024)。
