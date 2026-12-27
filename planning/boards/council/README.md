@@ -1,5 +1,17 @@
 # 世界议事厅看板
 
+## CO-0020
+
+**Testing** · [Vara 地址展示与职责识别](../../../development/council/project-council.md#co-0020)。[本机验证](../../../verification/council/README.md#co-0020)通过，待验收。
+
+## CO-0019
+
+**Testing** · [钱包弹窗与免签职责](../../../development/council/project-council.md#co-0019) · [本机核验](../../../verification/council/README.md#co-0019)。规范地址只读预览与会话隔离已实现，待用户体验验收。SS58 免签归一化见 [CO-0020](#co-0020)，简化交易会话仍待评审。
+
+## CO-0018
+
+**Testing** · [世界概览与链菜单](../../../development/council/project-council.md#co-0018) · [本机核验](../../../verification/council/README.md#co-0018)。直连项目厅已接入同块大屏和六栏共用的 Vara 弹窗，待体验验收。
+
 ## CO-0017
 
 **Testing** · [世界规则和项目厅布局](../../../development/council/project-council.md#co-0017) · [本机核验](../../../verification/council/README.md#co-0017)。限额与费用分组、按行办理、进度和公共查询布局已实现，待体验验收。排程信息自动准备仍待 SDK 独立评审。

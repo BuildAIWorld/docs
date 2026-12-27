@@ -15,7 +15,8 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 | 要核对的版本 | 入口 |
 | --- | --- |
 | 本地唯一 DEV（9944） | [开发约束](requirements/technical/README.md#本地只运行一套-dev) · [操作](development/blockchain/vara/vara.md#本地单节点操作) · [单节点核对](verification/integration/sdk.md#本地单节点复核) |
-| 当前单钱包创世 · ABI 31 十一程序 · Vara 4.0.0 · Game Core 0.5.0 | [地址簿修订 4](development/blockchain/deployments.md#bc-0616) · [合约与 SDK](verification/blockchain/releases.md#bc-0616) · [三端联验](verification/integration/capacity.md#bc-0616) |
+| 当前单钱包创世 · ABI 31 十一程序 · Vara 4.1.0 | [地址接口](development/blockchain/README.md#bc-0617) · [发布](verification/blockchain/releases.md#bc-0617) · [三端本地验收](verification/integration/sdk.md#bc-0617) |
+| 同一部署初版 · ABI 31 十一程序 · Vara 4.0.0 · Game Core 0.5.0 | [地址簿修订 4](development/blockchain/deployments.md#bc-0616) · [合约与 SDK](verification/blockchain/releases.md#bc-0616) · [三端联验](verification/integration/capacity.md#bc-0616) |
 | 历史单钱包创世 · ABI 30 十一程序 · Vara 3.0.1 | [地址簿修订 3](development/blockchain/deployments.md#bc-0614) · [部署与发布](verification/blockchain/releases.md#bc-0614) · [三端联验](verification/integration/sdk.md#单钱包联合启用) |
 | 历史 ABI 30 十一程序 · Vara 3.0.0 · Game Core 0.4.0 | [限额与交付方案](development/blockchain/capacity.md) · [发布证据](verification/blockchain/releases.md#bc-0613) · [六阶段联验](verification/integration/capacity.md) |
 | Vara 2.0.0 网络与世界地址簿（BC-0612） | [主方案与接口选择](development/blockchain/deployments.md) · [职责](architecture/protocols.md#网络与世界的部署绑定) · [发布](verification/blockchain/releases.md#bc-0612) · [本地验收](verification/integration/sdk.md#网络与世界地址簿验收) |

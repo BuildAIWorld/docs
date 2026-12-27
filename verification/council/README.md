@@ -1,5 +1,27 @@
 # 世界议事厅验收计划
 
+## CO-0020
+
+2026-12-27 · [Vara 地址展示与职责识别](../../development/council/project-council.md#co-0020) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过 44 项、类型检查和构建。npm run build:council、test:browser、test:dev 全部通过。五语、十种视口、六个直连栏目、投票质押地址检索、钱包切号失效、固定快照与断线恢复均通过。test/duties.mjs 使用模拟扩展核对原值登录、Hex 展开与复制完整 SS58。另在 4178 以只读扩展替身提供公开账户别名，读取真实链上快照，识别技术审核、G1、财务控制与金库财务，观察到 22 个候选链接，签名请求 0 次。320、375、1440 宽度未溢出。未调用真实 SubWallet 或签署交易。
+
+## CO-0019
+
+2026-12-27 · [钱包设计](../../development/council/project-council.md#co-0019) · [看板](../../planning/boards/council/README.md#co-0019)。Council 本地工作树含 CO-0018，macOS、Node 24.18.0、Chrome、Vara 4.0.0、ABI 31，待用户体验验收。
+
+- 复用本机 9944，未连接钱包。原生块 34527 的在任岗位地址直接传入 SDK permissions，读出 G1、技术审核、代理财务、金库财务，含两组规则排期候选。只能证明公开地址的角色。已核对安装包中 connect 保留扩展返回文本、permissions 按地址字符串比较、login 验证 10 分钟专用消息、preview 与 submit 检查会话以及独立交易签署。
+- `npm run check` 43 项、额外 TypeScript 未使用项检查、`npm run build:council`、`npm run test:browser`、`npm run test:dev` 通过。直连 Dashboard 约 281 kB，沿用既有图表、三维场景与入口体积提示。
+- 4178 无扩展实测五语 320 与 1440 宽下的 WalletMenu、键盘关闭与焦点恢复，核对原业务链接不变、固定块禁用、断线恢复。test/duties.fixture.tsx 与 duties.mjs 用内存替身覆盖 320、390、1440 宽，切换规范地址、未知格式、无登录调用的职责预览、验证拒绝、换号后迟到结果、验证到期、断开、职责入口与规则详情单层弹窗、原有交易核对及回执。
+- 未使用个人扩展、真实登录或交易签名。实际 SS58 账号免签匹配仍需 SDK 提供规范标识。未改 SDK、合约及部署。
+
+## CO-0018
+
+2026-12-27 · [概览与菜单](../../development/council/project-council.md#co-0018) · [看板](../../planning/boards/council/README.md#co-0018)。基于 Council `57f21f7` 的本机工作树。macOS、Node.js 24.18.0、Chrome、Vara SDK 4.0.0、ABI 31，共用 9944 DEV 与 4178 预览。待用户体验验收。
+
+- `npm run check` 43 项测试、类型检查与普通构建通过。额外检查未使用的 TypeScript 声明通过。新增 overview.test.tsx 核对起点并列和空集、极小比例、零值和缺失、金额相对长度、开轮版与现行版及近期记录范围。
+- `npm run build:council` 通过。普通入口约 402 kB，直连 Dashboard 从约 266 增至 275 kB。ECharts 6.1.0（Apache-2.0）按需图表约 508 kB，gzip 约 172 kB。图表、原有三维场景及直连入口保留体积提示。普通构建不含图表，直开岗位栏目不取图表。
+- `npm run test:dev` 只读联调通过。起点切换、按人数查看、坐标跳转、六栏、自动刷新暂停、展开标识、固定哈希、历史只读、Esc 焦点恢复、断线重连、错误世界和拦截图表后的列表回退通过。五语在 320、390、768、1024、1440 宽核对溢出，390 × 844 主图、1440 × 900 下方摘要和六个栏目可见。简体中文实测 12 个起点、1 名登记居民、148 块已揭晓地、业务收款 14.40575 TVARA，数值为当时读取。
+- `npm run test:browser` 普通包五语十尺寸、降级、钱包替身与规则流程通过。另用 Chrome 模拟 390 宽触摸切换图表、展开来源与进入规则，1440 宽以 CSS zoom 200% 检查五语主要板块横向溢出。未覆盖实际手机、读屏器、真实签名、G2/G3 实链数据。未部署。
+
 ## CO-0017
 
 2026-12-27 · [世界规则和项目厅布局](../../development/council/project-council.md#co-0017) · [看板](../../planning/boards/council/README.md#co-0017)。基于 Council `35b7510` 的本地工作树，macOS、Node.js 24.18.0、Chrome、ABI 31、npm Vara 4.0.0。复用本机单节点 9944 及 Council 4178，待用户体验验收。

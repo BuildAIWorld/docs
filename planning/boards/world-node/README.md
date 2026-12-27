@@ -1,5 +1,9 @@
 # 世界节点看板
 
+## WN-0017
+
+**Testing** · [Vara 身份归一化兼容](../../../development/world-node/README.md#wn-0017)。[本机验证](../../../verification/world-node/README.md#wn-0017)通过，待验收。
+
 ## WN-0016
 
 **Testing** · [对齐网络和身份依赖](../../../development/world-node/README.md#wn-0016) · [验证](../../../verification/world-node/README.md#wn-0016)。待联合体验验收。

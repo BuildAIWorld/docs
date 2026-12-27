@@ -10,6 +10,10 @@
 | 公共资源包 | 官方定义构件与字段，创作者交付纯数据，应用负责校验和渲染。链上版本、作品修订和渲染能力分别核对 | [安全约束](../requirements/technical/resource-packs.md) · [声明式接口](../development/assets/resource-packs.md) · [发布与更新](../development/assets/resource-lifecycle.md) |
 | 地表与素材 | 链上标识和状态映射到授权素材，前端渲染，世界节点隔离私人数据 | [环境](../development/blockchain/climate.md) · [素材](../development/assets/README.md) · [节点](../development/world-node/README.md) |
 
+## 钱包账户边界
+
+钱包扩展提供原始地址和签名器。[Vara SDK](../development/blockchain/README.md#bc-0617) 在 /game、/council 和 /node 内共享账户编解码。应用按字段语义选择展示或比较，节点沿用身份提供器。/networks 只负责网络元数据，链上编码与协议结构不变。
+
 ## 合约发布与客户端升级
 
 [发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)适用于链 SDK 及其调用方。Vara 由链仓维护 SDK，通过 `@myaiworld/vara` 分入口导出玩家、治理、节点接口和类型。共享包 protocol 继续负责通用数据，game-core 负责纯计算。每个阶段以实际交付物为准。

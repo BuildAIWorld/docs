@@ -33,6 +33,8 @@
 - [官网加载过场与缩放](gateway.md#官网加载过场与缩放已采纳) · 参考游戏和议事厅，已采纳
 - [官网河谷的一天](gateway.md#官网河谷的一天已采纳) · 三种住宅、挂牌成交、夜雨与旗帜彩蛋、分批加载已采纳
 - [公众建议与项目回应](council.md#公众建议与项目回应) · 发布方式、正式回应资格与门槛待定
+- [右上角钱包与免签查看职责](council-integration.md#右上角钱包与免签查看职责) · [前端已采纳](../development/council/project-council.md#co-0019)，SDK 后续方案待评审
+- [世界概览数据大屏与 Vara 菜单](council-integration.md#世界概览数据大屏与-vara-菜单) · 项目厅首屏、起点分布、结算与本轮用量，[已采纳](../development/council/project-council.md#co-0018)
 - [世界规则编辑与项目厅布局](council-integration.md#世界规则编辑与项目厅布局) · 修改与等待生效、桌面与手机布局、表单对齐和组件选型，[前端已采纳](../development/council/project-council.md#co-0017)，SDK 待评审
 - [Council 目录与治理操作](council-integration.md#council-目录与治理操作) · ABI 31 本机核对、React 目录划分和按记录办理，[已采纳](../development/council/project-council.md#co-0016)
 - [Council 业务与合约 ABI 解耦计划](council-integration.md#council-业务与合约-abi-解耦计划) · [治理入口已迁移](../development/council/README.md#治理入口迁移)，换部署仍需单独评审

@@ -1,5 +1,9 @@
 # Web 前端开发指南
 
+## FE-0038
+
+按[统一钱包地址](../../requirements/functional/client.md#vara-钱包地址)锁定 [Vara 4.1.0](../blockchain/README.md#bc-0617)。/game 的 address 负责 Vara 展示和缩写，钱包选择仍交给原账户对象。复制完整 SS58，出生证明中明确标注的 Hex 与程序、消息、居民 ID 保留原值。核对钱包样例、普通站、直连及 Pages 隔离。
+
 ## FE-0035
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · Web 使用 /game 快照中的单笔格数和通勤步数。12 格内精确规划，超过时明示按选地顺序逐段寻路并复核整条路径。超限保留选择，可调整顺序或拆单。目标多于 8 或已知地图至少 1024 格时优先使用工作线程。见[验收](../../verification/web/README.md#fe-0035)。

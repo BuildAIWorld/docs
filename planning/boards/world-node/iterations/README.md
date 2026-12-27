@@ -1,5 +1,7 @@
 # 世界节点迭代
 
+2026-12-27 · [WN-0017](../README.md#wn-0017) Vara 身份归一化兼容。[锁版与本机验证](../../../../verification/world-node/README.md#wn-0017)通过。
+
 2026-12-27 · [WN-0016](../README.md#wn-0016) 对齐网络和身份依赖通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
 
 2026-12-27 · [WN-0015](../README.md#wn-0015) 网络身份、服务健康与签名校验，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。

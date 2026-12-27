@@ -1,5 +1,21 @@
 # 需求与技术变更记录
 
+## CO-0020 钱包与岗位地址
+
+2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0020)将钱包别名与岗位 Hex 统一展示、复制为 Vara SS58。[技术](../requirements/technical/project-console.md#co-0020)以 4.1.0 地址接口取代临时 Hex 过滤。保留原扩展账户、交易验证、区块与程序标识及旧链接，无合约迁移。
+
+## BC-0617 统一 Vara 地址
+
+2026-12-27 · 已确认。[功能](../requirements/functional/client.md#vara-钱包地址)统一钱包地址的显示、复制和免签职责识别，解决扩展前缀不同造成的误判。[技术](../requirements/technical/client.md#vara-账户标识)从分散转换改为三入口共享。[4.1.0 已发布](../verification/blockchain/releases.md#bc-0617)，[三个应用已在本机迁移](../verification/integration/sdk.md#bc-0617)，合约与签名流程不变。
+
+## CO-0019 钱包弹窗与免签职责
+
+2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0019)将正文钱包移入顶栏弹窗，按地址先看职责，减少只读访问的签名打扰。[技术](../requirements/technical/project-console.md#co-0019)区分候选岗位与登录会话，保持逐笔签名、只读限制、旧链接与回执，无链端和存储迁移。
+
+## CO-0018 世界概览与链菜单
+
+2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0018)把常驻链信息移到独立菜单，概览从长列表改为起点分布、结算和用量大屏，缩短首屏阅读路径。[技术](../requirements/technical/project-console.md#co-0018)增加局部图表依赖，复用现有可信快照。旧链接、双厅入口、普通离线包和数据格式保持兼容。
+
 ## CO-0017 世界规则和项目厅布局
 
 2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0017)由通用任务长表改为参数旁编辑，解决入口消失、等待不明确及控件错位。[技术](../requirements/technical/project-console.md#co-0017)采用独立表单面板与字段校验，保留既有路由、权限与回执存储，无链端迁移。

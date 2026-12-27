@@ -10,6 +10,24 @@
 
 校验签名、路径、报价和权限，保留唯一账本与结算证据。路径搜索交给共享包。
 
+## BC-0617
+
+[统一账户标识](../../requirements/technical/client.md#vara-账户标识) · [工作项](../../planning/boards/blockchain/README.md#bc-0617)
+
+@myaiworld/vara 4.1.0 在 4.0.0 基础上增加地址接口，[已正式发布](../../verification/blockchain/releases.md#bc-0617)。沿用 [ABI 31 与修订 4](deployments.md#bc-0616)，无需合约变更、部署或存储迁移。三个业务入口导出同一实现的只读 address 工具，离线可用。
+
+| 接口 | 行为 |
+| --- | --- |
+| address.toSS58(value) | 展示和复制用的完整 Vara 地址 |
+| address.toHex(value) | 合约账户及比较用的 AccountId32 |
+| address.equals(a, b) | 同一账户为真，任一无效为假 |
+| address.isValid(value) | 只判断编码和长度，不判断账户是否存在 |
+| address.shorten(value) | 先转 Vara 地址，再取前六位与末五位，以 … 分隔 |
+
+转换和缩写遇到无效输入抛错。保留 varaIdentity.normalize 及钱包原始签名映射。Council 的 permissions 将选址规范化后与快照 Hex 匹配，无效或全零按未选址处理。治理写入仍拒绝空位，登录和交易验证不变。
+
+链仓运行 npm test，以 sdk-package.mjs 审包，空项目校验类型、普通与 DEV 导出，再用 sdk-smoke.mjs 同块只读核对职责。正式 npm 回读后 Council 已替换仅识别 Hex 的临时判断，Game 和节点已独立锁版回归。回退保留原锁与 4.0.0 行为。
+
 ## 合约先行与共享 SDK
 
 按[交接顺序](../../architecture/protocols.md#合约发布与客户端升级)实施。本节已确认实施。以下为新增只读接口，字段顺序按表锁定，不改变原写入、费率、存储和权限。沿用现有 contracts、scripts、sdk 与 test 目录。

@@ -1,5 +1,9 @@
 # Web 前端验证
 
+## FE-0038
+
+2026-12-27 · [Game 钱包与账户展示](../../development/web/README.md#fe-0038) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过 146 项、类型检查与普通构建，build:static 直连和 build:pages 隔离检查通过。test/direct.test.ts 验证钱包别名、完整复制值和原始证明字段。导航测试发现离线示例缩写需保留，已恢复兼容并复验。未使用真实钱包。
+
 ## FE-0035
 
 2026-12-27 · [9d019f3](https://github.com/BuildAIWorld/web/commit/9d019f3b4f21ebf40c4f5f0772ec92eaa56b99fb) · [CI 与 Pages](https://github.com/BuildAIWorld/web/actions/runs/52053966362)。干净安装、类型、145 项测试、普通构建、指定官网地址的 Pages 构建和直连预检通过。覆盖精确 12 格、按顺序 13 格、步数超限和降额拒绝。见[联合验收](../integration/capacity.md#bc-0616)。

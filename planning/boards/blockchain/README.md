@@ -1,5 +1,9 @@
 # 区块链看板
 
+## BC-0617
+
+**Testing** · [统一 Vara 账户地址](../../../development/blockchain/README.md#bc-0617)。[发布与回读](../../../verification/blockchain/releases.md#bc-0617)通过。[三端本地回归](../../../verification/integration/sdk.md#bc-0617)通过，待体验验收。
+
 ## BC-0616
 
 **Testing** · [购地与通勤限额](../../../development/blockchain/capacity.md#bc-0616) · [验证](../../../verification/blockchain/README.md#bc-0616)。[发布与联验](../../../verification/integration/capacity.md#bc-0616)通过，待用户体验验收。

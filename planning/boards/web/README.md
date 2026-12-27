@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0038
+
+**Testing** · [Game 钱包与账户展示](../../../development/web/README.md#fe-0038)。[本机验证](../../../verification/web/README.md#fe-0038)通过，待验收。
+
 ## FE-0037
 
 **Testing** · 地图探索与购地选格上限提示。[需求](../../../requirements/functional/web.md#fe-0037) · [方案](../../../development/web/map.md#fe-0037) · [本地复测](../../../verification/web/map.md#fe-0037)通过，待用户验收。

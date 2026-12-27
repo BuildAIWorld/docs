@@ -1,5 +1,23 @@
 # 项目议事厅 · Project Council
 
+## CO-0020
+
+[功能](../../requirements/functional/governance/project-console.md#co-0020) · [技术](../../requirements/technical/project-console.md#co-0020) · [SDK](../blockchain/README.md#bc-0617)
+
+ui/Facts 提供账户专用展示，复用原有展开和复制反馈。钱包选项使用 Vara 文本并保留原值，duties 用 SDK 识别别名，复核时完整展示账户。概览、职务、治理、土地、财务与交易签署人按字段语义接入。程序、清单、摘要、哈希和原始证据不做转换。浏览器以合成账户验证同一职责、复制、原始选址和会话失效，直连只读核对公开岗位，普通构建检查隔离。
+
+## CO-0019
+
+[功能](../../requirements/functional/governance/project-console.md#co-0019) · [技术](../../requirements/technical/project-console.md#co-0019) · [看板](../../planning/boards/council/README.md#co-0019)
+
+采用[本轮建议与验收](../../notes/council-integration.md#本轮建议与验收)。App 为钱包按钮提供独立挂载位置，Dashboard 保有唯一会话，ui 负责 Radix 钱包面板，session 处理选址与验证，duties 共享岗位、候选任务与回执。业务入口复用钱包内容，同一时刻只显示一层弹窗。旧链接仍定位业务，不自动打开扩展。SDK 地址转换与取消登录前置条件未纳入。
+
+## CO-0018
+
+[功能](../../requirements/functional/governance/project-console.md#co-0018) · [技术](../../requirements/technical/project-console.md#co-0018) · [看板](../../planning/boards/council/README.md#co-0018)
+
+采用[页头与链概况](../../notes/council-integration.md#页头与链概况)、[指标口径与布局](../../notes/council-integration.md#数据大屏与阅读顺序)、[职责和验收](../../notes/council-integration.md#实现职责和验收)。App 提供菜单插槽，Dashboard 将同会话的 Radix 面板入口挂入顶栏。overview 使用独立的纯数据转换与动态加载的 SVG 图表，保留键盘选择与无图回退。仅更新直连视图和相关测试，不改 SDK、链、权限或数据存储。
+
 ## CO-0017
 
 [功能](../../requirements/functional/governance/project-console.md#co-0017) · [约束](../../requirements/technical/project-console.md#co-0017) · [看板](../../planning/boards/council/README.md#co-0017)

@@ -4,6 +4,10 @@
 
 按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
 
+## Vara 地址展示与识别
+
+2026-12-27 · [账户展示](../functional/client.md#vara-钱包地址)与[技术边界](../technical/client.md#vara-账户标识)由三个业务入口共用。先交付 [BC-0617](../../development/blockchain/README.md#bc-0617)，正式包回读后分别迁移应用。
+
 ## 本地共用一个 DEV
 
 2026-12-26 · 已确认。Web、Council、world-node 共用 [9944 上的单个节点](../technical/README.md#本地只运行一套-dev)，不保留独立演练链。按同链合约部署区分版本，重置需另行明确提出。取代此前本机双节点安排。见[本地单节点复核](../../verification/integration/sdk.md#本地单节点复核)。

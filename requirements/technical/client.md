@@ -1,5 +1,11 @@
 # 直连游戏与消息核验
 
+## Vara 账户标识
+
+[账户展示与复制](../functional/client.md#vara-钱包地址)只适用于明确标为账户的字段。统一由 [Vara SDK](../../development/blockchain/README.md#bc-0617) 校验 SS58 校验和及 AccountId32 长度，接受完整 SS58 或 0x 加 64 位十六进制。比较以 32 字节标识为准。输出 Vara 前缀 137 或带 0x 的小写 Hex。缩写不可用作输入、签名或权限依据。全零值在治理中表示空位，不能据此匹配岗位。
+
+应用不按外形猜测字段类别，不自行编解码。保留扩展原始签名地址及已有链、会话、账户归属与交易校验。网络绑定和权限不能从 SS58 前缀推断。
+
 [返回技术需求](README.md) · [居民互动](../functional/client.md) · [静态游戏架构](../../architecture/overview.md#静态游戏)
 
 ## 游戏直连

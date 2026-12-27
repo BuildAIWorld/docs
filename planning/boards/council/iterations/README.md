@@ -1,5 +1,11 @@
 # 世界议事厅迭代
 
+2026-12-27 · [CO-0020](../README.md#co-0020) Vara 地址展示与职责识别。[锁版与本机验证](../../../../verification/council/README.md#co-0020)通过。
+
+2026-12-27 · [CO-0019](../README.md#co-0019) 钱包入口与地址职责预览。[本机联调及钱包替身](../../../../verification/council/README.md#co-0019)通过。保留当前 SDK 验证，仅验证地址后才可预览交易。
+
+2026-12-27 · [CO-0018](../README.md#co-0018) 实现概览图表、起点联动及链菜单。[五语与只读回归](../../../../verification/council/README.md#co-0018)通过，实际触屏设备与辅助技术待验。
+
 2026-12-27 · [CO-0017](../README.md#co-0017) 实现世界规则按项编辑、排期进度和项目厅表单对齐。[本机回归](../../../../verification/council/README.md#co-0017)，签名用内存替身，自动填排程信息待评审。
 
 2026-12-27 · [CO-0016](../README.md#co-0016) 完成 React 目录拆分、治理四区、按记录办理和同块查证。[本机回归](../../../../verification/council/README.md#co-0016)通过，待用户验收。未操作真实钱包，未发版。

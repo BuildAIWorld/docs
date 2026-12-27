@@ -1,5 +1,21 @@
 # 公开管理平台的技术边界
 
+## CO-0020
+
+[钱包与岗位](../functional/governance/project-console.md#co-0020)替代 CO-0019 中的 4.0.0 格式限制。正式回读后精确锁定 4.1.0，依照[账户标识](client.md#vara-账户标识)仅通过 /council 使用 address 和 permissions。保留钱包原始选项值供 SDK 登录，展示地址不写回会话。脱敏缩写不可用于签名复核。只读与办理分别使用当前选择和已验证账户。
+
+## CO-0019
+
+[功能](../functional/governance/project-console.md#co-0019) · [实施](../../development/council/project-council.md#co-0019)
+
+只读预览只用 SDK 提供的规范地址和同块 permissions，不传递登录身份或开放写入。无法确认格式时不自行解码，不判为无岗位。继续使用 Vara 4.0.0 的本地专用登录验证、交易预览和逐笔签名。切号、撤权、断线、到期、退出废弃旧预览，迟到响应不得恢复旧身份。固定快照、普通站隔离不变。
+
+## CO-0018
+
+[功能](../functional/governance/project-console.md#co-0018) · [方案](../../development/council/project-council.md#co-0018)
+
+沿用 CO-0016 的 SDK、固定块和权限边界。菜单与正文共用同一会话，不额外连接。概览按需加载 ECharts，普通站不打包图表或直连能力。按同一最终块和坐标读取观测。各起点登记数不代表在线人数，开轮容量用开轮版本，业务结算不跨口径相加，金额保留原字符串。禁止伪造历史或用零填补缺失。
+
 ## CO-0017
 
 [功能](../functional/governance/project-console.md#co-0017) · [办理方案](../../development/council/project-council.md#co-0017)

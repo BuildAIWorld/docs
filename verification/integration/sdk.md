@@ -1,5 +1,11 @@
 # 链与素材 SDK 联验
 
+## BC-0617
+
+2026-12-27 · [Vara 4.1.0 正式回读](../blockchain/releases.md#bc-0617)后，Council、Web 和 world-node 分别精确锁定 npm 版本和同一 SHA-512，执行 npm ci --ignore-scripts。本机 Node 24.18.0、npm 11.16.0，沿用 9944 单钱包 ABI 31。三端改动仅在本地，未重新部署合约或操作真实钱包。回退时应用代码与 4.0.0 原锁一起还原。
+
+[议事厅](../council/README.md#co-0020) · [游戏](../web/README.md#fe-0038) · [节点](../world-node/README.md#wn-0017)
+
 ## 单钱包联合启用
 
 2026-12-27 · [BC-0614](../../development/blockchain/deployments.md#bc-0614)。[发布与回读](../blockchain/releases.md#bc-0614)通过后，本机三端锁定 @myaiworld/vara 3.0.1 并分别执行 npm ci --ignore-scripts 和 npm run check。Node 24.18.0，npm 11.16.0。以下为本地工作树结果，待用户验收。

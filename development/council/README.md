@@ -1,5 +1,11 @@
 # 世界议事厅开发方案
 
+[CO-0020 Vara 地址展示与职责识别](project-council.md#co-0020)
+
+[CO-0019 钱包弹窗与免签职责](project-council.md#co-0019)
+
+[CO-0018 世界概览与链菜单](project-council.md#co-0018)
+
 [CO-0017 世界规则与项目厅表单](project-council.md#co-0017) · [本机核验](../../verification/council/README.md#co-0017)
 
 ## CO-0016
@@ -10,7 +16,7 @@
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · Council 由 /council 同块读回上限、当前、开轮、排程和历史。五语展示购地格数、单次通勤步数和三项探索额度。按快照动态限制输入，五项纳入提案、差异和执行结果。见[验收](../../verification/council/README.md#co-0015)。
 
-当前使用 [ABI 31 五项限额](#co-0015)和 [Vara SDK 4.0.0 单钱包部署](../../verification/blockchain/releases.md#bc-0616)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
+当前使用 [ABI 31 五项限额](#co-0015)和 [Vara SDK 4.1.0 单钱包部署](../../verification/blockchain/releases.md#bc-0617)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
 
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 
@@ -32,7 +38,7 @@ npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只�
 
 ### 地址簿迁移（BC-0612）
 
-[Vara 4.0.0](../blockchain/deployments.md#bc-0616) 经 npm 回读已在本地接入。普通静态站保持关闭直连。本地构建只连接同一 DEV，继续限制回环来源。不得从 URL 或站点存储选择其他部署。
+[Vara 4.1.0](../blockchain/README.md#bc-0617) 经 npm 回读已在本地接入。普通静态站保持关闭直连。本地构建只连接同一 DEV，继续限制回环来源。不得从 URL 或站点存储选择其他部署。
 
 - 移除 `COUNCIL_PROFILE` 对游戏、治理的分流和旧演练默认值。与 Web 一样只选择 `VARA_NETWORK`，SDK 解析同一世界。旧参数不得选择已退役的节点。
 - 移除 `deployment.ts` 的文件读取与两份摘要、`game-dev-v29.json` 和 `council-dev-v29.json`。替换 Vite 的 `__councilWorlds`、`__councilRehearsal`、`__councilManagement` 注入。构建模式只限制入口，不决定权限。

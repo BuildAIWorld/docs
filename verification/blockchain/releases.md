@@ -1,5 +1,15 @@
 # 合约与 Vara SDK 发布
 
+## BC-0617
+
+2026-12-27 · [统一账户标识](../../development/blockchain/README.md#bc-0617) · @myaiworld/vara 4.1.0 已发布并通过回读。沿用 ABI 31、地址簿修订 4 和原有 DEV 9944。Node 24.18.0，npm 11.16.0。
+
+- 链仓 npm test 通过 155 项，含 vara/test/address.test.ts。验证钱包别名、缩写、无效校验和、错误长度、空席位、同账户重复成员和候选待办。SDK 的 SS58 编解码集中到 vara/sdk/address.ts。
+- .github/release.mjs 的 pack 模式通过归档白名单、精确依赖、空项目安装、普通与 DEV 条件下三入口样例和严格 NodeNext 类型检查。另用 esbuild 构建普通浏览器入口的地址样例，Game 与 Council 输出均不含 DEV 世界根地址及起源标识。本地归档为 `sha512-WFFyWMLJaRdcp4YhGekFRGO/WSyel3omFAgTb655szEsVOwZ5e64yLVHFvKWdmXWj1Slj3UwpYFehuiBINfmeA==`。
+- 在隔离安装运行 vara/scripts/sdk-smoke.mjs，Gear 34888 的 Game 与 Council 同块读取、创世账户 Hex 与 Vara SS58 职责一致，未登录预览仍被拒绝。Gear 34892 再核对通用 SS58、Vara SS58 和 Hex，G1、技术审查、金库和财务组及候选操作一致。未发起钱包签名或交易。
+- [提交 52b39ac](https://github.com/BuildAIWorld/blockchain/commit/52b39acd9b0c4574efdbf96d306b56df04ef22a4) 的 [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52094232881) 与[只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52094233829)通过。首次增量打包与演练有五份类型声明的顺序差异。强制全量构建后逐一比较 39 个文件，压缩归档与演练一致。
+- 管理员创建 [vara-sdk-v4.1.0](https://github.com/BuildAIWorld/blockchain/tree/vara-sdk-v4.1.0)，[标签 CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52094502091) 通过。[发布与回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52094502036)已通过 OIDC 发布，正式构建与演练摘要均为 `sha512-4Hm9jIbyAVX/HZycBEkpLDaNDwyYbEyoh5ToO5jBZ5a07M8nXKppgIeVzcrdCKtir6e5UHK8zQDXDWfa714bUg==`。首次与第二次 verify 在元数据可见后遇到归档 404。未重发。公共压缩包可下载后与演练包逐字节比较相同，仅重跑 verify，[第三次独立安装与类型验证](https://github.com/BuildAIWorld/blockchain/actions/runs/52094502036/job/161084084774)通过。本机以空 npm 缓存复验成功。[npm 正式版](https://www.npmjs.com/package/@myaiworld/vara/v/4.1.0)的来源声明与标签、提交、工作流和 SHA-512 一致。见[消费端验证](../integration/sdk.md#bc-0617)。
+
 ## BC-0616
 
 2026-12-27 · 单钱包 DEV，复用 9944，未重置。先完成[候选验收](README.md#bc-0616)，再以原单钱包创世身份启用全新 ABI 31 世界。Gear 26985 激活，11 个程序、签名、代码、反向绑定与单人治理核验通过。初始 108 格，无实验订单。旧世界及数据保留。

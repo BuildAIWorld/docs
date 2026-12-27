@@ -1,5 +1,9 @@
 # 世界节点验证
 
+## WN-0017
+
+2026-12-27 · [Vara 身份归一化兼容](../../development/world-node/README.md#wn-0017) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过类型、构建及 17 项测试。通过 src/api/network.ts 的 activeNetwork 复核合成账户 Hex、通用 SS58 与 Vara SS58 一致。未更改会话、存储或启动服务。
+
 ## WN-0016
 
 2026-12-27 · [db89069](https://github.com/BuildAIWorld/world-node/commit/db890695b4285eda21e7470dd5688caf9dd3d2f3) · [CI](https://github.com/BuildAIWorld/world-node/actions/runs/52053962277)。17 项测试、构建、健康接口和 DEV 创世哈希通过。未改后台业务或数据库。见[联合验收](../integration/capacity.md#bc-0616)。
