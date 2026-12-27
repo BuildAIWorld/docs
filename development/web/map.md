@@ -2,6 +2,14 @@
 
 [返回 Web 前端开发指南](README.md) · 从行程、逐格成交到回执复查。
 
+## FE-0037
+
+[地图选格上限](../../requirements/functional/web.md#fe-0037) · Wilderness 在添加未知格或可购格之前拦截超额点击，保留选择、预览与交易状态。Capacity 用 surveyAllowance 或 batch 对比选择数，在底部卡片显示选满、换格、超额差值或零额度。统计面板不显示选格反馈。沿用[实时约束](../../requirements/technical/web.md#fe-0037)，在 web/test 复测两类上限、操作入口、动态调低、五语和窄屏。
+
+## FE-0036
+
+[漫游购地卡](../../requirements/functional/web.md#fe-0036) · LandVisit 在原 MapTray 内用地图卡片包裹 PurchaseQuote，传入原行程、语言和规则。复用 CloseButton，签名沿用 PendingAction、原附款和提交回调。没有行程的报价仍走 visit-offer。useOrderNotice 返回结构化购地结果时为 PurchaseReceipt 加独立可关闭底板，普通反馈保持原样。短屏限制内容高度，避免长路线遮住操作。按[技术约束](../../requirements/technical/web.md#fe-0036)在 web/test 的模拟页面检查原地和移步、费用说明、禁签、等待、成交与未成交，回归地图卡片。
+
 ## M005
 
 地图和 3D 到场购买、逐格回执、前缀重连与余额。[v28 实现与调用](../blockchain/M005.md) · [联合验证](../../verification/blockchain/M005.md)

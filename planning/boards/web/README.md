@@ -1,5 +1,13 @@
 # Web 前端看板
 
+## FE-0037
+
+**Testing** · 地图探索与购地选格上限提示。[需求](../../../requirements/functional/web.md#fe-0037) · [方案](../../../development/web/map.md#fe-0037) · [本地复测](../../../verification/web/map.md#fe-0037)通过，待用户验收。
+
+## FE-0036
+
+**Testing** · 漫游购地确认与回执对齐地图。[需求](../../../requirements/functional/web.md#fe-0036) · [方案](../../../development/web/map.md#fe-0036) · [本地复测](../../../verification/web/map.md#fe-0036)通过，待用户验收。
+
 ## FE-0035
 
 **Testing** · [动态步数与大单路线](../../../development/web/README.md#fe-0035) · [验证](../../../verification/web/README.md#fe-0035)。待联合体验验收。

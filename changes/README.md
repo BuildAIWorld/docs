@@ -1,5 +1,13 @@
 # 需求与技术变更记录
 
+## FE-0037 地图选格上限
+
+2026-12-27 · 已确认。[交互](../requirements/functional/web.md#fe-0037)由探索超额自动展开全局统计、购地超额缺少提示改为底部卡片说明限制和换格方式，减少地图遮挡。[技术](../development/web/map.md#fe-0037)复用现有限额与选择状态，保留手动统计和待查入口，无接口变化或迁移。[进度](../planning/boards/web/README.md#fe-0037)
+
+## FE-0036 漫游购地卡
+
+2026-12-27 · 已确认。[交互](../requirements/functional/web.md#fe-0036)从居中长句和直接叠在地面上的回执改为地图式费用分栏和独立深色结果卡，便于核对附款和实际成交。[技术](../development/web/map.md#fe-0036)复用地图组件与原提交路径，保留旧报价兼容，无数据迁移。[进度](../planning/boards/web/README.md#fe-0036)
+
 ## BC-0616 购地与通勤
 
 2026-12-27 · [合约与本机验证通过](../verification/blockchain/README.md#bc-0616)，已[发布](../verification/blockchain/releases.md#bc-0616)并[切换应用](../verification/integration/capacity.md#bc-0616)。[功能](../requirements/functional/land/frontier.md#可治理的批量限额)从购地初始及上限 8 格、固定 256 步改为 12/1024 格与 256/4096 步。按[实验](../experiments/infrastructure/purchase.md)和用户选值保留大单余量。[技术](../development/blockchain/capacity.md#bc-0616)升级到 ABI 31，拓宽位图、订单和治理限额。原 ABI 30 不兼容，旧部署与锁版保留，新世界按发布顺序启用。
