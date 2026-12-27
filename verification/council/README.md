@@ -1,5 +1,17 @@
 # 世界议事厅验收计划
 
+## CO-0016
+
+2026-12-27 · [目录与治理操作](../../development/council/project-council.md#co-0016) · [工作项](../../planning/boards/council/README.md#co-0016) · Council 本地提交 `35b7510`，基于 `188c4da`，待用户体验验收。macOS、Node.js 24.18.0、Chrome 159、Vara SDK 4.0.0。沿用[单节点部署](../../development/blockchain/deployments.md#bc-0616)，回环 9944 与 4178。无链端改版。
+
+1. 对照[本机基线和最终块](../../notes/council-integration.md#本机核对)。ABI 31 修订 4 的 11 个程序代码标识、239 项方法目录与合约清单相符。Gear 28370 和 28454 分别抽查 22 和 10 项读取。32 个管理写入口映射 36 种业务动作，加 6 个原生代理动作。该对照验证目录和读取，未执行写交易。
+2. 纯迁移后原 26 项、类型、公开构建、直连构建及两套浏览器检查通过。最终 `npm run check` 33/33、`npm run build:council` 和额外的 TypeScript 未使用项检查通过。入口改为 `src/main.tsx`、`src/app/App.tsx` 与 `src/project/ProjectCouncil.tsx`。根目录下源码归入 14 个已授权目录。三维模块约 609 kB，直连入口约 1490 kB，Vite 有大分块提醒。
+3. `npm run test:browser` 通过公开站子路径、导航、刷新、五语十尺寸、键盘、触摸、缩放、加载中断、减少动态和 WebGL 降级。曾有一次日语 1920 × 1080 首页断言失败，单独复测四轮未复现，改为等待字体及图标解码后测量，整套复测通过。
+4. `test/governance.test.tsx`、`test/limits.test.tsx`、`test/duties.fixture.tsx` 与 `test/duties.mjs` 覆盖 42 个任务的类型、分组及五语文案，G2/G3、延迟 73 块、版本与五项参数、零值、三账本不一致、岗位代次、取消、换号、过期、拒签保留草稿、延迟回复、超时不重发、部分签批和未知回执。最新编号 15 时检索第 7 号并进入投票，核对编号与筛选恢复。用内存替身，未请求钱包授权。
+5. `npm run test:dev` 以当前 SDK 连接同一个 G1 世界，通过六栏、五语、岗位长地址、空委员会、无动议、限额历史、规则三账本对照、质押与居民查询、工坊、地图、订单、旧程序链接、固定块、错误世界、失联恢复和公开包隔离。另在 320、720、1440 像素宽度五语检查六栏及治理、财务子页，未见整页横向溢出。简中 390 × 844 首屏中阶段摘要距顶部约 293 像素，提案标题从约 2491 降到 580 像素，1440 × 900 标题从约 1594 降到 449 像素。
+
+未做真实账号签名、广播、非空动议的链上执行、物理移动设备测试或发布。实际 G2、G3 和多签链上结果仍需对应世界和单独授权。公开站继续提供离线说明。
+
 ## CO-0015
 
 2026-12-27 · [188c4da](https://github.com/BuildAIWorld/council/commit/188c4da26b0f5596182a8fd14427c18a0c49257f) · [CI 与 Pages](https://github.com/BuildAIWorld/council/actions/runs/52053961556)。26 项测试、公开和直连构建、五语十尺寸、test:dev 通过。读取五项上限、当前版本、历史与治理，覆盖断线和重连。见[联合验收](../integration/capacity.md#bc-0616)。

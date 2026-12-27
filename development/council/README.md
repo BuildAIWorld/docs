@@ -1,5 +1,9 @@
 # 世界议事厅开发方案
 
+## CO-0016
+
+[按业务拆分 React 目录与治理操作](project-council.md#co-0016) · [工作项](../../planning/boards/council/README.md#co-0016) · [本机核验](../../verification/council/README.md#co-0016)。沿用下方 CO-0015 的 SDK 与单节点。
+
 ## CO-0015
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · Council 由 /council 同块读回上限、当前、开轮、排程和历史。五语展示购地格数、单次通勤步数和三项探索额度。按快照动态限制输入，五项纳入提案、差异和执行结果。见[验收](../../verification/council/README.md#co-0015)。
@@ -30,7 +34,7 @@ npm 安装复验通过后才接入 `/council` 的实现和类型。先对照只�
 
 - 移除 `COUNCIL_PROFILE` 对游戏、治理的分流和旧演练默认值。与 Web 一样只选择 `VARA_NETWORK`，SDK 解析同一世界。旧参数不得选择已退役的节点。
 - 移除 `deployment.ts` 的文件读取与两份摘要、`game-dev-v29.json` 和 `council-dev-v29.json`。替换 Vite 的 `__councilWorlds`、`__councilRehearsal`、`__councilManagement` 注入。构建模式只限制入口，不决定权限。
-- `src/liveProject.ts`、`src/Dashboard.tsx` 与 `test/dev.mjs` 改用 SDK 选择接口与已验证描述，去掉 `open(pin)` 和按演练标志推断 RPC 的逻辑。按[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)对照独立部署证据确认实际连接目标。ABI 29 七程序只读。新世界治理能力仍按岗位和账户核验。切换历史块后不得提交。
+- `src/project/session/liveProject.ts`、`src/project/Dashboard.tsx` 与 `test/dev.mjs` 改用 SDK 选择接口与已验证描述，去掉 `open(pin)` 和按演练标志推断 RPC 的逻辑。按[联合验收](../../verification/integration/sdk.md#网络与世界地址簿验收)对照独立部署证据确认实际连接目标。ABI 29 七程序只读。新世界治理能力仍按岗位和账户核验。切换历史块后不得提交。
 
 ## 工程划分与导航
 

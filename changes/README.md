@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## CO-0016 议事厅目录与治理操作
+
+2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0016)从全局操作列表改为按记录和岗位办理，让访客先看到阶段、待办和核验依据。[技术](../requirements/technical/project-console.md#co-0016)从平铺目录拆为路由、业务、会话与公共展示，保留链接、SDK、静态与本地构建隔离，无数据迁移。[进度](../planning/boards/council/README.md#co-0016)
+
 ## FE-0037 地图选格上限
 
 2026-12-27 · 已确认。[交互](../requirements/functional/web.md#fe-0037)由探索超额自动展开全局统计、购地超额缺少提示改为底部卡片说明限制和换格方式，减少地图遮挡。[技术](../development/web/map.md#fe-0037)复用现有限额与选择状态，保留手动统计和待查入口，无接口变化或迁移。[进度](../planning/boards/web/README.md#fe-0037)

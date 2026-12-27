@@ -1,5 +1,13 @@
 # 公开管理平台的技术边界
 
+## CO-0016
+
+2026-12-27 · [按记录办理](../functional/governance/project-console.md#co-0016)沿用 ABI 31 和已发布的 Vara 4.0.0，公开站不携带 DEV 连接与写入能力。只由 /council 建立可信连接、验证资格与提交，/networks 只供构建选择。调用范围见[接口对照](../../development/council/project-council.md#co-0016)。
+
+链接保留原 `section`、`item`、`world`、`at`、`id`、`program`、`ledger`、`duties`、`action` 和业务查询参数，新增分区及筛选只控制阅读。实时快照和固定快照分开缓存。由 SDK 读取同一最终块，切换世界、账户、记录或版本时丢弃过时响应和预览。更改输入、失权、到期或断线禁止用旧预览提交。只显示 SDK 已提供的结构化依据。程序收录、接受及目标状态分步核对，超时先查证，禁止自动重发。
+
+URL 不得定义节点、权限或签名载荷。视图只能按 SDK 暴露的证据收窄动作。代理公告使用核验过的组延迟和原生高度，缺少依据保留未知。限额与规则核对各自的父版本和目标账本。按需读取使用 SDK 声明的目录、字段和精度，未知写操作不开表单。
+
 [功能需求](../functional/governance/project-console.md) · [实施方案](../../development/council/README.md) · [权力与交接](world-registry.md) · [合约分工](../../development/blockchain/contract-domains.md)
 
 ## 发布与信任

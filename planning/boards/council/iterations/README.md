@@ -1,5 +1,7 @@
 # 世界议事厅迭代
 
+2026-12-27 · [CO-0016](../README.md#co-0016) 完成 React 目录拆分、治理四区、按记录办理和同块查证。[本机回归](../../../../verification/council/README.md#co-0016)通过，待用户验收。未操作真实钱包，未发版。
+
 2026-12-27 · [CO-0015](../README.md#co-0015) 五项限额治理通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
 
 2026-12-27 · [CO-0014](../README.md#co-0014) 治理直连、单人权限及空委员会，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。

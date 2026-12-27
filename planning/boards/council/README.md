@@ -1,5 +1,9 @@
 # 世界议事厅看板
 
+## CO-0016
+
+**Testing** · [目录重构与治理操作](../../../development/council/project-council.md#co-0016) · [本机核验](../../../verification/council/README.md#co-0016)。14 个目录完成迁移，33 项测试、双构建、五语浏览器和 ABI 31 只读联调通过。签署及异常回执用测试替身验证。待用户体验验收。
+
 ## CO-0015
 
 **Testing** · [五项限额治理](../../../development/council/README.md#co-0015) · [验证](../../../verification/council/README.md#co-0015)。待联合体验验收。

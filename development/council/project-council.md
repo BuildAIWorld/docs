@@ -1,5 +1,58 @@
 # 项目议事厅 · Project Council
 
+## CO-0016
+
+2026-12-27 · 已确认的实施范围。[功能](../../requirements/functional/governance/project-console.md#co-0016) · [技术](../../requirements/technical/project-console.md#co-0016) · [基线证据和目录授权](../../notes/council-integration.md#council-目录与治理操作) · [进度](../../planning/boards/council/README.md#co-0016)
+
+### 目录迁移
+
+改动前 `council/src/` 下 39 个文件平铺。`WorldViews.tsx` 的 1043 行混合土地、财务、表决和交接，`Duties.tsx` 同时处理登录、表单、签署及回执。以下 **14 个已授权目录** 均位于已有的 `council/src/`，逐项列明拆分理由。现有 `test/` 继续使用，保留测试发现规则。无需新建文档目录。
+
+| 已授权路径（相对 council/src/） | 职责及拆分原因 | 说明位置（相对 council/src/） |
+| --- | --- | --- |
+| `app/` | 根路由、页头与应用装配，入口只负责挂载，避免首页管理所有路由 | `README.md` |
+| `shared/` | 三页共用的语言、品牌、基础控件、样式变量与预览检索，隔离项目厅业务 | `README.md` |
+| `home/` | 首页、游戏链接、三维场景与后备图，独立管理延迟加载和手势清理 | `home/README.md` |
+| `forum/` | 公众厅阅读与建议说明，独立于正式治理权限 | `README.md` |
+| `project/` | 六栏路由、静态说明、公开回应及 DEV 仪表盘装配，隔离两种构建 | `project/README.md` |
+| `project/session/` | DEV 客户端、快照、缓存与钱包会话，切栏目不重复连接 | `project/session/README.md` |
+| `project/ui/` | 仅项目厅使用的证据、状态、地址与金额展示，避免通用控件引入治理依赖 | `project/README.md` |
+| `project/overview/` | 汇总公开数据与临近事项，不重复实现各栏明细 | `project/README.md` |
+| `project/land/` | 地图、天气、坐标和轮次联查，独立管理地图查询 | `project/README.md` |
+| `project/finance/` | 金库、原生代理、销毁单、业务订单和流水，区分账本及归因 | `project/finance/README.md` |
+| `project/governance/` | 决议、表决、限额、世界规则和工坊，独立处理版本与执行证据 | `project/governance/README.md` |
+| `project/offices/` | 岗位、任期和交接记录，与动议分开，防止编号混用 | `project/README.md` |
+| `project/duties/` | 动作分类、分组表单、预览、确认、提交与回执，集中管理写操作 | `project/duties/README.md` |
+| `project/explorer/` | 按需加载目录、只读查询及原始结果，避免诊断界面进入日常办理流程 | `project/explorer/README.md` |
+
+保留 React、React Router、TanStack Query、Vite 和现有五语体系。应用装配各页，项目厅装配栏目和职责面板。各栏目借助路由和小型公共展示组件协作，不互相导入整页。查询、展示、表单分文件，业务文案和样式跟随功能。公共类型引用已安装 SDK，禁止复制 ABI、解析授权载荷或在 UI 自行推导链权限。移动时更新测试导入、静态资源、样式入口、`components.json` 别名、海报脚本和 README 引用，核对公开包与直连包隔离。
+
+### 接口对照
+
+| 业务 | 现有合约与 SDK | 本轮前端补齐 |
+| --- | --- | --- |
+| 限额 | `Governance.UpdateLimits`、`Propose`、`Approve`、`Vote`、`Execute`，World 的 `Usage`、`Version` | 沿用五项表单和动态上下界。G1 直接排期与 G2/G3 动议分开。展示父版本、开轮值、当前值、待生效值和历史，回读匹配的决策标识与五项参数。 |
+| 世界规则 | `ScheduleWorldRules`、三账本 `Settlement.RuleStatus`、`RuleByVersion`、`Conversation.Windows` | 将已支持的五种价格、销毁占比和五个窗口在阅读页完整展示。按版本对照 Resident、World、Land，消息窗口单列。缺少证据标明待核，禁止把派发当作全部生效。 |
+| 表决与工坊 | `Stake.Position/Terms`、`Residents.Controller`、`Governance.Voter/Ballots/Motion`、`Review.Preimage`、`Admission.Status`、`Governance.Transition/Writer`、`Succession.State/History` | 按地址或居民编号核对质押、控制版本、登记、轮次和期限。分列阶段表决与动议投票，空委员会解释限制。从当前动议带入编号，展示准入、撤销、接替及送达证据。 |
+| 岗位 | `Offices.Current/Change/Schedule/Finish`、`Review.Nomination`、`Governance.TransferReview` | 从岗位或记录进入指定、辞职、技术提名、取消或完成，核对岗位、代次、公示、截止与实际在任者。 |
+| 金库和原生代理 | `Vault.Summary/BurnOrder`、入金、支出、财务移交、确认和执行销毁，治理排程或取消销毁，SDK 原生代理动作 | 从查到的销毁单带入摘要。区分 G1、金库财务与代理组。公告延迟读 SDK 已验证的组信息，移除页面写死的 30 块。未提供的配置说明限制。 |
+| 恢复与诊断 | `order`、`inclusion`、`transfers`、`catalog`、`inspect` 与恢复动作 | 保留按账本和订单核验、恢复、补发与关闭。由 SDK 目录限定读取，程序回调、部署、未知写和游戏操作不提供管理签名。 |
+
+应用层按路由装配视图，以世界、固定块和连接代次隔离会话。依赖具体证据的查询再按最终块和业务键隔离。SDK 目录只供浏览与按需核验，诊断结果保留查询块。职责面板独立于栏目查询，通过动作、对象编号和账本定位表单。根据 SDK 预览核对差异和费用，提交结果与可重查事实分列。普通站按原路径独立回退。无需数据迁移、SDK 发布或合约改动。
+
+### 当前接入
+
+- `src/main.tsx` 挂载应用，`app/App.tsx` 装配三条路由。`project/ProjectCouncil.tsx` 保留原栏目编号与普通预览，直连时才加载 `Dashboard.tsx` 和 `live.css`。概览、岗位、财务、治理、土地及回应复用同一会话，程序目录首次展开时加载。
+- `project/session/useSnapshot.ts` 管理连接和实时或固定块，`useWallet.ts` 处理主动连接、登录、换号和到期。业务读取键包含最终块与查询条件。按版本查询由 `project/ui/Evidence.tsx` 先检查 SDK 目录，再分别呈现各账本结果。单项失败保留其他证据。
+- `project/governance/Records.tsx` 区分动议和交接。列表筛选限快照范围，较早编号按需读取。提名按技术岗待交接编号、候选人与截止高度核对。`parameters.ts` 让阅读、表单、差异和结果共用五项限额及费用字段顺序。
+- `project/duties/tasks.ts` 按业务分八组，`Workbench.tsx` 根据 SDK 资格筛选动作。`intent.ts` 整理表单，`useSubmission.ts` 管理预览、明确提交和回执。程序接受、区块收录、目标状态分别呈现。持久化范围仅限本标签页每个世界最近十组公开块和交易哈希。验证范围见[本机记录](../../verification/council/README.md#co-0016)。
+
+### 回归方式
+
+1. 先验证纯目录迁移，后验证交互。复用 `council/test/`，执行 `npm run check`、`npm run build:council`、`npm run test:browser`、`npm run test:dev`。用当前 SDK 的动作类型和目录检查遗漏，未知动作默认不可签。普通构建无 DEV 地址、RPC 和钱包签署入口。
+2. 在实际 G1 空委员会环境，未登录首屏应能直接读到阶段、现任和限额，不显示可执行的无对象决议、交接或阶段投票。固定块、错误世界、断线重连与旧链接回归。五语桌面和手机均检查键盘、长地址、缩放、焦点、无整页横向溢出。
+3. 用测试替身覆盖 G2/G3、非默认代理延迟、非最新动议、权限变化、取消、空值与零值、延迟回复、部分生效及未知回执。真实 DEV 只读验证，签名和广播须另获明确授权。无可核对资料时保留未知，不能伪造历史记录。
+
 [共享导航与链读取](README.md) · [公众议事厅](public-forum.md) · [链上权限](../blockchain/contract-domains.md) · [岗位与签收](../../requirements/functional/governance/project-roles.md)
 
 公众可以查看与监督。成员只有在核验资格后才能代表项目履职。项目包括开发、审核、治理和财务等不同职责，进入本厅不要求担任任何职务。
