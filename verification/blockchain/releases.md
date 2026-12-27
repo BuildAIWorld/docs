@@ -1,5 +1,33 @@
 # 合约与 Vara SDK 发布
 
+## BC-0620
+
+2026-12-27 · [版本对照](../../development/blockchain/README.md#bc-0620) · [看板](../../planning/boards/blockchain/README.md#bc-0620) · [提交 a9405c0](https://github.com/BuildAIWorld/blockchain/commit/a9405c0a5057bdd22a26a2fa3d3c6e29d25be763)。
+
+- Node 24.18.0，tsc -b vara --force 和 npm test 通过 176 项。vara/test/councilRules.test.ts 覆盖零值、最小单位、部分缺失、标识与数值冲突、同块状态、历史与独立发言。首次隔离 DEV 验证捕获 Rounds.Status 返回类型错误，改为与现有快照共用读取，并对生成的签名表增加断言。修正后重跑全套及审包。
+- .github/release.mjs pack 通过安装、条件导出和类型检查，候选完整性为 `sha512-tUwQH8hOPa+9iDLHqgvcBHso36xhShX6duKdky9exI2FkUSR0vtDHO/ax15r71cb+HQOwrMVvrIJV9YYbcvfNA==`。安装包 sdk-smoke.mjs 在已有 DEV 9944 的 Gear 40473 同块读到 v3 生效，v2 到 v3 购地费从 0 到 1 TVARA，购地、出生、转移销毁比例从 5000 到 0 基点。未签名、写链或重新部署。
+- 同一提交的 [main CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52126480754) 和[只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52126487099)通过后，按授权以管理员例外创建 vara-sdk-v4.4.0。[标签 CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52126682138) 和[正式工作流](https://github.com/BuildAIWorld/blockchain/actions/runs/52126682182)首次通过。核对公开归档、来源证明的标签、工作流和提交及 verify 独立安装摘要一致。
+
+## BC-0619
+
+2026-12-27 · [项目厅免签选址](../../development/blockchain/README.md#bc-0619) · [看板](../../planning/boards/blockchain/README.md#bc-0619)。[提交 116b000](https://github.com/BuildAIWorld/blockchain/commit/116b000820da9a05ca2cfc6561133e74c97757f1) · [授权](../../development/devops/README.md#ops-0020)。ABI 31 和地址簿修订 4 不变。
+
+- npm test 通过 170 项。vara/test/councilSession.test.ts 通过独立严格类型检查。内存扩展验证仅 signPayload 即可选址，预览不签名，原始地址提交只请求一次，重复提交被拒。覆盖显式旧登录挑战及无效证明、过期预览、账户变更与撤销、异步断开、拒签、签名人和调用变化。council.test.ts 验证只读世界不能选址。未以真钱包执行旧登录或签署交易。
+- .github/release.mjs pack 验证独立安装、普通与 DEV 条件导出、NodeNext 类型，候选完整性为 `sha512-2mYCScRUPKeMYcEBObopOPySk9eu5xiRL0pbXwyY7ulhTmLHgKDPhkEC0ZAdes0pmHZFd7NucKv7e4/jtPuiKA==`。sdk-smoke.mjs 复用回环 9944，Gear 39334，规则 v2，三个入口同块核对通过。
+- 在候选安装环境注入只提供账户列表和拒签函数的模拟扩展，用公开 G1 负责人和合成普通地址分别选址。Gear 39336，prepareRuleSchedule 准备父版本 2、建议高度 39468，修改探索费的 scheduleRules 预览返回正确账户和高度。普通账户同一输入返回 NOT_AUTHORIZED。两次合计零签名请求，不调用 submit，无链上写入。
+- 同一 main 提交通过 [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52119651210) 和[只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52119664182)，演练摘要与本地归档一致。管理员创建受保护标签 [vara-sdk-v4.3.0](https://github.com/BuildAIWorld/blockchain/tree/vara-sdk-v4.3.0)，远端提示使用管理员例外。[发布作业](https://github.com/BuildAIWorld/blockchain/actions/runs/52119904310)成功。[标签 CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52119904354) 通过。首次 verify 查询到元数据，下载 tgz 时返回 404。公开归档可下载后核对 SHA-512 与候选一致，只重跑 [verify](https://github.com/BuildAIWorld/blockchain/actions/runs/52119904310/job/161165271076)，第二次正式回读及隔离安装通过。仅发布一次。[npm 4.3.0](https://www.npmjs.com/package/@myaiworld/vara/v/4.3.0) 的来源证明列出同一标签、工作流及提交。
+
+## BC-0618
+
+2026-12-27 · [排程准备](../../development/blockchain/README.md#bc-0618) · [发布授权](../../development/devops/README.md#ops-0020)。链仓 [630bf8b](https://github.com/BuildAIWorld/blockchain/commit/630bf8b885479a97fc0e232dfd42872077d600e5)，Node 24.18.0，npm 11.16.0，复用 ABI 31、地址簿修订 4 与 9944 DEV。
+
+- npm test 通过 160 项。vara/test/councilManagement.test.ts 新增 5 项，核对两类下限、120 块余量、u32 和有效期边界、已有排期、过期父版本、随机失败、同草稿复用、权限和预览过期。
+- .github/release.mjs pack 校验 4.2.0 归档、隔离安装、两种条件导出与 NodeNext 严格类型。SHA-512 为 `sha512-mskAdszqGLzgrjt9mDoV/G8M0Zf7C5MUC9wFw0n0i2POuWD+eY9B1gemSu0r5oYFuP3TTKLU5Z4ZUG6pJ7BFfw==`。Chrome 分别加载隔离安装的普通和 DEV 浏览器入口，验证随机标识、冻结结果和重新计算。
+- sdk-smoke.mjs 使用已安装候选与真实快照，只读核对 Game、Council、VaraReader。Gear 38523，父版本 1，公告期 12，最早 38535，建议 38655。没有签名或链上写入。
+- [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52114893016) 与[只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52114900986)均通过，指向 630bf8b。演练归档的 SHA-512 为 `sha512-mi86r7GHADuZ6KpPSXMYSdE7p56VY5QfF9KmRWHzwD4evLy8BL4cV4+pj6GdAh4EcIWGmSLBLdFWQWO7SkJeEA==`。初次本地增量构建与演练有差异，逐一核对 40 个文件，只有 3 个声明文件的 11 行联合类型排列不同。完整重编译后本地归档与演练摘要一致。管理员创建受保护标签 vara-sdk-v4.2.0，远端提示采用管理员例外。
+
+- [标签 CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52115226091) 和[发布与回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52115226096)通过。仅发布一次。前两次 verify 在元数据可见后下载 tgz 遇到 404，本地初次复装命中缓存。待公开下载成功并核对演练 SHA-512 后只重跑 verify，第 3 次通过。[npm 4.2.0](https://www.npmjs.com/package/@myaiworld/vara/v/4.2.0) 来源证明指向同一标签与提交，正式归档摘要与演练一致。
+
 ## BC-0617
 
 2026-12-27 · [统一账户标识](../../development/blockchain/README.md#bc-0617) · @myaiworld/vara 4.1.0 已发布并通过回读。沿用 ABI 31、地址簿修订 4 和原有 DEV 9944。Node 24.18.0，npm 11.16.0。

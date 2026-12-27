@@ -1,12 +1,32 @@
 # 世界议事厅看板
 
+## CO-0025
+
+**Testing** · [世界规则变更与生效进度](../../../development/council/project-council.md#co-0025)。[BC-0620](../blockchain/README.md#bc-0620) 已正式回读，[本机回归](../../../verification/council/README.md#co-0025)通过，待用户验收。
+
+## CO-0024
+
+**Testing** · [取消项目厅登录签名](../../../development/council/project-council.md#co-0024)。[BC-0619](../blockchain/README.md#bc-0619) 已正式回读，[本机回归](../../../verification/council/README.md#co-0024)通过，待体验验收。
+
+## CO-0023
+
+**Testing** · [世界规则自动准备排程](../../../development/council/project-council.md#co-0023)。[本机回归](../../../verification/council/README.md#co-0023)通过，待用户体验验收。
+
+## CO-0022
+
+**Testing** · [项目议事厅居中载入动画](../../../development/council/project-council.md#co-0022)。[本机验证](../../../verification/council/README.md#co-0022)通过，待用户验收。
+
+## CO-0021
+
+**Testing** · [已部署程序卡片](../../../development/council/project-council.md#co-0021)。[本机核验](../../../verification/council/README.md#co-0021)通过，待用户验收。
+
 ## CO-0020
 
 **Testing** · [Vara 地址展示与职责识别](../../../development/council/project-council.md#co-0020)。[本机验证](../../../verification/council/README.md#co-0020)通过，待验收。
 
 ## CO-0019
 
-**Testing** · [钱包弹窗与免签职责](../../../development/council/project-council.md#co-0019) · [本机核验](../../../verification/council/README.md#co-0019)。规范地址只读预览与会话隔离已实现，待用户体验验收。SS58 免签归一化见 [CO-0020](#co-0020)，简化交易会话仍待评审。
+**Testing** · [钱包弹窗与免签职责](../../../development/council/project-council.md#co-0019) · [本机核验](../../../verification/council/README.md#co-0019)。规范地址只读预览与会话隔离已实现，待用户体验验收。SS58 免签归一化见 [CO-0020](#co-0020)，简化交易会话见 [CO-0024](#co-0024)。
 
 ## CO-0018
 
@@ -14,7 +34,7 @@
 
 ## CO-0017
 
-**Testing** · [世界规则和项目厅布局](../../../development/council/project-council.md#co-0017) · [本机核验](../../../verification/council/README.md#co-0017)。限额与费用分组、按行办理、进度和公共查询布局已实现，待体验验收。排程信息自动准备仍待 SDK 独立评审。
+**Testing** · [世界规则和项目厅布局](../../../development/council/project-council.md#co-0017) · [本机核验](../../../verification/council/README.md#co-0017)。限额与费用分组、按行办理、进度和公共查询布局已实现，待体验验收。排程信息自动准备见 [CO-0023](#co-0023)。
 
 ## CO-0016
 

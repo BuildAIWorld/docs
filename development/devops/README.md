@@ -10,6 +10,12 @@
 
 ## OPS-0020
 
+2026-12-27 · [BC-0620](../blockchain/README.md#bc-0620) 获单独授权。本地测试、审包、隔离安装和 DEV 只读验证通过后仅提交推送 blockchain 本轮改动，同一 main 提交通过 CI 与只读演练后创建并推送 vara-sdk-v4.4.0，由 GitHub Actions 发布 @myaiworld/vara 4.4.0。正式回读后仅本地接入 Council，不推送应用，不部署合约。
+
+2026-12-27 · [BC-0619](../blockchain/README.md#bc-0619) 已单独授权仅提交推送链仓本轮修改，同一 main 提交通过 CI 和演练后创建并推送 vara-sdk-v4.3.0，由 GitHub Actions 发布 @myaiworld/vara 4.3.0。正式回读通过后本地接入 Council，无应用推送或合约部署。
+
+2026-12-27 · [BC-0618](../blockchain/README.md#bc-0618) 已单独授权提交并推送链仓改动，同一 main 提交通过 CI 和只读演练后推送 vara-sdk-v4.2.0，由 GitHub Actions 发布 @myaiworld/vara 4.2.0 并回读。回读通过后仅在本地接入 Council，不推送应用或部署合约。
+
 2026-12-27 · 本次授权提交并发布 [AST-0024 的 @myaiworld/assets 1.1.1](../../verification/integration/sdk.md#ast-0024)，随后在应用引入。以已验收归档为准，按下方受保护标签流程核对 main 的 CI、只读演练和 SHA-512，使用 assets-sdk-v1.1.1 发布。通过 npm 回读、独立安装和归档比对后，Web、Council、官网及 world-node 分别精确锁版、干净安装、构建和回归。保留 1.1.0 回退，不涉及链、节点部署或联合版本清单。
 
 2026-12-26 · 后续授权覆盖 Assets 1.0.1。由 assets/sdk-check.mjs 复用 sdk-package.mjs 的 pack 完成审核和隔离消费，publish.yml 先只读演练，再以 assets-sdk-v1.0.1 触发。限定 BuildAIWorld/assets、管理员创建、不可修改删除。正式回读按精确版本安装、核对归档及类型、浏览器构建后，三端独立更新，允许 Pages 部署。保留私有工作包版本，排除无关工作树修改。

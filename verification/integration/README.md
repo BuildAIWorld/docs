@@ -1,5 +1,11 @@
 # 跨模块联合验收
 
+[BC-0620 Vara SDK 4.4.0 与 Council 规则变更](sdk.md#bc-0620)
+
+[BC-0619 Vara SDK 4.3.0 与 Council 免签选址](sdk.md#bc-0619)
+
+[BC-0618 Vara SDK 4.2.0 与 Council 自动排程](sdk.md#bc-0618)
+
 [AST-0024 系统素材 1.1.1 正式发布、四仓引入与隔离验证](sdk.md#ast-0024)
 
 [BC-0617 Vara 地址与三个应用](sdk.md#bc-0617)

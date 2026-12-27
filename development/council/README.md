@@ -1,5 +1,15 @@
 # 世界议事厅开发方案
 
+[CO-0025 世界规则变更与生效进度](project-council.md#co-0025)
+
+[CO-0024 只在提交交易时签名](project-council.md#co-0024)
+
+[CO-0023 世界规则自动准备排程](project-council.md#co-0023)
+
+[CO-0022 项目议事厅居中载入动画](project-council.md#co-0022)
+
+[CO-0021 已部署程序卡片](project-council.md#co-0021)
+
 [CO-0020 Vara 地址展示与职责识别](project-council.md#co-0020)
 
 [CO-0019 钱包弹窗与免签职责](project-council.md#co-0019)

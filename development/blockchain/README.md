@@ -10,6 +10,28 @@
 
 校验签名、路径、报价和权限，保留唯一账本与结算证据。路径搜索交给共享包。
 
+## BC-0620
+
+[验证](../../verification/blockchain/releases.md#bc-0620) · [约束](../../requirements/technical/project-console.md#bc-0620) · [接口评审](../../notes/council-integration.md#费用与时间版本对照接口) · [消费端](../council/project-council.md#co-0025)
+
+Vara SDK 4.4.0 在 4.3.0 基础上为 /council 新增只读 ruleComparison(at, version)。foundationCouncil 复用固定快照缓存，foundationRules 按既有编解码读取 RuleStatus 和 RuleByVersion。版本对照按账本聚合当前、目标、上一版，返回结构化记录、阶段、差异和单独的 Message 窗口。价格转 TVARA 字符串，销毁比例基点和窗口块数用整数。失败按账本隔离。验证金额零值、冲突、时间边界、未知和历史版本，审包、隔离安装和现有 DEV 同块测试。ABI 31、部署、地址簿修订 4 及签名流程不变。
+
+## BC-0619
+
+[选址约束](../../requirements/technical/project-console.md#bc-0619) · [消费端](../council/project-council.md#co-0024) · [看板](../../planning/boards/blockchain/README.md#bc-0619)
+
+[4.3.0 已正式回读](../../verification/blockchain/releases.md#bc-0619)，兼容 4.2.0，ABI 31、部署及地址簿修订 4 不变。CouncilClient.selectAccount(address) 异步返回规范账户字符串。只允许当前扩展的兼容原始地址，connect 要求 signPayload。显式 login 仍需 signRaw，两种方式均未选择账户时拒绝预览。每次选择先清空旧预览和账户，异步读取后核对世代、连接及站点。只读世界拒绝选址。签名前后沿用最新计划和 16 原生块预览限制，发送前核对签名人和调用。用模拟扩展检查签署次数、过期、变更、断开、拒签和旧登录，审包、隔离安装和单节点只读核验后按 [OPS-0020](../devops/README.md#ops-0020) 单独授权发布。
+
+## BC-0618
+
+[规则排程约束](../../requirements/technical/project-console.md#bc-0618) · [Council 接入](../council/project-council.md#co-0023) · [看板](../../planning/boards/blockchain/README.md#bc-0618)
+
+@myaiworld/vara [4.2.0 已正式回读](../../verification/blockchain/releases.md#bc-0618)，沿用 4.1.0 的 ABI 31、部署和地址簿。只在 /council 导出 prepareRuleSchedule(world, transferTtl, previous?)。foundationCouncil 将已核验 timing[6] 放入 rules.notice。以当前 G1 可排程快照、草稿转移有效期和可选的前次结果离线准备。返回 parent、hash、gear、deadline、notice、earliest、latest、recommended。复用前次标识时验证父版本和 H256，拒绝无效输入，不补造缺失的链上数据。
+
+councilManagement 与预览共用高度边界。earliest 取 gear 加 notice 与 deadline 的较大值，latest 为 u32 最大值减 transferTtl。最早加 120 超过上限时 recommended 为 null。区间为空、版本溢出、存在排期或随机源异常则失败。调用方管理草稿生命周期。沿用现有签名与提交时复核、链上判重和按请求追踪。
+
+链仓 npm test 检查随机失败、判重边界、重复准备、两种下限、上限及预览。sdk-types.mts 验证隔离安装的导出与类型，sdk-smoke.mjs 在同一 DEV 最终块只读复核。按 [OPS-0020](../devops/README.md#ops-0020) 独立授权发布，回读前应用保持原锁，回退可沿用 4.1.0。
+
 ## BC-0617
 
 [统一账户标识](../../requirements/technical/client.md#vara-账户标识) · [工作项](../../planning/boards/blockchain/README.md#bc-0617)

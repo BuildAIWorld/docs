@@ -1,5 +1,15 @@
 # 世界议事厅迭代
 
+2026-12-27 · [CO-0025](../README.md#co-0025) 已接入 4.4.0。两组各自显示进度与前后值，版本和原始依据按需核对。[本机回归](../../../../verification/council/README.md#co-0025)通过，待用户验收。
+
+2026-12-27 · [CO-0024](../README.md#co-0024) 精确锁定 Vara 4.3.0，按当前账户与记录显示办理入口。选址和核对免签，[浏览器与 DEV 只读回归](../../../../verification/council/README.md#co-0024)通过，真实钱包待验收。
+
+2026-12-27 · [CO-0023](../README.md#co-0023) 接入已发布的 Vara SDK 4.2.0，自动生成 H256 和建议高度，保留自定义高度。[本机验证](../../../../verification/council/README.md#co-0023)通过，待用户验收。
+
+2026-12-27 · [CO-0022](../README.md#co-0022) 项目厅下载模块与读取首份快照时共用居中世界徽章。[六栏刷新与降级验证](../../../../verification/council/README.md#co-0022)通过，待用户验收。
+
+2026-12-27 · [CO-0021](../README.md#co-0021) 世界概览改用合约卡片，显示 SDK 核验后的 ABI、实例地址与代码标识。[本机验证](../../../../verification/council/README.md#co-0021)通过，待用户验收。
+
 2026-12-27 · [CO-0020](../README.md#co-0020) Vara 地址展示与职责识别。[锁版与本机验证](../../../../verification/council/README.md#co-0020)通过。
 
 2026-12-27 · [CO-0019](../README.md#co-0019) 钱包入口与地址职责预览。[本机联调及钱包替身](../../../../verification/council/README.md#co-0019)通过。保留当前 SDK 验证，仅验证地址后才可预览交易。

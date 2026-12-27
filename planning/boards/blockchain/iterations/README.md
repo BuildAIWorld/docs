@@ -1,5 +1,11 @@
 # 区块链迭代
 
+2026-12-27 · [BC-0620](../README.md#bc-0620) 新增 Council 只读版本对照。[SDK 4.4.0 发布与回读](../../../../verification/blockchain/releases.md#bc-0620)通过。
+
+2026-12-27 · [BC-0619](../README.md#bc-0619) 项目厅可免签选址和核对交易。[4.3.0 发布回读及 DEV 只读验证](../../../../verification/blockchain/releases.md#bc-0619)通过，未使用真实钱包。
+
+2026-12-27 · [BC-0618](../README.md#bc-0618) 新增费用与时间排程准备。[SDK 4.2.0 发布回读](../../../../verification/blockchain/releases.md#bc-0618)通过，保留原合约。
+
 2026-12-27 · [BC-0617](../README.md#bc-0617) 完成三入口账户转换与 Council 别名匹配。[本地审包和同块验证](../../../../verification/blockchain/releases.md#bc-0617)通过。[正式发布与应用回归](../../../../verification/integration/sdk.md#bc-0617)已通过。
 
 2026-12-27 · [BC-0616](../README.md#bc-0616) 已实现 ABI 31 购地和通勤五项调参，按[验证记录](../../../../verification/blockchain/README.md#bc-0616)区分原生边界测试与 DEV 实单。同链新世界已通过[发布与应用联验](../../../../verification/integration/capacity.md#bc-0616)，旧部署保留。

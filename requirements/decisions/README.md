@@ -4,6 +4,14 @@
 
 按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
 
+## 规则版本对照
+
+2026-12-27 · [CO-0025](../functional/governance/project-console.md#co-0025) 用同一张表呈现排程和差异。[BC-0620](../technical/project-console.md#bc-0620) 在 SDK 核对三账本与单独的发言窗口，复用 ABI 31。
+
+## 项目厅选址与签名
+
+2026-12-27 · [CO-0024](../functional/governance/project-console.md#co-0024) 按当前账户开放操作，[BC-0619](../technical/project-console.md#bc-0619) 在 SDK 复核交易，取消项目厅登录签名。
+
 ## Vara 地址展示与识别
 
 2026-12-27 · [账户展示](../functional/client.md#vara-钱包地址)与[技术边界](../technical/client.md#vara-账户标识)由三个业务入口共用。先交付 [BC-0617](../../development/blockchain/README.md#bc-0617)，正式包回读后分别迁移应用。

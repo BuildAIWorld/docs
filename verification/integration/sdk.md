@@ -1,5 +1,23 @@
 # 链与素材 SDK 联验
 
+## BC-0620
+
+2026-12-27 · [Vara 4.4.0](../blockchain/releases.md#bc-0620) 正式回读后，[CO-0025](../council/README.md#co-0025) 已本地精确锁版。公开 tgz、候选、演练、正式 verify、独立空缓存安装和 Council 锁文件的 SHA-512 一致。来源证明匹配发布标签与提交。独立安装运行 sdk-smoke.mjs，在原有 DEV 的 Gear 40637 核实三份记录、发言窗口、费用和历史差异，与候选一致。
+
+保留 ABI 31、修订 4 和现有部署。未升级 Web 或 world-node，未推送 Council。回退需恢复 4.3.0 的应用与锁文件并重建。
+
+## BC-0619
+
+2026-12-27 · [Vara 4.3.0](../blockchain/releases.md#bc-0619) 发布回读通过。公开 tgz、GitHub 只读演练、正式 verify、全新缓存安装和 Council 锁文件的 SHA-512 一致。安装正式包后运行 sdk-smoke.mjs，9944 同块核实 Game、Council 与 VaraReader，Gear 39603，规则 v2。另用只提供 signPayload 的内存扩展，G1 账户成功预览建议高度 39735 的变更，普通地址被拒，未请求签名。
+
+[CO-0024](../council/README.md#co-0024) 已本地锁版并重建两种产物。Web、world-node、ABI 31、地址簿修订 4 不变。回退需同时恢复 Council 的 4.2.0 锁文件和登录版调用方并重建，无合约迁移。
+
+## BC-0618
+
+2026-12-27 · [Vara SDK 4.2.0](../blockchain/releases.md#bc-0618) 发布回读成功。使用全新 npm 缓存从公共注册表隔离安装，归档 SHA-512 与只读演练、发布作业及 Council 锁文件一致。sdk-smoke.mjs 核对同一最终块，Gear 38801，父版本 1，规则公告期 12，最早 38813，建议 38933，未提交交易。
+
+[CO-0023](../council/README.md#co-0023) 本地精确锁定 @myaiworld/vara 4.2.0，沿用 Assets 1.1.1、ABI 31 和单一 9944 节点。Web、world-node 继续使用原锁。回退须一起恢复 Council 表单代码和 4.1.0 锁文件。未推送 Council 或部署合约。
+
 ## BC-0617
 
 2026-12-27 · [Vara 4.1.0 正式回读](../blockchain/releases.md#bc-0617)后，Council、Web 和 world-node 分别精确锁定 npm 版本和同一 SHA-512，执行 npm ci --ignore-scripts。本机 Node 24.18.0、npm 11.16.0，沿用 9944 单钱包 ABI 31。三端改动仅在本地，未重新部署合约或操作真实钱包。回退时应用代码与 4.0.0 原锁一起还原。

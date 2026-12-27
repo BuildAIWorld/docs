@@ -1,5 +1,35 @@
 # 项目议事厅 · Project Council
 
+## CO-0025
+
+[功能](../../requirements/functional/governance/project-console.md#co-0025) · [状态和验收用例](../../notes/council-integration.md#世界规则的变更和生效进度) · [看板](../../planning/boards/council/README.md#co-0025)
+
+[4.4.0 正式回读](../../verification/integration/sdk.md#bc-0620)后已在 Council 精确锁版，[本机回归](../../verification/council/README.md#co-0025)通过。governance 统一分组、表格、进度、历史侧栏与证据，duties 保留草稿、逐项核对和提交结果，Dashboard 的本地跟踪与公开快照分开。限额百分比只用 scheduled 到 start 的有效区间，费用规则用分段进度和剩余 Gear。时钟以同一确认块为准，不外推。版本对照通过 SDK 只读接口，前端不读 ABI 元组。缓存按世界、块、分组和版本隔离。无权、断线和固定块保留公开信息。五语桌面及窄屏验证两组并行、单组异常、历史版本、刷新恢复、旧链接、拒签和未知结果。
+
+## CO-0024
+
+[功能](../../requirements/functional/governance/project-console.md#co-0024) · [SDK](../blockchain/README.md#bc-0619) · [验收](../../notes/council-integration.md#只在提交交易时签名)
+
+[正式回读](../../verification/integration/sdk.md#bc-0619)后本地从 4.2.0 精确升级到 4.3.0。session 用 selectAccount 绑定当前选择，Dashboard 从同一快照计算候选。ui 与 duties 移除项目厅登录提示、登录调用和计时器。治理、履职、岗位与合约浏览器的入口已按权限和记录过滤，保留历史与结果追查。选择改变时清空旧草稿、拒绝迟到响应。覆盖五语、直达链接、访客、无权和换号、规则排程、拒签与未知结果。[两种构建、模拟钱包和 DEV 只读回归](../../verification/council/README.md#co-0024)已通过。回退时同时恢复旧锁、入口和验证流程。
+
+## CO-0023
+
+[功能](../../requirements/functional/governance/project-console.md#co-0023) · [SDK](../blockchain/README.md#bc-0618) · [验收范围](../../notes/council-integration.md#世界规则自动准备排程)
+
+[4.2.0 已正式回读](../../verification/blockchain/releases.md#bc-0618)。Council 精确锁版，duties 的草稿按账户、世界、父版本隔离，接入 prepareRuleSchedule，governance 展示推荐与自定义范围及只读标识。核对后锁定高度，已发出或结果未知时禁止自动换号重试。验证五语、双构建、模拟签名流程及直连只读回归。
+
+## CO-0022
+
+[功能](../../requirements/functional/governance/project-console.md#co-0022) · [技术](../../requirements/technical/project-console.md#co-0022) · [设计与验收](../../notes/council-integration.md#项目议事厅居中载入动画)
+
+ProjectCouncil 的 Suspense 和 Dashboard 无首份快照且未断线时复用 ProjectLoading。project.css 随应用入口包含居中布局及减少动态规则，图标使用现有 Globe2，状态文字沿用 t.loading。test/dev.mjs 分别等待模块和数据，检查桌面与窄屏位置、页头可用性、动态偏好及退出。
+
+## CO-0021
+
+[功能](../../requirements/functional/governance/project-console.md#co-0021) · [技术](../../requirements/technical/project-console.md#co-0021) · [验收标准](../../notes/council-integration.md#已部署程序卡片与合约说明)
+
+overview 按 programs(view.pin) 枚举程序，按 role 汇总 client.catalog 的唯一方法和一致的实例地址，展示 view.pin.abi。只计 read 与 write。缺少目录时接口数未知，遇到新模块展示通用图标和说明。图标和五语说明随界面维护。复用 ui/Facts 的 PublicId 和 view.link。通过离线用例验证不同版本、缺失、冲突与重复记录，通过直连检查同块 Registry 描述符、复制值、深链、固定区块与多语言布局。
+
 ## CO-0020
 
 [功能](../../requirements/functional/governance/project-console.md#co-0020) · [技术](../../requirements/technical/project-console.md#co-0020) · [SDK](../blockchain/README.md#bc-0617)
@@ -10,7 +40,7 @@ ui/Facts 提供账户专用展示，复用原有展开和复制反馈。钱包�
 
 [功能](../../requirements/functional/governance/project-console.md#co-0019) · [技术](../../requirements/technical/project-console.md#co-0019) · [看板](../../planning/boards/council/README.md#co-0019)
 
-采用[本轮建议与验收](../../notes/council-integration.md#本轮建议与验收)。App 为钱包按钮提供独立挂载位置，Dashboard 保有唯一会话，ui 负责 Radix 钱包面板，session 处理选址与验证，duties 共享岗位、候选任务与回执。业务入口复用钱包内容，同一时刻只显示一层弹窗。旧链接仍定位业务，不自动打开扩展。SDK 地址转换与取消登录前置条件未纳入。
+采用[本轮建议与验收](../../notes/council-integration.md#本轮建议与验收)。App 为钱包按钮提供独立挂载位置，Dashboard 保有唯一会话，ui 负责 Radix 钱包面板，session 处理选址与验证，duties 共享岗位、候选任务与回执。业务入口复用钱包内容，同一时刻只显示一层弹窗。旧链接仍定位业务，不自动打开扩展。后续地址转换见 CO-0020，登录变更见 [CO-0024](#co-0024)。
 
 ## CO-0018
 
@@ -22,7 +52,7 @@ ui/Facts 提供账户专用展示，复用原有展开和复制反馈。钱包�
 
 [功能](../../requirements/functional/governance/project-console.md#co-0017) · [约束](../../requirements/technical/project-console.md#co-0017) · [看板](../../planning/boards/council/README.md#co-0017)
 
-采用[界面与流程](../../notes/council-integration.md#页面布局)、[字段与提交](../../notes/council-integration.md#参数与提交边界)、[状态核对](../../notes/council-integration.md#等待生效)、[组件](../../notes/council-integration.md#组件选型)及[第一、二、四步和验收矩阵](../../notes/council-integration.md#落地顺序与验收)。shared 提供字段控件，project/ui 统一布局，governance 管理版本与清单，duties 复用钱包、预览及提交。保留 ABI 31、Vara 4.0.0 和两种构建。限额按 World 记录核对，费用与时间只展示 SDK 可证明的状态和原有查询结果，缺少请求关联时保留待查。自动准备 H256 和推荐高度、扩展 SDK 核对接口单列待评审。
+采用[界面与流程](../../notes/council-integration.md#页面布局)、[字段与提交](../../notes/council-integration.md#参数与提交边界)、[状态核对](../../notes/council-integration.md#等待生效)、[组件](../../notes/council-integration.md#组件选型)及[第一、二、四步和验收矩阵](../../notes/council-integration.md#落地顺序与验收)。shared 提供字段控件，project/ui 统一布局，governance 管理版本与清单，duties 复用钱包、预览及提交。保留 ABI 31、Vara 4.0.0 和两种构建。限额按 World 记录核对，费用与时间只展示 SDK 可证明的状态和原有查询结果，缺少请求关联时保留待查。自动准备见 [CO-0023](#co-0023)，扩展 SDK 核对接口仍待评审。
 
 ## CO-0016
 
@@ -67,7 +97,7 @@ ui/Facts 提供账户专用展示，复用原有展开和复制反馈。钱包�
 ### 当前接入
 
 - `src/main.tsx` 挂载应用，`app/App.tsx` 装配三条路由。`project/ProjectCouncil.tsx` 保留原栏目编号与普通预览，直连时才加载 `Dashboard.tsx` 和 `live.css`。概览、岗位、财务、治理、土地及回应复用同一会话，程序目录首次展开时加载。
-- `project/session/useSnapshot.ts` 管理连接和实时或固定块，`useWallet.ts` 处理主动连接、登录、换号和到期。业务读取键包含最终块与查询条件。按版本查询由 `project/ui/Evidence.tsx` 先检查 SDK 目录，再分别呈现各账本结果。单项失败保留其他证据。
+- `project/session/useSnapshot.ts` 管理连接和实时或固定块，`useWallet.ts` 处理主动连接、选址、换号和断开。业务读取键包含最终块与查询条件。按版本查询由 `project/ui/Evidence.tsx` 先检查 SDK 目录，再分别呈现各账本结果。单项失败保留其他证据。
 - `project/governance/Records.tsx` 区分动议和交接。列表筛选限快照范围，较早编号按需读取。提名按技术岗待交接编号、候选人与截止高度核对。`parameters.ts` 让阅读、表单、差异和结果共用五项限额及费用字段顺序。
 - `project/duties/tasks.ts` 按业务分八组，`Workbench.tsx` 根据 SDK 资格筛选动作。`intent.ts` 整理表单，`useSubmission.ts` 管理预览、明确提交和回执。程序接受、区块收录、目标状态分别呈现。持久化范围仅限本标签页每个世界最近十组公开块和交易哈希。验证范围见[本机记录](../../verification/council/README.md#co-0016)。
 
@@ -87,7 +117,7 @@ CO-0001 在 council/src 的 App 中按路由选择项目页头，复用品牌、
 
 ## 页面组织
 
-| 页面 | 访客 | 登录并具备对应资格后 |
+| 页面 | 访客 | 选址并具备对应资格后 |
 | --- | --- | --- |
 | 公开回应 | 建议原文、回应理由、后续排期及交付链接 | 具备回应资格后对指定版本发布意见，不能替代技术审批或世界批准 |
 | 世界概览 | 网络、世界、最终块、居民、探索进度、项目业务款项、近期提案 | 增加「我的职责」和待办数量 |
@@ -96,7 +126,7 @@ CO-0001 在 council/src 的 App 中按路由选择项目页头，复用品牌、
 | 提案与规则 | 查原文、差异、批准证据、时限、结果和实际生效版本 | 按章程提案、技术审核、治理批准或转发。仅指定演练环境支持部分参数修改 |
 | 岗位与历史 | 看创始记录、现任、兼任、待交接与历史 | 逐岗办理换任、辞职、撤销和执行 |
 
-本厅首页先呈现公开数据与临近截止的公示。钱包登录后增加个人待办，保持公众看到的决议编号和事实不变。每个对象有可分享的只读链接，进入链接不发起签名。
+本厅首页先呈现公开数据与临近截止的公示。选址后增加个人待办，保持公众看到的决议编号和事实不变。每个对象有可分享的只读链接，进入链接不发起签名。
 
 ## 一把钱包兼任三项职责
 
@@ -119,7 +149,7 @@ CO-0001 在 council/src 的 App 中按路由选择项目页头，复用品牌、
 
 ## 写操作
 
-连接钱包后先登录，再按实际资格创建预览。预览固定世界、签名地址、所任岗位、版本或门槛、目标、参数、金额、有效范围与可核对的原文。切号、切链、目标变化或批准失效时必须重新生成。钱包拒绝不提交。提交后分开追踪最终区块、程序结果和实际账本状态。
+连接钱包并选址，按实际资格免签创建预览。预览固定世界、签名地址、所任岗位、版本或门槛、目标、参数、金额、有效范围与可核对的原文。切号、切链、目标变化或批准失效时必须重新生成。钱包拒绝不提交。提交后分开追踪最终区块、程序结果和实际账本状态。
 
 - **岗位**　按[单席协议](../blockchain/vara/vara-v26-abi.md)追踪决定编号。执行后重读两岗及旧审批状态。
 - **业务**　同时列出技术和治理两栏。明确合签为例外，默认分开。消息转发成功仍须核对目标账本的实际授权与生效高度。

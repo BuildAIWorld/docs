@@ -1,5 +1,11 @@
 # 区块链验证
 
+[BC-0620 规则版本对照与 SDK 4.4.0](releases.md#bc-0620)
+
+[BC-0619 选址、交易签名与 SDK 4.3.0](releases.md#bc-0619)
+
+[BC-0618 世界规则排程准备与 SDK 4.2.0](releases.md#bc-0618)
+
 [BC-0617 统一账户标识与 SDK 正式发布](releases.md#bc-0617)
 
 [BC-0616 合约发布与地址簿修订 4](releases.md#bc-0616) · [候选压测与回执](#bc-0616)

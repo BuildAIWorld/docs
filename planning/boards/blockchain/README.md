@@ -1,5 +1,17 @@
 # 区块链看板
 
+## BC-0620
+
+**Testing** · [4.4.0 发布回读通过](../../../verification/blockchain/releases.md#bc-0620) · [规则版本对照](../../../development/blockchain/README.md#bc-0620) · [4.4.0 条件发布](../../../development/devops/README.md#ops-0020)。
+
+## BC-0619
+
+**Testing** · [项目厅免签选址](../../../development/blockchain/README.md#bc-0619)，[4.3.0 本地测试与隔离安装](../../../verification/blockchain/releases.md#bc-0619)通过，已正式发布并通过回读。
+
+## BC-0618
+
+**Testing** · [SDK 自动准备世界规则排程](../../../development/blockchain/README.md#bc-0618)。[4.2.0 发布回读](../../../verification/blockchain/releases.md#bc-0618)与 [Council 联验](../../../verification/integration/sdk.md#bc-0618)通过，待用户体验验收。
+
 ## BC-0617
 
 **Testing** · [统一 Vara 账户地址](../../../development/blockchain/README.md#bc-0617)。[发布与回读](../../../verification/blockchain/releases.md#bc-0617)通过。[三端本地回归](../../../verification/integration/sdk.md#bc-0617)通过，待体验验收。

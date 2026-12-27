@@ -1,5 +1,29 @@
 # 需求与技术变更记录
 
+## BC-0620 规则版本对照
+
+2026-12-27 · [技术已确认](../requirements/technical/project-console.md#bc-0620)。从前端手工核对原始记录改为 SDK 统一对照和报告缺失，避免 ABI 元组泄漏到界面。4.4.0 兼容原部署，[正式回读通过](../verification/integration/sdk.md#bc-0620)，仅 Council 锁版。
+
+## CO-0025 世界规则变更与生效进度
+
+2026-12-27 · [功能已确认](../requirements/functional/governance/project-console.md#co-0025)。合并重复的限额表，进度与前后对照放在参数表顶部，三账本核验和版本查询按需展开。保留公开浏览和签名边界。[本机已接入](../verification/council/README.md#co-0025)，待验收。
+
+## BC-0619 与 CO-0024 项目厅免签选址
+
+2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0024)取消办理前的登录签名，按地址显示入口，避免重复签名。[技术](../requirements/technical/project-console.md#bc-0619)用 SDK 选址替代项目厅十分钟登录，继续复核每笔交易。保留旧 login，合约及其他应用不变，4.3.0 回读后迁移 Council。
+
+## BC-0618 与 CO-0023 世界规则排程准备
+
+2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0023)将 G1 费用与时间手填两项排程信息改为自动准备，保留自定义高度。[技术](../requirements/technical/project-console.md#bc-0618)由 SDK 提供规则公告期、随机标识和高度范围，减少手填重复及过期风险。ABI 31 与部署不变。[4.2.0 已发布并回读](../verification/blockchain/releases.md#bc-0618)，[Council 本地接入](../verification/council/README.md#co-0023)通过，其他应用无迁移要求。
+
+## CO-0022 项目议事厅居中载入动画
+
+2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0022)将直连项目厅等待时左上角的纯文字改为居中徽章和状态提示，避免两段加载时错位。[技术](../requirements/technical/project-console.md#co-0022)复用入口样式和原有数据状态，无需升级或迁移。
+
+## CO-0021 合约说明和程序卡片
+
+2026-12-27 · 已确认。[功能](../requirements/functional/governance/project-console.md#co-0021)将同形程序标签改为有职责说明、版本和可复制地址的卡片。[技术](../requirements/technical/project-console.md#co-0021)区分实例地址和代码标识，版本沿用经核验的 ABI，保留原程序链接、SDK 及合约。
+
 ## CO-0020 钱包与岗位地址
 
 2026-12-27 · 已确认。[交互](../requirements/functional/governance/project-console.md#co-0020)将钱包别名与岗位 Hex 统一展示、复制为 Vara SS58。[技术](../requirements/technical/project-console.md#co-0020)以 4.1.0 地址接口取代临时 Hex 过滤。保留原扩展账户、交易验证、区块与程序标识及旧链接，无合约迁移。

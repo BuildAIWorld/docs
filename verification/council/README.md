@@ -1,5 +1,45 @@
 # 世界议事厅验收计划
 
+## CO-0025
+
+2026-12-27 · [世界规则](../../development/council/project-council.md#co-0025) · [正式回读](../integration/sdk.md#bc-0620) · [看板](../../planning/boards/council/README.md#co-0025)。本机通过，待用户验收。
+
+- Node 24.18.0，npm ci --ignore-scripts、npm run check（52 项、类型与普通构建）、npm run build:council、npm run test:browser、npm run test:dev 通过。Vite 有超过 500 kB 的分块提示。沿用本机 4178 和同一 DEV 9944。
+- governance/ruleChanges、RuleComparison、RuleHistory、RuleWorkspace、RuleStatus 与 duties/RulePanel 区分链上变更和交易结果。test/rules.test.tsx 核对权限、固定块、收录和排程标识、错误高度、错误版本、部分失败、提案和未知结果。test/duties.fixture.tsx、duties.mjs 以隔离数据覆盖 40000 → 40120，在 40072 显示 60% 和 48 块，个人探索 1 → 2，目标块仍在核对，生效后本轮仍用 1。费用组同时剩余 88 块，四项差异含零值，缺失与冲突不合并。覆盖提案未排程、发言提前、刷新重建、换号、拒签和断线。五语在 320、390、768、1440 宽检查两组等待时的布局与数值对齐。
+- test/dev.mjs 只读验证六栏、五语、历史侧栏按版本定位、三份原始记录和权限隔离。额外浏览器回查 v2 → v3，购地费 0 → 1 TVARA，购地、出生、转让三项销毁比例 50% → 0%。拦截本页 WebSocket 模拟停刷后断线，Gear 40832 保留四项，恢复到 40837 后保持分组。模拟扩展选用公开 G1 地址预览探索费 0.01 → 0.02，14 项未改，未请求签名。未接触真实钱包、提交交易、部署合约或推送应用。真实新排程完整等待过程未实单验证。
+
+## CO-0024
+
+2026-12-27 · [办理流程](../../development/council/project-council.md#co-0024) · [正式回读](../integration/sdk.md#bc-0619) · [看板](../../planning/boards/council/README.md#co-0024)。本地通过，待体验验收。
+
+- npm ci --ignore-scripts、npm run check（50 项、类型及普通构建）、npm run build:council、npm run test:browser、npm run test:dev 通过。Vite 仍有大分块提示。只运行已有 DEV 9944 与本地预览 4178。
+- session/useWallet、Dashboard、duties、ui 使用选中账户与同块权限。test/duties.fixture.tsx 和 duties.mjs 检查原始 SS58、选址不请求登录、切换账号、失败与迟到回调、无权直达、岗位变化、过期、拒签及结果核查。规则预览前后均零签名，首次提交才调用模拟 submit。rules.test.tsx 和 contractExplorer.test.tsx 核对只读可见性和办理链接。
+- DEV 六栏、五语、固定块、断线重连及普通包隔离通过。直连构建另注入只有账户列表和拒签函数的模拟扩展，用公开的 G1 地址和合成普通账户切换。五语下 320、390、1280 宽访客表格和连接后钱包无整页或面板横向溢出。G1 预览将探索费从 0.01 改为 0.02 TVARA，其他 14 项不变，显示 v2 到 v3 和建议 Gear 39837。没有请求签名，没有提交交易。未实测 SubWallet 弹窗、实际签署、收录或生效。
+
+## CO-0023
+
+2026-12-27 · [世界规则自动准备排程](../../development/council/project-council.md#co-0023) · [SDK 回读联验](../integration/sdk.md#bc-0618) · [看板](../../planning/boards/council/README.md#co-0023)。本地 Council 基于 835fab0，保留此前的程序卡片和加载动画，macOS、Node 24.18.0、Chrome。
+
+- npm ci --ignore-scripts、npm run check（49 项、类型与普通构建）、npm run build:council、npm run test:browser、npm run test:dev 全部通过。保留既有分块体积提示。9944 与 4178 的直连回归覆盖固定块、六栏、断线及恢复，未向真实合约提交。
+- duties/RuleTiming.tsx 与 RuleForm.tsx 以 SDK 返回值准备草稿，useSubmission.ts 复核公告期。test/rules.test.tsx 和 management.test.tsx 检查五语、缺失数据、合法范围太窄与无合法高度。内存测试 test/duties.mjs 只改探索费，核对 1 项变动和 14 项保留。模拟 Gear 从 9 升至 130，原 141 失效，明确更新至 262。自定义 141 被拒，200 通过。新增销毁比例后保留 13 项，退回和拒签复用原标识。放弃后重建生成新标识，未知结果显示请求标识并收起提交表单。
+- 用同一内存夹具在 Chrome 检查五语的自动安排、自定义高度与展开标识，320、390、1280 宽度无横向溢出。未验证真机钱包、真实签名及实际生效。待体验验收。
+
+## CO-0022
+
+2026-12-27 · [项目厅居中载入动画](../../development/council/project-council.md#co-0022) · [看板](../../planning/boards/council/README.md#co-0022)。基于 Council 4629889 的本地工作树，含 CO-0021 卡片。macOS、Node 24.18.0、Chrome、Vara SDK 4.1.0，复用 4178 预览与 9944 DEV。
+
+- `src/project/ui/ProjectLoading.tsx` 与 `project.css` 供 ProjectCouncil 和 Dashboard 共用。`npm run check` 通过 47 项、类型检查和普通构建，`npm run build:council` 通过。保留已有分块体积提示。`npm run test:browser` 普通站回归通过。
+- `npm run test:dev` 通过。`test/dev.mjs` 分开延迟模块与首个连接，1280 × 800、390 × 844、320 × 568 下状态组件两轴中心偏差小于 1 像素。验证页头切换栏目、五语状态、减少动态停转、手动刷新保留正文、断线提示及恢复。
+- 另用 Chrome 逐个刷新六个栏目并延迟首个连接，复核上述三种尺寸和 740 × 360 横屏。矮屏在页头下方居中，公开回应指南与徽章无重叠。观察真实自动刷新时原生高度从 36266 升至 36270，正文未插入载入组件。未使用真实移动设备，待用户体验验收。
+
+## CO-0021
+
+2026-12-27 · [已部署程序卡片](../../development/council/project-council.md#co-0021) · [看板](../../planning/boards/council/README.md#co-0021)。Council 基于 4629889 的本地工作树，macOS、Node 24.18.0、Chrome、Vara SDK 4.1.0，复用 9944 DEV 与 4178 预览。
+
+- `npm run check` 通过 47 项、类型检查及普通站构建。`test/overview.test.tsx` 覆盖动态和缺失 ABI、同角色地址冲突、目录缺失、方法去重与新模块回退。`npm run build:council` 通过，保留已有分块体积提示。
+- `npm run test:dev` 通过。`test/dev.mjs` 在同一快照核对 Registry 描述符、SDK 部署及 `src/project/overview/Programs.tsx` 的 11 组 Program ID 与 Code ID，卡片均显示 SDK 核验后的世界 ABI 31。核对读写数量、键盘展开、完整标识复制（剪贴板替身）、金库接口跳转、固定世界和区块。五语在 320、390、768、1024、1440 像素宽度下通过列数和溢出检查。
+- `npm run test:browser` 普通站回归通过，覆盖五语十种视口和模拟钱包。未签名、未部署，未验证其他网络或真实系统剪贴板。待用户体验验收。
+
 ## CO-0020
 
 2026-12-27 · [Vara 地址展示与职责识别](../../development/council/project-council.md#co-0020) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过 44 项、类型检查和构建。npm run build:council、test:browser、test:dev 全部通过。五语、十种视口、六个直连栏目、投票质押地址检索、钱包切号失效、固定快照与断线恢复均通过。test/duties.mjs 使用模拟扩展核对原值登录、Hex 展开与复制完整 SS58。另在 4178 以只读扩展替身提供公开账户别名，读取真实链上快照，识别技术审核、G1、财务控制与金库财务，观察到 22 个候选链接，签名请求 0 次。320、375、1440 宽度未溢出。未调用真实 SubWallet 或签署交易。
