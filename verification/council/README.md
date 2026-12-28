@@ -24,6 +24,14 @@
 
 2026-12-28 · [议事厅](../../development/council/README.md#co-0027) · [同链联验](../integration/sdk.md#bc-0621)。Vara 5.0.0。npm ci --ignore-scripts、npm run check（52 项）、build:council、test:browser、test:dev 均通过。使用本机 4178 与 9944，对 ABI 32 十一角色、固定快照、两项只读查询、六栏、五语、断网恢复和公开构建隔离复验。另查第 1 轮信标 35197037 及格号 9756 的趋势。包含共同工作树既有会话实现。未签治理交易。
 
+## CO-0026
+
+2026-12-28 · [钱包恢复](../../development/council/project-council.md#co-0026) · [看板](../../planning/boards/council/README.md#co-0026)。本机验证通过，待真实扩展体验验收。
+
+- Council 的 session/useWallet 通过 @myaiworld/vara 4.4.0 的 connect、address.equals 与 selectAccount 恢复选择，ui/WalletMenu 仅在成功后显示已连接。npm run check（52 项、类型检查及普通构建）、npm run build:council、npm run test:browser、npm run test:dev 通过，Vite 仍提示部分分块超过 500 kB。
+- test/duties.fixture.tsx 与 duties.mjs 在 React StrictMode、Chrome 下验证首访、刷新、切号后刷新、同一客户端不重复请求、断线和恢复、主动断开、异网络、异世界、固定块、账户顺序及 SS58 别名变化、权限撤销、扩展缺失和拒绝、错误记录与存储不可写、超时及取消后的迟到回调。失去原账户时清除选择和表单，不自动改选。已修正直接打开规则编辑器时撤权后的断言，确认原面板显示连接入口。
+- 现有 4178 和 DEV 9944 额外只读验证。注入仅提供公开 G1 和模拟普通账号的测试扩展，刷新后颠倒列表顺序，确认 G1 仍能看到编辑入口。从公众厅返回恢复成功，切至普通账号后刷新无编辑入口，断开后重载无新请求。合计四次账户访问，零签名请求。五语、320、390、1280 宽检查通过。未使用真实 SubWallet，无法验证其授权提示策略。未提交交易、部署或推送。
+
 ## CO-0025
 
 2026-12-27 · [世界规则](../../development/council/project-council.md#co-0025) · [正式回读](../integration/sdk.md#bc-0620) · [看板](../../planning/boards/council/README.md#co-0025)。本机通过，待用户验收。
@@ -149,6 +157,8 @@
 ## CO-0012
 
 2026-12-27 · Council 835fab0 锁定素材 1.1.1，干净副本 44 项测试、双构建及浏览器通过。含并行改动的工作树另过 47 项和只读 DEV。见[正式包联验](../integration/sdk.md#ast-0024)。
+
+2026-12-27 · 从 npm 锁定 Assets 1.1.0，双构建、导航、布局、加载恢复和 Pages 通过。见[素材发布联验](../integration/sdk.md#素材正式版与四仓升级)。
 
 2026-12-26 · [守望者与神殿](../../development/council/README.md#co-0012)使用[同一候选](../integration/sdk.md#系统素材精修)的 /council。npm run check 22/22、build:council 和 test:browser 通过。Chrome 1440、375 宽检查场景加载、暂停、双厅导航与刷新，五语十尺寸无滚动溢出。WebGL 不可用、重试、超时、延迟完成与首页缩放降级通过。未连接治理网络，未替换静态海报。
 

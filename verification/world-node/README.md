@@ -94,6 +94,8 @@ src/api/resources.ts 在原有只读入口注册 tree-models.json。test/resourc
 
 2026-12-27 · world-node 875a32a 与 Web 同步锁定素材 1.1.1，17 项测试通过，未部署节点。见[正式包联验](../integration/sdk.md#ast-0024)。
 
+2026-12-27 · 与 Web 对齐 Assets 1.1.0，检查资源校验及存储隔离，未部署节点。见[素材发布联验](../integration/sdk.md#素材正式版与四仓升级)。
+
 2026-12-27 · [BC-0612 联验](../integration/sdk.md#网络与世界地址簿验收)。更新 `package.json` 和锁文件，继续从 `/node` 读取网络与身份。独立 `npm ci --ignore-scripts` 与 `npm run check` 通过 17 项。未改服务实现、会话范围或持久数据。本地通过，待用户验收。
 
 2026-12-26 · [迁移方案](../../development/world-node/README.md#wn-0013) · world-node 0a13a0f，主仓 27ee77f。macOS，Node 24.18.0，npm 11.16.0。直接依赖 assets 1.0.1、vara 1.0.1、game-core 0.3.1、protocol 0.2.1 的版本、npm 归档地址、完整性与 Web 一致。Vara 内部继续锁定 protocol 0.2.0。

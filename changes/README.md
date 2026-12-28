@@ -44,9 +44,29 @@ ABI 35 已确认删除 Territory 第三项及 Origin 末项的常量零，不兼
 
 2026-12-28 · 已确认，仅本机独立测试世界。为使非探索居民可通过交易参与，[行为](../requirements/functional/land/exploration.md#abi-33-交易参与)从仅行程扩至四类成功业务。[技术](../development/blockchain/frontier.md#bc-0622)从共用抽签种子改为地形另派生，追加来源日志与 World 确认查询，保留原取样和验签。旧世界按 ABI 32 回放，无迁移、无应用升级。[部署证据](../verification/blockchain/releases.md#bc-0622) · [实测结果](../experiments/simulation/activity.md#实测结果)
 
+## Agent Token 预授权结算
+
+2026-12-28 · 已确认，尚未实施。替代[原验收双签](#agent-token-更名与四级合约分级)，保留[独立制造授权](#provider-节点与资产交付)。
+
+- **功能。** 为避免交付后玩家离线或拒签阻塞收款，改为[预先锁定 AT、Provider 单签扣费、玩家事后核账](../requirements/functional/economy/economy.md#agent-token-与模型服务)。游戏中所有 Provider 须独立质押。
+- **技术。** [合约](../architecture/world-contracts.md#ai-agent-边路生产与四道安全防线)按授权核验 Provider 账单并支付差额，保留请求签名、回执与上下文算法。未来合约与 SDK 按新版签名域接入，[节点](../development/world-node/README.md#provider-节点与-agent-服务)提交，Web 核账，Council 管理服务准入。旧双签账单不能复用。无已部署 AT 账本需迁移，按[阶段 C](../requirements/functional/economy/phase-c-economy.md#模型服务对账)验收。
+
+## 地理原貌与环境基准
+
+2026-12-28 · 已确认，补充原有地表与覆盖分离规则。
+
+- **需求。** 原有规则区分原貌与覆盖，现进一步区分[固有地理、环境基准和动态状态](../requirements/functional/world/climate.md#原始地理与动态环境)，避免将寒冷度当作当期气温或用采后余量重算原貌。
+- **技术。** 明确[扩散输入与按块观测的边界](../requirements/technical/architecture.md#地理生成与环境演进)，补充[ABI 32 字段对照与组合回归](../development/blockchain/climate.md#地表与气象字段)。本项不改变 ABI、SDK 或客户端读法，不迁移历史数据。新组合回归待执行。
+
 ## BC-0621 未来信标与渐进地形
 
 2026-12-28 · 两条产品准则不变。用户授权将实验推进至本机 DEV。[技术变更](../development/blockchain/frontier.md#bc-0621)解决旧随机源早知与陡坡过密，部署独立新世界，旧版数据留在原程序。[ABI 32 与 Vara 5.0.0 已发布](../verification/blockchain/releases.md#bc-0621)，[game-core 0.6.0](../verification/packages/README.md#pkg-0007)保留旧回放。[三端联验](../verification/integration/sdk.md#bc-0621)限本机 DEV，探索需要传递公开证明。
+
+## CO-0026 项目厅钱包恢复
+
+2026-12-28 · [功能已确认](../requirements/functional/governance/project-console.md#co-0026)。同标签页刷新和返回项目厅可恢复上次选择，减少重复连接。首次使用或断开后仍手动连接。
+
+[技术已确认](../requirements/technical/project-console.md#co-0026)。由仅内存选址改为会话提示与 SDK 重新核验，保留交易签名边界。旧版无提示时需先手动选址一次，无链上迁移。[本机验证](../verification/council/README.md#co-0026)通过。
 
 ## EXP-0005 渐进地形实验
 
@@ -126,6 +146,10 @@ ABI 35 已确认删除 Territory 第三项及 Origin 末项的常量零，不兼
 [按需求查找](requirements/README.md) · [按架构查找](architecture/README.md) · [按模块查找](modules/README.md)
 
 按时间倒序追加有实质影响的变更。每条标明日期或里程碑、类别、旧规则与新规则、原因、影响范围、迁移或兼容要求、状态和证据。一次变更同时影响需求与技术时，在同一条中分开写。纯排版和错字交给 Git 历史。后续修订另写条目并链接前一条。
+
+## 素材 SDK 正式升级
+
+2026-12-27 · 发布与依赖。[分段关节与地貌](../requirements/technical/resource-packs.md#居民关节与地表分层)完成候选联验，发布 1.1.0。Web、Council、官网与 world-node 从 1.0.1 切至同一 npm 归档。Web 将肘膝接缝列为必测，保留旧模型回退。公共地图的功能范围不变，无链上或存储迁移。[四仓验证与回退](../verification/integration/sdk.md#素材正式版与四仓升级)。
 
 ## 衣装衔接与漫游提速
 

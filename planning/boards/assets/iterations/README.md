@@ -66,4 +66,6 @@
 
 2026-12-27 · [AST-0023](../README.md#ast-0023) 连贯衣装与协调步态。[模块验证](../../../../verification/assets/README.md#ast-0023)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。
 
+2026-12-27 · [AST-0023](../README.md#ast-0023) 发布 Assets 1.1.0，CI、演练、标签和 npm 回读通过。[四仓联验](../../../../verification/integration/sdk.md#素材正式版与四仓升级)。
+
 2026-12-27 · [AST-0024](../README.md#ast-0024) 以 1.1.0 为基线，完成林岸样板、地貌、天气、居民、动物、建筑、场景和跨视图精修。[几何与七轮结果](../../../../verification/assets/README.md#ast-0024) · [性能、发布和应用回归](../../../../verification/integration/sdk.md#ast-0024)。1.1.1 已发布，四仓已锁定正式包。

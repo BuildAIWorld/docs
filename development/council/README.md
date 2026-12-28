@@ -20,6 +20,8 @@
 
 [BC-0621](../blockchain/frontier.md#bc-0621) · 议事厅锁定 Vara 5.0.0，核对新地址簿、十一角色与新增只读查询，保留会话及治理边界。验证类型、测试及构建。
 
+[CO-0026 同一标签页恢复钱包](project-council.md#co-0026)
+
 [CO-0025 世界规则变更与生效进度](project-council.md#co-0025)
 
 [CO-0024 只在提交交易时签名](project-council.md#co-0024)

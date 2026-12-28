@@ -156,6 +156,8 @@
 
 2026-12-27 · [FE-0032](../README.md#fe-0032) 漫游提速与关节接缝。[模块验证](../../../../verification/web/README.md#fe-0032)与[联合运行](../../../../verification/integration/sdk.md#轻快步态与连贯衣装联验)通过，本地候选待用户验收。
 
+2026-12-27 · [FE-0032](../README.md#fe-0032) 锁定 1.1.0 后接缝测试不再跳过。正式包样地复测点地、急停、坡面、跨格跳水、游回岸上、换人和减弱动态。[四仓联验](../../../../verification/integration/sdk.md#素材正式版与四仓升级)。
+
 2026-12-27 · [FE-0032](../README.md#fe-0032) Web e8aa823 锁定素材 1.1.1，146 项测试和三种构建通过。46 张固定镜头、拾取与 DEV 地图和漫游复验通过。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
 
 ## FE-0033

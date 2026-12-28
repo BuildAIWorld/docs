@@ -1,5 +1,11 @@
 # 项目议事厅 · Project Council
 
+## CO-0026
+
+[已本地接入并验证](../../verification/council/README.md#co-0026) · [功能](../../requirements/functional/governance/project-console.md#co-0026) · [技术约束](../../requirements/technical/project-console.md#co-0026) · [看板](../../planning/boards/council/README.md#co-0026)
+
+Dashboard 仅向 session/useWallet 传递已核验的可管理实时客户端。以该客户端的 deployment.network 与 root.origin 隔离选择。参考 Web 的 useDirectWallet，在客户端可用时读取 Council 专用的会话提示，按扩展名连接，以 address.equals 匹配别名，复用选址、账户订阅与 permissions。界面只在完成选址后显示已连接。断开清除提示，组件卸载释放订阅。用 test/duties 的浏览器模拟覆盖重载、取消、超时、权限和身份变化，另验普通站与现有 DEV 只读入口。不变更 SDK 和部署。
+
 ## CO-0025
 
 [功能](../../requirements/functional/governance/project-console.md#co-0025) · [状态和验收用例](../../notes/council-integration.md#世界规则的变更和生效进度) · [看板](../../planning/boards/council/README.md#co-0025)

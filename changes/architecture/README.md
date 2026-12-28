@@ -22,6 +22,7 @@
 
 - [本地统一为一套 DEV](../README.md#本地统一为一套-dev)
 - [Vara 部署地址簿评审](../README.md#vara-部署地址簿评审)
+- [Agent Token 预授权结算](../README.md#agent-token-预授权结算)
 - [Provider 节点与资产交付](../README.md#provider-节点与资产交付)
 - [M004 · 暂缓工坊和治理](../README.md#m004-暂缓工坊和治理)
 - [M004 · 基础世界合约重构](../world.md#m004-基础世界合约重构)

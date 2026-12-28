@@ -18,6 +18,8 @@
 
 2026-12-27 · [素材 1.1.1 发布与应用复验](../../../verification/devops/builds.md#ops-0020)通过。
 
+2026-12-27 · [素材 1.1.0 发布复验](../../../verification/devops/builds.md#ops-0020)通过。
+
 **Testing · 四包自动发布和回读均通过** · [四包 GitHub 自动发布](../../../development/devops/README.md#ops-0020) · [验收证据和未测路径](../../../verification/devops/builds.md#ops-0020)。
 
 ## OPS-0018

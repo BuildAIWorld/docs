@@ -20,6 +20,10 @@
 
 2026-12-28 · [时间随机先于空间连续](../technical/architecture.md#时空变量的单一来源)。下一版用坐标作为地块计算依据，[自增 ID 仅作展示](../functional/land/exploration.md#坐标与展示编号)。保留旧世界原编码和回放。
 
+## 地理与环境的时间边界
+
+2026-12-28 · [固有地理和环境基准](../functional/world/climate.md#原始地理与动态环境)按原规则保留。天气与业务状态按观测块演进，[扩展新地块](../technical/architecture.md#地理生成与环境演进)不得用动态观测替代固定邻域。
+
 ## 规则版本对照
 
 2026-12-27 · [CO-0025](../functional/governance/project-console.md#co-0025) 用同一张表呈现排程和差异。[BC-0620](../technical/project-console.md#bc-0620) 在 SDK 核对三账本与单独的发言窗口，复用 ABI 31。
@@ -61,6 +65,10 @@
 2026-12-26 确认方案 C。[按领域维护](../../architecture/repositories.md#业务-sdk-同仓维护)，不新增仓库。素材首阶段仅授权[候选验证](../../development/assets/README.md#ast-0019)。
 
 2026-12-26 追加授权正式发布 1.0.0 和消费端迁移。复核 npm 完整性、独立安装后切换 Web，主仓从 Web 锁定的 /node 入口生成预览清单。保留 game.json 历史组合与节点原归档。验收包括无兄弟素材仓构建、静态预览与五组清单。
+
+## Agent Token 预授权结算
+
+2026-12-28 · 已确认设计，尚未实施。玩家为指定 Provider 锁定限额预算，Provider 单签累计账单，合约按差额支付。取消玩家对结算账单的复签，保留请求签名、回执、上下文与 Merkle 核验、制造确认。游戏要求 Provider 独立质押。见[功能与退出](../functional/economy/economy.md#agent-token-与模型服务)、[核验约束](../technical/architecture.md#at-预授权与结算核验)及[变更记录](../../changes/README.md#agent-token-预授权结算)。
 
 ## Provider 节点与制造权限
 

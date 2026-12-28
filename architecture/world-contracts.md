@@ -74,7 +74,7 @@ flowchart TB
     L1 --> L2
     L1 --> L3
     L2 -. "准入 / 配额 / 撤销 (WorldRegistry)" .-> L4
-    L3 -. "质押 Agent Token & 验收双签" .-> L4
+    L3 -. "锁定 AT 并授权扣费" .-> L4
     L4 -. "扣减材料 & 铸造产权直达玩家" .-> L3
 ```
 
@@ -117,7 +117,7 @@ flowchart TB
     U -->|问答| C
     subgraph CHAIN["链上"]
         subgraph PAY["通用计算服务结算"]
-            E["ComputeEscrow · 预算与双签核验"]
+            E["ComputeEscrow · 预算与 Provider 验签"]
             T["AgentToken · 余额与转账"]
             E -->|按差额支付| T
         end
@@ -126,10 +126,11 @@ flowchart TB
             V["车辆 Factory"] --> R["玩家的车辆产权"]
         end
     end
-    U -->|授权预算| E
-    A -->|累计双签凭证| E
-    B -->|累计双签凭证| E
-    C -->|累计双签凭证| E
+    U -->|锁定 AT 并授权| E
+    E -.->|结算金额与根供核账| U
+    A -->|单签累计账单与回执根| E
+    B -->|单签累计账单与回执根| E
+    C -->|单签累计账单与回执根| E
     A -->|玩家确认后由获准角色提交| F
     B -->|玩家确认后由获准角色提交| V
 ```
@@ -138,7 +139,7 @@ flowchart TB
 
 参见[节点处理流程](../development/world-node/README.md#provider-节点与-agent-服务)、[计量和签发边界](../requirements/technical/architecture.md#创作接口与模型计量)和[建造验收](../requirements/functional/land/phase-b-building.md#阶段验收)。为限制节点失联、失信或被攻破的影响，游戏保留四道防线。
 
-1. **链上非托管质押金库（Escrow Vault）**：玩家的 Agent Token 质押在链上独立托管合约，不转入中心化节点热钱包，节点被攻破时黑客无法直接提走本金。
-2. **用户验收双签结算**：玩家核账后对累积消费凭证进行链下签名（零 Gas），该签名不授权制造；Agent 按批次链上结算时须同时校验 Agent 签名与用户签名，伪造不出用户签名即无法划扣未消费余额。
-3. **节点失联逃生舱（Escape Hatch）**：玩家可在链上金库发起退出请求，经过冷却区块后若无有效双签结算单，可单向取回未消费余额（具体是否允许换回原生代币取决于[Agent Token 经济形态待决项](../notes/economy.md#agent-token-与模型节点结算)）。
-4. **Factory 限流、材料守恒与可追溯**：Factory 合约对单个 Agent 公钥施加周期最大铸造/扣款限流；铸造建筑等实体须同步消耗 Land 中真实材料库存（守恒约束）；Provider 须质押保证金且可被 Council 紧急暂停或撤销；链上锚定产成品内容摘要与签发 Agent ID 供事后审计追责。
+1. **隔离预算。** 玩家在链上金库为指定 Provider 锁定 AT，分别限制额度与期限。Provider 不持有玩家密钥，不得直接提走钱包或其他授权的资金。
+2. **履约质押与账单追溯。** 每个 Provider 均须独立质押保证金，可由 Council 紧急暂停或撤销资格。Provider 每次扣费都提交单签累计账单，合约按授权支付差额，玩家可离线。玩家凭保留的请求、输出和签名回执核对链上金额与根。Provider 失信或签名密钥泄露仍可能造成该笔预算内的错误扣款。
+3. **限时退出。** 玩家可直接向金库申请关闭，停止新请求，Provider 只能在固定期限内补结。期限结束后，任何人都可触发剩余 AT 退回玩家。能否换回原生币另见[经济形态待决项](../notes/economy.md#agent-token-与模型节点结算)。
+4. **Factory 限流、材料守恒与追溯。** 保留玩家独立的制造确认、Agent 生产签名、周期铸造与扣料限制。Factory 核验 Land 库存，链上锚定成品摘要和签发 Agent ID。

@@ -238,6 +238,8 @@ Testing · [World v4 玩家端适配](../../../development/web/integration.md#fe
 
 2026-12-27 · [素材 1.1.1 发布与应用复验](../../../verification/web/README.md#fe-0032)通过。
 
+2026-12-27 · [素材 1.1.0 发布复验](../../../verification/web/README.md#fe-0032)通过。
+
 **Testing · 漫游提速与关节接缝**　[本机复验](../../../verification/web/README.md#fe-0032)通过，待用户验收。　[方案](../../../development/web/README.md#fe-0032)
 
 ## FE-0033

@@ -261,6 +261,21 @@ macOS、Chrome、ANGLE Metal / Apple M5。1 号角色固定每秒 30 帧录制 3
 
 三轮各 180 帧，取帧间隔 P95 的中位数。24 款同屏从上轮候选同机复测的 17.3 到 17.5 毫秒，仍为 336 个网格，三角形从 80719 降到 77645，释放后网格与材质均归零。另按[五视图](../../requirements/technical/resource-packs.md#精修与采样)复测正式 1.0.1 与候选，混合地貌、桌面水面和窄屏水面从 30.2、17.6、17.4 变为 27.4、17.6、17.6 毫秒，每轮切换天气往返五次均恢复原数量。仅作同机比较，390 × 844 为桌面模拟，未覆盖真机或所有服装在全部动作帧的相交情况。待用户验收。
 
+## 素材正式版与四仓升级
+
+2026-12-27 · [发布约束](../../requirements/technical/resource-packs.md#业务-sdk-分发)与 [OPS-0020](../../development/devops/README.md#ops-0020)。沿用[动作联验](#轻快步态与连贯衣装联验)的 195 个文件。素材仓 [4c7f0a0](https://github.com/BuildAIWorld/assets/commit/4c7f0a0772e8914cbf8076e97cf77922d4009565) 在 Node 24.18.0、npm 11.16.0 通过 17 项测试、审包、独立安装、类型和浏览器构建。[CI](https://github.com/BuildAIWorld/assets/actions/runs/51978398000) 和[演练](https://github.com/BuildAIWorld/assets/actions/runs/51978401682)通过后，管理员创建 [assets-sdk-v1.1.0](https://github.com/BuildAIWorld/assets/tree/assets-sdk-v1.1.0)。[正式发布与回读](https://github.com/BuildAIWorld/assets/actions/runs/51978574354)和[标签检查](https://github.com/BuildAIWorld/assets/actions/runs/51978574297)通过。[npm 1.1.0](https://www.npmjs.com/package/@myaiworld/assets/v/1.1.0) 有[来源证明](https://search.sigstore.dev/?logIndex=4594356884)。演练、本地重建、注册表和四份锁的完整性均为 `sha512-D/7wFWmT+V6g3n/Z9Wtiuu0Qx33Cssx5zpSCUumEx+sKP4vdaViWGRg+fvMM/BbyGOAOVyPhIr5Ql3H1ikzf5w==`。空缓存重新下载的归档与本地审包字节一致。
+
+各仓基于自己的远端 main 独立锁版并运行 npm ci --ignore-scripts 与 npm run check。首次安装临时磁盘空间不足，释放旧测试副本中的依赖后 Web 重新干净安装、构建与测试通过。npm 归档传播期间出现过 404，官网重跑原工作流第二次成功，未重发包。按提交核对三个 github-pages 部署，各入口用 Chrome 访问返回 200，未观察到页面异常或 HTTP 失败。
+
+| 应用与远端提交 | 验证 | 交付 |
+| --- | --- | --- |
+| Web [21464c7](https://github.com/BuildAIWorld/web/commit/21464c78df76d30004ec2970bbf6e1d326fc3646) | 145 项全部通过。Pages、直连构建、DEV 快照与正式包样地通过 | [部署](https://github.com/BuildAIWorld/web/actions/runs/51979372576) · [公开地图](https://buildaiworld.github.io/web/) |
+| Council [14ccbbe](https://github.com/BuildAIWorld/council/commit/14ccbbe56c1d32cba9fc911e7598e7f00b6b7fae) | 22 项、双构建、Chrome 五语十种视口与 WebGL 回退通过 | [部署](https://github.com/BuildAIWorld/council/actions/runs/51979370931) · [议事厅](https://buildaiworld.github.io/council/) |
+| 官网 [efadf6a](https://github.com/BuildAIWorld/buildaiworld.github.io/commit/efadf6aa482353f4b25b3a721babca01332f80ca) | 6 项、Chrome 河谷、五语八种视口和触控通过 | [部署](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/51979372098/attempts/2) · [官网](https://buildaiworld.github.io/) |
+| world-node [a84659d](https://github.com/BuildAIWorld/world-node/commit/a84659d65bc0369c45f61170db38dc9b87eb0b76) | 17 项通过，覆盖网络、会话、资源与存储 | [CI](https://github.com/BuildAIWorld/world-node/actions/runs/51979372672)，未部署服务 |
+
+公共 Web 保持静态地图范围。地块动作在本地直连构建和样地复验。各仓仅更新素材依赖，沿用 Web 远端已有的 Vara 2.0.0，Council 和节点远端保留原 Vara 1.0.1。合并到本地后的 Vara 2.0.0 组合另跑测试，Council 23 项、节点 17 项均通过。未推送两仓的本地 Vara 迁移。未登录钱包、签名、改链或迁移存储。回退恢复各应用升级前的版本和锁，重新构建并按授权部署。保留已发布的包和标签。
+
 ## AST-0024
 
 2026-12-27 · [系统素材七轮结果](../assets/README.md#ast-0024) · [验证目标](../../requirements/technical/resource-packs.md#ast-0024) · [交付方案](../../development/assets/README.md#ast-0024)。完成本地隔离联验，随后按授权发布并在四仓引入。下文先记录候选基线和同机对照，再记录正式包。

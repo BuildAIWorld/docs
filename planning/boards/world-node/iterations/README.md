@@ -48,6 +48,8 @@
 
 2026-12-26 · [WN-0013](../README.md#wn-0013) 移除节点本地依赖并完成[安装、构建和存储隔离复测](../../../../verification/world-node/README.md#wn-0013)。
 
+2026-12-27 · [WN-0013](../README.md#wn-0013) 与 Web 对齐 Assets 1.1.0，检查资源校验及存储隔离，未部署节点。[四仓联验](../../../../verification/integration/sdk.md#素材正式版与四仓升级)。
+
 2026-12-27 · [WN-0013](../README.md#wn-0013) world-node 875a32a 与 Web 同步锁定素材 1.1.1，17 项测试通过，未部署节点。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
 
 ## WN-0014

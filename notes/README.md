@@ -28,7 +28,7 @@
 - [在线文档站](docs-pages.md) · GitHub Pages、阅读布局、搜索与发布范围已采纳。[官网页头图标](docs-pages.md#官网页头图标)已采纳
 - [多仓拆分草案与只读预演](repository-split.md) · 单人多窗口、共享文档、根文件归属和切换条件
 - [历史评审问题](open-questions.md) · [资源包](assets.md) · [M003 交接](handoff.md) · [议事厅](council.md) · [建国讨论](founding.md) · [经济推演](economy.md)
-- [Agent Token 与模型节点结算](economy.md#agent-token-与模型节点结算) · 独立 Agent Token、按量计费与四道边路安全防线已采纳；积分模式 vs 可赎回统一代币经济模型待评审。
+- [Agent Token 与模型节点结算](economy.md#agent-token-与模型节点结算) · 按量计费、预授权单签结算与 Provider 质押已采纳。发行及赎回机制待评审。
 - [节点需求草稿](node-storage.md) · [存储技术草稿](node-storage-design.md) · [联机选型](world-services.md)
 - [蓝图](blueprints.md)与[EXP-0003](../experiments/infrastructure/blueprint.md) · [邻里副本](neighborhood.md)与[EXP-0002](../experiments/infrastructure/neighborhood.md) · [住宅聚会](home-network.md)
 
@@ -39,6 +39,8 @@
 - [官网加载过场与缩放](gateway.md#官网加载过场与缩放已采纳) · 参考游戏和议事厅，已采纳
 - [官网河谷的一天](gateway.md#官网河谷的一天已采纳) · 三种住宅、挂牌成交、夜雨与旗帜彩蛋、分批加载已采纳
 - [公众建议与项目回应](council.md#公众建议与项目回应) · 发布方式、正式回应资格与门槛待定
+- [刷新后恢复项目厅钱包](council-integration.md#刷新后恢复项目厅钱包) · 参考 Web 直连钱包，同标签页免签恢复，[已确认](../development/council/project-council.md#co-0026)
+
 - [世界规则的变更和生效进度](council-integration.md#世界规则的变更和生效进度) · 合并限额表、首屏显示排程与参数差异、收起账本核验，[页面已确认](../development/council/project-council.md#co-0025)，[接口已确认](council-integration.md#费用与时间版本对照接口)
 
 - [只在提交交易时签名](council-integration.md#只在提交交易时签名) · 项目厅公开浏览、按地址显示操作、取消登录签名，[已确认](../development/council/project-council.md#co-0024)

@@ -18,6 +18,7 @@
 
 - [本地统一为一套 DEV](../README.md#本地统一为一套-dev)
 - [Vara 部署地址簿评审](../README.md#vara-部署地址簿评审)
+- [Agent Token 预授权结算](../README.md#agent-token-预授权结算)
 - [Provider 节点与资产交付](../README.md#provider-节点与资产交付)
 - [Council 合约管理台](../README.md#council-合约管理台)
 - [基础世界规则三项调整（扩区、时钟参数化、全费率分成可调与金库焚毁）](../README.md#基础世界规则三项调整扩区时钟参数化全费率分成可调与金库焚毁)

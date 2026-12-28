@@ -12,6 +12,8 @@
 
 2026-12-28 · [CO-0027](../README.md#co-0027) ABI 32 公开查询与管理边界。[验证](../../../../verification/council/README.md#co-0027) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
 
+2026-12-28 · [CO-0026](../README.md#co-0026) 直连项目厅刷新或返回时恢复同一账户，主动断开清除提示。[浏览器与 DEV 只读验证](../../../../verification/council/README.md#co-0026)通过，真实扩展待验收。
+
 2026-12-27 · [CO-0025](../README.md#co-0025) 已接入 4.4.0。两组各自显示进度与前后值，版本和原始依据按需核对。[本机回归](../../../../verification/council/README.md#co-0025)通过，待用户验收。
 
 2026-12-27 · [CO-0024](../README.md#co-0024) 精确锁定 Vara 4.3.0，按当前账户与记录显示办理入口。选址和核对免签，[浏览器与 DEV 只读回归](../../../../verification/council/README.md#co-0024)通过，真实钱包待验收。
@@ -65,6 +67,8 @@
 2026-12-26 · [CO-0011 素材 SDK 正式包](../../../../verification/council/contracts.md#co-0011)。22 项测试、普通和治理构建、test:dev、test:browser 均通过。覆盖 ABI 29 本地治理查询、断线重连、桌面与移动布局及 WebGL 后备。
 
 2026-12-26 · [CO-0011](../README.md#co-0011) 与 OPS-0020 完成 [Assets 1.0.1 自动发布及消费验证](../../../../verification/integration/sdk.md#素材-sdk-自动发布)。
+
+2026-12-27 · [CO-0012](../README.md#co-0012) 从 npm 锁定 Assets 1.1.0，双构建、导航、布局、加载恢复和 Pages 通过。[四仓联验](../../../../verification/integration/sdk.md#素材正式版与四仓升级)。
 
 2026-12-27 · [CO-0012](../README.md#co-0012) Council 835fab0 锁定素材 1.1.1，干净副本 44 项测试、双构建及浏览器通过。含并行改动的工作树另过 47 项和只读 DEV。[四仓联验](../../../../verification/integration/sdk.md#ast-0024)。
 

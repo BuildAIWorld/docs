@@ -24,6 +24,10 @@
 
 **Testing** · [地形与世界升级](../../../development/council/README.md#co-0027)，按[合约与分发顺序](../../../development/blockchain/frontier.md#bc-0621)执行。[验证](../../../verification/council/README.md#co-0027)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
 
+## CO-0026
+
+**Testing** · [刷新后恢复项目厅钱包](../../../development/council/project-council.md#co-0026)。[本机验证](../../../verification/council/README.md#co-0026)通过，待真实扩展体验验收。
+
 ## CO-0025
 
 **Testing** · [世界规则变更与生效进度](../../../development/council/project-council.md#co-0025)。[BC-0620](../blockchain/README.md#bc-0620) 已正式回读，[本机回归](../../../verification/council/README.md#co-0025)通过，待用户验收。
@@ -135,6 +139,8 @@ CO 负责独立静态平台。两个厅都可免登录查看。首期覆盖公�
 ## CO-0012
 
 2026-12-27 · [素材 1.1.1 发布与应用复验](../../../verification/council/README.md#co-0012)通过。
+
+2026-12-27 · [素材 1.1.0 发布复验](../../../verification/council/README.md#co-0012)通过。
 
 **Testing · 守望者与神殿**　[方案](../../../development/council/README.md#co-0012) · [本地验证](../../../verification/council/README.md#co-0012)通过，待用户验收，未发布。
 
