@@ -1,5 +1,25 @@
 # 世界议事厅开发方案
 
+## CO-0032
+
+[ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Council 锁定 Vara 7.0.0，验证七字段地块、地表批读、治理权限与 4178 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。
+
+## CO-0031
+
+[ABI 38](../blockchain/frontier.md#bc-0629) · 查询继续读取 SDK 目录和同块回包，移除可售位标签。World 提供发现者与优先截止，Land 提供产权。保持只读、坐标定位和原有权限。 [本地验证](../../verification/council/README.md#co-0031)。
+
+## CO-0029
+
+[ABI 37](../blockchain/frontier.md#bc-0626) · 核验地块定位、查询目录、版本识别及权限隔离，去掉旧世界切换。 仅本地隔离测试。
+
+## CO-0028
+
+[BC-0625 本地特许](../blockchain/frontier.md#本地联调边界) · 通过 /council 展示和定位地块地址，保留坐标查询、世界核验与原有治理权限。复验旧锁、非法输入和坐标往返。
+
+## CO-0027
+
+[BC-0621](../blockchain/frontier.md#bc-0621) · 议事厅锁定 Vara 5.0.0，核对新地址簿、十一角色与新增只读查询，保留会话及治理边界。验证类型、测试及构建。
+
 [CO-0025 世界规则变更与生效进度](project-council.md#co-0025)
 
 [CO-0024 只在提交交易时签名](project-council.md#co-0024)
@@ -26,7 +46,7 @@
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · Council 由 /council 同块读回上限、当前、开轮、排程和历史。五语展示购地格数、单次通勤步数和三项探索额度。按快照动态限制输入，五项纳入提案、差异和执行结果。见[验收](../../verification/council/README.md#co-0015)。
 
-当前使用 [ABI 31 五项限额](#co-0015)和 [Vara SDK 4.1.0 单钱包部署](../../verification/blockchain/releases.md#bc-0617)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
+[当前版本](#co-0032)沿用 [ABI 31 五项限额](#co-0015)，历史联验见 [Vara SDK 4.1.0 单钱包部署](../../verification/blockchain/releases.md#bc-0617)。以下保留 [ABI 29 治理入口](#治理入口迁移)与[独立验收](../../verification/council/contracts.md#co-0010)。原入口为[ABI 28 合约管理台](project-council.md#合约管理台) · [隔离联验](../../verification/council/contracts.md#合约管理台)。下文 M004 与六轮数据保留为历史范围。
 
 [独立仓](https://github.com/BuildAIWorld/council/blob/main/README.md) · [功能](../../requirements/functional/governance/project-console.md) · [技术边界](../../requirements/technical/project-console.md) · [看板](../../planning/boards/council/README.md) · [验收](../../verification/council/README.md)
 

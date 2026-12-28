@@ -1,5 +1,67 @@
 # 链与素材 SDK 联验
 
+## BC-0630
+
+2026-12-29 · [正式部署与兼容性](../../development/blockchain/deployments.md#bc-0630) · [合约核验](../blockchain/releases.md#bc-0630) · [Game Core](../packages/README.md#pkg-0012)。创始人签署单钱包世界创建、部署与启用。管理员按授权创建两个受保护发布标签，GitHub 提示创建规则的管理员例外，未修改规则或覆盖旧标签。应用只在本机升级，不提交或推送站点。
+
+- 用旧调用 `(plot: GenesisSnapshot['plots'][number]) => plot.sale` 分别编译。Vara 6.0.0 通过，7.0.0 报 TS2339。新版公开类型样例同时断言 `until` 有效、`sale` 不再存在。见[版本分级](../../requirements/technical/README.md#公共包语义化版本)。
+- 干净打包并隔离安装后，在 72064 验证治理权限、规则、限额和两端同世界。72138 读取半径 128 的整个创世区，游戏和议事厅使用同一终局哈希，确认 108 个独立坐标均无主、截止为 0、库存等于初储，合计 1558 木材与 550 矿石。
+- 共享节点未重置或重启。在 72160 的 `0x1fae29edff936f4db87810c1759a7ffce7a2c1fa782f87f15a0b665c8562e4a7` 校验四套世界各 11 个程序的初始化状态和代码 ID。ABI 32 单钱包 428 格、ABI 37 实验 388 格、ABI 37 单钱包 108 格、ABI 38 单钱包 108 格。各自的开放轮次截止均为 0。
+
+- 两包依次在 GitHub Actions 发布并通过 verify。本机初次读取时公开 npm 尚未更新，稍后再次读取精确版本，校验 SHA-512 并对比归档内容、独立安装和公开类型。使用 npm 版本在 72202 重新核验新世界和单钱包权限。三端锁定 Vara 7.0.0，Web 和 world-node 同时锁定 Game Core 0.8.0。Protocol 仍为 0.3.0。与上一版本相比，本机锁文件只改变上述直接依赖和各自的归档地址与摘要。
+- 72239 复查四套世界均无开放轮次，停止旧应用和转发器，继续使用同一 Gear。新的专用转发器加载 solo-38，并核对已启用的 World 与验签器。[Web](../web/README.md#fe-0044)、[Council](../council/README.md#co-0032)、[world-node](../world-node/README.md#wn-0022) 已重建并重启。浏览器重载 [游戏](http://127.0.0.1:4177/#/vara) 或 [议事厅](http://127.0.0.1:4178/#/project) 即可读取。未触发用户签名、首次购买或采集，未验证真实玩家订单及本轮次的信标提交。
+
+## BC-0629
+
+2026-12-29 · [规则与范围](../../development/blockchain/frontier.md#bc-0629) · [合约及 SDK](../blockchain/releases.md#bc-0629) · [Game Core 对照](../packages/README.md#pkg-0011) · [Web](../web/README.md#fe-0043) · [Council](../council/README.md#co-0031)。
+
+1. 用 ABI 38 清单生成 SDK，`node scripts/sdk-package.mjs` 生成私有候选。空 ESM 工程安装归档后，严格 NodeNext、ES2023 类型检查及普通和 DEV 两种条件的 sdk-types.mts 通过。两种条件均拒绝连接，未注入 ABI 37 绑定。
+2. 在临时工作副本运行 `npm ci --ignore-scripts` 和 `npm install --no-save` 安装候选，三端均使用 Vara 6.0.0-abi38.0。Web 与 world-node 同步使用本地 Game Core 归档，沿用 0.7.0 清单号，仅靠版本号无法区分公开包。确认三端 SDK 入口、两端 Game Core 输出与候选相符。三端 check 均通过，Web 150、Council 53、world-node 17 项，另验证 Web Pages、静态直连和 Council 专用构建。正式项目依赖和运行实例未切换。
+3. 最终打包 SHA-256，Vara 为 `66bc24c3fdf4e93abd96990a822ff775230370960ebd18b0994287c48f481b73`，Game Core 为 `70bf7bc3417cd791a98bdd91a5d05fb12b3504c34d4d1f39b29576640be5d1f0`。仅用于本地比对。无新世界绑定、端到端链上交易、网络费用或 4 亿格实存测试。正式 DEV 仍使用 [ABI 37](#bc-0628)。
+
+## BC-0628
+
+2026-12-29 · [合约及 SDK](../blockchain/releases.md#bc-0628) · [公共基础包](../packages/README.md#pkg-0010) · [当前地址](../../development/blockchain/deployments.md#bc-0628)。本轮授权创始人签署单钱包 DEV 创建与启用、专用 DEV 转发、链仓与公共包提交、合约 Release 和指定三个 npm 标签。按授权以管理员身份创建受保护标签，GitHub 返回创建限制豁免提示。没有改动规则、移动标签或本地发布 npm。应用仅本机锁版、重建与启动，未推送应用或修改联合版本清单。
+
+1. 先停旧预览、服务和转发器，确认三套世界均无开放轮次。正常停止唯一 Gear，确认进程和监听退出，再用原参数、原目录启动。创世与首块一致，重启前 70724 的区块哈希 `0xc289eb2ccbb55d4e68f47926e986f8e67858381523cd5121d302124428c7fc43` 重启后仍可查。70732 核对三套世界各 11 个程序的代码与初始化状态。ABI 32 旧世界 428 格、ABI 37 实验 388 格、ABI 37 单钱包 108 格。没有清链、转移角色、土地、余额或订单。
+2. 新转发器 `relay.mjs --solo` 指向新 World。三个应用均从 npm 锁定 Vara 6.0.0，Web 和 world-node 同时锁定 Game Core 0.7.0 与 Protocol 0.3.0。核对已安装版本及锁文件完整性，素材 1.1.1 自带依赖仍按其原锁隔离。先前 SDK 和实验脚本不参与部署。公开包空项目复测在 70761 同块核对 Web 与 Council 注册表、108 格、治理权限和三方费率版本 1。
+3. [Web](../web/README.md#fe-0042)、[Council](../council/README.md#co-0030)、[world-node](../world-node/README.md#wn-0021) 通过本机回归。入口为 [游戏](http://127.0.0.1:4177/#/vara)、[治理](http://127.0.0.1:4178/#/project) 和 [网络检测](http://127.0.0.1:3001/api/networks/vara)。均为本机回环，重载旧标签页后使用。未替用户签署创角、探索或治理操作。未在新世界实发信标或复测多人扩散。待用户钱包真机验收。
+
+## BC-0627
+
+2026-12-28 · [独立 ABI 37 部署](../blockchain/releases.md#bc-0627)后执行用户特许的本地隔离联验。使用 EXP-0007 归档的 Protocol 和 Game Core 候选，核对摘要，隔离安装并编译 SDK。新增非公开入口 diffusionDev，读取 check-37 日志后再次验证首块、ABI、代码、网格、目录与各程序角色。调用原 Foundation 交易构造和固定块查询。签名由 DEV 实验驱动执行。候选类型构建、方法头检查和链仓 187 项测试通过。普通地址簿、正式锁、应用及 npm 不变。[多人轨迹](../experiments/README.md#exp-0008)。
+
+## BC-0626
+
+2026-12-28 · [本地特许](../../development/blockchain/frontier.md#bc-0626) · [合约](../blockchain/releases.md#bc-0626) · [公共包](../packages/README.md#pkg-0009) · [Web](../web/README.md#fe-0041) · [Council](../council/README.md#co-0029) · [节点](../world-node/README.md#wn-0020)。
+
+Node 24.18.0。基础包先构建 Protocol，再构建 Game Core。四个临时工作副本按原锁执行 npm ci --offline --ignore-scripts，在临时依赖树装入匹配的本地候选归档。链仓测试用原 Git 对象只读验证历史选择器。另在空目录只安装三个候选 tgz，执行 sdk-types.mts 的严格类型检查、普通和 DEV 条件运行。旧绑定被拒绝，两个入口在缺少新绑定时均返回 WORLD_UNCONFIGURED。候选包只作隔离验证，正式依赖、地址簿与版本不切换。Protocol 与 Game Core 沿用本地源码中的版本字段，应按归档摘要识别，禁止按包号推定与公共注册表同版同字节。
+
+链仓 187 项通过。空目录安装后检查 /game、/council、/node 与 /networks 的实际 JS 输出和 Game Core 的 dist，未见 WorldSurface、Rounds.Evidence、WorldPlotNumbers、replayTerrain5 或 replayReveals 回退。历史清单、contracts/legacy 和回放工具仍保留。新目录、方法头、SCALE 回包、分块批量及单格缓存、活动原始页与截止、旧绑定拒绝、交易与治理权限在测试范围内。SDK 只核对活动结构、来源、次序及窗口，签名由链上验签器负责。Web 150 项、Council 53 项、world-node 17 项通过。Web 的 Pages 和本地静态构建、Council 构建通过，存在大包提示。未做真实客户端连接、链上实验或浏览器操作。源代码要求配套候选包，原应用锁无法代表本次联验。
+
+隔离产物见[实验包](../../experiments/simulation/activity.md#exp-0007)中的 SHA256SUMS 和测试日志。早期失败包括旧坐标假设、遗漏视口全局数、Council 公开类型缺少地址工具、脱离 Git 的历史选择器测试。补齐夹具和类型后在隔离副本复跑通过。
+
+## BC-0625
+
+2026-12-28 · [本地特许](../../development/blockchain/frontier.md#本地联调边界) · [合约与 SDK](../blockchain/releases.md#bc-0625) · [Protocol](../packages/README.md#pkg-0008) · [Web](../web/README.md#fe-0040) · [Council](../council/README.md#co-0028) · [节点](../world-node/README.md#wn-0019)。
+
+**隔离方法。** Node 24.18.0。各应用先用原锁执行 `npm run check`。另在系统临时区复制应用源码、测试及构建清单，各自执行 `npm ci --ignore-scripts --offline`。从 packages 打包 protocol，链仓构建后在 vara 执行 `node scripts/sdk-package.mjs` 并对其输出执行 `npm pack`。只在临时安装树中展开候选包，包含 Vara 的嵌套 Protocol 解析位置。保留原仓所有依赖声明、锁、ABI 32 地址簿与部署核验。候选归档沿用工作树版本字段，不能用作相同版本的公开制品或安装依据。实际发布前需按流程换版并精确锁定支持网格地址的 Protocol。
+
+**结果。** 两种依赖下 Web 150 项、Council 53 项、world-node 17 项和类型构建均通过。隔离候选另通过严格 NodeNext SDK 类型检查、默认及 DEV 条件入口检查、Web Pages 隔离和直连静态构建、Council 治理构建。Vite 提示部分分块超过 500 kB。用 Web 的 atlasData.plotLookup 和 Council 的 land/plotLookup 分别接入候选 /game 和 /council，交叉取单轴 −524288、−1025、−1024、−129、−128、−65、−64、−1、0、63、64、127、128、1023、1024、524287，256 对双向一致。拒绝七位、九位、大写、前置空格、非法字母和外区前缀。世界绑定不匹配时拒绝解析完整地址。
+
+**限制。** ABI 36 的签名和视口在离线样本上验证。未签名、部署、重置、切换绑定、提交或发布。未做新版真实交易、浏览器操作验收、吞吐、内存页、执行 Gas、物理分片与故障恢复测试。用户授权仅限本地。正式交付仍按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)。
+
+
+## BC-0621
+
+2026-12-28 · [合约与分发](../blockchain/releases.md#bc-0621) · [离线回放](../packages/README.md#pkg-0007) · [Web](../web/README.md#fe-0039) · [Council](../council/README.md#co-0027) · [world-node](../world-node/README.md#wn-0018)。
+
+新单钱包世界同链启用，保留旧世界。发布合约后才更新 SDK。Actions 演练、受保护标签、公开注册表 verify、独立安装均通过后升级消费端。Web 与节点的四包版本和完整性逐项一致，Assets 1.1.1，Protocol 0.2.1，Game Core 0.6.0，Vara 5.0.0。议事厅 Vara 与两端相同。客户端只选网络。节点登录与链身份不依赖游戏世界。
+
+- SDK 安装包同块读取 DEV，游戏与议事厅均为 388 格。正式 Game Core 复算终局 Gear 43604 `0x6684093e12399e6e552af76b79c8a6727c57e3a7ed4b4b2536a7c170a4f2d979`，两个世界合计 566 格与候选回放逐格一致。单钱包世界 7 个签名及轮次输入在 Gear 43573 再次核验，与 Gear 43377 相同。超时轮未生成。Gear 43746 通过公开 /game 再查全部 388 格和七轮证据，逐格核对原始角点、趋势、高程、起伏、地类、混合标识、水口、流向、林型、湿度、林矿指标、初始资源及轮次，逐轮核对封单时间、信标号、签名与种子，全部一致。
+- 使用同一现有 9944，未重置。五钱包由链仓 DEV 负载脚本实际签名，测试世界另用八个测试钱包。浏览器使用访客模式和合成钱包回归，未使用个人扩展签名。两个站点仅更新本机直连构建，未发布 Pages 或主网。
+- 回退须恢复原版本应用和锁文件并重建，旧部署保留原账本与居民。不得向旧世界回填新水位、订单和居民。运行信标转发见[单节点操作](../../development/blockchain/vara/vara.md#本地单节点操作)。
+
 ## BC-0620
 
 2026-12-27 · [Vara 4.4.0](../blockchain/releases.md#bc-0620) 正式回读后，[CO-0025](../council/README.md#co-0025) 已本地精确锁版。公开 tgz、候选、演练、正式 verify、独立空缓存安装和 Council 锁文件的 SHA-512 一致。来源证明匹配发布标签与提交。独立安装运行 sdk-smoke.mjs，在原有 DEV 的 Gear 40637 核实三份记录、发言窗口、费用和历史差异，与候选一致。

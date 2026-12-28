@@ -1,5 +1,21 @@
 # M004 · 基础世界与业务合约架构
 
+## BC-0629
+
+[全地形首售](../requirements/functional/land/exploration.md#全地形首售)沿用坐标键和地表 6。World 按[共享总量](../requirements/technical/architecture.md#bc-0629)限制揭晓并给出优先截止高度。Land 在处理请求时校验确权、库存和采集资格。创世直接开放。SDK 按新代码清单读原貌和产权，Game Core 独立复算，Web 与 Council 不自行解码。[ABI 38 布局与验证](../development/blockchain/frontier.md#bc-0629)。
+
+## BC-0626
+
+[ABI 37](../development/blockchain/frontier.md#bc-0626) 统一网格 2。环境和 World 共享同一解码。WorldTiles 提供原貌，Land 仍负责可变产权，ClosedRound 负责抽签证据，WorldActivity 负责额外活动与地形种子。重建信标回调，原验签与超时条件保留。SDK 只认新清单，Game Core 自行复算地表 6。
+
+## BC-0625
+
+[World](../development/blockchain/frontier.md#bc-0625) 以坐标键负责原貌及揭晓位图，Land 以同键负责权属、可采量和整备。分区是查询及未来路由边界，不赋予第二个写入者。地址由 [Protocol](../development/packages/README.md#pkg-0008) 在链下计算。Vara SDK 负责固定世界和最终块、按视口读取、核对分批结果及作废缓存。应用只请求已发布 SDK 的业务视图，不拼装 ABI。跨分区写入上线前须证明共享顶点和水路唯一、容量预留与扣池幂等、失败可恢复、最终事件可重建索引。
+
+## BC-0622
+
+独立 ABI 33 由 Resident 和 Land 单写各自终态，单向通知 World。World 只追加合格记录，不能代办业务或修改库存。链仓按最终块导出凭据，实验仓只读固定导出，不依赖兄弟源码。应用绑定仍为 ABI 32。[接口与版本](../development/blockchain/frontier.md#bc-0622) · [实验](../experiments/simulation/activity.md)
+
 [里程碑](../planning/milestones/M004-world-contracts.md) · [基础协议](../requirements/technical/protocol-foundations.md) · [目标程序与消息](../development/blockchain/M004.md) · [仓库边界](boundaries.md)
 
 **本机 DEV 已部署十程序。** [部署与联验](../verification/blockchain/M004.md#bc-0608-七程序与十程序入口)覆盖完整世界和临时无章程静态世界。创世由部署工具编排，出生由 Resident 登记，治理由 Governance 裁决。沿用 [M001](../verification/blockchain/handoff.md) 的权利和物理约束。`6852d7b` 为拆分前的对照版本。已有验证范围不代表全部功能矩阵已验收。

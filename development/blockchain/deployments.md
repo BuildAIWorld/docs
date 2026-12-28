@@ -1,8 +1,48 @@
 # Vara SDK 多网络与世界地址簿
 
+## BC-0630
+
+2026-12-29 · 已确认 [ABI 38 正式 DEV 换版](../../notes/deployment.md#abi-38-正式-dev-换版)。仅共享 9944，复用已验证的 ABI 37 信标程序，时空抽样域不变。新建 solo-38 单钱包世界，原创始人创建延迟 Pure、部署并启用，专用转发账户处理信标及超时。校验新地块回包、108 格创世、零优先截止、产权库存、总池和跨端同块读取。保留旧世界和历史证据。
+
+按[版本规则](../../requirements/technical/README.md#公共包语义化版本)，Vara 6.0.0 的 /game 快照声明必有 sale，7.0.0 删除此字段，/council 地块行变为七项，/node 校验新版清单，/networks 保持调用形式。Game Core 在 0.x 移除 sale 和 public 返回状态，升至 0.8.0。Protocol 0.3.0 不变。锁定地址簿修订 7。两包已依次回读通过，三端已[本机切换并联验](../../verification/integration/sdk.md#bc-0630)。[合约发布和程序证据](../../verification/blockchain/releases.md#bc-0630)。
+
+| 对象 | ABI 38 单钱包 |
+| --- | --- |
+| 世界 | `0xd686209ee47c64e7b847666f256bcdf56315fd1ab0f1b558038959899aa53d5c` |
+| 注册表 | `0xc2c54bff9ec78210472fd11ff74ca58354e80c26bcd58da89ec4124ddae4bb08` |
+| 延迟 Pure | `0x22107f272132b76c26bc79644f5c49ce4f7482aa0df5672f12a6e752519b2603` |
+| World | `0xc693eab7e43878a564bdb6236ef3ed859bd5c40fa988bbaf8f791dc374b3d7af` |
+| Land | `0xbc07c4e4f8191127b050d773bad3a08b8ff6e22c93fd2bd1a310d5447204c24a` |
+
+## BC-0628
+
+2026-12-29 已确认[正式 DEV 换版及验收](../../notes/deployment.md#abi-37-正式-dev-换版)。同链新建 ABI 37 单钱包世界，延迟 Pure 及独立 solo-37 日志，使用 ABI 37 验签器与回放规则。旧绑定及实验世界只留档。合约发布、基础包与 SDK 回读、三端本机锁版和单节点重启依次验收。**ABI 37 绑定** · Protocol 0.3.0、Game Core 0.7.0、Vara 6.0.0 地址簿修订 6。[三端联验](../../verification/integration/sdk.md#bc-0628)通过，待用户真机验收。
+
+[Release](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v37-solo) 已在 9944 上启用。[链上证据](../../verification/blockchain/releases.md#bc-0628)。这套地址由 SDK 在构建时绑定，调用方只选择网络。
+
+| 对象 | ABI 37 单钱包 |
+| --- | --- |
+| 世界根 | `0xa746a2750d91918564f7e08c063fe6541dff3920fc4df5e94bd16a9706339d46` |
+| 注册表 | `0xe9544911f07d2475fd2a8e705be1297a793721478b781bfff4a957c22c3416ae` |
+| World | `0x3d156ff28543ab3f623979992e71f11d1854ea2be4dc34585c16c899f57c1652` |
+| 验签器 | `0x7efdd7a476bf1689cb57619c3f8e7a69e5b2dd504ea422b88d3b7475c88483f3` |
+| Pure | `0x4c41a6ca273e149f4f38db6b7334140bb88b3fa0c51ab9d5858c55d07394802f` |
+
+## BC-0627
+
+**独立测试绑定** · [EXP-0008](../../experiments/simulation/activity.md#exp-0008) 使用共享本机 9944 和公开 DEV 账户。ABI 37 世界根 `0x698cc4d0b38a61db7a204bf27cb895b0a116c4234b7aa41ed83a8e2f0d6fd4b7`，World 程序 `0xcdaa3af1636bfe65dc30fbfd484d84d88efa8cf38baf2c807d092bb720b5f66d`。仅由隔离 SDK 依据本地已核验日志加载。[部署记录](../../verification/blockchain/releases.md#bc-0627)。保留原 ABI 32 应用地址簿和独立 ABI 33。
+
+## BC-0622
+
+**独立测试绑定** · [ABI 33](frontier.md#bc-0622) 与原 ABI 32 共用本机 9944。世界根 `0x092ffa30a413237c188f01a4bcccefc262ab2424cbda2fbba2c04c0c34f71f90`，World 程序 `0x5251919a7ed680430756f07c0db7f1020d8fa0676cd8dda0257d4c44778710fb`。十一程序地址和代码、验签器、验证块及原绑定见[独立部署证据](../../verification/blockchain/releases.md#bc-0622)。仅供链仓脚本按独立日志读取，未加入 SDK 网络选择表。停用只需停止专用驱动，保留日志和原有单钱包转发。
+
+## BC-0621
+
+**历史绑定** · [地表 5](frontier.md#bc-0621)采用 ABI 32、地址簿修订 5 和 Vara SDK 5.0.0。新部署核验十一程序及 World 内绑定的独立验签器。SDK 在合约发布后生成请求头和查询目录，针对 Witness 核验轮次、来源时间、签名字节及结算先后关系，读取 Watershed。合约执行验签，链仓复算工具另行核验签名、轮次摘要与每格证据。三端只更新公开依赖。沿用单钱包创世、历史世界隔离和同版本回退。实施状态见[验证](../../verification/blockchain/releases.md#bc-0621)。
+
 ## BC-0616
 
-**当前绑定** · [Vara 4.0.0](../../verification/blockchain/releases.md#bc-0616) 使用地址簿修订 4，唯一 DEV 选择 ABI 31 十一程序单钱包世界。沿用 [BC-0614](#bc-0614) 的签名与角色约束。应用只指定环境。旧版居民、产权、订单及授权留在原世界，禁止跨世界重播。回退需共同恢复相应锁文件和构建。见[限额迁移](capacity.md#bc-0616)与[三端读回](../../verification/integration/capacity.md#bc-0616)。
+**历史绑定** · [Vara 4.0.0](../../verification/blockchain/releases.md#bc-0616) 使用地址簿修订 4，唯一 DEV 选择 ABI 31 十一程序单钱包世界。沿用 [BC-0614](#bc-0614) 的签名与角色约束。应用只指定环境。旧版居民、产权、订单及授权留在原世界，禁止跨世界重播。回退需共同恢复相应锁文件和构建。见[限额迁移](capacity.md#bc-0616)与[三端读回](../../verification/integration/capacity.md#bc-0616)。
 
 ## BC-0614
 

@@ -1,5 +1,19 @@
 # 跨模块联合验收
 
+[BC-0630 ABI 38 正式 DEV 换版](sdk.md#bc-0630)
+
+[BC-0629 ABI 38 隔离候选联验](sdk.md#bc-0629)
+
+[BC-0628 正式 DEV 换版与重启](sdk.md#bc-0628)
+
+[BC-0627 私有 DEV 测试绑定联验](sdk.md#bc-0627)
+
+[BC-0626 ABI 37 无绑定候选联验](sdk.md#bc-0626)
+
+[BC-0625 坐标地址与三端隔离验证](sdk.md#bc-0625)
+
+[BC-0621 地表 5、未来信标、DEV 多钱包探索和三端联验](sdk.md#bc-0621)
+
 [BC-0620 Vara SDK 4.4.0 与 Council 规则变更](sdk.md#bc-0620)
 
 [BC-0619 Vara SDK 4.3.0 与 Council 免签选址](sdk.md#bc-0619)

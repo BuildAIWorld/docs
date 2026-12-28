@@ -2,6 +2,23 @@
 
 [讨论目录](README.md) · [玩家端接入](../development/web/integration.md#玩家入口迁移) · [已验证范围](../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
+## ABI 38 正式 DEV 换版
+
+2026-12-29 · 已确认部署及两包发布授权。[BC-0630](../development/blockchain/deployments.md#bc-0630)。沿用 [ABI 37 正式 DEV 换版](#abi-37-正式-dev-换版)单钱包、[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)和[全地形首售](../development/blockchain/frontier.md#bc-0629)。仅现有目录，不重置链，不迁移旧世界居民、地块、资产和订单。保留原部署、实验与证据。新世界从 108 格创世开始。
+
+1. blockchain/vara 现有 scripts、contracts、test 校验 ABI 38 十一程序和既有验签器。适配正式创建、启用、七字段创世页、下标 5 的初储、独立 solo-38 日志、证据、校核、信标转发与回放。验证 4 亿容量、64 亿木材及 32 亿矿石总池、108 格交付、创世无优先期及治理角色。仅在共享 9944 使用与 ABI 37 相同的本机创始人受保护钱包签署延迟 Pure 创建、合约部署及启用，专用 DEV 转发账户签署信标与必要的过期清退。只读验收，不替玩家创角或交易。
+2. 仅按本版文件和片段提交、推送 blockchain 与 packages 的 main。合约独立提交、CI 和部署核实后创建 GitHub vara-contracts-v38-solo Release，附公开绑定、清单、Wasm 和脱敏证据。SDK 候选与合约提交隔离。合约发布后依次发布 Game Core 0.8.0（去除可售位）和 Vara SDK 7.0.0（地址簿修订 7，新世界及新回包）。沿用 Protocol 0.3.0。逐包测试、干净构建、审包、空项目安装与类型、GitHub Actions 演练后推送受保护标签 game-core-v0.8.0、vara-sdk-v7.0.0。等待 npm 回读并比对摘要和安装结果。失败不推进，不覆盖已发标签或版本。
+3. npm 验证后本机 Web、Council、world-node 精确锁定正式版本，验证图例、操作、批读和同块查询。重建并重启应用和转发器，保持原节点运行，核对 9944、3001、4177、4178 及浏览器实读。旧构建与地址保留回退。本轮应用及 docs 仅本机更新，不推送应用、站点及无关工作，不动论文和实验仓。
+
+## ABI 37 正式 DEV 换版
+
+2026-12-29 · 已确认实施，跟踪见 [BC-0628](../development/blockchain/deployments.md#bc-0628)。沿用[单钱包治理](../development/blockchain/deployments.md#bc-0614)、[地表 6](../development/blockchain/frontier.md#bc-0626)、[单节点](../development/blockchain/vara/vara.md#本地单节点操作)和[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)。仅在现有目录实施，正式入口从 ABI 32 换到新建单钱包世界，保留旧部署、独立实验世界和历史证据。不迁移居民、土地、订单或余额，不重建链，不改论文。
+
+1. 链仓在现有 vara/scripts、contracts、test 中对齐正式部署、取证、转发与回放。复核十一程序、地表 6、网格 2、取样 4 和已部署的 ABI 37 验签器。保留旧版独立清单和日志。单钱包沿用 ABI 32 创始人公开地址 `kGmCsgqEPmJsa7SJ3Nt6L1RoygARCg4jojdJTNASjhhPKeABM`，仅用本地受保护密钥签署 DEV 延迟 Pure 创建、部署和启用。沿用专用 DEV 转发账户签署信标转交及必要的过期清退。核验首块、终局上传、治理角色、空委员会、108 格创世和总池，保留部署记录。验收只读，不替用户创角、下单或消耗新区。
+2. 仅提交、推送本版所需的链仓与基础包变更至各自 main，发布 GitHub `vara-contracts-v37-solo`，附公开清单、Wasm、绑定及脱敏证据。合约发布前隔离既有本地 SDK 候选，避免提前混入。基础库按 Protocol 0.3.0、Game Core 0.7.0 的顺序换版，链仓在合约发布后将正式 SDK 绑定至修订 6，Vara 6.0.0。分别执行测试、空项目安装、GitHub Actions 演练、受保护标签发布及 npm 摘要与安装回读。禁止本机直接发包。
+3. 正式包回读后，Web、Council、world-node 在本机按实际依赖精确锁版，更新网格、视口、批量读取、地表、活动与 DEV 验收接口。三端测试、构建和同链只读联验。保留既有应用工作，应用和文档本轮仅本地更新，不推送站点。若需官方仓外部发布另行授权。
+4. 依次停止依赖服务、正常停止唯一 Gear，确认退出后按原程序、原参数和原数据目录重启，核验首块与继续出块。启动新版转发器、world-node、Web 与 Council。验收 9944、3001、4177、4178 的实际服务、同世界绑定与浏览器读取。若失败停在相应阶段，保留原链及旧构建或按旧锁还原服务，不强推、不覆盖已发版本。
+
 ## 单钱包创世与各端同步启用
 
 2026-12-27 · 已确认实施，见 [BC-0614](../development/blockchain/deployments.md#bc-0614)。仅限本机 Vara DEV，沿用[单节点约束](../requirements/technical/README.md#本地只运行一套-dev)、[单钱包创世](../requirements/technical/world-registry.md#单钱包创世与职务变更)与[项目财务方案](../development/blockchain/vara/vara-project-control.md)。本项独立于下方 FE-0027，不启用运行时换址。

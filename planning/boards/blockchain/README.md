@@ -1,5 +1,45 @@
 # 区块链看板
 
+## BC-0630
+
+2026-12-29 · [验证通过](../../../verification/blockchain/releases.md#bc-0630)，待用户验收。[正式 DEV 换版](../../../development/blockchain/deployments.md#bc-0630)，同链部署、合约发布、地址簿修订 7 和两包联验。
+
+## BC-0629
+
+2026-12-29 · 全地形首售、容量与未售地采集。[本地验证通过](../../../verification/blockchain/releases.md#bc-0629)，待用户验收。[方案](../../../development/blockchain/frontier.md#bc-0629)。正式部署和分发另行授权。
+
+## BC-0628
+
+2026-12-29 · [验证通过](../../../verification/blockchain/releases.md#bc-0628)，待用户验收 · ABI 37 单钱包正式 DEV、合约 Release 与 SDK 6.0.0。[换版依据与验收](../../../development/blockchain/deployments.md#bc-0628)。
+
+## BC-0627
+
+**Testing** · [ABI 37 测试部署](../../../verification/blockchain/releases.md#bc-0627)与私有 SDK 绑定完成。[多人实测](../../../verification/experiments/README.md#exp-0008)待验收。保留正式地址簿，未发布。
+
+## BC-0626
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。World、Environment、验签器与 SDK 单版接口[本地验证](../../../verification/blockchain/releases.md#bc-0626)通过，待验收。未部署或发布。
+
+## BC-0625
+
+**Testing** · [坐标地址与分块读取](../../../development/blockchain/frontier.md#bc-0625)。[本地验证](../../../verification/blockchain/releases.md#bc-0625)通过，待验收。未部署或发布。
+
+## BC-0624
+
+**Testing** · [STDiff 与 World 等价精简](../../../development/blockchain/frontier.md#bc-0624)。ABI 35 [本地构建与回归](../../../verification/blockchain/releases.md#bc-0624)及[两组正交检验和原始订单回放](../../../verification/blockchain/releases.md#全目录复核)通过，待用户验收。未部署或重置。
+
+## BC-0623
+
+**Testing** · [World 编号双向索引和 STDiff 正交因子](../../../development/blockchain/frontier.md#bc-0623)。ABI 34 [合约构建与本地验证](../../../verification/blockchain/releases.md#bc-0623)通过，待用户验收。按授权不部署或切换应用。
+
+## BC-0622
+
+**Testing** · [独立 ABI 33](../../../development/blockchain/frontier.md#bc-0622) 已在共享 DEV 新根[部署、复算并核查旧绑定](../../../verification/blockchain/releases.md#bc-0622)。[13 轮实验](../../../experiments/simulation/activity.md#实测结果)通过，待用户验收。无发布或应用切换。
+
+## BC-0621
+
+**Testing** · [封单后信标与地表 5](../../../development/blockchain/frontier.md#bc-0621)。先合约后分发及三端联验。[验证](../../../verification/blockchain/releases.md#bc-0621)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
+
 ## BC-0620
 
 **Testing** · [4.4.0 发布回读通过](../../../verification/blockchain/releases.md#bc-0620) · [规则版本对照](../../../development/blockchain/README.md#bc-0620) · [4.4.0 条件发布](../../../development/devops/README.md#ops-0020)。

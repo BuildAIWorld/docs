@@ -1,5 +1,13 @@
 # 实验模块开发指南
 
+## EXP-0008
+
+[五人扩散](../../experiments/simulation/activity.md#exp-0008)复用链仓部署、实验签名与证据采集工具。仅通过隔离 SDK 的真实交易入口取得轨迹。用 Game Core 逐格复核后按首个创世区重绘，时间轴对齐指定信标的计划时间。见[数据与复现边界](../../verification/experiments/README.md#exp-0008)。
+
+## EXP-0007
+
+[ABI 37](../blockchain/frontier.md#bc-0626) · 用本地固定输入对照地形，按 EXP-0007 保存可重绘数据与消融结果。 仅本地隔离测试。
+
 [实验索引](../../experiments/README.md) · 源码与命令（`experiments/README.md`） · [看板](../../planning/boards/experiments/README.md) · [复测](../../verification/experiments/README.md)
 
 ## 运行和依赖

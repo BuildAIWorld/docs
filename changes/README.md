@@ -1,5 +1,59 @@
 # 需求与技术变更记录
 
+## BC-0630
+
+2026-12-29 · [正式 DEV 换版](../development/blockchain/deployments.md#bc-0630) 与[版本分级](../requirements/technical/README.md#公共包语义化版本)。发布前比较公开类型及行为，按兼容性决定主、次和补丁版本。ABI 38 移除地块字段，旧世界需原客户端，保留单独绑定，不迁移业务状态。
+
+[正式发布与本机联验](../verification/integration/sdk.md#bc-0630)通过，待用户验收。
+
+## BC-0629
+
+2026-12-29 · [需求](../requirements/functional/land/exploration.md#全地形首售)取消随机不可售及永久公地，所有地形可按格购买，待售地在优先期后开放采集。Vara 按经济预算由约 397.66 亿格降至 4 亿格。[技术](../development/blockchain/frontier.md#bc-0629)统一总池、移除可售字段，旧版回包不兼容，旧部署保持原规则。[隔离联验通过](../verification/integration/sdk.md#bc-0629)，待验收。
+
+## BC-0628
+
+2026-12-29 · DEV 部署与分发 · [已确认方案](../development/blockchain/deployments.md#bc-0628)。ABI 32 旧世界留在原地址，新入口使用独立的 ABI 37 单钱包世界。地表 6 和网格 2 需要同步更换公开包和客户端。无业务状态迁移，旧包仍对应原部署，禁止混用。
+
+## BC-0626
+
+2026-12-28 · [需求](../requirements/functional/land/exploration.md#新世界地形生成)消除矿量和森林同源重复影响。为消除旧键分支和重复种子字段，[技术](../development/blockchain/frontier.md#bc-0626)统一网格 2，删四个接口，同步验签器。历史回放使用原版本，新世界不能复用旧绑定。用户确认并特许提前本地验证。[本地验证通过，待验收](../verification/blockchain/releases.md#bc-0626)。原版本不迁移，不切换发布绑定。
+
+## BC-0625
+
+2026-12-28 · **需求**　[地址与分块读取](../requirements/functional/land/exploration.md#坐标与展示编号)取代按揭晓先后编号，允许定位未知格，失去链上序号双查。**技术**　[World ABI 36](../development/blockchain/frontier.md#bc-0625) 去掉索引写入，保留原坐标键，与 [Protocol](../development/packages/README.md#pkg-0008) 的八位展示码隔离。为扩区减少重复状态和全图读取。旧 SDK 与 ABI 35、36 都不能直接互用。本次特许提前做 [SDK 和应用隔离验证](../verification/integration/sdk.md#bc-0625)，原锁和绑定不动。正式交付仍按原序。已确认，进度见[合约](../planning/boards/blockchain/README.md#bc-0625)和[协议](../planning/boards/packages/README.md#pkg-0008)。
+
+## BC-0624
+
+ABI 35 已确认删除 Territory 第三项及 Origin 末项的常量零，不兼容旧 SDK 的元组解码。World 独立换版，现用 SDK、应用和历史绑定不切换。
+
+2026-12-28 · [STDiff 等价执行](../development/blockchain/frontier.md#bc-0624)。正交性保留在算法与验证层。合约改为直接提供逐格向量，去除投影后立即还原的开销。展示号复用地块表反查，删除旧地表测试生成器和过时的选种状态。沿用[编号与业务隔离](../requirements/technical/architecture.md#时空变量的单一来源)，旧记录可按原版回放。仅本地合约和测试。
+
+## BC-0623
+
+2026-12-28 · 需求 [World 保存自增展示号与坐标的双向映射](../requirements/functional/land/exploration.md#坐标与展示编号)，免去按历史推导。技术 [STDiff 正交因子和精确还原](../development/blockchain/frontier.md#正交因子与还原)已确认。为保持全部现有游戏结果，撤回前稿更换计算编码、业务次序和气象生态参数的提议。保留时间与空间的交互，单列验证其与主效应的正交性。ABI 34 仅给 World 增补只读服务，旧绑定、回放和三端不变。[本地实现与验证](../verification/blockchain/releases.md#bc-0623)通过，未部署。
+
+## STDiff 与展示编号
+
+2026-12-28 · 已确认方向，未实施。功能上，[展示 ID](../requirements/functional/land/exploration.md#坐标与展示编号)按成功揭晓顺序自增，未知格先按坐标定位。技术上，[时间随机先产生种子，空间连续再消费种子](../development/blockchain/frontier.md#两条链路的因变量)。局地天气另行观测。下一版用世界内坐标对替代旧格号作为所有地块计算的位置键，避免展示号影响抽样、排序和资产。与前稿相比，旧版格号不再承担下一版的取样选择。新编码可能改变地形和抽签结果，须单独版本化。ABI 32、33 沿用原绑定和原回放。详见[编号对照](../notes/vara-terrain.md#同块次序与自增编号)。
+
+## 时空计算简化
+
+2026-12-28 · 技术约束。此前地表 5 允许起伏既提高矿带又直接增加矿量，气象版本 1 允许区域场既调整雨季相位又直接修正云量。下一版要求[同一效应只贡献一次](../requirements/technical/architecture.md#时空变量的单一来源)，明确揭晓、扩展、观测的输出，减少重复计算。保留固定格号与既有交易顺序规则。[候选方案](../development/blockchain/frontier.md#时空计算简化方案)待评审，未改变 ABI 32、33 或天气算法版本，无部署、迁移或客户端升级。原结果和[对照依据](../notes/vara-terrain.md#固定样本复核)继续保留。
+
+## BC-0622
+
+2026-12-28 · 已确认，仅本机独立测试世界。为使非探索居民可通过交易参与，[行为](../requirements/functional/land/exploration.md#abi-33-交易参与)从仅行程扩至四类成功业务。[技术](../development/blockchain/frontier.md#bc-0622)从共用抽签种子改为地形另派生，追加来源日志与 World 确认查询，保留原取样和验签。旧世界按 ABI 32 回放，无迁移、无应用升级。[部署证据](../verification/blockchain/releases.md#bc-0622) · [实测结果](../experiments/simulation/activity.md#实测结果)
+
+## BC-0621 未来信标与渐进地形
+
+2026-12-28 · 两条产品准则不变。用户授权将实验推进至本机 DEV。[技术变更](../development/blockchain/frontier.md#bc-0621)解决旧随机源早知与陡坡过密，部署独立新世界，旧版数据留在原程序。[ABI 32 与 Vara 5.0.0 已发布](../verification/blockchain/releases.md#bc-0621)，[game-core 0.6.0](../verification/packages/README.md#pkg-0007)保留旧回放。[三端联验](../verification/integration/sdk.md#bc-0621)限本机 DEV，探索需要传递公开证明。
+
+## EXP-0005 渐进地形实验
+
+2026-12-28 · 实验技术。为区别水口接通与水位接续、执行时刻与来源可知时刻，新增[可选河槽和取样时序](../experiments/simulation/terrain.md#第三轮水位与取样时序)，保留原输入与命令。[第三轮结果](../verification/experiments/README.md#第三轮水位与取样时序)待验收。仅限离线实验，未改链上规则、合约、SDK 或数据。
+
+2026-12-28 · 实验技术。为检验首次揭晓和历史接续，保留旧大陆推演，新增[独立离线对照](../experiments/simulation/terrain.md)。从首版同步平滑改为对无同批相邻顶点的扰动单独限幅，减小分批敏感性。[复测](../verification/experiments/README.md#exp-0005)待验收。正式规则、合约、SDK 与历史数据均未变更，无需迁移。
+
 ## BC-0620 规则版本对照
 
 2026-12-27 · [技术已确认](../requirements/technical/project-console.md#bc-0620)。从前端手工核对原始记录改为 SDK 统一对照和报告缺失，避免 ABI 元组泄漏到界面。4.4.0 兼容原部署，[正式回读通过](../verification/integration/sdk.md#bc-0620)，仅 Council 锁版。

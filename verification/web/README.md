@@ -1,5 +1,31 @@
 # Web 前端验证
 
+## FE-0044
+
+2026-12-29 · [同链联验](../integration/sdk.md#bc-0630) · [游戏](http://127.0.0.1:4177/#/vara) · 正式锁执行 npm ci、check、Pages 与直连构建。150 项通过，直连重建时再次测试，读取 ABI 38、修订 7、网格 2、地表 6 和 4 亿容量。Chrome 1366 × 900 与 390 × 844 实读共享 9944，12 个发源地、无主与挂牌图例、首个发源地的“公开出售 · 可采集”及合计库存 1558 / 550 一致。小屏上展开的预览工具会遮到部分地图，可关闭预览。无玩家写入。
+
+## FE-0043
+
+2026-12-29 · [隔离联验](../integration/sdk.md#bc-0629) · [地图与地块详情](https://github.com/BuildAIWorld/web/tree/main/src/features/genesis)使用隔离候选依赖，`npm run check` 150 项通过，含五语图例。Pages、静态直连构建通过，有大包体提示。未连接真实钱包，未做本轮手机截图或成交回执验收。
+
+## FE-0042
+
+2026-12-29 · [联合验证](../integration/sdk.md#bc-0628)。npm ci、check 150 项、Pages 和直连构建通过，预检 ABI 37、修订 6、网格 2 和地表 6。实际 Chrome 连接 9944，展示 12 个发源地。游客选择 (-91,-80) 后看到 9 格、地块码 7zzzzm92、地形及两类资源，未触发签名。快照 world 按创世哈希与注册表拼接核对，独立记录 SDK 世界根。
+
+## FE-0041
+
+2026-12-28 · [候选 SDK 视口、展示码和探索](../../development/web/README.md#fe-0041) · [隔离条件](../integration/sdk.md#bc-0626)。useGenesis、atlasData 和 Wilderness 直接读取候选视口、全局已揭晓数与地址工具。检查零键、越界选格、跨原中心区通勤、价格更新和剩余容量。更新旧坐标与总数夹具后 `npm run check` 150 项通过，build:pages 和 build:static 均通过。未对未部署的新世界做浏览器验收。
+
+## FE-0040
+
+2026-12-28 · [地块地址、视口和探索边界](../../development/web/README.md#fe-0040) · [隔离环境与限制](../integration/sdk.md#bc-0625)。useGenesis、atlasMap、Wilderness、travel 和 viewport.test.ts 覆盖合并请求、局部视口、全局数量与越界行程拒绝。原锁和隔离候选的 `npm run check` 各 150 项通过，候选另过 Pages 和直连构建。未对新合约做浏览器验收。
+
+## FE-0039
+
+2026-12-28 · [游戏端](../../development/web/README.md#fe-0039) · [同链联验](../integration/sdk.md#bc-0621)。Vara 5.0.0 与 Game Core 0.6.0，Node 24.18.0。npm ci --ignore-scripts、npm run check（148 项）、带 README 指定 VITE_WEBSITE_URL 的 build:pages 隔离检查与 preview:direct 静态构建均通过。首轮遗漏该构建变量，按说明设置后通过。Vite 仍有大分块提示。test/verify-dev.mjs 读到地表 5，(−100, −97) 河口向东，出口 2.8 m。
+
+在 4177 使用 Chrome 简中访客，从创世发源地 01 到 (−102, −91)，五名居民。点击 (−104, −91)，桌面 1440 和窄屏 390 均读到河流、地面 2.6 m、起伏 0.3 m、水位向南从 2.6 到 2.5 m，页面宽度未超出视口。旅程测试覆盖第二次取样后待证、超时和跨客户端水口缓存隔离。另在 390 像素宽的合成页面切换五种语言和登记、取样、等待、离线、超时、揭晓六种状态，待证提示无水平溢出。浏览器本轮没有签名，3D 模型和旧世界没有迁移。
+
 ## FE-0038
 
 2026-12-27 · [Game 钱包与账户展示](../../development/web/README.md#fe-0038) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过 146 项、类型检查与普通构建，build:static 直连和 build:pages 隔离检查通过。test/direct.test.ts 验证钱包别名、完整复制值和原始证明字段。导航测试发现离线示例缩写需保留，已恢复兼容并复验。未使用真实钱包。

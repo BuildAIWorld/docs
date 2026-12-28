@@ -1,5 +1,29 @@
 # 世界议事厅验收计划
 
+## CO-0032
+
+2026-12-29 · [同链联验](../integration/sdk.md#bc-0630) · [议事厅](http://127.0.0.1:4178/#/project) · 正式锁 npm ci、check 53 项、专用构建、test:browser、test:dev 通过。覆盖五语十档视口、模拟钱包、故障恢复、同一终局块下的七字段创世地块、首储、六个治理区和断线重连。未签署治理操作。
+
+## CO-0031
+
+2026-12-29 · [隔离联验](../integration/sdk.md#bc-0629) · [查询结果](https://github.com/BuildAIWorld/council/tree/main/src/project/explorer)使用隔离候选 SDK，`npm run check` 53 项和 `npm run build:council` 通过。未在 4178 执行新版本真实查询。
+
+## CO-0030
+
+2026-12-29 · [联合验证](../integration/sdk.md#bc-0628)。npm ci、check 53 项及治理构建通过。test:dev 在真实 4178 上核对同块 WorldTiles.Cells 与土地详情的坐标键、四向水路和轮次见证入口。批读 u64 字符串与详情数字按十进制比较。六个页面、五种语言、离线、重连和公开构建隔离检查通过。
+
+## CO-0029
+
+2026-12-28 · [候选 SDK 地块地址与查询](../../development/council/README.md#co-0029) · [隔离条件](../integration/sdk.md#bc-0626)。LandView 与 plotLookup 通过候选 CouncilClient 取得必备地址工具，输入校验保留前导零，坐标查询独立可用。修正公开客户端类型后 `npm run check` 53 项与 build:council 通过。没有使用钱包或变更治理权限。
+
+## CO-0028
+
+2026-12-28 · [坐标与地址互查](../../development/council/README.md#co-0028) · [隔离环境与限制](../integration/sdk.md#bc-0625)。land/LandView.tsx 和 plotLookup.ts 通过现有 SDK 客户端定位，保留坐标输入。原锁和隔离候选的 `npm run check` 各 53 项通过，含坏码和前导零。候选治理构建通过。未签名。
+
+## CO-0027
+
+2026-12-28 · [议事厅](../../development/council/README.md#co-0027) · [同链联验](../integration/sdk.md#bc-0621)。Vara 5.0.0。npm ci --ignore-scripts、npm run check（52 项）、build:council、test:browser、test:dev 均通过。使用本机 4178 与 9944，对 ABI 32 十一角色、固定快照、两项只读查询、六栏、五语、断网恢复和公开构建隔离复验。另查第 1 轮信标 35197037 及格号 9756 的趋势。包含共同工作树既有会话实现。未签治理交易。
+
 ## CO-0025
 
 2026-12-27 · [世界规则](../../development/council/project-council.md#co-0025) · [正式回读](../integration/sdk.md#bc-0620) · [看板](../../planning/boards/council/README.md#co-0025)。本机通过，待用户验收。

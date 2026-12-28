@@ -1,8 +1,24 @@
 # 实验看板
 
+## EXP-0008
+
+**Testing** · [多人扩散](../../../experiments/simulation/activity.md#exp-0008)五人七轮完成，[归档与时序限制](../../../verification/experiments/README.md#exp-0008)。补充[两张 256×256 离线全图](../../../verification/experiments/README.md#全幅地貌复测)，已记录多中心交会高差，待用户验收。
+
+## EXP-0007
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。双版本地形对照与逐格复算[本地验证](../../../verification/experiments/README.md#exp-0007)通过，待验收。未部署或发布。
+
+## EXP-0006
+
+**Testing** · [交易与地形](../../../experiments/simulation/activity.md)已完成 13 轮同链验证、64 对离线窗口及[复算归档](../../../verification/experiments/README.md#exp-0006)，待用户验收。
+
 [项目看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [实验目录](../../../experiments/README.md) · [运行边界](../../../development/experiments/README.md) · [验证](../../../verification/experiments/README.md)
 
 Done 仅涵盖各条列明的实验与复测范围。正式采纳由用户另行确认，接收模块另建工作项。
+
+## EXP-0005
+
+**Testing · 待用户验收** · [渐进地形](../../../experiments/simulation/terrain.md)完成[第三轮水位与取样时序](../../../verification/experiments/README.md#第三轮水位与取样时序)。[迭代](iterations/README.md#渐进地形)。[DEV 取样](../../../verification/experiments/README.md#dev-取样来源复查)暴露旧来源早知问题。已由 [BC-0621](../../../verification/blockchain/releases.md#bc-0621) 在新 DEV 世界接入未来信标和水位模型，保留历史基线。
 
 ## EXP-0004
 

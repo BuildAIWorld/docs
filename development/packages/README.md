@@ -1,5 +1,31 @@
 # 共享包开发指南
 
+## PKG-0012
+
+[ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Game Core 0.8.0，核对公开类型变动、地表复算、独立安装和 npm 回读，沿用 Protocol 0.3.0。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。
+
+## PKG-0011
+
+[ABI 38](../blockchain/frontier.md#bc-0629) · Game Core 的地表结果移除可售位。titleState 先判产权，再判截止高度和发现者。复算继续由调用方传入剩余总池。核对同输入原貌、期限切换与所有权优先。Protocol 不改。 [本地验证](../../verification/packages/README.md#pkg-0011)。
+
+## PKG-0009
+
+[ABI 37](../blockchain/frontier.md#bc-0626) · Protocol 全域统一行优先键，邻接、路由、极值与八码独立复验。Game Core 独立创世与扩散，不依赖旧回放，跨语言核对、保留离线复算与库存守恒。 仅本地隔离测试。
+
+## PKG-0008
+
+2026-12-28 · [正式需求](../../requirements/functional/land/exploration.md#坐标与展示编号) · [合约边界](../blockchain/frontier.md#bc-0625)。Protocol 保持 worldId、worldPoint、路由和旧格号字节，新增 plotCode(x,z)、plotPoint(code) 与 plotLocation(x,z)。x、z 分别加 524288，依次从最高位取 x、z，40 位每五位按 0123456789bcdefghjkmnpqrstuvwxyz 编码。每次处理五位或单轴，禁止用 JS 32 位运算符移位整段 40 位。只接收八个规范字符。前四字符标识 Region，前 28 位标识 Chunk，不能直接截为六字符。偏移按局部 z×64+x，按整数坐标求邻接。使用游戏轴向，不经气候经纬度。
+
+跨世界传递由 plotAddress 和 resolvePlotAddress 校验 {version:1, genesis, root, code}，绑定均为小写 0x 加 64 位十六进制。不同绑定或版本拒绝。未来单轴越界时预留外区格式，偏移坐标按 2²⁰ 取欧几里得商余，商对指大区，余数沿用八码。原区不加前缀。外区启用前需新版本，v1 拒绝前缀。测试覆盖极值、负边界、前导零、非法码、跨世界、往返、分区前缀和隔离安装。
+
+## PKG-0007
+
+[BC-0621](../blockchain/frontier.md#bc-0621) · game-core 0.6.0 增加独立地表 5 批量回放。保留地表 4 入口。仅依赖已发布协议与纯计算。拒绝无锚点、重复、超限与坏输入，按同一创世、批序及逐格取样验证角点、趋势、水口、植被、矿带和扣池。
+
+**回放顺序。** 公开函数 `replayTerrain5(centers, stock)` 接收发源地中心格号和创世木矿总池。两个阶段的 Map 都用格号作键，值为 32 字节。首次调用 `batch(originDraws, true)` 一次传入全部创世格，每格取创世种子与格号的哈希。12 个中心共 108 格。随后按终局轮次调用 `batch(draws)`，每轮只传入获准格的域 1 输入，至多 64 格。每个新连通分量都要通过四邻接到已揭晓区。保留原批界，过期且未发放的轮次不调用。对照 `remaining()` 和已发初储总和。旧地表 4 仍用 `replayReveals`。
+
+**职责与校验。** 链仓核验最终块、签名、活动、抽签与获准集合，提供逐格输入。纯计算包不接触 RPC 或钱包。按[整数递推与舍入](../blockchain/frontier.md#共点趋势与两遍平滑)重放高度及趋势，按[水系与生态规则](../blockchain/frontier.md#水口地貌与生态)对照 SurfaceAt、Habitat、Watershed 和初储。可用[第 2 轮向量](../blockchain/frontier.md#第-2-轮回放向量)检查域、字节序与三格水口。单独一格的 32 字节无法替代前序状态和同批其余输入。见[正式包回读](../../verification/packages/README.md#pkg-0007)。
+
 ## PKG-0006
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · Game Core 0.5.0 在 planPurchase 第五参数接收当前购地限额，最多 1024。步数最多 4096。目标数至多 12 时可精确规划，超过时第六参数须为含起点、访问所有目标且以目标结束的完整路径。拒绝越界、缺访、错位或不相邻。显式路线只复算并计费，不声称最优。见[验收](../../verification/packages/README.md#pkg-0006)。

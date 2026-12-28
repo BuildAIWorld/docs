@@ -1,5 +1,13 @@
 # 交付与验证
 
+[ABI 38 正式 DEV 发布](blockchain/releases.md#bc-0630) · [三端本机联验](integration/sdk.md#bc-0630)
+
+[ABI 37 正式 DEV 发布](blockchain/releases.md#bc-0628) · [三端重启与真机入口](integration/sdk.md#bc-0628)
+
+[EXP-0008 多人实链扩散](experiments/README.md#exp-0008) · [ABI 37 测试部署](blockchain/releases.md#bc-0627)
+
+[ABI 37 本地验证](blockchain/releases.md#bc-0626) · [实验对照](experiments/README.md#exp-0007) · [候选包联验](integration/sdk.md#bc-0626)
+
 [项目看板](../planning/README.md) · [联合验收](integration/README.md) · [记录模板](../templates/README.md) · [基础世界已完成轮次](../planning/boards/blockchain/iterations/README.md#基础世界已完成)
 
 记录各模块已有能力的证据、未通过项与复测边界。已通过的部分按版本和环境归档，待验收项明确标出。历史结果不随新版本覆盖，纠错注明原因。部署和用户验收分别说明。

@@ -1,5 +1,29 @@
 # 共享包看板
 
+## PKG-0012
+
+2026-12-29 · [正式换版](../../../development/packages/README.md#pkg-0012)已[发布并回读](../../../verification/packages/README.md#pkg-0012)，待验收。Game Core 0.8.0，核对公开类型变动、地表复算、独立安装和 npm 回读，沿用 Protocol 0.3.0。
+
+## PKG-0011
+
+2026-12-29 · 全地形复算与权属显示。[本地验证通过](../../../verification/packages/README.md#pkg-0011)，待用户验收。[方案](../../../development/packages/README.md#pkg-0011)。正式部署和分发另行授权。
+
+## PKG-0010
+
+2026-12-29 · [验证通过](../../../verification/packages/README.md#pkg-0010)，待用户验收 · Protocol 0.3.0 和 Game Core 0.7.0 发布与回读。[换版依据与验收](../../../development/blockchain/deployments.md#bc-0628)。
+
+## PKG-0009
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。网格 2 坐标与地表 6 复算[本地验证](../../../verification/packages/README.md#pkg-0009)通过，待验收。未部署或发布。
+
+## PKG-0008
+
+**Testing** · [坐标地址与分块读取](../../../development/packages/README.md#pkg-0008)。[本地验证](../../../verification/packages/README.md#pkg-0008)通过，待验收。未部署或发布。
+
+## PKG-0007
+
+**Testing** · [地形与世界升级](../../../development/packages/README.md#pkg-0007)，按[合约与分发顺序](../../../development/blockchain/frontier.md#bc-0621)执行。[验证](../../../verification/packages/README.md#pkg-0007)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
+
 ## PKG-0006
 
 **Testing** · [购地寻路和指定路线验算](../../../development/packages/README.md#pkg-0006) · [验证](../../../verification/packages/README.md#pkg-0006)。待联合体验验收。

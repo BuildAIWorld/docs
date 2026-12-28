@@ -1,5 +1,17 @@
 # 共享包迭代
 
+2026-12-29 · [PKG-0012](../README.md#pkg-0012) Game Core 0.8.0 [发布回读通过](../../../../verification/packages/README.md#pkg-0012)，沿用原 Protocol。
+
+2026-12-29 · [PKG-0011](../README.md#pkg-0011) 全地形复算与权属显示，[本地验证](../../../../verification/packages/README.md#pkg-0011)通过。保留现有 DEV 与正式依赖。
+
+2026-12-29 · [PKG-0010](../README.md#pkg-0010) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/packages/README.md#pkg-0010)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。
+
+2026-12-28 · [PKG-0009](../README.md#pkg-0009) 网格 2 坐标与地表 6 复算。[本地验证](../../../../verification/packages/README.md#pkg-0009)通过，真实部署和正式发布另行授权。
+
+2026-12-28 · [PKG-0008](../README.md#pkg-0008) 八位网格地址与分区定位。[本地验证](../../../../verification/packages/README.md#pkg-0008)通过。真实链与正式分发另行授权。
+
+2026-12-28 · [PKG-0007](../README.md#pkg-0007) Game Core 0.6.0 复算地表 5。[验证](../../../../verification/packages/README.md#pkg-0007) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
+
 2026-12-27 · [PKG-0006](../README.md#pkg-0006) 购地寻路和指定路线验算通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
 
 [模块看板](../README.md) · [验收记录](../../../../verification/packages/README.md)

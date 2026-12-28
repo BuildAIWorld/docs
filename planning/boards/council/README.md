@@ -1,5 +1,29 @@
 # 世界议事厅看板
 
+## CO-0032
+
+2026-12-29 · [正式换版](../../../development/council/README.md#co-0032)已[本机验证通过](../../../verification/council/README.md#co-0032)，待用户验收。Council 锁定 Vara 7.0.0，验证七字段地块、地表批读、治理权限与 4178 直连。
+
+## CO-0031
+
+2026-12-29 · 治理查询地块字段。[本地验证通过](../../../verification/council/README.md#co-0031)，待用户验收。[方案](../../../development/council/README.md#co-0031)。正式部署和分发另行授权。
+
+## CO-0030
+
+2026-12-29 · [验证通过](../../../verification/council/README.md#co-0030)，待用户验收 · 议事厅单钱包、地块批读与 DEV 查询。[换版依据与验收](../../../development/blockchain/deployments.md#bc-0628)。
+
+## CO-0029
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。候选 SDK 地块地址与查询[本地验证](../../../verification/council/README.md#co-0029)通过，待验收。未部署或发布。
+
+## CO-0028
+
+**Testing** · [坐标与分块读取](../../../development/council/README.md#co-0028)。[本地验证](../../../verification/council/README.md#co-0028)通过，待验收。未部署或发布。
+
+## CO-0027
+
+**Testing** · [地形与世界升级](../../../development/council/README.md#co-0027)，按[合约与分发顺序](../../../development/blockchain/frontier.md#bc-0621)执行。[验证](../../../verification/council/README.md#co-0027)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
+
 ## CO-0025
 
 **Testing** · [世界规则变更与生效进度](../../../development/council/project-council.md#co-0025)。[BC-0620](../blockchain/README.md#bc-0620) 已正式回读，[本机回归](../../../verification/council/README.md#co-0025)通过，待用户验收。

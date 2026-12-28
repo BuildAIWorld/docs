@@ -1,5 +1,25 @@
 # Web 前端开发指南
 
+## FE-0044
+
+[ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。
+
+## FE-0043
+
+[ABI 38](../blockchain/frontier.md#bc-0629) · 地图、选格和漫游按产权和期限显示操作，创世直接开放。无主地保留底色，价签只指业主挂牌。公开期可同时报价购买和采集剩余资源，交易由 SDK 重查。 [本地验证](../../verification/web/README.md#fe-0043)。
+
+## FE-0041
+
+[ABI 37](../blockchain/frontier.md#bc-0626) · 新世界只使用 SDK 提供的视口、总量、坐标及八码定位，核对路径、出生与未载入边界。 仅本地隔离测试。
+
+## FE-0040
+
+[BC-0625 本地特许](../blockchain/frontier.md#本地联调边界) · 通过 /game 读取视口，随地图移动请求，显示地址并支持八码定位。区分未载入与未揭晓，按快照总量显示进度和限制探索，不推测区外路径。复测旧锁、边缘和跳转。
+
+## FE-0039
+
+[BC-0621](../blockchain/frontier.md#bc-0621) · 游戏锁定 Vara 5.0.0 与 game-core 0.6.0，展示封单、等待证明和揭晓状态，对照已揭晓地块、河口与原始地形。检查新世界缓存边界、中文展示、构建和地图浏览。
+
 ## FE-0038
 
 按[统一钱包地址](../../requirements/functional/client.md#vara-钱包地址)锁定 [Vara 4.1.0](../blockchain/README.md#bc-0617)。/game 的 address 负责 Vara 展示和缩写，钱包选择仍交给原账户对象。复制完整 SS58，出生证明中明确标注的 Hex 与程序、消息、居民 ID 保留原值。核对钱包样例、普通站、直连及 Pages 隔离。

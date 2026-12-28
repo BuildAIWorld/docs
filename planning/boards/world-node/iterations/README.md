@@ -1,5 +1,15 @@
 # 世界节点迭代
 
+2026-12-29 · [WN-0022](../README.md#wn-0022) ABI 38 正式 DEV 换版与[验证](../../../../verification/world-node/README.md#wn-0022)完成，待用户验收。
+
+2026-12-29 · [WN-0021](../README.md#wn-0021) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/world-node/README.md#wn-0021)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。
+
+2026-12-28 · [WN-0020](../README.md#wn-0020) 候选 SDK 身份与存储边界。[本地验证](../../../../verification/world-node/README.md#wn-0020)通过，真实部署和正式发布另行授权。
+
+2026-12-28 · [WN-0019](../README.md#wn-0019) 坐标升级影响复核。[本地验证](../../../../verification/world-node/README.md#wn-0019)通过。真实链与正式分发另行授权。
+
+2026-12-28 · [WN-0018](../README.md#wn-0018) 与 Web 对齐四包版本及完整性。[验证](../../../../verification/world-node/README.md#wn-0018) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
+
 2026-12-27 · [WN-0017](../README.md#wn-0017) Vara 身份归一化兼容。[锁版与本机验证](../../../../verification/world-node/README.md#wn-0017)通过。
 
 2026-12-27 · [WN-0016](../README.md#wn-0016) 对齐网络和身份依赖通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。

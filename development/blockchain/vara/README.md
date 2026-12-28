@@ -8,6 +8,9 @@
 
 | 主题 | 快照 |
 | --- | --- |
+| ABI 38 · 全地形首售 | [修订 7](../deployments.md#bc-0630) · [三端联验](../../../verification/integration/sdk.md#bc-0630) |
+| ABI 37 · 地表 6 | [修订 6](../deployments.md#bc-0628) · [生成与回放](../frontier.md#bc-0626) |
+| ABI 32 · 地表 5 | [修订 5](../deployments.md#bc-0621) · [信标与水系](../frontier.md#bc-0621) · [同链新世界](../../../verification/blockchain/releases.md#bc-0621) |
 | ABI 29 · 规则查询与实际窗口 | [接口](../README.md#合约先行与共享-sdk) · [七程序游戏和十一程序治理](../../../verification/blockchain/releases.md#bc-0610) · [三入口 SDK 基线](../../../verification/blockchain/releases.md#bc-0611) · [2.0.0 单 DEV 地址簿](../../../verification/blockchain/releases.md#bc-0612) |
 | DEV v28 · 探索生成与到场购地 | [回放与恢复](../M005.md#dev-v28-接口与回放) · [八项验收](../../../verification/blockchain/M005.md#八项核对) |
 | M004 · 拆分程序 | [部署组合](../M004.md#按程序组合核验游戏入口) · [七程序与十程序对照](../../../verification/blockchain/M004.md#bc-0608-七程序与十程序入口) |

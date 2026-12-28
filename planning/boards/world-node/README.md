@@ -1,5 +1,25 @@
 # 世界节点看板
 
+## WN-0022
+
+2026-12-29 · [正式换版](../../../development/world-node/README.md#wn-0022)已[本机验证通过](../../../verification/world-node/README.md#wn-0022)，待用户验收。world-node 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证 3001 健康、网络、会话隔离和 RPC 状态。
+
+## WN-0021
+
+2026-12-29 · [验证通过](../../../verification/world-node/README.md#wn-0021)，待用户验收 · 更新链读取、身份与共享基础包依赖。[换版依据与验收](../../../development/blockchain/deployments.md#bc-0628)。
+
+## WN-0020
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。候选 SDK 身份与存储边界[本地验证](../../../verification/world-node/README.md#wn-0020)通过，待验收。未部署或发布。
+
+## WN-0019
+
+**Testing** · [坐标与分块读取](../../../development/world-node/README.md#wn-0019)。[本地验证](../../../verification/world-node/README.md#wn-0019)通过，待验收。未部署或发布。
+
+## WN-0018
+
+**Testing** · [地形与世界升级](../../../development/world-node/README.md#wn-0018)，按[合约与分发顺序](../../../development/blockchain/frontier.md#bc-0621)执行。[验证](../../../verification/world-node/README.md#wn-0018)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
+
 ## WN-0017
 
 **Testing** · [Vara 身份归一化兼容](../../../development/world-node/README.md#wn-0017)。[本机验证](../../../verification/world-node/README.md#wn-0017)通过，待验收。

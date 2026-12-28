@@ -1,5 +1,29 @@
 # Web 前端看板
 
+## FE-0044
+
+2026-12-29 · [正式换版](../../../development/web/README.md#fe-0044)已[本机验证通过](../../../verification/web/README.md#fe-0044)，待用户验收。Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。
+
+## FE-0043
+
+2026-12-29 · 地图与地块详情首售及采集入口。[本地验证通过](../../../verification/web/README.md#fe-0043)，待用户验收。[方案](../../../development/web/README.md#fe-0043)。正式部署和分发另行授权。
+
+## FE-0042
+
+2026-12-29 · [验证通过](../../../verification/web/README.md#fe-0042)，待用户验收 · 游戏网格 2、地表 6 和 DEV 直连。[换版依据与验收](../../../development/blockchain/deployments.md#bc-0628)。
+
+## FE-0041
+
+**Testing** · [ABI 37 最终精简](../../../development/blockchain/frontier.md#bc-0626)。候选 SDK 视口、展示码和探索[本地验证](../../../verification/web/README.md#fe-0041)通过，待验收。未部署或发布。
+
+## FE-0040
+
+**Testing** · [坐标与分块读取](../../../development/web/README.md#fe-0040)。[本地验证](../../../verification/web/README.md#fe-0040)通过，待验收。未部署或发布。
+
+## FE-0039
+
+**Testing** · [地形与世界升级](../../../development/web/README.md#fe-0039)，按[合约与分发顺序](../../../development/blockchain/frontier.md#bc-0621)执行。[验证](../../../verification/web/README.md#fe-0039)和[三端联验](../../../verification/integration/sdk.md#bc-0621)通过，待体验验收。
+
 ## FE-0038
 
 **Testing** · [Game 钱包与账户展示](../../../development/web/README.md#fe-0038)。[本机验证](../../../verification/web/README.md#fe-0038)通过，待验收。

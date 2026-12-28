@@ -1,5 +1,25 @@
 # 区块链迭代
 
+2026-12-29 · [BC-0630](../README.md#bc-0630) ABI 38 正式 DEV 换版与[验证](../../../../verification/blockchain/releases.md#bc-0630)完成，待用户验收。
+
+2026-12-29 · [BC-0629](../README.md#bc-0629) 全地形首售、容量与未售地采集，[本地验证](../../../../verification/blockchain/releases.md#bc-0629)通过。保留现有 DEV 与正式依赖。
+
+2026-12-29 · [BC-0628](../README.md#bc-0628) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/blockchain/releases.md#bc-0628)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。
+
+2026-12-28 · [BC-0627](../README.md#bc-0627) 同链独立测试世界已[部署](../../../../verification/blockchain/releases.md#bc-0627)，未切换正式客户端。
+
+2026-12-28 · [BC-0626](../README.md#bc-0626) World、Environment、验签器与 SDK 单版接口。[本地验证](../../../../verification/blockchain/releases.md#bc-0626)通过，真实部署和正式发布另行授权。
+
+2026-12-28 · [BC-0625](../README.md#bc-0625) World ABI 36、坐标查询和 SDK 隔离适配。[本地验证](../../../../verification/blockchain/releases.md#bc-0625)通过。真实链与正式分发另行授权。
+
+2026-12-28 · [BC-0624](../README.md#bc-0624) 精简计算与编号索引，移除旧选种状态和两项回包占位。复核两组正交贡献并从原始证据重算种子与结算回执。[本地验证](../../../../verification/blockchain/releases.md#bc-0624)通过，未部署，旧 SDK 继续使用原绑定。
+
+2026-12-28 · [BC-0623](../README.md#bc-0623) World ABI 34 本地构建、双向编号、正交对照及 13 轮[存档复算](../../../../verification/blockchain/releases.md#bc-0623)通过。未部署，未测新版本链上开销。
+
+2026-12-28 · [BC-0622](../README.md#bc-0622) 独立 ABI 33 三程序改版与同链部署。[验证](../../../../verification/blockchain/releases.md#bc-0622)通过，保留 ABI 32，未对外发布。
+
+2026-12-28 · [BC-0621](../README.md#bc-0621) ABI 32 合约同链部署、Vara 5.0.0 发布与七轮探索。[验证](../../../../verification/blockchain/releases.md#bc-0621) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
+
 2026-12-27 · [BC-0620](../README.md#bc-0620) 新增 Council 只读版本对照。[SDK 4.4.0 发布与回读](../../../../verification/blockchain/releases.md#bc-0620)通过。
 
 2026-12-27 · [BC-0619](../README.md#bc-0619) 项目厅可免签选址和核对交易。[4.3.0 发布回读及 DEV 只读验证](../../../../verification/blockchain/releases.md#bc-0619)通过，未使用真实钱包。

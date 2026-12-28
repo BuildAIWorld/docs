@@ -1,5 +1,25 @@
 # 世界节点验证
 
+## WN-0022
+
+2026-12-29 · [同链联验](../integration/sdk.md#bc-0630) · 正式锁 npm ci、check 与构建通过，17 项测试通过。重启后 [健康](http://127.0.0.1:3001/api/health)、[网络](http://127.0.0.1:3001/api/networks/vara)、匿名会话均通过。Development、TVARA、创世哈希正确，终局高度从 72245 增至 72253。未改变身份和存储接口。
+
+## WN-0021
+
+2026-12-29 · [联合验证](../integration/sdk.md#bc-0628)。npm ci、check 17 项及构建通过。3001 的 /api/health、/api/networks/vara 和 /api/auth/session 均返回 200，核对 Development 创世、终局高度前进及匿名会话。服务仅使用 /node 网络与身份能力，不持有游戏绑定。
+
+## WN-0020
+
+2026-12-28 · [候选 SDK 身份与存储边界](../../development/world-node/README.md#wn-0020) · [隔离条件](../integration/sdk.md#bc-0626)。节点只消费 /node 的身份、网络与读取入口，无地形或地块编号调用，无须改动节点源码。候选 `npm run check` 17 项通过。未更改应用锁、账户、存储或会话。
+
+## WN-0019
+
+2026-12-28 · [坐标升级影响复核](../../development/world-node/README.md#wn-0019) · [隔离环境与限制](../integration/sdk.md#bc-0625)。/node 没有读取地块编号、地形元组或加载视口的调用。无需改节点源码。原锁与隔离候选 `npm run check` 各 17 项通过，保持身份和存储边界。未迁移会话或数据库。
+
+## WN-0018
+
+2026-12-28 · [节点](../../development/world-node/README.md#wn-0018) · [同链联验](../integration/sdk.md#bc-0621)。Vara 5.0.0 与 Game Core 0.6.0。npm ci --ignore-scripts、npm run check（类型、构建、17 项测试）通过。登录、身份、资源与存储隔离沿用现有接口，/node 的 VaraReader.status 回读同一 9944 创世哈希。未切换数据库、迁移会话或启动另一套链。
+
 ## WN-0017
 
 2026-12-27 · [Vara 身份归一化兼容](../../development/world-node/README.md#wn-0017) · [联合环境](../integration/sdk.md#bc-0617)。npm run check 通过类型、构建及 17 项测试。通过 src/api/network.ts 的 activeNetwork 复核合成账户 Hex、通用 SS58 与 Vara SS58 一致。未更改会话、存储或启动服务。

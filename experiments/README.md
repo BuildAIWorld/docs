@@ -10,6 +10,10 @@
 | [EXP-0002](infrastructure/neighborhood.md) | 房主离线后，邻居能否提供当前版本并拒绝旧副本？ | `npm run neighborhood` |
 | [EXP-0003](infrastructure/blueprint.md) | 用模块引用能否复用家具定义并还原房间？ | `npm run blueprint` |
 | [EXP-0004](infrastructure/purchase.md) | 大单交割和精确寻路分别能支持多少格？ | 离线寻路与独立的单 DEV 合约专项检查见记录 |
+| [EXP-0005](simulation/terrain.md) | 渐进地形能否保留未知、复算历史并减少碎片？ | `npm run terrain` · [水位与时序](simulation/terrain.md#第三轮复现) |
+| [EXP-0006](simulation/activity.md) | 非探索交易如何影响地形及初储？ | ABI 33 同链取证和独立离线对照 |
+| [EXP-0007](simulation/activity.md#exp-0007) | 地形输入去重后的同版复算和分布 | 独立离线对照 |
+| [EXP-0008](simulation/activity.md#exp-0008) | ABI 37 多人完整扩散能否同时满足两项原则？ | 独立 DEV 世界，[实测与复算](../verification/experiments/README.md#exp-0008) |
 
 ## 从提出问题到评估
 

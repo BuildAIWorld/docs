@@ -1,5 +1,21 @@
 # 世界节点开发指南
 
+## WN-0022
+
+[ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · world-node 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证 3001 健康、网络、会话隔离和 RPC 状态。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。
+
+## WN-0020
+
+[ABI 37](../blockchain/frontier.md#bc-0626) · 核对 /node 与新包的登录、网络和存储隔离，不引入地图业务。 仅本地隔离测试。
+
+## WN-0019
+
+[BC-0625 本地特许](../blockchain/frontier.md#本地联调边界) · 复核 /node 不依赖地块编号、聚合地图或 ABI 元组，验证登录、网络与存储隔离。无调用差异时保留原实现。
+
+## WN-0018
+
+[BC-0621](../blockchain/frontier.md#bc-0621) · 节点锁定 Vara 5.0.0 和 game-core 0.6.0，核对共享链身份与登录查询。/node 不选择游戏世界。旧记录仅在原世界有效。验证类型、测试及构建。
+
 ## WN-0017
 
 按[账户技术边界](../../requirements/technical/client.md#vara-账户标识)与 Web 一起锁定 [Vara 4.1.0](../blockchain/README.md#bc-0617)。继续调用 /node 的 varaIdentity.normalize，核对 SS58 与 Hex 归一化一致。无需修改 API、挑战文本、会话或存储。
@@ -22,7 +38,7 @@
 
 ### WN-0013
 
-已确认 · 按本次请求解除下方首轮保留限制。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.1.1、[@myaiworld/vara 4.1.0](../blockchain/README.md#bc-0617)、@myaiworld/game-core 0.5.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
+本轮为历史基线，当前锁版见 [WN-0022](#wn-0022)。world-node 与 Web 同样从 npm 精确锁定 @myaiworld/assets 1.1.1、[@myaiworld/vara 4.1.0](../blockchain/README.md#bc-0617)、@myaiworld/game-core 0.5.0、@myaiworld/protocol 0.2.1。保留 Vara 自身的传递依赖。网络适配仅使用 /node，API、登录挑战、会话、配置与存储不变。资源测试通过 Assets 的 /node 获取样例和打包工具，保留公开 schemas 校验。
 
 节点 CI 只检出本仓并从锁文件安装。主仓 setup:game、check:game 仅对引用 game.json 固定旧包的历史检出复建、复制或检查旧包，当前版本验证 npm 锁。保留历史提交、摘要和重建能力。确认新依赖可用后只删除节点根两份 0.2.0 tgz。验收包括无归档 npm ci、类型、构建、测试、登录与网络读取、资源与存储隔离、主仓编排回归、全工作区归档扫描。不迁移数据，不部署，不改合约。
 

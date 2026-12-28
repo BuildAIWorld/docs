@@ -6,6 +6,8 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 ## Quick start
 
+[4 亿格与全地形首售](requirements/functional/land/exploration.md#全地形首售)已在 [ABI 38 正式 DEV](verification/integration/sdk.md#bc-0630) 启用。保留[本地对照](verification/integration/sdk.md#bc-0629)与 [ABI 37 原部署](verification/integration/sdk.md#bc-0628)。
+
 想知道一块地怎样从未知变成私产，可以先看[探索与购地](requirements/functional/land/exploration.md)，再看[行程与结算图](development/blockchain/M005.md#行程与结算)，最后核对[部分成交和退款的真实回执](verification/blockchain/M005.md#八项核对)。
 
 ## Delivery and integration
@@ -15,7 +17,9 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 | 要核对的版本 | 入口 |
 | --- | --- |
 | 本地唯一 DEV（9944） | [开发约束](requirements/technical/README.md#本地只运行一套-dev) · [操作](development/blockchain/vara/vara.md#本地单节点操作) · [单节点核对](verification/integration/sdk.md#本地单节点复核) |
-| 当前单钱包创世 · ABI 31 十一程序 · Vara 4.1.0 | [地址接口](development/blockchain/README.md#bc-0617) · [发布](verification/blockchain/releases.md#bc-0617) · [三端本地验收](verification/integration/sdk.md#bc-0617) |
+| 本机单钱包创世 · ABI 38 十一程序及独立验签器 · Vara 7.0.0 · Game Core 0.8.0 · Protocol 0.3.0 | [地址簿修订 7](development/blockchain/deployments.md#bc-0630) · [合约与 SDK](verification/blockchain/releases.md#bc-0630) · [三端联验](verification/integration/sdk.md#bc-0630) |
+| 历史单钱包创世 · ABI 37 十一程序及独立验签器 · Vara 6.0.0 · Game Core 0.7.0 · Protocol 0.3.0 | [地址簿修订 6](development/blockchain/deployments.md#bc-0628) · [合约与 SDK](verification/blockchain/releases.md#bc-0628) · [三端联验](verification/integration/sdk.md#bc-0628) |
+| 历史单钱包创世 · ABI 31 十一程序 · Vara 4.1.0 | [地址接口](development/blockchain/README.md#bc-0617) · [发布](verification/blockchain/releases.md#bc-0617) · [三端本地验收](verification/integration/sdk.md#bc-0617) |
 | 同一部署初版 · ABI 31 十一程序 · Vara 4.0.0 · Game Core 0.5.0 | [地址簿修订 4](development/blockchain/deployments.md#bc-0616) · [合约与 SDK](verification/blockchain/releases.md#bc-0616) · [三端联验](verification/integration/capacity.md#bc-0616) |
 | 历史单钱包创世 · ABI 30 十一程序 · Vara 3.0.1 | [地址簿修订 3](development/blockchain/deployments.md#bc-0614) · [部署与发布](verification/blockchain/releases.md#bc-0614) · [三端联验](verification/integration/sdk.md#单钱包联合启用) |
 | 历史 ABI 30 十一程序 · Vara 3.0.0 · Game Core 0.4.0 | [限额与交付方案](development/blockchain/capacity.md) · [发布证据](verification/blockchain/releases.md#bc-0613) · [六阶段联验](verification/integration/capacity.md) |
@@ -52,6 +56,12 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 | 主题 | 规则与设计 | 验证 |
 | --- | --- | --- |
+| ABI 37 新世界 | [BC-0626](development/blockchain/frontier.md#bc-0626) · [离线对照](experiments/simulation/activity.md#exp-0007) | [进度](planning/boards/blockchain/README.md#bc-0626) |
+| 坐标身份与分块读取 | [BC-0625](development/blockchain/frontier.md#bc-0625) · [PKG-0008](development/packages/README.md#pkg-0008) | [合约进度](planning/boards/blockchain/README.md#bc-0625) · [协议进度](planning/boards/packages/README.md#pkg-0008) · [本地联验](verification/integration/sdk.md#bc-0625) |
+| World 精简与 STDiff 直接计算 | [BC-0624](development/blockchain/frontier.md#bc-0624) | [ABI 35 本地验证](verification/blockchain/releases.md#bc-0624) |
+| 地块编号与 STDiff 正交因子 | [BC-0623](development/blockchain/frontier.md#bc-0623) | [ABI 34 本地验证](verification/blockchain/releases.md#bc-0623) |
+| 交易与地形 | [BC-0622](development/blockchain/frontier.md#bc-0622) | [EXP-0006](experiments/simulation/activity.md) |
+| 渐进地形实验 | [EXP-0005 离线对照](experiments/simulation/terrain.md) | [分布和准则验证](verification/experiments/README.md#exp-0005) |
 | 大陆与气候 | [自然世界](requirements/functional/world/README.md) · [环境计算](development/blockchain/climate.md) | [同块查询](verification/blockchain/clients.md#多人世界同块只读核验) |
 | 身份、土地与经济 | [居民](requirements/functional/identity/README.md) · [土地](requirements/functional/land/README.md) · [经济](requirements/functional/economy/README.md) | [世界合约](verification/blockchain/README.md) |
 | 探索与购地容量 | [现行限额](development/blockchain/capacity.md) · [万人场景草案](notes/vara-capacity.md) · [购地实验](experiments/infrastructure/purchase.md) | [批量限额联验](verification/integration/capacity.md) · [购地压测](verification/blockchain/README.md#bc-0615) · [ABI 31 本机验证](verification/blockchain/README.md#bc-0616) |

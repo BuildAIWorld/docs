@@ -1,5 +1,160 @@
 # 合约与 Vara SDK 发布
 
+## BC-0630
+
+2026-12-29 · [方案](../../development/blockchain/deployments.md#bc-0630) · [合约提交](https://github.com/BuildAIWorld/blockchain/commit/7b665135563e861cdb2183ae4a526b8f36440f4c) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52352863380)。独立合约提交保留已发布 SDK，隔离安装后从原仓读取历史基线，189 项通过。见[原规则和离线对照](#bc-0629)。
+
+原共享节点 9944，Pure 创建于 71935，十一程序上传于 71939 至 71979，启用高度 71987。逐程序核验创始人、注册、终局代码和验签器。World 安装后 456940 / 524288 字节。创世 108 格按坐标逐格核对，优先截止全为零，均无产权。已分配木材 1558、矿石 550，剩余 6399998442、3199999450。71992 只读复核未有已结算轮次。另于 71998 复核 ABI 37 独立实验世界七轮 388 格。新世界没有执行玩家写入，未做满容量压力测试。
+
+[合约 Release](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v38-solo) 四项公开附件下载后与原件逐字节匹配，标签指向上述合约提交。清单、绑定、证据和含验签器的十二程序归档的 SHA-256 见发布说明。
+
+[SDK 提交](https://github.com/BuildAIWorld/blockchain/commit/56578c59765ac37bc9681ee812e51f0d41eef010) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52353491847) · [演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52353509735) · [发布工作流](https://github.com/BuildAIWorld/blockchain/actions/runs/52353955934)。清单、全部公开程序地址和 ABI 摘要均与 Release 及已验证创建日志相符。Node 24.18.0 与 npm 11.16.0 干净构建，189 项测试通过。验包、普通和 DEV 条件、类型示例及同块读取通过。演练和本地归档逐字节一致。[联合验证](../integration/sdk.md#bc-0630)。
+
+[Vara 7.0.0](https://www.npmjs.com/package/@myaiworld/vara/v/7.0.0) 已在 Actions 通过发布和回读。公开 npm 归档与演练、干净本地归档逐字节相同。SHA-512 为 `sha512-4TckkV9neCvQssQPIltwiLwi32bmkJ0ZKPA9I/MHoqLowfZ0YfNVFcMHJYHnkXuTsX/smgXzz05uAoJ2meaYvQ==`。空项目安装后普通与 DEV 导出、严格类型检查和 72202 同块只读验证通过。
+
+## BC-0629
+
+2026-12-29 · [方案](../../development/blockchain/frontier.md#bc-0629)与[联合验证](../integration/sdk.md#bc-0629)。本地构建和模拟通过，待验收。
+
+- 在 [World](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts/world) 和 [Land](https://github.com/BuildAIWorld/blockchain/tree/main/vara/contracts/land) 分别运行 `cargo test --locked --lib`，57 和 17 项通过。108 个创世格截止为 0，8 人满轮授予 64 个优先截止。模拟总数接近 4 亿时按连通边界抽取末轮，核对未中退款、顺序重放和恰满停止。Land 逐项验证 64 亿木材和 32 亿矿石入账到顶及超额拒绝。
+- 高程类别 −2 至 4 全部可首售。截止前拒绝未售地采集和非发现者购买。截止高度先采后买保留余量，先买后采按新产权处理。核对发现者提前购买、产权版本、使用人、重复交付、部分结算及退款。通行、出生、整备没有增加产权豁免。未在链上执行跨水域订单或用户转售。
+- Vara 目录 `npm run check:docs`、`npm run check:foundations` 通过。核对 11 个角色和信标验签程序。[清单](https://github.com/BuildAIWorld/blockchain/blob/main/vara/scripts/foundation-contracts-v38.json) SHA-256 为 `f0ab010b8fb836a38b578f44719cc71c0a7bbc03c13ee812b065f5cb4e051a7c`。相对 ABI 37 只有 World 和 Land 程序变化，优化 Wasm 分别 273,592 和 197,177 字节。World 的 Cells 和 GeographyView 三项、Land 的 Delivery 两项共六处调用头变化。World 调用 Land 时同步更新 Accept。World 体积触发工具提示，未实测部署费用、执行开销或最大可存状态。
+- blockchain 根目录 `npm test` 188 项通过。校验 7 个高程类别的首售报价、期限切换、旧权限和禁采限制、旧容量和超额拒绝、网格批读与治理目录一致。保留旧世界证据与原版本回放。没有签名、部署、推送或发布。
+- 换版前需为新清单单独适配部署及创世库存回读。既有 foundation-deploy.mjs 和旧演练仍读含布尔位的八字段行、下标 6 的库存。ABI 38 应在七字段行的下标 5 核对库存，不能直接套用旧流程。旧版本部署、审计和实验回放在原版本执行。
+
+## BC-0628
+
+[Vara 6.0.0](https://www.npmjs.com/package/@myaiworld/vara/v/6.0.0) · [提交](https://github.com/BuildAIWorld/blockchain/commit/4c2d19f46e8757d26c0bb5cb34cab78c96a3b64a) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52339648291) · [演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52339666259) · [发布及回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52340425786)。合约发布后锁定 [Protocol](../packages/README.md#pkg-0010)，干净测试通过 187 项。核对地址簿、证据、请求头、普通与 DEV 导出、空项目类型和同块只读联验。增量编译出现声明联合类型排列差异，以两次干净构建为准，均与演练、发布及 npm 下载逐字节一致。SHA-512 为 `sha512-mPffPkCIH/iQ1SDBCnVp8BY0IEPOEoB5WimPsJpFuXB3KHdjO3Pu1Bg9OOzsx1TpkkNcq03o5GFLwl5yQcO2aA==`。
+
+2026-12-29 · [同链换版](../../development/blockchain/deployments.md#bc-0628) · [合约 Release](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v37-solo) · [合约提交](https://github.com/BuildAIWorld/blockchain/commit/a1bf6d9647a4dbfc786a0d010e7ac80dc8fc87a2)。
+
+在原单节点上，创始人于 70219 创建延迟 30 块的 Pure，70223 至 70263 上传十一程序，70271 启用。校核初始 108 格，两类库存合计分别为 1383、512。70277 只读复查没有已结算轮次。程序注册、创始人双职、空委员会、代理、三处费率及限额一致。World 安装后 457109 / 524288 字节。复用 ABI 37 验签器。旧世界未迁移。合约独立提交测试 181 项通过。另以 check-37 实验日志和链上状态验证七轮签名、行程与活动摘要、时序和地表种子，未在新世界重复探索。
+
+以下为 Release 回读匹配的 SHA-256。公开证据含逐程序交易、区块和实际安装大小，私有部署日志只保留在原机。
+
+~~~text
+10398b1b1d534ebe7b4a51d4d25ceea234485fe09a49cf1ff5af8cd0bf6dca60  game-dev-v37-solo.json
+98a27f20123dbd38c3ea80a317e6f053d96a3860ef73c6f96bb0077a1f104621  foundation-contracts-v37.json
+f4a8ed4193633a0f48086e8eba6679e5453fb476863c1601b8411ba2d1f116a3  dev-evidence-v37-solo.json
+4ef0e5fad1a1f3b3cdc90809a980cdec89eebb363b2f700508a9b8c54202a56b  vara-contracts-v37.tar.gz
+~~~
+
+## BC-0627
+
+2026-12-28 · [独立测试绑定](../../development/blockchain/deployments.md#bc-0627) · [实验](../../experiments/simulation/activity.md#exp-0008)。用户确认公开 DEV 账户签名、同链独立部署、部署后本地隔离 SDK 联验。仅用原 9944，首块 `0xc2039e412c481d21aff4b5108b8e336d9431035d9a68d38ba777fbcaa7d89f6f`。复用 [ABI 37](#bc-0626) 构建，11 个程序和验签器逐项匹配。重新执行 World 原生测试 57/57、验签器 1/1。两组等权交叉检验各 95 个响应逐值还原，各贡献内积为零。实测轨迹不承担交叉试验的作用。
+
+- 验签器 `0x7efdd7a476bf1689cb57619c3f8e7a69e5b2dd504ea422b88d3b7475c88483f3`，正确期号验证通过、错期模拟拒绝。目录 `0x48a5f17a1e79907e0809132d6a0c13e7b8cb35010bf9802b51250c705915e057`，ABI 摘要 `0xa62dc9125149c34248f69a1d2e574358fd2bd294293ae7fdd76727ed592aeff0`。
+- 启用高度 68962。终局块 `0xa3adb8b1aaef7030fe19b9f820ac789abd861c5bdd30441bfab995383076cb26` 核验 11 个角色、绑定、规则与容量，108 个创世格初储一致。World 安装后 457109 字节，节点上限 524288。复查 ABI 33 与 ABI 37 独立目录均有效。
+- [SDK 验证](../integration/sdk.md#bc-0627) · [实验核验](../experiments/README.md#exp-0008)。未发布，未重置。
+
+## BC-0626
+
+2026-12-28 · [ABI 37 方案](../../development/blockchain/frontier.md#bc-0626) · [工作项](../../planning/boards/blockchain/README.md#bc-0626) · [实验](../experiments/README.md#exp-0007) · [SDK 联验](../integration/sdk.md#bc-0626)。本地通过，待验收。
+
+- `blockchain/vara/contracts/world/src` 的 sampling、activity、stdiff、vertices、generation、terrain、tiles 和 rounds 与共享 coordinates、Environment 共同实现网格 2、地表 6、采样 4。World 的 57 项原生测试通过。两个固定 3×8 交叉各检验 95 列，等权分解各项内积为零且逐值还原。时间×坐标与活动×旧边界分别有 50 和 6 列存在非零交互。交互归空间一次。原始活动和自然地理量不承诺统计独立。
+- 单因素测试改变封单时刻、执行和来源高度、有效行程附属字段、角色、单号及规则，不改变相同有效输入的种子。替换世界、轮次、消息或活动顺序影响相应种子。固定 S 改变额外活动只影响 L 和地貌路径。固定家族和湿度改变寒冷值不改变森林强度。固定矿带改变起伏不直接影响矿量，越过门槛仍能通过矿带生效。覆盖重复、错误来源、冲突、迟到、超限、跨块样本拒绝和超时清退。
+- `npm run check:foundations` 和 `npm run check:docs` 通过。对照 `scripts/foundation-contracts-v36.json` 与 `foundation-contracts-v37.json`，11 个程序中仅 World 和 Environment 的代码变化。优化后的 World 为 273,685 字节，原为 277,106。Environment 为 85,858 字节，原为 86,067。World 代码 ID 为 `0x4f13a79fa7a5ac77723cc2b44f32ee56440b181e42f129b49b4fca117164cd00`，Wasm SHA-256 为 `42584ac12c4bdd1cb2ba10bbc81cc6f0ee7191cb6c7be9d137e94de6e60cbb2d`。未测执行 Gas。
+- World 方法 60→56。WorldTiles.Cells 接替槽 3，原三个 WorldSurface 查询和 Rounds.Evidence 删除。Rounds 的九个剩余头随服务改变，Submit 为 `0x474d01107771021edb47667807000000`。独立验签器编译、单测、回调与派生地址核验通过，预期地址 `0x7efdd7a476bf1689cb57619c3f8e7a69e5b2dd504ea422b88d3b7475c88483f3`。没有部署。
+- `STDIFF_ARCHIVE` 指向隔离的旧版源码后运行 `scripts/stdiff-replay.mjs`，原 ABI 33 捕获的 11,210 条回复、13 轮含一次超时、12 对种子、32 份回执、423 个新增格、531 个总格和 2,613 条环境观察复核通过。未复用旧地址簿或迁移旧状态。
+
+## BC-0625
+
+2026-12-28 · [方案与本地授权](../../development/blockchain/frontier.md#bc-0625) · [工作项](../../planning/boards/blockchain/README.md#bc-0625) · [三端验证](../integration/sdk.md#bc-0625)。本地验证完成，待验收，未部署。
+
+**构建基线。** Node 24.18.0，沿用 BC-0624 本机 Rust 工具链与锁文件。在 blockchain 运行 `npm run check:foundations`。十一程序通过元数据与构建检查。World 为 277106 字节，较 ABI 35 减少 143 字节，代码 ID 为 `0x5b478abb014dc79570b26e485ee21e5c8f1a10863a7236211f9fe80bf9580067`。本地 `vara/contracts/target/wasm32v1-none/release/world_map.opt.wasm` 的 SHA-256 为 `1e9177d9f14ba45876cd36b44d436d9c47812a5ec2d2e0ae4814df4fe8c91396`。清单 `vara/scripts/foundation-contracts-v36.json` 的 SHA-256 为 `5c7b06041f4d600d0e56515cb9198672f9c42b2c6a265936fef41bfe4ac77530`。其他十个程序与 ABI 35 逐项一致。World、Resident 有体积提示，Land 引用的 shared/limits.rs 有未使用函数警告。字节差不能换算执行 Gas。
+
+**ABI。** 前 59 个方法头和顺序与 ABI 35 一致。末位原两项序号查询换成第 15 路的 WorldTiles.Cells，合计 60 项。请求头 `0x474d0110a5206ee9a257887000000000`。在 vara/contracts/world 运行 `cargo run --locked --example map -- WorldTiles` 查看完整参数和返回值。保留 ABI 35 清单和本机改版前归档。旧世界须使用自身版本。
+
+**本地证据。** World 的 `cargo test --locked --lib` 通过 54 项。另 1 项依赖存档，按[历史回放](#正交复核与历史回放)在 vara 执行 `node scripts/stdiff-replay.mjs .local/terrain-33-*-{A,B,C}-chain.jsonl` 单独通过。读取 EXP-0006 的 11210 份回包，13 轮、12 对种子、32 份回执、423 个新格样本、531 格与 6 时段 2613 条观测。沿用原记录的脉冲时刻限制。比对坐标、抽取、共点与水路、资源池和观测输入，不复建自增号。属于历史 ABI 33 离线复算，未新增链上样本。
+
+**读取验证。** 链仓 `npm test` 185 项和 `npm run check:docs` 通过。合约覆盖稀疏、64 格满批、65 格拒绝、重复、无序、未知格、负区块、端点及容量耗尽。SDK 测试用独立清单在内存编译方法路由，核对 Rust 签名、回调隔离、紧凑回包和 SCALE 解码。模拟 66 格分 64 和 2 两批，跨块多揭晓一格后只补 1 格静态详情。复验同块标题与库存刷新、位图缩减、回退、异世界、无交付和超额拒绝。Land.Estate.Page 按入参次序返回无键元组，SDK 校验长度、缺项、库存上限，顺序保证来自固定合约。World 详情逐项核对坐标。首轮独立编译使用 CommonJS 加载纯 ESM Protocol 失败，改用 ESM 后复测通过。
+
+
+## BC-0624
+
+2026-12-28 · [方案](../../development/blockchain/frontier.md#bc-0624) · [看板](../../planning/boards/blockchain/README.md#bc-0624)。限合约和本地测试，未重置、签名、部署、发布或修改 SDK 与客户端。
+
+**构建。** Rust 1.100.1、Node 24.18.0。ABI 35 初版 277436 字节，代码 ID 为 `0x2e51208cae0be1e7fd8a068cedbfeb712a4a2cc804473064e939e1394ee39f53`。全目录复核后再减 187 字节，最终 World 为 **277249 字节**，代码 ID 为 `0x6caca1f02255f8e9bf02371a7d5dbb8679cf19aa796a14e9633a50ad7b9c95f9`。链仓 `vara/scripts/foundation-contracts-v35.json` 与候选构建和 `npm run check:foundations` 复建一致。比 [ABI 34](#bc-0623) 减少 9608 字节，相对 [ABI 33](#bc-0622) 增加 3206 字节。仍超过 220000 字节提醒线。未测装载大小、实际 Gas、执行时间和持久化页占用。其余十个程序的摘要、大小及接口均未变。
+
+**接口。** 在 `blockchain/vara/contracts/world` 运行 `cargo run --locked --example map -- GeographyView`，再将服务名换为 WorldAtlas、WorldPlotNumbers。Territory 与 Origin 分别删除原第三项和最后一项，保留完整创世输入。两个 Sails 服务的标识改为 `da96a14cc90802d0` 与 `903a72bbc18b3920`。共 6 个方法头变化，61 个 World 头的顺序、方法序号和其余 55 个头保持不变。两项编号查询不变。旧 SDK 不可直接解码新接口。
+
+**实现与回归。** World 的 `stdiff.rs` 使用定长取样输入，整数投影与逆变换只在 `stdiff_tests.rs` 执行。原生常规测试 55 项通过，另单跑存档回放通过。各域逐字节核对，覆盖 0 至 64 格。三组时间输入与八个固定位置交叉复算，24 个方向两两正交，95 项响应逐点还原，68 项存在交互。展示编号使用分页顺序表和地块内字段。去除、反向重排编号后业务编码一致。测试覆盖跨区归并、重复、超时和容量末批。
+
+地表 3 参考生成器和旧选种测试已从当前 World 移除。跨边界改用现行地表 5 测试。16 个合成创世样本各执行 8 批 64 格，新增 8192 格，地类 −2 至 4 依次为 213、18、833、4957、0、2099、72。逐世界核对双向编号和两类资源守恒。该组在局部扩展，没有地类 2，不能用于推断全球比例。旧版 33554432 格抽样结论仅见历史记录。
+
+按 [ABI 34 的回放命令](#正交复核与历史回放)读取 EXP-0006 原始 A、B、C 三份存档，复核 11210 份历史回包、13 轮资源池、423 个新格扰动、531 个地块的业务记录与双查、2613 条观测的同块输入和地理基准。原结果无差异。未在新链重放或进行画面验收。
+
+链仓首轮 `npm test` 有一项把当前 Rust 回包等同于在用 SDK 的 ABI 32 声明，按预期在两个删除项处失败。改为分版核对这两处并继续逐项核对其余已部署签名。添加六个头逐项回退、非 World 代码变化、服务逆序和缺失查询的拒绝测试。最终 179 项通过，涉及的 TypeScript 测试类型检查及 `npm run check:docs` 通过。
+
+### 全目录复核
+
+2026-12-28 · 本地 ABI 35。同版复核前后的 61 个方法头及顺序完全相同。以上六个方法的变化仅相对 ABI 34。审查范围覆盖 World 的开轮、行程、活动、信标、抽签、共点与水系、发地、展示号、回执和查询，核对了 Resident、Land、共享协议、Environment、Game Core 与存档工具各自的职责。历史合约、原绑定工具和旧版回放保留在各自版本，未发现当前 World 按版本回退调用它们。
+
+- **时间与空间。** 两组 3×8 等权交叉均检验 24 个基向量的 276 对内积，逐列验证四部分两两正交、时间 T 与空间 P+I 内积为零及 95 项响应逐点还原。第一组用三份历史种子与八个坐标，只有第一行属于实际历史。第二组固定坐标和两名竞探者，改变合格活动数（0、1、2）和八套创世边界，采用模拟验签回调。三种活动产生不同 L 和 R，同一活动水平下更换边界不改变 L、R。24 次结算的 S、目标、发现者、收入与销毁量相同，旧格和已知角不变。6 项有非零交互。两组都不证明自然观测或交易独立。
+- **依赖与精简。** [取样通道](../../development/blockchain/frontier.md#直接计算与验证)按实际读取点核对。时间侧合并取证记录查找。空间侧复用坐标，减少共享角索引查找，跳过已满足的泉水计数和创世恒零的邻脊项。结算用实际获奖列表计费，直接更新原回执，删除重复的赢家和退款向量。去掉两处旧扩区门槛的测试赋值。Resident 移除仅旧单体生命周期使用的无调用移交检查，19 项测试通过，二进制未变。Land 编译仍提示共享 `limits::valid` 在该程序未用，World 和 Governance 实际调用，故保留。
+- **同源项。** 第 5 轮的行程与部分成交共用消息 ID，分别代表移动与成交，两条记录不能计作两个独立来源。两次 Gear 采样的来源高度在存档内相同。矿带与矿量中的起伏响应、环境云量中的区域场路径仍按原规则运行。[固定样本对照](../../notes/vara-terrain.md#固定样本复核)说明移除有效项会改变结果。未将这些变换重新计为独立轴。
+- **存档验证。** 按上方命令，复核前后各跑一次加强后的回放。JavaScript 验签并校验封存回包。Rust 使用原始活动、行程、封单、两次样本、签名和订单重新计算，12 轮的 S 与 L 都与独立复算一致，第 8 轮超时无种子。按订单原类型和附款重建待结回执，32 份最终回执逐项一致，含获奖顺序、收费及退款。档案缺中继提交的精确时间戳，Rust 以脉冲允许的最早时刻和归档结算高度验证，未还原节点时钟。`node scripts/activity-cases.mjs` 传入相同三份文件，13 个场景、65 次扣库和篡改拒绝检查通过。
+- **独立对照。** 使用 Game Core 0.6.0 的 `replayTerrain5`，创世按完整种子与坐标生成 108 份输入，逐轮喂入存档复算的 423 个获准样本。531 格的四角、趋势、水路、生态、地类、可售性、初储及 13 次池余额全部一致。在 packages 运行 `node --import tsx --test game-core/test/terrain5.test.ts game-core/test/frontier.test.ts`，19 项通过。未修改基础包或接入客户端。
+
+## BC-0623
+
+2026-12-28 · [World ABI 34 方案与验收](../../development/blockchain/frontier.md#bc-0623) · [工作项](../../planning/boards/blockchain/README.md#bc-0623)。授权范围为合约与本地测试。没有签名、部署、发布、旧世界迁移、应用换绑或 SDK 修改。以下涉及历史区块的证据来自 [EXP-0006](../../experiments/simulation/activity.md#复现与证据) 或共享 DEV 只读查询。
+
+### 编号和构建
+
+World 的 `src/numbers.rs`、`geography.rs` 和 `exploration.rs` 在创世及成功批次写入独立双向索引。`WorldPlotNumbers` 追加到下标 14。实际导出只有 `Number(i32,i32) → Option<u64>` 和 `Position(u64) → Option<(i32,i32)>` 两项查询。空值、极端编号、坐标越界、首期边界、跨页、乱序重复、容量末批、双人竞探与超时均有测试。置空或反向重建创世索引后，同一笔行程与探索的种子、结算、地表、顶点、地图、资源池、资金和回执编码一致。
+
+在 `blockchain/vara` 比对 `scripts/foundation-contracts-v33.json` 和 `foundation-contracts-v34.json`。原 249 个头（含各程序构造器，其中 World 59 个）和服务位置保留。World 新增头分别为 `0x474d01105a25c7ac947b03dc00000000`、`0x474d01105a25c7ac947b03dc01000000`。优化后由 274043 增到 286857 字节，超过 220000 字节提醒线。新 World 代码 ID 为 `0x1154613c4d515c3c93e7b7ca442bcfaf58bcc9904731d9464e7915152405d5c6`。其余十个基础程序代码 ID、大小及接口均相同。构建校验拒绝改写 Environment 代码 ID、倒序服务、篡改新头和删除旧头四种本地负例。没有新程序的节点装载大小、Gas、存储页实测或上线结论。
+
+### 正交复核与历史回放
+
+- `src/stdiff.rs` 与 `stdiff_tests.rs` 逐字节比对原坐标取样和整数对比还原。覆盖空批、1 至 64 格、边界坐标和 0、255 极值。交叉对照固定创世状态和第 1 轮的 8 个位置，分别使用真实第 1、2、3 轮的时间输入。仅第一行对应真实发地，另两行是本地控制变量计算。
+- 24 个方向包含常量 1 个、时间 2 个、空间 7 个、交互 14 个。276 对不同方向内积均为零，各自范数非零。95 项响应包含取样字节、顶点与趋势、平均海拔、起伏、水路、地类、生态、初储等，分类按指示量展开。逐项以整数放大 5040 倍核对基准、行均值、列均值、六对分量内积和逐点还原。68 项有非零交互，含平均海拔。交互只计入空间贡献。此结论针对定义的等权交叉与每项响应的贡献，不表示 95 项原始观测相互独立。
+- 从 `blockchain/vara` 按 A、B、C 顺序运行 `node scripts/stdiff-replay.mjs .local/terrain-33-*-A-chain.jsonl .local/terrain-33-*-B-chain.jsonl .local/terrain-33-*-C-chain.jsonl`。用原复算器校验 11210 份回包及轮次证明，再将原获准集合、抽签输入和地形种子传给新 World 原生测试。逐轮资源池一致，13 轮中第 8 轮超时未增号。423 个 R 全字节一致。108 个创世格和 423 个新格共 531 项双查往返匹配，编号连续，逐格 Plot 与四角趋势的 SCALE 编码同原记录一致，包括初储、发现者、可售性和优先期。历史交易没有在新链重发。
+- 2613 条历史局地观测覆盖 6 个天气时段。逐次对照原同块回包、观测高度、地表、水路、生态及气候带和均温。Environment 代码 ID 保持 `0x4bb422c35b07857115dabbe1e505d11691abbcc342655564ec6462bb16c79c96`。原生环境测试另覆盖太阳时、季节、高纬和雨季。以上保留相同输入下的游戏行为，未在新世界录制画面或验收客户端。
+
+### 本地核对
+
+链仓 `npm run check:foundations` 通过，第二次构建与逐项评审后的 ABI 34 锁一致。运行前后均保留 ABI 32、33 锁及各自的部署记录。
+
+Node 24.18.0、Rust 1.100.1。World 常规测试 53 项通过。两项默认跳过的测试分别通过上述存档回放和 release 模式的旧版 33554432 格抽样单独运行。Environment 16 项及链仓根 `npm test` 178 项通过，`npm run check:docs` 通过。交叉测试用 `cargo test --locked --lib stdiff:: -- --nocapture` 在 World 目录运行，查询声明见 `cargo run --locked --example map -- WorldPlotNumbers`。
+
+共享 9944 仅运行只读 `node scripts/activity-deploy.mjs --inspect`、`node scripts/round-audit.mjs --solo`。在 Gear 64891、最终块 `0x1c4aad2b6512d18677adf7625addd63ed03d585eb18e53d2090d15adbce3fe65` 核对 ABI 33 原根及验签器和 ABI 32 原有 428 格。两个世界都没有 ABI 34 的查询入口。
+
+## BC-0622
+
+2026-12-28 · [方案](../../development/blockchain/frontier.md#bc-0622) · [地址](../../development/blockchain/deployments.md#bc-0622) · [实验](../experiments/README.md#exp-0006) · [看板](../../planning/boards/blockchain/README.md#bc-0622)
+
+本机 Development 同链部署和复算已通过。未发布、未迁移、未升级 SDK。源码以 blockchain `0c2dc5e3fc3cb100039725a3276dfb5359d5e978` 加本地差异为准。节点 spec 20200，创世 `0x93fc79b37efe4477a92c1c1fb03b58026921fc0221bc0a7331e0f88bcaea84ea`，首块 `0xc2039e412c481d21aff4b5108b8e336d9431035d9a68d38ba777fbcaa7d89f6f`。62429 至 62481 共 14 笔最终交易覆盖 11 次创建、认证、激活、首批交付。62477 激活，62481 按 `0x59e148f55faffa2b9da7198e815ad1f53ca95846c79274a29f79fc99bec6e20a` 核对新绑定。ABI 摘要 `0xfb429c78b0f39efb7554337321c2219ae49684ae342dc2188c9792be8a2ca40a`。独立验签器 `0xe1329031291deee40f94be133c335e0b66fe2eed0b44248b5531cc4e45e36ee8` 未换版。旧 ABI 32 单钱包根、11 个程序、9 轮和 428 格保持原样，62909 再次按旧公式复算，9 轮与部署取证时逐项一致。
+
+| 程序 | 优化后字节 | 节点装载字节 | 代码 ID |
+| --- | ---: | ---: | --- |
+| Resident | 224656 | 374821 | `0x7c9a53a1d26c9b7e75830be84924be255a1b77b34281a79c1803613bbc093e84` |
+| World | 274043 | 460669 | `0x12ba91e6d8ace37d4006beaac39a6d1d63a44654f193d5a2efc08c5fe1f3bcde` |
+| Land | 197406 | 326822 | `0x3bb8fc6b38a6922ccae792c8b644e3034ac75abd730b6bef12ed6a396708b4f6` |
+
+World 和 Resident 超过构建的 220000 字节提醒线。节点限额 524288，World 余 63619。对比 `vara/scripts/foundation-contracts-v32.json` 和 `foundation-contracts-v33.json`，只改这三个代码 ID，原方法头及服务位置不变。新服务按 Sails 元数据导出命令与查询类型，两个来源的声明完全相同。World 只接受本世界绑定程序的一次自动通知。前 64 项按原消息去重，满额后不保存额外键，超额数统计未保留的通知次数。来源端不提供公开补报。实测用来源成功记录对账，不能用超额数独自推断不同用户数。
+
+Node 24.18.0、Rust 1.100.1、Binaryen 132，双构建核对锁和回调头。链仓根 `npm test` 含类型构建，178 项通过。`npm run check:docs`、`npm run check:foundations` 通过。World 48、Resident 19、Land 14、验签器 1 项单测通过，另用 release 单跑 World 默认忽略的 33554432 格旧版抽样通过，不混入新实验。新增测试与场景覆盖来源、时窗、重复和冲突、分页、饱和、零步、部分成交、摘要隔离和清退。伪造、H−1 成功后 H 确认、重复内部通知、冲突及缺样等负例在本地测试构造，未在真实节点伪造绑定。链上手续费和时间只适用于本次 DEV。
+
+在 `blockchain/vara` 执行 `node scripts/activity-deploy.mjs --inspect` 和 `node scripts/round-audit.mjs --solo` 只读核对两个版本。归档的 A-binding.json、A-legacy-after.json、A-*.types、原始块、SCALE 回包和费用表见[复现入口](../../experiments/simulation/activity.md#复现与证据)。没有启动第二条链或切换应用。
+
+## BC-0621
+
+2026-12-28 · [方案](../../development/blockchain/frontier.md#bc-0621) · [看板](../../planning/boards/blockchain/README.md#bc-0621)。Rust 1.100.1，Node 24。世界库测试通过 46，保留 1 项原有忽略。首轮样例缺合成锚点，已同步复制旧点。满批用例显式给定泉源输入，避免无河时空通过。合约阶段保留两次自消息参数，新增 Rounds.Submit、Rounds.Witness 和 WorldSurface.Watershed。旧 SDK 176 项测试通过。十一程序只 World 字节和两组服务标识改变。另有无状态签名验证程序，使用固定地址。
+
+同一 9944 本机 DEV，验证器依次测过双配对、合并配对及最终回调头。前两份未绑定本版世界。已知 quicknet 第 35196525 轮正例模拟，独立验签从 561911705722 降至 401260311609 Gas，错轮拒绝。最终回调程序安装后 308437 字节，单块上限 750000000000。转发人使用独立公开 DEV 派生账户 Check 和 Solo。依赖网络和阈值签名服务，未评估生产网络费用。
+
+两次构建及 npm run check:foundations 一致。World 原始 268607 字节，安装后 450138 / 524288，超过项目参考线，节点接收，尚余 74150。独立测试世界 6c5b4a57…9fbbfe2b 位于同一 9944，初始 108 格木矿 1216 / 470。八个公开测试钱包分两批创建居民。第 1 轮 H=43172，锁定第 35196939 轮信标，最早可知时点晚 8996 毫秒。H+4 结束，64 格全部入账，验签加结算估算 494880345528 Gas。两批重送后仍 172 格，木矿 2102 / 748。第 2 轮 H=43197、信标 35196964，晚 8991 毫秒，H+4 闭合。两人各报四格，共得六格，退两格费用 0.02 TVARA。累计 178 格，木矿 2205 / 777。最终块 8a9b7250…2a1e4b 两轮签名、活动摘要、取样与抽签输入复算一致，错轮及非验证器直调拒绝。证据由链仓 scripts/round-audit.mjs 离线 HTTP 断开时也可用本地节点重新生成。
+
+[合约提交](https://github.com/BuildAIWorld/blockchain/commit/01fd566f1e67ad71173f6e16d5df49c077f00751) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52149021195) · [vara-contracts-v32-solo 发布](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v32-solo)。核对发布资产和部署清单。测试世界第 3 轮停止转发，H=43236，单笔订单到期后退 0.01 TVARA，未生成地块，资源池不变。无签名不以备用随机数结算。
+
+唯一 DEV 上新单钱包治理世界 `0xaab9174e20bbe8a03debebf0a9683689a8a90aee838bc00570f79a6113ab4224`，创世 Gear 43238，激活终局哈希 `0xe1b7ef89f414c4bd36ebc2cb6eab5c53ae3e2cb2b0062e1c1d5a114424a5828d`。五个公开测试钱包分别创建东岬、南川、西岭、北原、溪谷。先单人后多人，七轮分别生成 1、39、32、40、48、56、64 格。第 3 轮含独立行程，带通勤订单原 CLI 断言漏计 0.0002 TVARA，已在后续 SDK 提交修正 terrain-walk.mjs 并对账，不重发已完成订单。各轮签名计划时点晚于封单链上时间 8990 至 8998 毫秒，均在 H+4 完成。第 7 轮 Gear 43377，终局哈希 `0x41a1a5bbf23a2e51d56a7840c734f9917fbb776f574465b248015ff16180fa46`。
+
+在 Gear 43388 的 `0x21f0d99648767724d62ab45fc3afba4d51a7ced4df7f48d6960150f4ce1750c4` 复算全球 388 格，初始木矿共 4610 / 1566。以 (−102, −91) 为中心的 17 × 17 含创世 9 格和全部新增格。新增平原 211、坡地 22、陡坡 10、海 17、河 19、池 1。544 条共边两端高度和趋势全相同。19 处出水含 16 处续河、一处入海、一处池止和一处未知边界，已揭晓对边全部接通，水位沿流向下降，无环，最长 13 格。未打开的区域不作推断。样本不能证明绝对不可预测或所有河流都入海，依赖未来信标、链时钟及窗口内送达。
+
+[Vara SDK 提交 0c2dc5e](https://github.com/BuildAIWorld/blockchain/commit/0c2dc5e3fc3cb100039725a3276dfb5359d5e978) · [CI](https://github.com/BuildAIWorld/blockchain/actions/runs/52150370679) · [只读演练](https://github.com/BuildAIWorld/blockchain/actions/runs/52150372348) · [vara-sdk-v5.0.0 正式发布和回读](https://github.com/BuildAIWorld/blockchain/actions/runs/52150594808)。178 项通过，npm run check:docs、地址簿检查、独立类型及四个导出通过。原工作树增量构建的 6 份声明有联合类型排序差异，40 个文件中所有实现字节一致。以同一提交的干净构建重新运行 178 项及审包，结果与演练、正式归档、注册表独立安装一致，SHA-512 为 `sha512-DBmICUp6gwY2ZS4lf3g544KQ/q05qe1UFJFa1tz1aUoKCXhPKbSMVCaBAShlPJKbht+uyaLo7soc6W8I5uRkKQ==`。本机安装包 sdk-smoke.mjs 在 Gear 43597 确认初始限额、费用、权限、地表和首轮信标，见[联验](../integration/sdk.md#bc-0621)。
+
 ## BC-0620
 
 2026-12-27 · [版本对照](../../development/blockchain/README.md#bc-0620) · [看板](../../planning/boards/blockchain/README.md#bc-0620) · [提交 a9405c0](https://github.com/BuildAIWorld/blockchain/commit/a9405c0a5057bdd22a26a2fa3d3c6e29d25be763)。

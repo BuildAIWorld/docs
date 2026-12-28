@@ -1,8 +1,24 @@
 # 需求决策记录
 
+2026-12-29 · [BC-0629](../../development/blockchain/frontier.md#bc-0629) 下一版 Vara 采用 4 亿格、全地形首售和优先期过后未售地开放采集。
+
+2026-12-28 · [BC-0626](../../development/blockchain/frontier.md#bc-0626) 新世界采用单一坐标键、去重输入和地表 6，旧世界保留独立证据。
+
+[2026-12-28 · ABI 33 交易参与](../functional/land/exploration.md#abi-33-交易参与) · [生成与抽签隔离](../technical/architecture.md#bc-0622)
+
 [需求目录](../README.md) · [功能](../functional/README.md) · [技术](../technical/README.md) · [变更](../../changes/README.md)
 
 按主题追溯决定。旧记录中的参数只适用于当时版本，当前规则以对应专题中较新的确认为准。
+
+## STDiff 与地块编号
+
+2026-12-28 · [BC-0625](../../development/blockchain/frontier.md#bc-0625) 采用[坐标唯一身份与链下地址](../functional/land/exploration.md#坐标与展示编号)，替代下方连续序号和链上双查决定。旧版可追溯。
+
+2026-12-28 · [BC-0624](../../development/blockchain/frontier.md#bc-0624) 确认正交约束作用于算法贡献，合约可用等价的直接计算。ABI 35 移除两项旧选种占位，旧 SDK 保持原绑定。
+
+2026-12-28 · [合约双向存号](../functional/land/exploration.md#坐标与展示编号)，[正交与原结果兼容](../technical/architecture.md#时空变量的单一来源)。保留坐标序列化和世界时钟。数学定义及 ABI 34 [已确认，仅本地验证](../../development/blockchain/frontier.md#bc-0623)。
+
+2026-12-28 · [时间随机先于空间连续](../technical/architecture.md#时空变量的单一来源)。下一版用坐标作为地块计算依据，[自增 ID 仅作展示](../functional/land/exploration.md#坐标与展示编号)。保留旧世界原编码和回放。
 
 ## 规则版本对照
 

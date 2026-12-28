@@ -1,6 +1,24 @@
 # 实验迭代
 
+2026-12-28 · [EXP-0008](../README.md#exp-0008) 单中心同路线和十二中心实测续推各 65,536 格。[离线复测](../../../../verification/experiments/README.md#全幅地貌复测)保留旧图、交互图、逐格历史和实测范围，无新增链交易。
+
+2026-12-28 · [EXP-0008](../README.md#exp-0008) 单 DEV 五人七轮，[原始数据与复算](../../../../verification/experiments/README.md#exp-0008)已归档。时序按登记截止和封单块分列。
+
+2026-12-28 · [EXP-0007](../README.md#exp-0007) 双版本地形对照与逐格复算。[本地验证](../../../../verification/experiments/README.md#exp-0007)通过，真实部署和正式发布另行授权。
+
 [看板](../README.md) · 运行说明（`experiments/README.md`） · [验收记录](../../../../verification/experiments/README.md)
+
+## 交易与地形
+
+2026-12-28 · [EXP-0006](../README.md#exp-0006) 已完成 13 轮实测与 64 对窗口。[数据和限制](../../../../experiments/simulation/activity.md#实测结果)已归档，未推断生产安全性。
+
+## 渐进地形
+
+2026-12-28 · [第三轮](../../../../verification/experiments/README.md#第三轮水位与取样时序)对照 4 档下切、2 组窗口与 2 种批量，另测 2400 个封单位置。保留高岸终止样例与短窗口清退结果。真实随机源及完整水文仍未通过正式验收。
+
+2026-12-28 · [补充复查](../../../../verification/experiments/README.md#河口与地势复查)比较平均地面高差，发现河口已接续仍缺少水位证据。核对本机 DEV 轮次、原生登记交易与周期公告，三轮来源均早于登记。
+
+2026-12-28 · [EXP-0005](../README.md#exp-0005) 第一轮发现单格探索和批量探索的地貌比例差异。第二轮限制孤立新顶点的扰动，在独立窗口复查。详见[对照与未验证项](../../../../verification/experiments/README.md#exp-0005)。保留两版输入，未采纳进生产模块。
 
 ## 批量购地
 

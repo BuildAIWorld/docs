@@ -1,5 +1,17 @@
 # Web 前端迭代
 
+2026-12-29 · [FE-0044](../README.md#fe-0044) ABI 38 正式 DEV 换版与[验证](../../../../verification/web/README.md#fe-0044)完成，待用户验收。
+
+2026-12-29 · [FE-0043](../README.md#fe-0043) 地图与地块详情首售及采集入口，[本地验证](../../../../verification/web/README.md#fe-0043)通过。保留现有 DEV 与正式依赖。
+
+2026-12-29 · [FE-0042](../README.md#fe-0042) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/web/README.md#fe-0042)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。
+
+2026-12-28 · [FE-0041](../README.md#fe-0041) 候选 SDK 视口、展示码和探索。[本地验证](../../../../verification/web/README.md#fe-0041)通过，真实部署和正式发布另行授权。
+
+2026-12-28 · [FE-0040](../README.md#fe-0040) 地块地址、视口和探索边界。[本地验证](../../../../verification/web/README.md#fe-0040)通过。真实链与正式分发另行授权。
+
+2026-12-28 · [FE-0039](../README.md#fe-0039) 地形水口、等待信标与直连地图。[验证](../../../../verification/web/README.md#fe-0039) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
+
 2026-12-27 · [FE-0038](../README.md#fe-0038) Game 钱包与账户展示。[锁版与本机验证](../../../../verification/web/README.md#fe-0038)通过。
 
 2026-12-27 · [FE-0037](../README.md#fe-0037) 探索与购地上限合并到底部卡片。[五语及本机复测](../../../../verification/web/map.md#fe-0037)通过，未发起真实交易，待用户验收。

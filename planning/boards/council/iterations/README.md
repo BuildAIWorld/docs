@@ -1,5 +1,17 @@
 # 世界议事厅迭代
 
+2026-12-29 · [CO-0032](../README.md#co-0032) ABI 38 正式 DEV 换版与[验证](../../../../verification/council/README.md#co-0032)完成，待用户验收。
+
+2026-12-29 · [CO-0031](../README.md#co-0031) 治理查询地块字段，[本地验证](../../../../verification/council/README.md#co-0031)通过。保留现有 DEV 与正式依赖。
+
+2026-12-29 · [CO-0030](../README.md#co-0030) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/council/README.md#co-0030)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。
+
+2026-12-28 · [CO-0029](../README.md#co-0029) 候选 SDK 地块地址与查询。[本地验证](../../../../verification/council/README.md#co-0029)通过，真实部署和正式发布另行授权。
+
+2026-12-28 · [CO-0028](../README.md#co-0028) 坐标与地址互查。[本地验证](../../../../verification/council/README.md#co-0028)通过。真实链与正式分发另行授权。
+
+2026-12-28 · [CO-0027](../README.md#co-0027) ABI 32 公开查询与管理边界。[验证](../../../../verification/council/README.md#co-0027) · [联验](../../../../verification/integration/sdk.md#bc-0621)。
+
 2026-12-27 · [CO-0025](../README.md#co-0025) 已接入 4.4.0。两组各自显示进度与前后值，版本和原始依据按需核对。[本机回归](../../../../verification/council/README.md#co-0025)通过，待用户验收。
 
 2026-12-27 · [CO-0024](../README.md#co-0024) 精确锁定 Vara 4.3.0，按当前账户与记录显示办理入口。选址和核对免签，[浏览器与 DEV 只读回归](../../../../verification/council/README.md#co-0024)通过，真实钱包待验收。
