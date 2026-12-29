@@ -1,5 +1,9 @@
 # 区块链验证
 
+[BC-0633 · 坐标接口](releases.md#bc-0633)
+
+[BC-0632 统一世界重构基线与验证](releases.md#bc-0632)
+
 [BC-0631 ABI 38 独立测试世界](releases.md#bc-0631)
 
 [BC-0630 ABI 38 正式 DEV 启用](releases.md#bc-0630)

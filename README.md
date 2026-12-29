@@ -56,6 +56,8 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 | 主题 | 规则与设计 | 验证 |
 | --- | --- | --- |
+| Vara 地块坐标 | [BC-0633](development/blockchain/frontier.md#bc-0633) | [验证](verification/blockchain/releases.md#bc-0633) |
+| Vara 统一世界与 4 亿格容量 | [BC-0632](development/blockchain/frontier.md#bc-0632) · [设计取舍](notes/vara-world.md) | [现状审计](notes/vara-world.md#现状审计) · [验证计划](notes/vara-world.md#验证计划) · [ABI 39 部署与验证](verification/blockchain/releases.md#bc-0632) |
 | ABI 37 新世界 | [BC-0626](development/blockchain/frontier.md#bc-0626) · [离线对照](experiments/simulation/activity.md#exp-0007) | [进度](planning/boards/blockchain/README.md#bc-0626) |
 | 坐标身份与分块读取 | [BC-0625](development/blockchain/frontier.md#bc-0625) · [PKG-0008](development/packages/README.md#pkg-0008) | [合约进度](planning/boards/blockchain/README.md#bc-0625) · [协议进度](planning/boards/packages/README.md#pkg-0008) · [本地联验](verification/integration/sdk.md#bc-0625) |
 | World 精简与 STDiff 直接计算 | [BC-0624](development/blockchain/frontier.md#bc-0624) | [ABI 35 本地验证](verification/blockchain/releases.md#bc-0624) |

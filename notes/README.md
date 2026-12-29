@@ -19,6 +19,7 @@
 - [漫游购地确认与回执](M005.md#漫游购地确认与回执) · 复用地图报价布局，补齐结果卡底板与关闭键，已采纳
 - [地图选格上限提示](M005.md#地图选格上限提示) · 探索与购地在底部选格卡内提示，已采纳
 - [私人挂牌价签与本人地图角色](M005.md#私人挂牌价签与本人地图角色) · 首售价签移除、俯视行走与原地休息，已采纳
+- [Vara 统一世界的分区存储与探索结算](vara-world.md) · ABI 38 审计、4 亿格容量、跨片一致性与[验证计划](vara-world.md#验证计划)，[部分采纳](../development/blockchain/frontier.md#bc-0632)
 - [Vara 探索与购地容量实验](vara-capacity.md) · [购地实验](../experiments/infrastructure/purchase.md)已立项，万人探索吞吐方案待评估
 - [Vara 地形与首次揭晓](vara-terrain.md) · [ABI 37 最终精简](vara-terrain.md#abi-37-最终精简)已确认 · [跨块随机与交易参与](vara-terrain.md#跨块随机与交易参与)目标已采纳，[扩大合格交易范围](vara-terrain.md#扩大合格交易范围)部分采纳，[渐进地形对照实验](../experiments/simulation/terrain.md)已立项，[第三轮水位与取样时序](vara-terrain.md#第三轮水位与取样时序)已确认离线实验
   - [ABI 33 独立世界提案](vara-terrain.md#abi-33-独立世界提案) · [验收与实验](vara-terrain.md#abi-33-验收与实验提案)已确认，保留现有 ABI 32 绑定

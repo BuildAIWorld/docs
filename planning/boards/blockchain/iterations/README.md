@@ -1,5 +1,9 @@
 # 区块链迭代
 
+2026-12-29 · [BC-0633](../README.md#bc-0633) 完成坐标 ABI 40 独立 DEV [部署、恢复及复算](../../../../verification/blockchain/releases.md#bc-0633)，待验收。修正版复验自动封轮与跨片交付。合约未发布，SDK 保留原锁。
+
+2026-12-29 · [BC-0632](../README.md#bc-0632) 独立新世界完成 4 个地理分区和 1 个历史段的[部署与回读](../../../../verification/blockchain/releases.md#bc-0632)。原客户端保持 ABI 38。剩余长期账本和全量容量验证。
+
 2026-12-29 · [BC-0631](../README.md#bc-0631) 独立 DEV 世界完成 10 轮。[核验证据](../../../../verification/blockchain/releases.md#bc-0631)涵盖满批、退款、恢复与回读。未验证全网封单终局先于信标。
 
 2026-12-29 · [BC-0630](../README.md#bc-0630) ABI 38 正式 DEV 换版与[验证](../../../../verification/blockchain/releases.md#bc-0630)完成，待用户验收。

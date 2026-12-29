@@ -1,5 +1,48 @@
 # 通勤与连续地形技术方案
 
+## BC-0633
+
+2026-12-29 · 用户确认[地块坐标](../../requirements/functional/land/exploration.md#地块坐标)和[内部键边界](../../requirements/technical/architecture.md#bc-0633)。在 ABI 39 的分区架构上升级为 ABI 40。保留旧实例及其锁，不迁移。验收见[验证记录](../../verification/blockchain/releases.md#bc-0633)。
+
+- 合约业务入口与查询统一使用 SCALE 二元组 Point = (i32,i32)，包括创世中心、位置与修订、路径、探索、分区取格、出生、天气、聊天、地产、订单和回执。分页以包含起点的坐标开始，首格取 (-524288,-524288)。区分非地块数字引用与坐标列表，保留制造序号、账户、居民号、轮号与金额语义。
+- contracts/shared 统一双向转换。每轴 -524288 到 524287，y 对应原 z，原点不平移。内部 CoordinateKey = u64，K = (y + 524288) × 1048576 + x + 524288。非法输入不得截断、绕回或写进账本。保留受限程序间内部传输、排序、取样、路径摘要和历史存档中的规范 K 字节，外部业务方无需构造 K。原有随机域、空间连续性、变量正交及裁决顺序保持不变。
+- 在 contracts/world、partition、land、resident、environment、message 适配边界。按导出的 Sails 头同步受影响的治理、工坊及信标回调常量。scripts 与 test 核对独立 ABI、构建摘要、跨程序调用头、仪表化限制、坐标往返、非法轴、排序与历史复算。独立 DEV 验收跨分区探索、购买和结算。保留旧绑定，合约部署与 GitHub 发布后再由 SDK 接入展示映射。
+
+### ABI 40 调用边界
+
+| 方法 | 坐标字段 |
+| --- | --- |
+| GeographyView.Territory、Page、Partitions.Manifest、Storage.Cells | 中心列表、分页起点及行首、待交付列表、批量查询和返回行首均为 Point 或其列表。Page 只覆盖热行 |
+| WorldMobility、WorldExploration、Rounds | 起点与版本为 (Point,u64)。报价终点、行程起终点、登记目标、逐格结果和活动终点均为 Point。公开轮状态保留顺序 |
+| Birth、Residents、ResidentIdentity、Neighborhood、Conversation、WorldSky、WorldClimate | 出生、位置、发言和观测点用 Point。居民号、账户和原点人口计数保持原类型 |
+| Estate、Delivery.Receipt、Distribution.Deliver、Operations | 按单点或点列表访问。PurchaseResult 中的到场坐标为 Option<Point>，未到场为空 |
+| 三个 Settlement 服务 | OrderTerms 第五项为 Vec<Point>，Receipt 第四项为 (Vec<Point>, Vec<u64>)。动作 1–4、6、24 走坐标分支，制造单 25 的序号走第二列。扣款与退款字段位置不变 |
+
+Placement.Prepare、Neighborhood.Presence、WorldMobility.Visit、Delivery.Accept、Storage.Put 是校验来源的内部消息。它们和不可变历史原文仍按 K 传输。取样 4 与地表 6 的排序及哈希输入沿用原字节。分区读取从 Point 还原规范键后再计算。仅旧源码 legacy/genesis 导入共享文件中的 Id 类型别名。签名请求要从当前程序绑定取得新的服务头，禁止按字节长度猜测版本。
+
+构建时以 World 的 Sails 导出校验 Partitions.Flush 与 Archive 两个自发请求头，和跨程序调用同等检查。自动交付验收要求成功揭晓后不经人工补发即清空待送行并按序封轮。失败候选保留原日志和代码标识，补交后单独记录。
+
+[修正版实测](../../verification/blockchain/releases.md#修正版交易验证)对应独立 DEV check-40b，四片共 119 格、三轮自动归档。保留[首次部署故障记录](../../verification/blockchain/releases.md#首次部署故障与恢复)。ABI 40 尚未发布，客户端仍使用 ABI 38。
+
+## BC-0632
+
+2026-12-29 · [功能](../../requirements/functional/land/exploration.md#统一世界分区探索) · [约束](../../requirements/technical/architecture.md#bc-0632) · [架构](../../architecture/protocols.md#分区世界) · [进度](../../planning/boards/blockchain/README.md#bc-0632)。独立 DEV 新世界，首个候选 ABI 39。旧部署仅保留原始记录与匹配客户端，不做兼容适配。沿用[审计](../../notes/vara-world.md#现状审计)的对照条件。
+
+1. **存储和交付。** 在 blockchain/vara/contracts/partition 独立构建 Sails 程序。使用网格 2 的有符号 Region 和 Chunk、局部偏移及紧凑地理行，量化须无损。对来源、代次、坐标、批次、顶点趋势、水系和初储作一致性检查。按范围分页读，按段保存原文和前序摘要。World 只输出实际揭晓结果，重复交付幂等，冲突及错片拒绝，失败从原决定重送。Land 对未变更格只留初始事实，首次成功采集或确权才生成可变行。旧交付不得复原存量或优先期。
+2. **新世界直接分区。** 旧数据不导入。沿用原游戏算法和功能，不保留中心全图。World 按需用锁定代码创建区域程序，按真实揭晓批次分区投递。区域程序只接受创建者的原文，提供不可变行及位图。World 暂存创世、未确认的提交与当轮边界，回执确认后移除地形。已确认行和未送达行共同构成逻辑世界，任意人能按号补交。跨区查询在同一最终块合并。登记、通勤、出生和到场校验先按所需坐标从权威区域取回原貌，再用原算法。按目标周围两格覆盖顶点的正交旧邻点与其可能所属格，缺响应不能当作未揭晓。分段归档保留有序原文和摘要。首次验证覆盖跨四片创世、完整读回、中心释放、重复投递、错误来源和已卸载区域的真实交易。
+3. **目标切换。** 按[状态预算](../../notes/vara-world.md#状态与预算)、[同轮依赖](../../notes/vara-world.md#一轮如何结算)及[恢复](../../notes/vara-world.md#历史与恢复)逐项验收。地理分区和权益分区分别核对。Land 保留不可变交付凭据及稀疏权益，继续测量每类记录的增长。按连通分量并行扩散，全局按 K 扣池，合并共享顶点和保水计数。封存确认后回收中心热状态。居民、资金、库存及去重按主体分区，避免中心逐单累积。
+4. **测试和部署。** 对照 ABI 38 运行 World、Land、partition 的 Rust 测试，检查接口、优化 Wasm、代码标识、仪表化限制、调用头与 npm 离线回归。合约测试按 ABI 39 核对现行 Rust，显式校验分区入口和跨程序报价的命令属性。已发布 SDK 继续对照 ABI 38，单列退役的中心地图查询和原报价签名。在现有 9944 Development 核对网络、首块和已部署验签器，只允许公开测试账户用独立日志和新随机盐签名部署、激活并测试。新版本测试只用链仓 scripts 及合约生成件。核实 108 格、双池、授权来源、异步投递、拒绝及恢复结果，保留每个最终块的绑定。不得更改 solo、原 check、地址簿和发布包。
+5. **容量。** 依[负载矩阵](../../notes/vara-world.md#验证计划)逐级实装 1 万、10 万、100 万格，单格、批量、密集、走廊、多点与长期交易独立记账。报告峰值内存、持久页、Gas、吞吐、延迟及未测项。最终证明需实装目标规模，禁止以计数器、导入或小样本替代。暂不扩大轮次上限。
+
+### ABI 39 已接入范围
+
+[独立 DEV 验证](../../verification/blockchain/releases.md#bc-0632)对应 blockchain/vara 的 scripts/foundation-contracts-v39.json、contracts/world/src/partitions.rs、contracts/partition 和 contracts/land/src/map.rs。11 个固定角色中 World 与 Land 换代码。World 用固定子程序代码、世界盐与范围号创建实例。创建者、世界盐、范围号和代码标识共同校验。当前仅有这一代，不支持换代或转移写入权。
+
+- **查询。** 对网格 2 的 K，范围号为 1 + (K >> 30) × 1024 + ((K >> 10) & 1023)。同一最终块取 Partitions.Manifest 和 Route，再取 Storage.Descriptor、Chunk 与 Cells。Chunk 为 64 行掩码。Cells 每次至多 512 格，按输入次序略过隐藏格。没有路由时还要检查待交付列表。GeographyView.Page 仅返回加载中的地块，客户端按待交付格叠加，RPC 失败不能按空片解释。每格定长 46 B，含发现、初储、四角高程和趋势、地表、生境及水系。中心移除 WorldTiles.Cells 与 WorldAtlas.Chunk。WorldMobility.QuoteRoute 改为异步命令，可在支持嵌套执行的节点模拟报价。真实交易复核位置、版本和逐步费用。Delivery.Allocation 区分原始交付和可变行。客户端仍限 ABI 38。
+- **写入。** World 在原裁决内排序、扣池和结算，提交并发给 Land，再向各片异步投递。Flush 每次最多 64 格，片内先检查完整批次。只确认一致的原文，收到确认才移除待交付键。World 只保留未完全释放的批次和当前探索边界。库存重送从分区重读。若新片创建缺少开户余额，补足后按原范围重试。不能假定触发即成功。购买和采集只在首次成功时写可变权益，初始交付仍留在 Land。
+- **历史。** Archive 顺序封轮，范围号为 2³¹ + floor((轮号−1)/128)。Storage.Record 返回摘要和原文，原文为世界盐、轮号、封轮信息、样本及活动、逐单条款与回执的 SCALE 编码。按前序摘要、轮号、带长度的原文复算 BLAKE2s-256。每轮最多 262144 B，128 轮一段，首段前序为零。World 核对摘要后删除该轮样本和索引，保留最新摘要、轮号、目录和业务账本。未封存达四轮或存在待交付地貌时暂停新登记。未入段的记录仍从 World 查询。
+- **限制。** World 仍串行执行同轮生成。多片确认可分别重试。目录、Land 原始交付、可变权益、资金与居民行程尚未全部分区。尚缺独立开户资金隔离、已登记地址但初始化失败的修复机制、历史超限预防、跨段长跑与真实满载验证。共享 DEV 仅作隔离测试。不得用业务预付款、退款或锁定资金承担新增开户成本。
+
 ## BC-0629
 
 2026-12-29 · [确认范围](../../notes/M005.md#全地形首售与大陆容量) · [现行需求](../../requirements/functional/land/exploration.md#全地形首售) · [技术约束](../../requirements/technical/architecture.md#bc-0629)。本阶段限本地实施和隔离联验。后续签名、发布及三端换版依据单独确认的 [BC-0630](deployments.md#bc-0630)。

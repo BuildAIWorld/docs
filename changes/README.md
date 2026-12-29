@@ -1,5 +1,13 @@
 # 需求与技术变更记录
 
+## BC-0633
+
+2026-12-29 · [功能](../requirements/functional/land/exploration.md#地块坐标)明确按坐标操作，游戏规则不变。[协议](../development/blockchain/frontier.md#bc-0633)从 ABI 39 单整数地块参数改为 ABI 40 有符号坐标，消除内部索引和展示编号混用。无数据迁移，旧客户端留在原世界。[独立 DEV 修正版](../verification/blockchain/releases.md#bc-0633) 待验收，尚未发布。
+
+## BC-0632
+
+2026-12-29 · [功能](../requirements/functional/land/exploration.md#统一世界分区探索)保留统一开放世界与全局限额。[技术](../development/blockchain/frontier.md#bc-0632)从单程序全量地理和首揭即分配完整权益行转向分区存储、延迟权益与分段历史。因单程序内存不足，独立新 ABI 和创世，不兼容或迁移旧合约。[ABI 39 DEV 已验证](../verification/blockchain/releases.md#bc-0632)，未替换正式绑定。中心地图查询迁至分区，报价需要异步取回路径。既有业务规则保留。完整容量目标仍在实施。
+
 ## EXP-0009 与 BC-0631
 
 2026-12-29 · 为[平行世界研究](../experiments/simulation/activity.md#exp-0009)增加分组复算、统计制图和[ABI 38 测试清单](../development/blockchain/README.md#bc-0631)。保留 ABI 37 归档入口，隔离历史依赖。现行合约、SDK、正式绑定、产品规则和用户数据均不变，无迁移。见[实验验证](../verification/experiments/README.md#exp-0009)。

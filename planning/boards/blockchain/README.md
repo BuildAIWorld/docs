@@ -1,5 +1,13 @@
 # 区块链看板
 
+## BC-0633
+
+**Testing** · [坐标接口与内部键](../../../development/blockchain/frontier.md#bc-0633)。ABI 40 修正版独立 DEV 完成 119 格复算、自动分区交付与封轮，待用户验收。[证据](../../../verification/blockchain/releases.md#bc-0633)。容量工作仍由 BC-0632 跟进，SDK 保持 ABI 38。
+
+## BC-0632
+
+**In Progress** · [统一世界分区重构](../../../development/blockchain/frontier.md#bc-0632)。ABI 39 独立 DEV 已部署，分区地理、延迟产权、分段封轮、跨片揭晓与退款已验证。116 格链上复算通过。百万格为本机负载。继续核实开户预算、长期账本分区、并行处理和目标规模容量。[验证](../../../verification/blockchain/releases.md#bc-0632)
+
 ## BC-0631
 
 **Testing** · [独立测试世界取证](../../../development/blockchain/README.md#bc-0631)完成 10 轮。[回放与回读](../../../verification/blockchain/releases.md#bc-0631)通过，待用户验收。生产合约与 SDK 保持原样。

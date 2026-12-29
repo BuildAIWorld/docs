@@ -1,5 +1,15 @@
 # 跨模块协议与版本
 
+## 地块坐标
+
+[BC-0633](../development/blockchain/frontier.md#bc-0633) · Vara ABI 40 对业务方使用 (x,y)。第二轴对应原网格 z。共享算法与归档仍使用原网格 2 编码，展示码仅在 SDK 层转换。两种 SCALE 值虽同宽，解码必须按 ABI 版本隔离。
+
+## 分区世界
+
+[BC-0632](../development/blockchain/frontier.md#bc-0632) 保留一个世界身份。World 负责时间、竞争和分配的唯一裁决。区域程序分开存放不可变地理和可追溯的封存记录，Land 管理可变权益。按世界、角色、代次、范围验证路由，物理部署不能改变玩家坐标或出现多个可消费余额。登记、准备、决定和完成回执分别可查。跨模块边界见[技术要求](../requirements/technical/architecture.md#bc-0632)。首个 DEV 候选的实际权威范围单列核验。
+
+合约锁、区域代码与部署工具归链仓。旧 SDK 不接入新世界。合约正式发布后再按[交付顺序](../requirements/technical/README.md#合约与客户端发布顺序)适配 /networks、/game、/council、/node。应用不自行路由链上交易。
+
 [架构](README.md) · [基础协议要求](../requirements/technical/protocol-foundations.md) · [联合验收](../verification/integration/README.md)
 
 | 交接 | 生产与消费 | 核对依据 |

@@ -1,5 +1,9 @@
 # 需求决策记录
 
+2026-12-29 · [BC-0633](../../development/blockchain/frontier.md#bc-0633) 确认坐标接口、合约内部可逆键与 SDK 展示映射分层。另授权公开 DEV 账户在现有 9944 独立部署 ABI 40、匹配验签器并测试。
+
+2026-12-29 · [BC-0632](../../development/blockchain/frontier.md#bc-0632) 按区域重构统一世界，不兼容旧合约。授权现有 DEV 上的独立创世部署及公开开发账户测试。保留原绑定，不迁移、不发布。
+
 2026-12-29 · [BC-0629](../../development/blockchain/frontier.md#bc-0629) 下一版 Vara 采用 4 亿格、全地形首售和优先期过后未售地开放采集。
 
 2026-12-28 · [BC-0626](../../development/blockchain/frontier.md#bc-0626) 新世界采用单一坐标键、去重输入和地表 6，旧世界保留独立证据。

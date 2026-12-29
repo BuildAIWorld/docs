@@ -1,5 +1,187 @@
 # 合约与 Vara SDK 发布
 
+## BC-0633
+
+2026-12-29 · [ABI 40 坐标边界](../../development/blockchain/frontier.md#bc-0633)。本机 blockchain/vara 工作树，脚本与锁位于 scripts。独立 DEV 使用 check-40 和 check-40b 两份隔离日志和公开开发账户。保留 ABI 39 绑定，未改地址簿、SDK 或应用。发布与生产验收另计。
+
+### 坐标回归
+
+- npm test 189 项通过，npm run check:docs、npm run check:foundations 通过。对照 foundation-contracts-v39.json 和 foundation-contracts-v40.json，11 个固定角色服务顺序与方法编号不变。World、Land、Resident、Environment、Message 变更接口，Governance、Workshop 只更新对端调用头。WorldRegistry、Catalog、VotingBond、Treasury 的代码摘要不变。分区和验签器另锁。ABI 38 SDK 分页与 ABI 40 二元组同宽，SCALE 字节和服务头不同，分别解码复核。
+- cargo test --locked --lib 在 World、Land、partition、Resident、Environment、Message、Beacon、Governance、Workshop 分别通过 59、19、4、20、17、9、1、15、9 项。另跑下述 3 个默认忽略的负载。STDiff 覆盖 0 到 64 项原取样字节、正交贡献、交互项与活动和空间输入的独立变化。跨片恢复后按相同输入对照未卸载世界。中心与正负边界往返，非对称坐标及越界拒绝均通过。Environment 中共享 to_point 和 Land 中 limits::valid 有未使用警告。
+- 同链 ABI 39 只读复算最终块 `0x33196425a73ff20a487399be707bf10524ff51b1fcb4e20e16896591092af0d4`，116 格和 2 份 Quicknet 证明通过。复现时用 partition-dev.mjs --inspect-39，保留 PARTITION_REPLAY=1，日志交给 partition-audit.mjs。
+
+### ABI 40 本机负载
+
+按[原复现条件](#本机负载与复现)在 World、Land 各执行 `cargo test --release --locked --lib regional_ -- --ignored --nocapture --test-threads=1`。单次累计秒数如下，三档均为实际生成与存储，含创世。每组最终全量恢复、重编码校验另计。共六组，含校验和行程测试为 21.34 秒。进程内用有序表替代分区消息，时间不代表链上吞吐或终局延迟。
+
+| 形状 | 单批格数 | 万格 | 十万格 | 百万格 | 百万格片数 | 热行峰值 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 密集 | 1 | 0.040 | 0.450 | 4.752 | 7 | 13 |
+| 密集 | 20 | 0.022 | 0.208 | 2.326 | 7 | 70 |
+| 走廊 | 1 | 0.027 | 0.284 | 3.267 | 492 | 8 |
+| 走廊 | 20 | 0.017 | 0.181 | 1.822 | 492 | 46 |
+| 四起点 | 1 | 0.037 | 0.456 | 4.589 | 4 | 13 |
+| 四起点 | 20 | 0.018 | 0.192 | 1.975 | 4 | 70 |
+
+1 万和 10 万笔真实本机往返结算的行程、订单与回执 SCALE 合计 4,541,173 和 45,409,613 B。Land 1 万、10 万、100 万条合成交付分别占 330,002、3,300,004、33,000,004 B，按十分之一购买和采集。与 ABI 39 相同。未计入持久堆、索引分配与消息成本。中心账本仍需拆分，未证明 4 亿格容量。
+
+### ABI 40 独立 DEV
+
+9944 Development，spec 20200。网络与首块同[ABI 39](#独立部署与绑定)。以下为修正版 check-40b，原始及仪表化字节来自同一链上的 originalCodeStorage 和 instrumentedCodeStorage。
+
+| 程序 | 原始 B | 仪表化 B | 距 524288 B 上限 |
+| --- | ---: | ---: | ---: |
+| World | 305649 | 519173 | 5115 |
+| Land | 205080 | 339199 | 185089 |
+| Partition | 74932 | 111113 | 413175 |
+| Quicknet | 242653 | 308437 | 215851 |
+
+World 安装后余量不足 1%，相较 ABI 39 减少 5655 B。不能将此版本视为具备后续增长余量。
+
+### 修正版绑定
+
+| check-40b | 值 |
+| --- | --- |
+| WorldRegistry | `0x37d7fc806cdb541450ccdfba93123b899e96ee112f46f5d49e10272a0f1131e8` |
+| 世界盐 | `0xccf8ab22c5e79d8de58aba216b80f65b05be8cff049aa96356629d58ef418bf1` |
+| World | `0x62343cb73edcefaf87093379d32cd57d407f65db9db9774c3cf31bb4e114fd53` |
+| Land | `0x5791d208fe2b047fd54a580a4247b10aac9b3bc07f2746a9c3931d1661d5aaf4` |
+| World 代码 | `0xf07fa2d1bf97e2a14d5731b5b2017de26a4b1a8a1c5982a3459e042e8ef80c57` |
+| 分区代码 | `0x627ac5e0b77deaeea4282d31ec56a1e1f60bd0cb1171a42e6b9814d9f25cfd13` |
+| 验签器地址 | `0x0d7003174b7777f2da2ad8058a45d4a063da6fb18100dff5ca34f6f11f547639` |
+| 验签器代码 | `0xd59ce88d5a91933190229b0ae90fa52e5f78b873cb98000c12b173cd1dfd59bc` |
+| ABI 摘要 | `0xc6e0030d4ff272d621dc54aee747a502376dd748655c5a9d8fef96b456b2dc79` |
+| 初始交付最终块 | `0x4d73d5aae760a3c0f1ed1447b0111a1389b9af2339f0c8b442f62f75502bcdb6` |
+
+程序清单为 blockchain/vara/scripts/foundation-contracts-v40.json。与 check-40 首版比，只有 World 代码变化，Sails 服务与方法、ABI 摘要相同，程序地址按新盐独立派生。验证时需要同时核对地址、盐与代码清单。12 个起点 108 格，木 1350、矿 459，剩余池 6,399,998,650、3,199,999,541。
+
+### 修正版交易验证
+
+- 第 94428 块 `0x0c1bdf1432cce344dccad250073e68643f8348c84eac74b872b128e187fee0fd` 四片 27、36、27、18 格，World 热行与顶点归零，Land 108 份初始凭据、0 行可变产权。World 与 Land 的 Gear 存储页数分别为 4 和 3。
+- Alice 出生于 (-98,-91)。第 94434 块对 Conversation.Say 模拟当前位置、相邻格、越界，依次为真、假、假，未广播。购入当前格，持有者为居民 1。首轮 94440 登记、94448 关闭、94457 过期。原付款人收回 10,000,000,000 最小单位。事件 8、9、10 核对退款消息 `0xab0c3d51fecad2cefda50285fb803832d51bf47656666d72768f67ee607b72e4`。封轮号自动推进到 1。
+- 采集 1 木后木矿从 11、2 变为 10、2。第二轮 94466 登记，94474 关闭，94478 结算。Quicknet 35248248。沿 x 从 (-97,-91) 到 (-95,-91) 获得 3 格，实付 30,000,000,000。第 94483 块三步通勤到 (-95,-91)，位置版本由 0 到 1，报价与实付均为 350,000,000。按行程号回读起终点通过。
+- Bob 在 (-93,-6) 出生，第三轮 94490 登记、94498 关闭、94502 结算。Quicknet 35248272。x 为 -92，y 从 -6 到 1，8 格跨 523776 与 524800 两片，实付 80,000,000,000。两次成功轮均自动送达、封存并清空 World 热行和顶点。分别为 3 格和 8 格每 12 块，只代表本次交易，未测持续满载吞吐。
+- 第 94507 块重送后，产权、已采集格余量、双池和段头一致。World、Land 各 4 个 Gear 存储页，Land 共 119 条初始交付和 1 行可变产权。剩余木矿 6,399,998,515、3,199,999,477。第 94512 块回读 World、Land 均无待结或应付余额。World 收到 120,350,000,000，退款 10,000,000,000，锁定待销毁 110,350,000,000。Land 收到 1,000,000,000,000，项目分成与锁定各半。
+- 以 `0x161e4a48bc17d14f21bf64dba528f893cc3ae08bed3d89b021a3d1416516d682` 固定读回全部 119 格。中心、轴交换、最小与最大角、越界、天空和天气查询通过。模拟越界出生、探索和购地均立即拒绝且按原额返值。四片直接写入模拟均拒绝。归档程序 `0xb78d448b0ff689fba4e246cc40c03fb33bdbea9970fa7531f3b217685a2b7e3b` 共 3 个 Gear 存储页，三轮原文 411、567、647 B。逐笔对照坐标接口、原始条款和回执，复算到段头 `0xf12192fd4e6eb969af671d1b948ab0af6ec99cd1741bea89e403477c5bbf6d50`。用 Game Core 0.8.0 离线复算所有地貌字段、共享顶点、水系、双池和两份 Quicknet 证明通过。
+
+| 范围 | 程序 | 格数 | Gear 存储页 |
+| --- | --- | ---: | ---: |
+| 523776 | `0xe72c4416016d8a30e2f22a753b3e18f5fe1cf2b1f6935bbc34373865cf8d06a2` | 36 | 4 |
+| 523777 | `0xcb2fa7c03f3a682fbcc245230233d94d71ce092afb9255dfe935e56da83c61c5` | 36 | 4 |
+| 524800 | `0xd76553bb2bdec713b19fc9759ccbe708a5cf93294cc5e432439b149a62ca0c85` | 29 | 4 |
+| 524801 | `0x4217ad4c402a6cd4223732eb5fa5ac3e2ffcd9eb919a84f54e65e6db285432e7` | 18 | 3 |
+
+### 修正版交易取证
+
+下表的两个 Gas 数值取自对应交易提交前的 gear_calculateGasForHandle 模拟，未当作实际扣费。区块、签名交易与回读均为本次 DEV 实测。
+
+| Gear 块 | 交易 | min_limit | burned | 最终块哈希 |
+| ---: | --- | ---: | ---: | --- |
+| 94415 | Partitions.Flush | 22,589,767,487 | 7,101,021,910 | `0xf666031821a72ff6fac5405a19e1e46c935731bb02594302fca26be0c99a4137` |
+| 94419 | Partitions.Flush | 22,956,942,258 | 7,714,608,661 | `0x3a3c659b10361142e76dd3f2a6c70759086e051e01903844d7054bf7740fc1e9` |
+| 94424 | Partitions.Flush | 22,752,944,385 | 7,224,611,651 | `0x88de1de13532b13cfed493c13aae3a9634fe70de0dfce867ac1defc0bf5dd377` |
+| 94428 | Partitions.Flush | 22,359,659,605 | 6,987,212,489 | `0x0c1bdf1432cce344dccad250073e68643f8348c84eac74b872b128e187fee0fd` |
+| 94432 | Birth.Apply | 46,226,848,501 | 19,849,868,142 | `0xbaabf5dce0619aebdaccc4579f7a197a1a0ee730a582e5cc5e3bdd23196ca28f` |
+| 94436 | Operations.Buy | 50,368,284,162 | 19,770,643,649 | `0xad217c177d4a5dd7d73a60481535a686950acc8c8dba19f4f90d17478075ea78` |
+| 94440 | WorldExploration.Register | 44,847,281,536 | 10,847,279,536 | `0xb29fa6d999d433a9413afdf09b103cd2c8f95612c1d424c6e63b571964d017f2` |
+| 94457 | Rounds.Expire | 42,995,574,444 | 10,961,957,707 | `0x9b4ebe50f9293eef71c1debbfd1bfdf19e700c164108bc60998f8f3cf9062490` |
+| 94462 | Operations.Harvest | 36,731,604,918 | 9,550,312,895 | `0xb7f06a586b71219c54f8c504bb3522724415638acf20d95ce6f444b0143dd954` |
+| 94466 | WorldExploration.Register | 45,180,411,931 | 11,180,409,931 | `0x203778e25beffff72a0a6b24633730c9c911f5bd06f47ccf7ad8f18cbfb493f9` |
+| 94478 | Quicknet | 461,988,760,642 | 419,898,071,774 | `0x88c13dbced1358cea1c20b3fc7b9d79e71ed4f80e31031ff18f4114584eaeacb` |
+| 94483 | WorldMobility.Move | 25,675,462,246 | 11,679,075,073 | `0xfc2be977d93d9a23fba26a905ff748088cf4254530c5ef56ee427a6f909ae42f` |
+| 94487 | Birth.Apply | 46,499,977,327 | 20,122,996,968 | `0x3a0a0cfdfac3e8d7f98c0931286575d1005faad7bfc2132f67b5c961af4193a6` |
+| 94490 | WorldExploration.Register | 50,162,428,954 | 16,162,426,954 | `0xd26c2592b704f3d82d7b2a1c0a06411151ca949f9f24de05a7adc490efafeb1e` |
+| 94502 | Quicknet | 497,862,884,602 | 427,524,993,108 | `0xa5a750db78b847da58d62b9f9edcdae3c08bc798733248d4aa8a1268cf24d168` |
+| 94507 | Distribution.Deliver | 32,197,971,653 | 7,022,511,996 | `0x161e4a48bc17d14f21bf64dba528f893cc3ae08bed3d89b021a3d1416516d682` |
+
+**只读复查。** 在 blockchain/vara 运行 `PARTITION_REPLAY=1 node scripts/partition-dev.mjs --inspect`，保存输出供 partition-audit.mjs 在已有 Game Core 和 Noble 依赖环境复算。首版和前版分别用 --inspect-40a 和 --inspect-39。此处只验证独立 DEV，未切换正式绑定、迁移资产或发布。尚未覆盖大规模链上吞吐、分区并发交错的全部场景和长期结算账本拆分。
+
+### 首次部署故障与恢复
+
+check-40 为排查用首个实例，World 原始 305618 B、仪表化 519142 B。世界根 `0xb42772a5301383f15b41b90580fa502f5296cd11d13e88e90b2efb68866c091c`，World `0xe5e690534f6baa08fcca4994b76dc1c2385ed848c1a1c6c8811abcfa18433b02`，代码 `0x0a2d919cda3046b1b6c3a34d34be28e9026d6c73dee1ead519d3b470064ac930`。保留日志供 `--inspect-40a` 只读复查。
+
+- 第 94242 块 108 格已交付四片。Alice 在 (-99,-81) 出生购地，位置、元数据与权益一致。第 94253 块模拟发言，在场通过，相邻格及越界拒绝。未发送聊天。首轮缺证，第 94274 块 `0xb5c00a3c320e4c418e652353a2fff7d156d27a2cd9f82e02041ee80f40374944` 事件 8、9、10 证实原付款人收回 10,000,000,000 最小单位。退款消息 `0x34581c0562df4e3b548e47782c958a67ca7a2544fa4c988a3b55d1827ebda16d`。
+- 第二轮 94283 至 94295 结算成功。Partitions 自发 Flush、Archive 仍带 ABI 39 服务头，3 行和 8 个顶点保留在 World，两轮未封存。通勤前置检查发现积压并中断。已按原决定补送一次、按序封轮两次，末笔 `0xbbe0088e06632f44217851cc45ee15613c9175878ae1dc66013e4eac7bc294f0`。最终块 `0xc7c9233063c7d8cdeffb99b106e51b3a7fe92f070cba256ff7999ca763a1766f` 无待送行，111 格、双池和 1 份证明离线复算通过。此实例不满足自动交付验收。
+- 修正 World 的两个自调用常量。foundation-build.mjs 根据编译产出的 Sails 头核对这两项，partition-dev.mjs 对每次终局检查热行、待送、顶点和封轮进度。保持 ABI 40 协议与其他角色不变，独立创世复测。
+
+## BC-0632
+
+2026-12-29 · [方案](../../development/blockchain/frontier.md#bc-0632)。重构前基线为 blockchain 70ce9a8，rustc 1.100.1，使用既有离线依赖在 World 和 Land 执行 cargo test --locked --lib，分别 57 和 17 项通过。Land 原有共享 limits::valid 未使用警告。仅作 ABI 38 对照。以下为 [ABI 39 已接入范围](../../development/blockchain/frontier.md#abi-39-已接入范围)，未发布。
+
+### 独立部署与绑定
+
+原 9944 Development，spec 20200。链创世 `0x93fc79b37efe4477a92c1c1fb03b58026921fc0221bc0a7331e0f88bcaea84ea`，首块 `0xc2039e412c481d21aff4b5108b8e336d9431035d9a68d38ba777fbcaa7d89f6f`。公开账户 Alice 部署。核对 11 个程序的地址推导、代码、激活状态和原验签器。93491 激活，创世库存交付块 `0xcb2896ea78c986bb9684198facd8ee3ff7c76b3b4e16b75023aa45a05dabe3ca`，绑定复核块 `0x41c10b79c23f8476a10f5e0614fa65a8ef8232c15e4192bc96385ab39668c82a`。不修改 solo、check-38、SDK 与客户端。
+
+| 绑定 | 值 |
+| --- | --- |
+| 世界盐 | `0x9b0c0c13736dce89c267914d79c0e01a5183ecdc544eea93dbf670c2b8bf6b7f` |
+| WorldRegistry | `0x59e76040db323ed761114b736f9eef55bfa7b3d4511fd836c80f899e6550ba27` |
+| World | `0x7befefcfde24c7cdd4bdedb57785bb039326a41425eea09bf2a0ff9c683549de` |
+| Land | `0x0cdaf3c2c74487dd083bf0aacf4265b6281577b762afa558fac4e97eac3db239` |
+| 分区代码 | `0x9133f6ca917cc87099810f27b4d456b1f4018a6ed12f5e2266820aeca3e1a35f` |
+| ABI 摘要 | `0xd12e3c188b163c33eb6af51d8601d9d06136f2d2acf4001a295f65356e9cacd6` |
+
+World、Land、分区原始 Wasm 分别 302466、202890、74628 B。安装仪表化后分别 513518、335646、110564 B，节点上限 524288 B。World 仅余 10770 B。World 初始余额全部冻结，首次 Flush 未创建子程序，108 格保留。Alice 在 `0xb29556b243624d98c8a9db416486ca0cb095f0f2e593ca4650f102cba9c94281` 向新 World 提供 5 TVARA，按同一世界日志和原批次重试成功。四个地理程序和首个历史段各需 1 TVARA 最低余额。此预算仅覆盖这五个实例。第二起点最初使用余额为零的公开 Charlie，节点在入链前拒绝支付手续费，改用已有测试余额的 Bob。
+
+### 链上结果
+
+93525 块四片分别保存 27、18、36、27 格（按下表顺序），Land 108 条原始交付、0 条可变权益，创世木矿 1435、546。World 从 108 行、192 顶点降为 0、0。93632 最终块 `0x4de42c3b8f53ad7d4ca5d72dcf2b4fb00cbea608a5a12bfa90482a93520f67fa`，World 待交付、地貌、顶点均为零。Land 116 条原始交付、1 条可变权益。World 与 Land 各 4 个持久 Gear 页，创世交付完成时分别 4、3 页。每页 16 KiB，已持久化页数不代表执行峰值或可用堆。
+
+| 范围 | 程序 | 格数或轮数 | 持久页 |
+| --- | --- | ---: | ---: |
+| 523776 | `0xf83618d3e4678d21d8c78d5f9d18d194e503a7248332c3caf4d58c9396c0358c` | 33 | 4 |
+| 523777 | `0xc9b07118ebe5ec549dd93f6a6c6807a3982912f09b86f9b14a089e6f06d31b36` | 18 | 3 |
+| 524801 | `0x6dd2fb16b7ca2fe3965179de551adb862171c8b67fddc56926371be00930b471` | 36 | 4 |
+| 524800 | `0x0767f5612fba475dc412656c73d30689a507b3bdd9196de86dd688a35961a702` | 29 | 4 |
+| 2147483648 | `0x12c5f2b94ff95573e313c37e9e5725d19f14b8f82afd1bbdf4213838631de032` | 3 轮 | 3 |
+
+1. Alice 出生、原地购地。第一轮从 93539 至 93556，故意缺证，0 新格，原付款人收到 10,000,000,000 最小单位。事件 8、9、10 为 World 到 Gear Bank、银行到 Alice、对应消息 `0x08b221b814aa58f9a3133154e4edcf8087a476f3db882714c076eafa046bf843`。该块有一条 Failed，按消息 ID 推导为付款后的自动回复 `0x05a5429f007333fdc793aec53a3ef2d6c55832358983c4b25b6c418422a847fc`，清退调用成功。未将 Gas 退回计入业务退款。
+2. Alice 采集 1 木。第二轮 93565 至 93576，Quicknet 35247346，连续 3 格，实收 0.03 TVARA。报价模拟后按 450000000 最小单位走完 3 步，位置版本增至 1。
+3. Bob 从另一创世点发起同批 5 格，范围 523776 和 524800 分别写入 3、2 格。第三轮 93605 至 93617，Quicknet 35247387，实收 0.05 TVARA。两次成功轮登记至结算分别 11、12 块，观测为 3/11 和 5/12 格每块。均为单人小批次。两笔揭晓的优先截止各为结算后 200 块。
+4. 重送已采集格及第二轮首格，产权、库存、双池、段头均未改变，木仍余 17。已分配木矿 1554、577，剩余 6399998446、3199999423。四片直接写入模拟均拒绝。三条历史原文 411、567、599 B，顺序复算至 `0x5a2dd277b0f1e65fa11ef0d8c82a4aba179b098db938b6ce87b5c658af4b39b0`，核对回执、样本时点和种子。独立 Game Core 0.8.0 复算全部 116 格角点、趋势、水系、地貌、生境、初储与双池，@noble/curves 1.9.7 验证两份签名。信任本机最终块 RPC，未证明封单的全网终局先于信标。
+
+### 交易取证
+
+每个列出的最终块只有一笔付费交易。沿用 ABI 38 取证方式，以 Gear Bank 向该块手续费受益人转账除以 100 推算该块 Gas。包含同块异步执行，不含其他块的定时采样，不能当作整轮 Gas 或跨网络费率。
+
+| 高度 | 调用 | 块内推算 Gas | 最终块 |
+| ---: | --- | ---: | --- |
+| 93513 | Partitions.Flush | 7,474,882,868 | `0x5e51c42c99d57ef6143cbcbe1169be051d1861d40d380b1d628a7cdd1f44ec1b` |
+| 93517 | Partitions.Flush | 6,995,231,507 | `0x81315d33bc3541c53b167c449af3b1ae5e17ad38f8e15b0f407275ea871bf0f6` |
+| 93521 | Partitions.Flush | 7,869,441,130 | `0xec80e2bedf98d803d5ac646b230ecc756dfd85b73d2662aad5b5cab0a5603949` |
+| 93525 | Partitions.Flush | 7,710,077,161 | `0x603078361f7cdab2c79af8ec2bbac750e8fc88f15a505ce43ff3d3af2a31beec` |
+| 93531 | Birth.Apply | 20,295,214,628 | `0xf150405a3ddd5fb107f03e224d46ddbbb051311e43c48226166290fe446e0b79` |
+| 93535 | Operations.Buy | 19,705,134,818 | `0x646cb69cbffda590625c0eaf43dbf294775ca42ac916f0998712ffe428d7ba65` |
+| 93539 | WorldExploration.Register | 11,297,347,540 | `0x98da87b92afdf473d1c399377d15d2b12542f37ab20ab68c75f097e476e314fb` |
+| 93556 | Rounds.Expire | 11,536,797,529 | `0xa08d4d460c9ebbf03c148d7ced14882cac31d192604b9b75a58b0f4f2485842a` |
+| 93561 | Operations.Harvest | 9,486,779,945 | `0xd0503f56c4773638effe9482e2560dc5fedba58554b88c39614d63e5852e693b` |
+| 93565 | WorldExploration.Register | 11,775,876,959 | `0xd5d2dc22cc2c1babef04b1cf747a028f3a411eef6ccf526156d3fdc5449c13ef` |
+| 93576 | Quicknet | 420,728,289,649 | `0x33e638bd7e4741ad7c9c59988ded659398519c8bfd5844ab5931352ae11dd955` |
+| 93582 | WorldMobility.Move | 12,357,248,430 | `0xc8aa4cfc7e4f416b3a7fb7d672ea115e722b774ac575c086b9f0c6e13205fa66` |
+| 93601 | Birth.Apply | 20,419,031,904 | `0x6b13f299216a69f2b790a2930612e717ab8f41a4d93a1d062a9065712759e5e4` |
+| 93605 | WorldExploration.Register | 15,969,721,138 | `0xfbfbfee14f8f6bee1f7d95483b4e6bce819cf1c5cddfeebcb9472a2a22b5bf4e` |
+| 93617 | Quicknet | 427,622,268,802 | `0xbac02fb05e99c8ef9a7a849c5f022faa88fbf6054c55f5d650a310a84ab303da` |
+| 93623 | Distribution.Deliver | 7,435,859,099 | `0x21280af7c66ee9bd81dd296ccbf6d98bece06b127b2496d9e7f38bf03bbd6da4` |
+
+### 本机负载与复现
+
+blockchain 根运行 npm test（189 项）、npm run check:docs、npm run check:foundations。World、Land、partition 普通本机测试分别通过 58、18、3 项。分区测试含 1,048,576 个带键的合成行写入和逐格读回。四分区卸载回读与连续 World 对照地貌、共享顶点和双池。脚本在 blockchain/vara/scripts。授权顺序见链仓 scripts/README.md 的 ABI 39 章节。用 partition-dev.mjs --inspect 和环境变量 PARTITION_REPLAY=1 导出，再以 partition-audit.mjs 对照已安装的公开包，不改应用代码或依赖。
+
+在 World 执行 `cargo test --release --locked --lib regional_generation_load -- --ignored --nocapture`。固定创世 [31;32]，按轮号派生合成输入。每轮通过实际地形生成、分配、打包、释放与恢复代码，保留所有独立坐标和原文，逐轮核对木矿，最后逐格重编码。密集宽 1000，走廊长 500000 折返，四起点各宽 500 轮转。下表为含创世的累计秒数，不含最终重编码。六组含全量复核共 20.61 秒。离线 BTreeMap 代替消息投递，省略账户授权、信标、资金和归档，不能据此推断链上 TPS。
+
+| 形状 | 单批格数 | 万格 | 十万格 | 百万格 | 百万格涉及片数 | 装载行峰值 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 密集 | 1 | 0.038 | 0.432 | 4.634 | 7 | 13 |
+| 密集 | 20 | 0.039 | 0.233 | 2.137 | 7 | 70 |
+| 走廊 | 1 | 0.026 | 0.278 | 3.185 | 492 | 8 |
+| 走廊 | 20 | 0.017 | 0.176 | 1.795 | 492 | 46 |
+| 四起点 | 1 | 0.037 | 0.435 | 4.516 | 4 | 13 |
+| 四起点 | 20 | 0.018 | 0.192 | 2.035 | 4 | 70 |
+
+World 和 Land 分别执行 `cargo test --release --locked --lib regional_ledger_load -- --ignored --nocapture`。World 单居民两步往返 1 万和 10 万笔，经本地计价、位置更新和结算，行程、资金、回执 SCALE 合计分别 4,541,173 和 45,409,613 B。Land 输入不同键合成原始库存，每十格一笔购买、采集和重送。1 万、10 万、100 万格原始交付 SCALE 330002、3300004、33000004 B，分别产生 1 千、1 万、10 万可变行。编码量未计树节点、可变权益内容和 Wasm 分配器。按 33 B/格外推，4 亿格仅 Land 原始交付即约 13.2 GB，超过单程序容量。
+
+**未验收。** 上述测试不覆盖 4 亿格链上容量、万至百万格链上长跑、持久堆峰值、满轮跨片并行、多方竞争故障注入和连续跨段归档。仍需拆分 Land 与业务账本，隔离子程序开户资金，验证回执丢失、初始化失败及跨段恢复。ABI 39 只用于独立 DEV。
+
 ## BC-0631
 
 2026-12-29 · [方案](../../development/blockchain/README.md#bc-0631) · [看板](../../planning/boards/blockchain/README.md#bc-0631) · [数据归档](../experiments/README.md#exp-0009)。独立测试已完成，待用户验收。本次未发布。
