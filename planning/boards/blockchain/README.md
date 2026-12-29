@@ -1,5 +1,9 @@
 # 区块链看板
 
+## BC-0631
+
+**Testing** · [独立测试世界取证](../../../development/blockchain/README.md#bc-0631)完成 10 轮。[回放与回读](../../../verification/blockchain/releases.md#bc-0631)通过，待用户验收。生产合约与 SDK 保持原样。
+
 ## BC-0630
 
 2026-12-29 · [验证通过](../../../verification/blockchain/releases.md#bc-0630)，待用户验收。[正式 DEV 换版](../../../development/blockchain/deployments.md#bc-0630)，同链部署、合约发布、地址簿修订 7 和两包联验。

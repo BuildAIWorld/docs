@@ -1,5 +1,9 @@
 # 实验模块开发指南
 
+## EXP-0009
+
+[平行世界](../../experiments/simulation/activity.md#exp-0009)按编号分层，固定未来向量对比活动，用相同抽样消融空间步骤，按共同历史留组评估。链仓负责[独立世界与验签](../blockchain/README.md#bc-0631)。离线结果不能替代链上证据。
+
 ## EXP-0008
 
 [五人扩散](../../experiments/simulation/activity.md#exp-0008)复用链仓部署、实验签名与证据采集工具。仅通过隔离 SDK 的真实交易入口取得轨迹。用 Game Core 逐格复核后按首个创世区重绘，时间轴对齐指定信标的计划时间。见[数据与复现边界](../../verification/experiments/README.md#exp-0008)。

@@ -1,5 +1,15 @@
 # 实验验证
 
+## EXP-0009
+
+2026-12-29 · [设计](../../experiments/simulation/activity.md#exp-0009) · [看板](../../planning/boards/experiments/README.md#exp-0009) · [链端](../blockchain/releases.md#bc-0631)。本地通过，待用户验收。
+
+- 在 experiments/simulation 用 parallel-worlds.mjs 分层生成 64 组，每组 30 条 64 × 64 轨迹。两个负编号组只用于预试。首次开发检查发现变体提前改动创世，已将干预推迟至第 25 批，并在正式运行前核对共同状态。全部正式轨迹到达终点。W22 与 W29 从创世输入比较，无共同第 24 批状态。
+- Node 24.18.0，公开 Game Core 0.8.0 与 Protocol 0.3.0。旧模型单列。用独立目录的固定依赖重跑全部轨迹、替代未来、交叉、parallel-stats.py 和 parallel-plots.py，核对 30 项输入和 85 项再生成文件。experiments 的 npm test 通过 28 项，npm run build 成功。
+- 合成通知只在第 25 批改变活动摘要。W8 比 W0 在 236,480 个后续配对中有 6,696 格改变主地类。384 组等顺序且均合格的确认排程轨迹完全一致。W8 共 516,096 条共边的高度和趋势无冲突，10,804 个可查水口无断接和水位违例。余下 394 个出口未知。刻意取消来水承接检出 1,560 处断接。
+- 组级重抽，不用地块充当独立观测。只做单原点、固定路径与给定输入条件，未验证天然地貌拟真、公众网络或所有格的随机性。主链路未切换绑定。论文配置、图表和复现说明由独立论文仓维护。
+- 原始归档为本机 blockchain/vara/.local/EXP-0009.zip，119 个文件逐项核对，SHA-256 为 `4bdd5194627d884154703d03d2de6cbb73adfb0188ee5ec8e8a4f76a9577730f`。在空目录解开其中 study/replication.zip，按内附说明离线复核。
+
 ## EXP-0008
 
 2026-12-28 · [方案](../../experiments/simulation/activity.md#exp-0008) · [部署](../blockchain/releases.md#bc-0627) · [隔离 SDK](../integration/sdk.md#bc-0627) · [看板](../../planning/boards/experiments/README.md#exp-0008)。一次本机实链扩散，未重置、未重抽，未做多世界对照。5 个 DEV 账户完成出生及 25 份连通订单。在首个中心 (−97, −87) 周围由 3×3 扩至 17×17，另 11 处创世地保持原样。每轮从固定终局块取回状态。第 3 轮另有 1 次独立行程，所有轮次额外活动摘要为空。前一离线实验直接注入待结算队列的订单没有用于此处。

@@ -1,5 +1,15 @@
 # EXP-0006 · 交易对地形的影响
 
+## EXP-0009
+
+2026-12-29 · 用户授权执行 STDiff 平行世界设计，论文正文、实验清单与图表由 paper-stdiff 独立维护。沿用[现行生成规则](../../development/blockchain/frontier.md#bc-0626)，按 [BC-0630](../../development/blockchain/deployments.md#bc-0630) 复核容量和交易资格。本轮不变更产品。
+
+- A0 使用唯一 DEV 上的新测试清单、公开开发账户和现有验签器。独立发起至少八轮，保留原始终局块、事件、证据、退款和失败尝试。回读且逐格复核后才能报告。
+- B 使用已发布 Game Core 0.8.0 和 Protocol 0.3.0 独立模拟，冻结输入和前缀，保留成对地类差、共边、水位、抽样、资源和复算证据。扩展项独立标注。实验变体不能进入正式模块。
+- 地图只取生成的地类、高程及水文。统计以共同历史为单位。历史归档只作验证器和基线参考。
+
+本轮已执行 64 组 × 30 条轨迹和一条 10 轮独立链上历史。以 [EXP-0009 验证记录](../../verification/experiments/README.md#exp-0009)和[链上证据](../../verification/blockchain/releases.md#bc-0631)区分空间复算、观测时序和未验证部分。
+
 ## EXP-0008
 
 ABI 37 多人完整扩散，用户确认单 DEV 测试签名及本地候选联验。[实测与复算](../../verification/experiments/README.md#exp-0008)已完成，待验收。[生成规则](../../development/blockchain/frontier.md#bc-0626)沿用已确认的合约，不改论文，不做多世界对照。

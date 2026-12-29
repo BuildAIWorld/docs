@@ -1,5 +1,7 @@
 # 实验迭代
 
+2026-12-29 · [EXP-0009](../README.md#exp-0009) 完成 64 组离线配对与独立链上取证。[复算与限制](../../../../verification/experiments/README.md#exp-0009)保留退化对照、全部编号与失败范围。
+
 2026-12-28 · [EXP-0008](../README.md#exp-0008) 单中心同路线和十二中心实测续推各 65,536 格。[离线复测](../../../../verification/experiments/README.md#全幅地貌复测)保留旧图、交互图、逐格历史和实测范围，无新增链交易。
 
 2026-12-28 · [EXP-0008](../README.md#exp-0008) 单 DEV 五人七轮，[原始数据与复算](../../../../verification/experiments/README.md#exp-0008)已归档。时序按登记截止和封单块分列。

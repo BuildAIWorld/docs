@@ -1,5 +1,7 @@
 # 区块链迭代
 
+2026-12-29 · [BC-0631](../README.md#bc-0631) 独立 DEV 世界完成 10 轮。[核验证据](../../../../verification/blockchain/releases.md#bc-0631)涵盖满批、退款、恢复与回读。未验证全网封单终局先于信标。
+
 2026-12-29 · [BC-0630](../README.md#bc-0630) ABI 38 正式 DEV 换版与[验证](../../../../verification/blockchain/releases.md#bc-0630)完成，待用户验收。
 
 2026-12-29 · [BC-0629](../README.md#bc-0629) 全地形首售、容量与未售地采集，[本地验证](../../../../verification/blockchain/releases.md#bc-0629)通过。保留现有 DEV 与正式依赖。

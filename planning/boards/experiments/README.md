@@ -1,5 +1,9 @@
 # 实验看板
 
+## EXP-0009
+
+**Testing** · [平行世界配对、地图和统计](../../../experiments/simulation/activity.md#exp-0009)完成 64 组与 A0。[独立复算](../../../verification/experiments/README.md#exp-0009)通过，待用户验收。链上部分见 [BC-0631](../blockchain/README.md#bc-0631)。
+
 ## EXP-0008
 
 **Testing** · [多人扩散](../../../experiments/simulation/activity.md#exp-0008)五人七轮完成，[归档与时序限制](../../../verification/experiments/README.md#exp-0008)。补充[两张 256×256 离线全图](../../../verification/experiments/README.md#全幅地貌复测)，已记录多中心交会高差，待用户验收。

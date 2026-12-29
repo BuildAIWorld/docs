@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## EXP-0009 与 BC-0631
+
+2026-12-29 · 为[平行世界研究](../experiments/simulation/activity.md#exp-0009)增加分组复算、统计制图和[ABI 38 测试清单](../development/blockchain/README.md#bc-0631)。保留 ABI 37 归档入口，隔离历史依赖。现行合约、SDK、正式绑定、产品规则和用户数据均不变，无迁移。见[实验验证](../verification/experiments/README.md#exp-0009)。
+
 ## BC-0630
 
 2026-12-29 · [正式 DEV 换版](../development/blockchain/deployments.md#bc-0630) 与[版本分级](../requirements/technical/README.md#公共包语义化版本)。发布前比较公开类型及行为，按兼容性决定主、次和补丁版本。ABI 38 移除地块字段，旧世界需原客户端，保留单独绑定，不迁移业务状态。

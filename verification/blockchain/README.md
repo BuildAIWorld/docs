@@ -1,5 +1,7 @@
 # 区块链验证
 
+[BC-0631 ABI 38 独立测试世界](releases.md#bc-0631)
+
 [BC-0630 ABI 38 正式 DEV 启用](releases.md#bc-0630)
 
 [BC-0629 全地形首售、采集和总池验证](releases.md#bc-0629)
