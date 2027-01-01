@@ -1,5 +1,13 @@
 # 游戏素材开发指南
 
+## AST-0027
+
+2027-01-02 · 本地候选通过后按[正式分发](../devops/README.md#ops-0020)发布 1.3.1。为兼容修复，保留 1.3.0 的 17 个入口及类型使用方式。四端各自声明仍需的游戏库，避免依赖素材间接安装的旧包。恢复 1.3.0 与对应锁文件可回退。
+
+[独立构建约束](../../requirements/technical/resource-packs.md#ast-0027)承接[解耦方案](../../notes/assets.md#assets-与游戏基础库解耦)。system/grid.ts 仅为场景与资源按十进制 x,z 索引同一高度表，保留负坐标。islands.js 的 landscape 读取坐标及地块的 private、elevation，models.js 的 drawResources 读取坐标及 wood、ore。schemas/cottage.d.mts 描述 preview 的 tiers/1 只读八元组，示例和 DrawStructure 共用这一类型。校验规则、游戏编码及应用数据流不变。
+
+清除清单和锁里的旧依赖，复核 sdk-inputs.json 变更摘要。运行 npm ci、npm run check、sdk:check、sdk:pack。用独立安装检查依赖树、归档脚本与声明、旧调用的严格 NodeNext 类型及浏览器构建。对照正式 1.3.0 的入口、负坐标高度表、木矿、房屋和几何调用。兼容修复以 1.3.1 作本机候选，保留原应用正式锁。[进度](../../planning/boards/assets/README.md#ast-0027)。
+
 ## AST-0026
 
 [绘图接口](../../requirements/technical/resource-packs.md#ast-0026)在 system/maps 组合底色、角高光照、等高线、河口与资源符号，system/terrain 提供独立地表配色。新增 mapArt.js 导出，保留 drawTile 签名。assets.test.mjs 回放已知和缺失高程、库存、整备、坡地与水流。更新 sdk-inputs.json 和 sdk-package.mjs，以 1.3.0-rc.0 做隔离审包和联验。[正式阶段](../devops/README.md#ops-0020)保留旧入口、声明与使用方，新增地图接口按次版本 1.3.0 发布。

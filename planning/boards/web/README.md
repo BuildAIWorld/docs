@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0053
+
+**Done** · [Assets 1.3.1 本机接入](../../../development/web/README.md#fe-0053)与[回归](../../../verification/web/README.md#fe-0053)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。
+
 ## FE-0052
 
 **Testing** · [探索报价异常刷新](../../../development/web/map.md#fe-0052)已实现，[本机与模拟测试](../../../verification/web/README.md#fe-0052)通过，待用户验收。

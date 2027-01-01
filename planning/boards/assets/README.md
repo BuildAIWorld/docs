@@ -1,5 +1,9 @@
 # 游戏素材看板
 
+## AST-0027
+
+**Done** · [素材 SDK 移除游戏库依赖](../../../development/assets/README.md#ast-0027)。[1.3.1 发布回读](../../../verification/assets/README.md#解耦正式发布)和[四端本机接入](../../../verification/integration/sdk.md#ast-0027)完成。
+
 ## AST-0026
 
 **Testing** · [连续地表与四种画法](../../../development/assets/README.md#ast-0026)已[发布 1.3.0 并完成回读](../../../verification/assets/README.md#ast-0026)，待视觉验收。

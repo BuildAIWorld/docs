@@ -1,5 +1,21 @@
 # 游戏素材验证
 
+## AST-0027
+
+### 解耦正式发布
+
+2027-01-02 · [本轮授权](../../notes/assets.md#assets-131-发布与四端更新)下，将 18 个素材文件提交到 [4769a93](https://github.com/BuildAIWorld/assets/commit/4769a935da7be53e09b494ea5e50527e3d327be9)。本机 35 项及独立审包复验通过。[main 检查](https://github.com/BuildAIWorld/assets/actions/runs/53163744693)、[只读演练](https://github.com/BuildAIWorld/assets/actions/runs/53163774025)同提交通过，演练跳过 publish、verify。管理员按授权新建受保护标签 assets-sdk-v1.3.1，远端记录管理员创建例外，未调整规则。[标签检查](https://github.com/BuildAIWorld/assets/actions/runs/53163952316)、[正式发布与 verify](https://github.com/BuildAIWorld/assets/actions/runs/53163952231)通过。
+
+[npm 1.3.1](https://www.npmjs.com/package/@myaiworld/assets/v/1.3.1) 的 latest、[来源证明](https://registry.npmjs.org/-/npm/v1/attestations/@myaiworld%2fassets@1.3.1)已可见。开始时注册表仍显示 1.3.0，短暂未命中 1.3.1。等待同步后刷新元数据，独立安装、严格类型、浏览器构建及 sdk-check.mjs verify 通过，未重发。空项目只安装 Assets 与 earcut 3.3.0，应用保留各自满足范围的锁。两次 Actions 归档和 npm 均与下列本机候选逐字节一致。见[四端引入](../integration/sdk.md#解耦正式包四端接入)。
+
+### 解耦本机候选
+
+2027-01-02 · [本机解耦候选](../../development/assets/README.md#ast-0027)通过。Node 24.18.0、npm 11.16.0。在素材仓执行 npm ci --offline、npm run check（35/35）、npm run sdk:check 和 npm run sdk:pack。独立副本不带 dist 和 node_modules，重装、构建及 35 项测试通过，重打的 @myaiworld/assets 1.3.1 与原候选逐字节一致。209 文件、473354 字节，SHA-512 为 `sha512-5ldmkOKQHYI2V9cvmuteY3Uwu9nf8ioBVIKBRT2jm+gsViiAqiM3VptDatKPha1lQMQTbDGkdlYDvMFPgS4BMA==`。
+
+- sdk-inputs.json 复核 126 个输入，新增 system/grid.ts，更新两处 island.ts、geometry.ts、house.ts、cottage.d.mts 的摘要。沿用原系统素材，未引入外部素材。SDK 清单、工作区锁、独立安装树、JS 和声明均无两项游戏库依赖。仅安装候选和 earcut 3.2.5，React 仍为可选。临时副本插入嵌套 Protocol 依赖，sdk-check.mjs 如期拒绝。严格 NodeNext 蓝图与原调用、Vite 库构建、内容替换与回退通过。
+- 核对 [1.3.0](https://www.npmjs.com/package/@myaiworld/assets/v/1.3.0) 的 npm 摘要和 207 个文件，17 个导出映射及 React 条件一致。以 wilderness、solara、island 各跑一遍 x,z 在 −5 至 5 的 121 格。按 z 再 x 递增，从零编号 i，木矿取 i 余 5 和余 3，偶数为私产，海拔取 i 余 8 减 3。取 x 为 −5 或 z 为 5 的格作为 plots，整地 −5,1。记录高度表和几何调用，再绘制所有格的资源并解析两个 cottage 样本。两版均为 3228 次 box、465 次 face、1634 次 tier、21 次房屋回调，三份高度表与两份预览一致。按顺序对各记录 JSON 行求 SHA-256，均为 `6fb60c3ab4cb758de4bb02306b23d1bf69c172c8581bfc931586f12948d7daef`。
+- [四端隔离回归](../integration/sdk.md#ast-0027)通过。未做实机画面对比、正式发布或应用迁移。
+
 ## AST-0026
 
 ### 地图素材正式发布

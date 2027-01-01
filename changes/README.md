@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## AST-0027
+
+2027-01-02 · 技术变更，已确认。[素材 SDK](../requirements/technical/resource-packs.md#ast-0027)从沿用 Game Core 0.3.1、Protocol 0.2.1 改为[独立的绘制输入](../development/assets/README.md#ast-0027)，避免安装素材时引入旧游戏库。保留原有绘制和蓝图接口，应用无数据迁移。[1.3.1 正式发布](../verification/assets/README.md#解耦正式发布)与[四端本地升级](../verification/integration/sdk.md#ast-0027)通过。
+
 ## FE-0052
 
 2027-01-01 · 已确认。[探索报价失败](../requirements/functional/web.md#fe-0052)由笼统的未确认提示改为主动刷新和重试反馈，避免误判已发交易。[技术](../requirements/technical/web.md#fe-0052)复用当前会话快照队列，不变更签名、合约、SDK 或存储格式。已通过[本机回归](../verification/web/README.md#fe-0052)。

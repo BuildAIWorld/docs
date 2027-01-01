@@ -1,5 +1,9 @@
 # 世界节点验证
 
+## WN-0026
+
+2027-01-02 · [Assets 1.3.1 正式安装](../integration/sdk.md#解耦正式包四端接入)。17 项测试、类型和构建通过，覆盖登录、网络、素材校验与存储隔离。现有 3001 的健康和 Vara Development 网络读取正常。未重启进程，在线读取仅验证服务可用性。
+
 ## WN-0025
 
 2027-01-01 · [Vara 9.0.0](../../development/world-node/README.md#wn-0025) · [三端联验](../integration/sdk.md#bc-0638)。npm ci --ignore-scripts 和 npm run check（17 项）通过，覆盖类型、构建、登录、会话、玩家数据和资源隔离。原服务正常退出后在 3001 重新运行 dist/index.js。/api/health 正常，/api/networks/vara 返回 Development、TVARA、#137174 和与两端一致的网络创世哈希。未执行世界迁移。

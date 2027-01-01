@@ -1,5 +1,9 @@
 # 世界议事厅验收计划
 
+## CO-0036
+
+2027-01-02 · [Assets 1.3.1 正式安装](../integration/sdk.md#解耦正式包四端接入)。55 项测试、普通与 build:council 双构建、test:browser 和 test:dev 通过。现有 4178 和 9944 上只读检查 ABI 43、固定块、治理、土地和订单。五语十视口、模拟钱包、权限隔离、过期预览拒绝、断线与恢复通过。
+
 ## CO-0035
 
 2027-01-01 · [Vara 9.0.0](../../development/council/README.md#co-0035) · [三端联验](../integration/sdk.md#bc-0638)。npm ci --ignore-scripts、npm run check（55 项）、build:council、test:dev、test:browser 通过。4178 实链核对七项窗口 200、4、600、5、120、4、8，创世两次取样 #127450 和 #127453、活动摘要版本 3 与地形种子。规则页展示 17 项，消息只比较两项。模拟表单、五语十视口、权限、旧预览拒绝、断线和重连通过。未签署治理请求。

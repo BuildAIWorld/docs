@@ -1,5 +1,9 @@
 # 游戏素材迭代
 
+2027-01-02 · [AST-0027](../README.md#ast-0027) [1.3.1 正式版](../../../../verification/assets/README.md#解耦正式发布)及四端本机升级完成。
+
+2027-01-02 · [AST-0027](../README.md#ast-0027) 素材 SDK 移除 Game Core 和 Protocol 依赖。[1.3.1 候选与绘制对照](../../../../verification/assets/README.md#ast-0027)通过，未发布，应用保留 1.3.0。
+
 2027-01-01 · [AST-0026](../README.md#ast-0026) 素材 1.3.0 正式发布并回读完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。
 
 2027-01-01 · [AST-0026](../README.md#ast-0026) 四种地形画法取代二维坡纹，保留旧绘制接口。[隔离验证](../../../../verification/assets/README.md#ast-0026)通过，未发布。
