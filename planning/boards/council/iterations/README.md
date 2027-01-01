@@ -1,5 +1,9 @@
 # 世界议事厅迭代
 
+2027-01-02 · [CO-0037](../README.md#co-0037) 完成[正式分发回归](../../../../verification/council/README.md#co-0037)与 Pages 更新。
+
+2027-01-02 · [CO-0037](../README.md#co-0037) 完成 [Vara 10.0.0 本机接入与回归](../../../../verification/council/README.md#co-0037)。
+
 2027-01-02 · [CO-0036](../README.md#co-0036) 已引入 Assets 1.3.1，[本机回归](../../../../verification/council/README.md#co-0036)通过。
 
 2027-01-01 · [CO-0034](../README.md#co-0034) 1.3.0 本机双构建与浏览器回归完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。

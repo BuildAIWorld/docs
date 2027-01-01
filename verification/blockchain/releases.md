@@ -2,6 +2,23 @@
 
 ## BC-0639
 
+### ABI 44 联合回归
+
+2027-01-02 · [授权范围](../../notes/deployment.md#地表-8-正式分发与联合版本)。在共享 9944 用公开 DEV 账户部署独立 check-44 实例 3，World `0x06a12c1450df537aa832bab4ca90c27d058ac5f85d7e1f90c69f400a8e9e9347`，九中心，窗口 4、4、8。未重置节点或操作正式居民。链仓 [96fca0d](https://github.com/BuildAIWorld/blockchain/actions/runs/53172867850) 的 198 项测试、ABI 文档核对和 CI 通过。实验仓 [b35b112](https://github.com/BuildAIWorld/experiments/actions/runs/53172811812) 的 28 项测试、构建与 CI 通过。
+
+- partition-dev.mjs --play 完成出生、购地、采集木材 1、移动到 (−84, −85) 与向东三格探索。订单 #147308 登记、#147317 结算，支付与实结均为 30000000000 最小单位。创世 81 格，木材 471、矿石 505。结算后 84 格，木材 486（地块 485、库存 1）、矿石 541（地块 541）。Land 回执无积压，在途资源为零。
+- --inspect 的最终块为 `0x4f66f7420bae8d303cad3629ec3b68a1c7738a4ae1653064ecfd2a0b8b42bce7`。该次未生成河道。World 与 Land 持久化各 4 页，仅为此实例快照。未做四亿格负载验证。
+
+使用独立安装的 [Game Core 0.10.0](../packages/README.md#pkg-0014) 与 Protocol 0.3.0 运行 partition-audit，逐项复核 84 格与累计资源。另以 diffusion44-audit 复核实例 2 已留存的十轮链上观测，364 格、2254 次比较、643 条邻边，其中跨轮 238 条。28 格河流含 25 个已接续出水口和 3 个开放出口，复核共享水口与下游水位，输出与原 A0.json 逐字节一致。未新增实验组。
+
+### Vara 10.0.0 正式发布
+
+2027-01-02 · 按[授权范围](../../notes/deployment.md#abi-44-sdk-发布与三端接入)仅快进至 [52d0ad8](https://github.com/BuildAIWorld/blockchain/commit/52d0ad8aea0532b2491cd8f931a9e6c9a1eb47d1)。匹配提交隔离测试 197 项、ABI 文档、类型和兼容样例通过。[CI](https://github.com/BuildAIWorld/blockchain/actions/runs/53169655312) 与[演练](https://github.com/BuildAIWorld/blockchain/actions/runs/53169667488)通过后管理员推送 [vara-sdk-v10.0.0](https://github.com/BuildAIWorld/blockchain/tree/vara-sdk-v10.0.0)，GitHub 记录受保护标签创建规则例外。[标签 CI](https://github.com/BuildAIWorld/blockchain/actions/runs/53169925386) 和 [npm 工作流](https://github.com/BuildAIWorld/blockchain/actions/runs/53169925347)通过。只发布一次。前两次 verify 在下载归档时返回 404，等待公共归档可下载后仅重跑验证，第三次通过。未移动标签。
+
+[npm 10.0.0](https://www.npmjs.com/package/@myaiworld/vara/v/10.0.0) 及 [OIDC 来源证明](https://search.sigstore.dev/?logIndex=4697205036)。公共归档 247,955 字节与本机隔离打包逐字节一致，SHA-512 为 `sha512-EXIoXQbcPGfXEXPGj7UIcyCDTyWSpo5aYN78yMx7mAIvcj6E8qunuhT/21aTpbLvIgMgLyyO/c6aNveLx2mneg==`。全新缓存下的独立安装、严格类型、普通与 DEV 入口通过。地址簿修订 10 指向 solo-44，未引入后续研究工具。见[三端联验](../integration/sdk.md#bc-0639)。
+
+2027-01-02 · [EXP-0009 独立十轮取证](../experiments/README.md#abi-44-全量重测)使用 check-44 实例 2。diffusion44 工具校验地表 8 及逐格累计生成量。部署存款完成后再资助。正式世界、合约和 SDK 绑定未改。
+
 2027-01-01 · [ABI 44 本机候选](../../development/blockchain/contract-domains.md#bc-0639)，待验收。Node 24.18.0，Vara 本地 Rust 离线工具链。World 73、Land 24 项常规测试通过，各 5 项默认忽略，其中另跑下列三项。跨过旧额度的计数偏移验证抽样独立性，Land 检查同数冲突、倒序、超出单格可达增量、在途、重复投递、未交付采集和消耗守恒。边界数值测试不计为真实容量。
 
 - World 的 export_dense_terrain 在 release 模式生成 1024 × 1024 格，含两处创世九宫格，53,248 轮，46 B/格。Land 的 verify_dense_delivery 逐格解析，24 B 累计检查点为木材 10,714,525、矿石 4,279,643。两端原文 BLAKE2s 均为 `bef7dfb5702afecbc3987ea6bb0decf7425f3177f0fb3b546676a76bc3b9dfb6`，与原样本一致。另跑 regional_ledger_load 六种活动模式至满片，验证稀疏分配、采集与供给。均为原生测试，未实际执行四亿格。

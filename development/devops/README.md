@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+按[联合版本范围](../../notes/deployment.md#地表-8-正式分发与联合版本)推送已确认的各仓变更，验证应用 CI 与 Pages。独立 ABI 44 测试世界用公开 DEV 账户核对出生、购买、采集、移动、探索及余额，在正式实例仅做只读核验。主仓只记录各仓已推送版本，不带入并行开发内容。
+
 [BC-0616](../blockchain/capacity.md#bc-0616) · 主仓在各仓已推送并验证后更新 repositories.json。保留历史 game.json。复用 9944，使用 npm run preview:direct 和 Council 预览，核对 3001 接口及普通公开构建隔离。见[验收](../../verification/devops/builds.md#ops-0023)。
 
 [技术方案](../README.md) · 源码说明（`scripts/README.md`） · 工作流（`.github/workflows/README.md`） · [看板](../../planning/boards/devops/README.md) · [验证](../../verification/devops/README.md)
@@ -9,6 +11,8 @@
 协调根脚本与 CI，单链部署保留在对应链模块内。构建本身不授权发布。
 
 ## OPS-0020
+
+2027-01-02 · [BC-0639 本次分发](../blockchain/deployments.md#bc-0639)仅快进 blockchain/main 至已提交的 SDK 52d0ad8，核对同提交 CI 和只读演练，再推送 vara-sdk-v10.0.0。GitHub Actions 发布和回读通过后再更新三端，排除本机后续提交和未提交文件。
 
 2027-01-02 · [本轮授权](../../notes/assets.md#assets-131-发布与四端更新)仅提交推送资产仓 AST-0027。以[1.3.1 本机候选](../../verification/assets/README.md#ast-0027)为基准，main 同提交 CI、只读演练和归档核对通过后推送 assets-sdk-v1.3.1。Actions 发布并验证，npm 正式包核对通过后再逐仓精确锁定、干净安装、比对文件和回归。官网复测门户与多语浏览器入口。保留原应用仓分支，仅本机更新，无 Pages 部署。
 

@@ -2,7 +2,7 @@
 
 ## PKG-0014
 
-[地表 8 复算](../../../development/packages/README.md#pkg-0014)已实现，[本机验证](../../../verification/packages/README.md#pkg-0014)通过，待验收。0.10.0 未发布。
+[地表 8 复算](../../../development/packages/README.md#pkg-0014)已实现，[0.10.0 正式发布与回读](../../../verification/packages/README.md#pkg-0014)通过，待验收。
 
 ## PKG-0013
 

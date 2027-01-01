@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+2027-01-02 · [地表 8 分发与联合验证](../../../verification/integration/sdk.md#地表-8-联合版本)通过，待验收。
+
 **Testing** · [单 DEV 联合版本](../../../development/devops/README.md#ops-0023) · [验证](../../../verification/devops/builds.md#ops-0023)。待联合体验验收。
 
 ## OPS-0022
@@ -15,6 +17,8 @@
 跨仓联合检查由本看板跟踪。
 
 ## OPS-0020
+
+2027-01-02 · [Game Core 0.10.0 分发与复验](../../../verification/devops/builds.md#ops-0020)通过。
 
 2027-01-02 · [Assets 1.3.1 发布、官网和四端本机回归](../../../verification/devops/builds.md#ops-0020)通过。
 

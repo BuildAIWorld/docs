@@ -2,7 +2,9 @@
 
 ## BC-0639
 
-[合约独立部署与发布](../../verification/blockchain/releases.md#abi-44-独立部署与合约发布)和[本机 SDK 验证](../../verification/integration/sdk.md#vara-1000-本机候选)已完成。
+2027-01-02 · [SDK 10.0.0 发布及三端接入](../../notes/deployment.md#abi-44-sdk-发布与三端接入)获单独授权。仅发布 52d0ad8。npm 回读通过后，[Web](../web/README.md#fe-0054)、[Council](../council/README.md#co-0037) 和 [world-node](../world-node/README.md#wn-0027) 分别更新依赖与锁，复用现有单链和正式九中心实例。旧居民和资产留在原世界，回退需恢复各自依赖、调用和构建，禁止跨世界复用报价。
+
+[合约独立部署与发布](../../verification/blockchain/releases.md#abi-44-独立部署与合约发布)和[SDK 10.0.0 正式发布](../../verification/blockchain/releases.md#vara-1000-正式发布)已完成。
 
 2027-01-01 · 已按[授权范围](../../notes/deployment.md#abi-44-与-sdk-对齐)进入[逐格资源](contract-domains.md#bc-0639)的部署与 SDK 阶段。现有 9944 单链，九中心两轴均为 −85、0、85，窗口 4/4/8。公开 DEV 测试账户先验证独立世界，原单钱包创始人及转发账户另建并核验独立正式世界。只推送已验证合约并发布 vara-contracts-v44-solo。旧根、旧资产、论文内容和应用不变。
 

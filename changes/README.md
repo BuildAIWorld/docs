@@ -1,5 +1,13 @@
 # 需求与技术变更记录
 
+## PKG-0014 · 正式分发
+
+2027-01-02 · 技术变更。[Game Core](../verification/packages/README.md#pkg-0014) 从公开版 0.8.0 直接升级至 0.10.0，跟随 ABI 44 移除总池输入与余额查询，改由中心列表初始化并按逐格初储累计。使用旧地表入口的调用方须迁移。Web 和 world-node 已更新锁并完成[联验](../verification/integration/sdk.md#地表-8-联合版本)，未更改世界规则。
+
+## BC-0639 · 应用切换
+
+2027-01-02 · 技术变更，已确认。[正式 SDK](../verification/blockchain/releases.md#vara-1000-正式发布) 从 Vara 9.0.0 切至 10.0.0，正式 DEV 绑定从 ABI 43 切至 ABI 44。配合[逐格初储](../development/blockchain/contract-domains.md#bc-0639)，客户端使用地表 8 和累计生成量，议会更新资源、库存字段。仅本机[三端接入](../verification/integration/sdk.md#bc-0639)，不迁移旧世界状态。
+
 ## AST-0027
 
 2027-01-02 · 技术变更，已确认。[素材 SDK](../requirements/technical/resource-packs.md#ast-0027)从沿用 Game Core 0.3.1、Protocol 0.2.1 改为[独立的绘制输入](../development/assets/README.md#ast-0027)，避免安装素材时引入旧游戏库。保留原有绘制和蓝图接口，应用无数据迁移。[1.3.1 正式发布](../verification/assets/README.md#解耦正式发布)与[四端本地升级](../verification/integration/sdk.md#ast-0027)通过。

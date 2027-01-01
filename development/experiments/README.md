@@ -2,9 +2,9 @@
 
 ## EXP-0009
 
-[地表 8 对照](../../experiments/simulation/activity.md#地表-8-对照)复用 PW43 输入，使用隔离安装的 Game Core 0.10.0，按批校验累计初储。论文实验包直接读取 A0 的 ABI 43 观测记录绘图。用[验证记录](../../verification/experiments/README.md#地表-8-对照)核对模拟输入与输出。
+[ABI 44 全量重测](../../experiments/simulation/activity.md#abi-44-全量重测)按研究问题排列条件，原始输入保留 PW43 和 w 编号。隔离安装 Game Core 0.10.0，执行 simulation 的 parallel-worlds.mjs、parallel-stats.py、parallel-plots.py。每批按地块初储独立求和，与累计生成量比较。九中心整体平移，离线统计中央 64 × 64 窗口。用条件编号读取记录，每组核对时序三联、W23 和独立轨迹数。
 
-PW43 沿用九中心和中央 64 × 64 统计窗口。独立 DEV 的 diffusion43-run.mjs 从同块分区核对数据，diffusion43-audit.mjs 在隔离套件内验证历史。第四块观察结束后再结算。论文的时间参数 w、ℓ、g 对应合约 r、k、d。复算步骤与限制见[验证](../../verification/experiments/README.md#exp-0009)。
+A0 仅用独立 DEV 九中心实例。等待 partition-dev.mjs 部署和存款全部结束，再用 blockchain/vara/scripts/diffusion44-run.mjs 检查、授权执行及回读。按时间顺序将日志和 ABI 44 清单交给隔离环境下的 diffusion44-audit.mjs，对照同一块的分区、回执、初储和时间窗。论文用观测输出 A0.json 绘图，无需交易。论文的 w、ℓ、g 对应合约 r、k、d。见[验证记录](../../verification/experiments/README.md#abi-44-全量重测)。
 
 [ABI 43 复测](../../experiments/simulation/activity.md#abi-43-自主揭晓复测)在 simulation 的 parallel-worlds.mjs、parallel-stats.py、parallel-plots.py 中使用新时间域，统计口径延续原研究。链上签名和独立取证归 blockchain/vara/scripts 的 diffusion43 工具。paper-stdiff 仅同步受影响的正文、图、复现实验和补充说明。部署演练不混入正式 A0。
 

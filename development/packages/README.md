@@ -2,6 +2,8 @@
 
 ## PKG-0014
 
+按[联合分发](../../notes/deployment.md#地表-8-正式分发与联合版本)从 npm 0.8.0 直接升级至 0.10.0。比较旧类型与运行结果，移除 replayTerrain6 和 remaining，迁移到下述接口。Protocol 维持 0.3.0。按 [OPS-0020](../devops/README.md#ops-0020) 在同一提交完成演练、发布和归档校验。
+
 [BC-0639](../blockchain/contract-domains.md#bc-0639) 的本地 Game Core 0.10.0 候选。以 replayTerrain8(centers) 代替带预算的旧入口。batch 对失败输入原子拒绝，generated() 返回累计生成量副本。旧类型、旧文件、剩余池接口删除。隔离安装核对类型和 Rust 样本，保持 Protocol 0.3.0。
 
 ## PKG-0013

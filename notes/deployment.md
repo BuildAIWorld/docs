@@ -2,6 +2,20 @@
 
 [讨论目录](README.md) · [玩家端接入](../development/web/integration.md#玩家入口迁移) · [已验证范围](../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
+## 地表 8 正式分发与联合版本
+
+2027-01-02 · 已确认逐仓推送、发布、Pages、联合清单和独立 DEV 回归。按 [PKG-0014](../development/packages/README.md#pkg-0014) 和 [OPS-0020](../development/devops/README.md#ops-0020) 复核 Game Core 0.8.0 到 0.10.0 的接口、行为与安装。推送 packages/main，同一提交通过 CI 和只读演练后推送 game-core-v0.10.0，验证公共 npm 的归档和独立安装。跳过 0.9.0，保留已发布的 Protocol 0.3.0、Vara 10.0.0 和 Assets 1.3.1。
+
+回读后仅 Web、world-node 升级 Game Core。Council 与官网复核现有依赖。回归地表 8、漫游、水流、探索、购买、采集、链上存量和节点，刷新 4177、4178、3001。签名仅在另行授权后使用原 9944 的独立公开测试实例，禁止改动正式世界或使用私人钱包。
+
+核对各仓差异和验证范围后提交并推送到各自 main。包括 packages、三端、blockchain 的既有历史工具与清理及 ABI 44 采集改动、experiments 的 b35b112、docs 的既有待推提交及本轮文档。Web、Council 与 docs 的既有 CI 会部署 Pages。核验八仓可用提交后只更新并推送主仓 repositories.json。保留历史 game.json，不涉及论文或其他会话新改动，不重发已有包，不新建项目目录。
+
+## ABI 44 SDK 发布与三端接入
+
+2027-01-02 · 已确认授权，[接入范围](../development/blockchain/deployments.md#bc-0639)。授权时正式 DEV 合约已发布，npm 和应用为 9.0.0。按 [OPS-0020](../development/devops/README.md#ops-0020) 复核 [SDK 候选](../verification/integration/sdk.md#vara-1000-本机候选)。只将已有 SDK 提交 52d0ad8 快进推送到 blockchain/main，排除后续实验脚本、清理提交和工作区改动。相同提交 CI、只读演练通过后，推送 vara-sdk-v10.0.0 标签发布 @myaiworld/vara 10.0.0。等待 npm 回读和隔离验证。
+
+回读通过后 Web、Council、world-node 在各自原目录精确锁版，适配地表 8、累计生成量和关联测试，核对游戏、议会、节点入口及世界隔离。分别测试、检查类型、构建并刷新本机 4177、4178、3001。两端直连已发布的 solo-44 九中心世界，节点共用现有 9944，SDK 不绑定 A0。新旧世界的居民、资产、委托和报价互不迁移。无需链上签名、重新部署、重置链、推送应用或新增项目目录。
+
 ## ABI 44 与 SDK 对齐
 
 已按确认范围执行。[合约发布](../verification/blockchain/releases.md#abi-44-独立部署与合约发布) · [SDK 本机验包](../verification/integration/sdk.md#vara-1000-本机候选)。论文只提交既有内容。

@@ -2,7 +2,7 @@
 
 ## EXP-0009
 
-**Testing** · [地表 8 配对复测与论文同步](../../../verification/experiments/README.md#地表-8-对照)完成，待验收。论文保留 ABI 44 模拟和 ABI 43 链上观测，已移除历史重建实验。
+**Testing** · [ABI 44 全量重测](../../../verification/experiments/README.md#abi-44-全量重测)完成，待验收。29 个离线条件按问题分组，A0 已替换为同版独立 DEV 十轮观测。
 
 **Testing** · [ABI 43 复测](../../../experiments/simulation/activity.md#abi-43-自主揭晓复测)与论文同步完成，[核验](../../../verification/experiments/README.md#exp-0009)通过，待验收。下列为历史轮次。
 

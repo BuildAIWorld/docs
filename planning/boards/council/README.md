@@ -1,5 +1,9 @@
 # 世界议事厅看板
 
+## CO-0037
+
+**Testing** · [Vara 10.0.0 接入与 Pages 部署](../../../development/council/README.md#co-0037)已完成，[回归通过](../../../verification/council/README.md#co-0037)，待验收。
+
 ## CO-0036
 
 **Done** · [Assets 1.3.1 本机接入](../../../development/council/README.md#co-0036)与[回归](../../../verification/council/README.md#co-0036)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。

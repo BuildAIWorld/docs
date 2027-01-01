@@ -1,5 +1,14 @@
 # 链与素材 SDK 联验
 
+## 地表 8 联合版本
+
+2027-01-02 · [分发范围](../../notes/deployment.md#地表-8-正式分发与联合版本)。[Game Core 0.10.0](../packages/README.md#pkg-0014) 通过正式回读后，Web 与 world-node 统一锁定该版、Protocol 0.3.0、[Vara 10.0.0](../blockchain/releases.md#vara-1000-正式发布) 和 [Assets 1.3.1](#ast-0027)。Assets 已独立于 Game Core。主仓 check:game 对照两端包名、版本与摘要，素材 35 项、节点 17 项、Web 169 项通过。保留历史 game.json。
+
+- [Web 820c048](https://github.com/BuildAIWorld/web/actions/runs/53173708884) 与 [Council e09a983](https://github.com/BuildAIWorld/council/actions/runs/53172885863) 的 Pages 构建和部署通过。4177 和 4178 直连文件与本机对应构建一致，只命中 solo-44。普通构建不携带 DEV 绑定。4177 在 #147482 验证创世中心 9、已揭示 81、累计木材 320、矿石 455、容量 400000000。浏览器访客进入地图，连接现有 9944，无页面异常。详见[漫游与河道](../web/README.md#fe-0054)及[五语治理查询](../council/README.md#co-0037)。
+- [world-node 56ed63b](https://github.com/BuildAIWorld/world-node/actions/runs/53173637228) 的 CI 与 [3001 服务](../world-node/README.md#wn-0027)通过。官网 2986f09 沿用 Assets 1.3.1，6 项、构建、五语八视口及河谷场景浏览器复验通过。官网与 Council 均未引入 Game Core。未重发素材或重新部署官网。
+- [独立 DEV 实例 3](../blockchain/releases.md#abi-44-联合回归)做链上交易回归，另用正式包核验十轮观测。签名通过链仓驱动完成。未用浏览器钱包在正式世界交易，未测试主网或四亿实格。
+- 并行工作区另有地图预览改动。构建与联合校验使用当前本地提交的独立副本，排除未提交的并行工作。本次 4177 由隔离副本提供，3001 的素材路径为临时进程配置。重启后如需复现，按主仓 preview:direct 重新构建，并为开发服务器另配独立的官方素材目录。
+
 ## AST-0027
 
 ### 解耦正式包四端接入
@@ -45,6 +54,14 @@
 两套环境分别通过 npm run check（类型、默认构建、166 项测试）、build:static、指定官网地址的 build:pages 和静态入口检查。构建提示部分分块较大。使用 5173 隔离预览访问现有 9944 上的 SDK 9 绑定，无需启动或重置链。访客实测 02 发源地与河口，块 143526 附近。未替换 4177 服务、未发布候选、未修改应用依赖。联验不等于视觉验收。
 
 ## BC-0639
+
+### Vara 10.0.0 正式包三端接入
+
+2027-01-02 · 按[已确认范围](../../notes/deployment.md#abi-44-sdk-发布与三端接入)，[发布与独立回读](../blockchain/releases.md#vara-1000-正式发布)通过后分别精确锁定 10.0.0，npm ci --ignore-scripts 与 npm run check 通过。Node 24.18.0，npm 11.16.0。三端实际安装文件与 npm 官方归档一致，其余依赖锁版未变。两个 Vite 构建有大分块提示。
+
+- [Web](../web/README.md#fe-0054) 与 [Council](../council/README.md#co-0037) 从 4177 与 4178 回读的入口和绑定脚本与磁盘一致。原有绑定为 solo-43，重建后只命中 solo-44，地址簿修订 10，注册表 `0x8417549775f064e93ace4afbdeffa2ecb500dc138cf108e41332b1a224332e2b`。未命中实验 A0。九中心 81 格，上限 400,000,000，累计木材 320、矿石 455。
+- [world-node](../world-node/README.md#wn-0027) 同用原 9944。3001 的网络与健康查询通过。普通浏览器构建和节点服务构建均未命中 DEV 游戏世界绑定。
+- 仅本机切换，未推送三端，没有签名、重置、重部署或资产迁移。旧报价和缓存不跨世界。回退需恢复各端原依赖、调用与锁文件并重建，禁止只替换地址。
 
 2027-01-01 · 本机离线验证。[World 与 Land](../blockchain/releases.md#bc-0639)和[Game Core](../packages/README.md#pkg-0014)通过 STDIFF_EXPORT=1 导出 autonomous_full_round，survey.mjs --native 解码后由隔离安装包执行 partition-audit.mjs。九中心 81 格与一轮 64 格合计 145 格，逐格原文一致，木材 550、矿石 816。[平行世界结果](../experiments/README.md#地表-8-对照)。本轮目录检查覆盖 189 个指南和 9 个继承目录。四仓 git diff --check、脚本语法与本地文档链接检查通过。未在节点部署，也未更改 SDK、应用或论文。正式世界与发布顺序不变。
 

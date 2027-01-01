@@ -1,5 +1,11 @@
 # 区块链迭代
 
+2027-01-02 · [BC-0639](../README.md#bc-0639) 完成独立[交易回归](../../../../verification/blockchain/releases.md#abi-44-联合回归)及采集脚本推送。
+
+2027-01-02 · [BC-0639](../README.md#bc-0639) 完成 [Vara 10.0.0 正式发布](../../../../verification/blockchain/releases.md#vara-1000-正式发布) 和[三端本机联验](../../../../verification/integration/sdk.md#bc-0639)。
+
+2027-01-02 · [BC-0639](../README.md#bc-0639) 对齐地表 8 取证工具，完成 [EXP-0009 独立部署和十轮观测](../../../../verification/experiments/README.md#abi-44-全量重测)。
+
 2027-01-01 · [BC-0639](../README.md#bc-0639) 完成[ABI 44 独立部署与合约发布](../../../../verification/blockchain/releases.md#abi-44-独立部署与合约发布)和[SDK 10.0.0 本机提交与验证](../../../../verification/integration/sdk.md#vara-1000-本机候选)。三端仍用 9.0.0。
 
 2027-01-01 · [BC-0639](../README.md#bc-0639) 完成[ABI 44 初储入账和满片回读](../../../../verification/blockchain/releases.md#bc-0639)，仅本机，待验收。

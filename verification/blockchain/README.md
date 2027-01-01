@@ -1,6 +1,6 @@
 # 区块链验证
 
-[BC-0639 · ABI 44 逐格生成、满片回读与独立发布](releases.md#bc-0639)
+[BC-0639 · ABI 44 逐格生成、满片回读与 SDK 10.0.0 正式发布](releases.md#bc-0639)
 
 [BC-0638 · ABI 43 正式 DEV、自主结算、SDK 9.0.0 发布与回放](releases.md#bc-0638)
 

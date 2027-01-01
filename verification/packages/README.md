@@ -2,6 +2,11 @@
 
 ## PKG-0014
 
+2027-01-02 · Game Core 0.10.0 已发布。f130aff 的 [CI](https://github.com/BuildAIWorld/packages/actions/runs/53172556180)、[演练](https://github.com/BuildAIWorld/packages/actions/runs/53172564491)及 [Actions 发布和回读](https://github.com/BuildAIWorld/packages/actions/runs/53172659867)通过。第一次 verify 取得元数据后下载归档返回 404。确认公共归档与本机候选逐字节相同后仅重跑 verify。npm SHA-512 为 `zjW9p/9/JGjmrhV0KSwJ8LG8DDOIquBh2Tknt17oEp6oTdeMBzxlqqUaEMPsIDEIIeW5nBW+bU1xjfUUoiOlOw==`。干净缓存验证独立安装、ESM 和类型通过。
+
+- 跳过未发布的 0.9.0。0.8.0 和 0.10.0 的公开运行时导出只替换地表入口，frontierOf、负坐标键与非法费用回执结果相同。旧调用在原版可运行，新版静态类型与加载均拒绝旧导出。0.x 不兼容升级按次版本发版。改用 replayTerrain8(centers) 与 generated()，移除资源总池参数及 remaining()。保持 Protocol 0.3.0。
+- Node 24.18.0、npm 11.16.0。35 项测试、两包构建及审包通过。用 npm 正式包复核[链上回归](../blockchain/releases.md#abi-44-联合回归)和[联合版本](../integration/sdk.md#地表-8-联合版本)。
+
 2027-01-01 · [Game Core 0.10.0 本机候选](../../development/packages/README.md#pkg-0014)。Node 24.18.0，npm test 构建 Protocol 后构建 Game Core，35 项测试和隔离安装的 ESM、类型检查通过。旧 terrain7 源码与构建产物移除。新入口 replayTerrain8(centers) 的类型只接受中心列表，generated() 返回数值副本。在独立项目用 tsc --strict --noEmit 和 Node 检查新入口与初值，旧导出、余额查询和传入预算的调用均未通过类型检查。无预算参数和剩余池查询。覆盖失败批次不入账、逆序、九中心与总量核对。归档 SHA-256 为 `a42d173bdb494f79f4fca569b20371e1d6c127a12379f364d6ae33d3f3b43adf`。未发布。[与 Rust 比对](../integration/sdk.md#bc-0639)。
 
 ## PKG-0013

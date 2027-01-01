@@ -1,5 +1,9 @@
 # 世界节点迭代
 
+2027-01-02 · [WN-0027](../README.md#wn-0027) 完成[联合版本推送与回归](../../../../verification/world-node/README.md#wn-0027)，待验收。
+
+2027-01-02 · [WN-0027](../README.md#wn-0027) 完成 [Vara 10.0.0 本机接入与回归](../../../../verification/world-node/README.md#wn-0027)。
+
 2027-01-02 · [WN-0026](../README.md#wn-0026) 已引入 Assets 1.3.1，[本机回归](../../../../verification/world-node/README.md#wn-0026)通过。
 
 2027-01-01 · [WN-0024](../README.md#wn-0024) 1.3.0 本机安装与节点回归完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。

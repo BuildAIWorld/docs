@@ -1,5 +1,7 @@
 # 实验迭代
 
+2027-01-02 · [EXP-0009](../README.md#exp-0009) 完成[ABI 44 同版配对试验与 A0 十轮重采](../../../../verification/experiments/README.md#abi-44-全量重测)，没有增加独立样本。
+
 2027-01-01 · [EXP-0009](../README.md#exp-0009) 移除论文历史重建实验及专用附件，完成[模拟包与绘图复测](../../../../verification/experiments/README.md#地表-8-对照)。
 
 2027-01-01 · [EXP-0009](../README.md#exp-0009) 更新论文和两个复现包，完成[地表 8 全量复算、原生检查点与 A0 历史复核](../../../../verification/experiments/README.md#地表-8-对照)。

@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+2027-01-02 · [地表 8 联合版本](../integration/sdk.md#地表-8-联合版本)采用已推送的八仓提交。主仓 15 项、目录检查和 check:game 通过。联合清单仅更新 repositories.json。
+
 2026-12-27 · 主仓 15 项测试和目录检查通过。check:game 通过，Assets 17 项、节点 17 项、Web 145 项。直连预检、Web 与 Council 联合浏览器回归通过。Web 与节点共用 Assets 1.1.0、Protocol 0.2.1、Vara 4.0.0、Game Core 0.5.0。见[联合验收](../integration/capacity.md#bc-0616)。
 
 ## OPS-0022
@@ -11,6 +13,8 @@
 [返回工程运维验证](README.md) · 主仓编排、独立检出和各版 DEV 启动条件。
 
 ## OPS-0020
+
+2027-01-02 · [Game Core 0.10.0](../packages/README.md#pkg-0014) 跳过旧候选，正式发布一次。元数据先于归档可用，单独复验成功。
 
 2027-01-02 · [Assets 1.3.1 演练、正式发布与回读](../assets/README.md#解耦正式发布)完成。[四端正式安装](../integration/sdk.md#ast-0027)通过。官网 6 项测试、类型、构建及 test:browser 通过，含五语、八种视口、触屏、跳转、河流加载与降级。追加授权后 Web、Council 和官网 Pages 部署成功。
 

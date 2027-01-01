@@ -1,5 +1,9 @@
 # Web 前端迭代
 
+2027-01-02 · [FE-0054](../README.md#fe-0054) 完成[联合版本推送与回归](../../../../verification/web/README.md#fe-0054)，待验收。
+
+2027-01-02 · [FE-0054](../README.md#fe-0054) 完成 [Vara 10.0.0 本机接入与回归](../../../../verification/web/README.md#fe-0054)。
+
 2027-01-02 · [FE-0053](../README.md#fe-0053) 已引入 Assets 1.3.1，[本机回归](../../../../verification/web/README.md#fe-0053)通过。
 
 2027-01-01 · [FE-0051](../README.md#fe-0051) 调整原生地图选择器与焦点。通过[五语与窄屏复测](../../../../verification/web/README.md#地图样式选择器回归)，原图间歇竖线待用户复核。

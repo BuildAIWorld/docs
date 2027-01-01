@@ -1,5 +1,7 @@
 # 共享包迭代
 
+2027-01-02 · [PKG-0014](../README.md#pkg-0014) 完成 [0.10.0 正式发布](../../../../verification/packages/README.md#pkg-0014)，旧地表入口需迁移。
+
 2027-01-01 · [PKG-0014](../README.md#pkg-0014) 完成[Game Core 0.10.0 无总池入口与隔离验证](../../../../verification/packages/README.md#pkg-0014)，仅本机，待验收。
 
 2026-12-29 · [PKG-0013](../README.md#pkg-0013) 增加九槽完整地貌平移和八格边界[离线回归](../../../../verification/packages/README.md#pkg-0013)。未变更公开接口。

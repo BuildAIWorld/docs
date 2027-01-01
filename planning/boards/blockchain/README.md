@@ -2,7 +2,7 @@
 
 ## BC-0639
 
-**Testing** · [地表 8 与累计供给](../../../development/blockchain/contract-domains.md#bc-0639)完成[ABI 44 独立部署和发布](../../../verification/blockchain/releases.md#bc-0639)与[SDK 10.0.0 本机验证](../../../verification/integration/sdk.md#vara-1000-本机候选)，待验收。未推送 SDK、发布 npm 或迁移三端。
+**Testing** · [地表 8 与累计供给](../../../development/blockchain/contract-domains.md#bc-0639)完成[ABI 44 独立部署和发布](../../../verification/blockchain/releases.md#bc-0639)与[SDK 10.0.0 正式发布和接入](../../../verification/integration/sdk.md#bc-0639)，待验收。[独立十轮取证](../../../verification/experiments/README.md#abi-44-全量重测)完成。应用仅本机更新。
 
 ## BC-0638
 

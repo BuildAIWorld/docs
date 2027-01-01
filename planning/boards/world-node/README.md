@@ -1,5 +1,9 @@
 # 世界节点看板
 
+## WN-0027
+
+**Testing** · [Vara 10.0.0 与 Game Core 0.10.0 联合接入](../../../development/world-node/README.md#wn-0027)已完成，[回归通过](../../../verification/world-node/README.md#wn-0027)，待验收。
+
 ## WN-0026
 
 **Done** · [Assets 1.3.1 本机接入](../../../development/world-node/README.md#wn-0026)与[回归](../../../verification/world-node/README.md#wn-0026)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。

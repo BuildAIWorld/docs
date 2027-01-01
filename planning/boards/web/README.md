@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0054
+
+**Testing** · [Vara 10.0.0 与 Game Core 0.10.0 联合接入](../../../development/web/README.md#fe-0054)已完成，[回归通过](../../../verification/web/README.md#fe-0054)，待验收。
+
 ## FE-0053
 
 **Done** · [Assets 1.3.1 本机接入](../../../development/web/README.md#fe-0053)与[回归](../../../verification/web/README.md#fe-0053)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。
