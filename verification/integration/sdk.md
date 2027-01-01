@@ -1,5 +1,17 @@
 # 链与素材 SDK 联验
 
+## BC-0640
+
+追加授权后核对 npm 最新正式版 11.0.0，三端直接依赖、锁文件摘要、实际安装版本均一致。推送 main 后，[Web fb02f94](https://github.com/BuildAIWorld/web/actions/runs/53182003636) 与 [Council 126f857](https://github.com/BuildAIWorld/council/actions/runs/53182002861) 的构建和 Pages 部署通过，[world-node a3473fd](https://github.com/BuildAIWorld/world-node/actions/runs/53182004036) 的 CI 通过。公共页面未包含本机 DEV 绑定。见[联合清单核验](../devops/builds.md#ops-0023)。
+
+2027-01-02 · [ABI 45 与 Vara 11.0.0 发布](../blockchain/releases.md#bc-0640)后本机锁版。Node 24.18.0。4177 与 4178 的入口、含绑定的脚本与本机产物逐字节一致，均仅命中 solo-45 的根与世界标识。普通构建无固定绑定。3001 健康与 Vara 网络查询通过，统一使用原 DEV 9944。未重置、未迁移角色或资产。
+
+- [Web](../web/README.md#fe-0056) 在三个视口实测全世界换格、跨中心定位和水面预览。
+- [Council](../council/README.md#co-0038) 核对同世界、查询和五语言浏览器。
+- [world-node](../world-node/README.md#wn-0028) 使用网络入口，未加入游戏查询或随机服务。
+
+链上真实出生、移动、探索只在隔离实例执行。正式世界只读，未在用户钱包签名，未做四亿格实际负载测试。待用户验收。
+
 ## 地表 8 联合版本
 
 2027-01-02 · [分发范围](../../notes/deployment.md#地表-8-正式分发与联合版本)。[Game Core 0.10.0](../packages/README.md#pkg-0014) 通过正式回读后，Web 与 world-node 统一锁定该版、Protocol 0.3.0、[Vara 10.0.0](../blockchain/releases.md#vara-1000-正式发布) 和 [Assets 1.3.1](#ast-0027)。Assets 已独立于 Game Core。主仓 check:game 对照两端包名、版本与摘要，素材 35 项、节点 17 项、Web 169 项通过。保留历史 game.json。

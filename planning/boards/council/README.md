@@ -1,5 +1,9 @@
 # 世界议事厅看板
 
+## CO-0038
+
+**Testing** · [全地形出生与分区随机定位](../../../development/blockchain/contract-domains.md#bc-0640)完成[本轮验证](../../../verification/council/README.md#co-0038)，待用户验收。
+
 ## CO-0037
 
 **Testing** · [Vara 10.0.0 接入与 Pages 部署](../../../development/council/README.md#co-0037)已完成，[回归通过](../../../verification/council/README.md#co-0037)，待验收。

@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+[ABI 45 联合版本](../../verification/integration/sdk.md#bc-0640)使用 npm 正式 Vara 11.0.0。按[追加授权](../../notes/deployment.md#全地形出生与随机定位)核对三端锁文件和安装摘要，依次验证应用、文档与主仓。保留其余版本和历史离线清单。
+
 按[联合版本范围](../../notes/deployment.md#地表-8-正式分发与联合版本)推送已确认的各仓变更，验证应用 CI 与 Pages。独立 ABI 44 测试世界用公开 DEV 账户核对出生、购买、采集、移动、探索及余额，在正式实例仅做只读核验。主仓只记录各仓已推送版本，不带入并行开发内容。
 
 [BC-0616](../blockchain/capacity.md#bc-0616) · 主仓在各仓已推送并验证后更新 repositories.json。保留历史 game.json。复用 9944，使用 npm run preview:direct 和 Council 预览，核对 3001 接口及普通公开构建隔离。见[验收](../../verification/devops/builds.md#ops-0023)。

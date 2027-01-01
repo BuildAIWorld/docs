@@ -1,5 +1,17 @@
 # 合约与 Vara SDK 发布
 
+## BC-0640
+
+2027-01-02 · [全地形出生](../../development/blockchain/contract-domains.md#bc-0640)。[合约 efff1c8](https://github.com/BuildAIWorld/blockchain/actions/runs/53178158858) 本机 World 74 项、Partition 8 项通过，各跳过 5 项，含满片 1,048,576 格序位测试。11 程序锁核对、199 项链仓测试、ABI 文档检查与 CI 通过。World 与 Land 安装后分别 519800、508119 字节，距 524288 上限仅余 4488、16169 字节。未压测四亿格。
+
+- 共享 9944 独立 check-45 实例 1。公开 DEV 账户在 (−85, −85) 出生，移动后单格探索 #148132 报名、#148141 结算。创世 81 格到 82 格，四分区 82 个序位均与实际揭示集合吻合。回执无积压，木材 508、矿石 401。另用 Bob 在河流 (−84, −1) 签名出生，核对居民 2 与实际位置。一次未资助的公开测试账户提交因余额不足被节点拒绝，未入链。
+- 独立 solo-45。根 `0x47edf9a4f29f66b3f2b250584e835b9a126ee4a830e9a395c1745c897082a647`，World `0xc92bb564585e252f6c10153ebf96b3ca9084a4875ca5c429e41d06a5bd28141d`。九中心两轴均为 −85、0、85，81 格、零居民。只读核对四分区 81 个不同候选，木材 287、矿石 397，资源在途为零。World、Land 持久化 6、3 页。Game Core 0.10.0 复算两世界地表 8 通过。旧世界留存，无迁移或重置。
+- [vara-contracts-v45-solo](https://github.com/BuildAIWorld/blockchain/releases/tag/vara-contracts-v45-solo) 四份附件 SHA-256 回读与 tag 指向通过。[SDK 669db09](https://github.com/BuildAIWorld/blockchain/actions/runs/53178731517) 200 项测试与[演练](https://github.com/BuildAIWorld/blockchain/actions/runs/53178733590)通过。候选独立安装、类型、上版公开调用样例、同块读取、随机换格与 Council 联查通过。删除 isBirthplace 和 habitable，Territory 少一列，新增 randomBirthplace 和 TileRegion，按破坏性变化升主版本。
+
+### Vara 11.0.0 正式发布
+
+[发布及验证](https://github.com/BuildAIWorld/blockchain/actions/runs/53178899026) 对应 669db09 和地址簿修订 11。管理员创建受保护标签，首次获取归档 404，待 npm 同步后只重跑 verify，通过。正式包 SHA-512 为 `sha512-X3WqgET5D4/w6wNVAZ0eep8NWn3jzpAm5YfjRYqXvjAFsIc3/ewQAxYl5gE4evoiSOZcBDNqYA3w0W+hRFBWUw==`，与 CI 发布产物、注册表、三端锁文件一致。独立安装、类型检查与 DEV 联读通过（#148486）。本机候选归档摘要不同，逐文件对照 43 项，只有 6 份声明文件中联合类型成员次序不同，运行代码一致。见[三端验收](../integration/sdk.md#bc-0640)。
+
 ## BC-0639
 
 ### ABI 44 联合回归

@@ -1,5 +1,9 @@
 # 世界节点开发指南
 
+## WN-0028
+
+[BC-0640](../blockchain/contract-domains.md#bc-0640) 经 npm 回读后锁定 Vara 11.0.0。更新 /node 包与锁，保持原服务边界，验证健康检查与网络读取。
+
 ## WN-0027
 
 [PKG-0014](../packages/README.md#pkg-0014) 正式回读后精确锁定 Game Core 0.10.0，清装、校验类型、测试并重建。保留现有路由和身份规则，复验直连服务与公开构建隔离。

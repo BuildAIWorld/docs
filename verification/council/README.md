@@ -1,5 +1,9 @@
 # 世界议事厅验收计划
 
+## CO-0038
+
+2027-01-02 · Vara 11.0.0、55 项测试与两种构建通过。4178 浏览器检查覆盖五语言、六个区段、断网及重连。验证 GeographyView.Territory 查询四列、九中心、TileRegion 首项与越界空值、分区路由、资源账和同一世界绑定。[联合实测](../integration/sdk.md#bc-0640)。
+
 ## CO-0037
 
 2027-01-02 · [e09a983](https://github.com/BuildAIWorld/council/actions/runs/53172885863) 已部署 Pages。复验 55 项、两种构建、浏览器及 4178 直连均通过。按同一最终块核对 ABI 44、地表 8、生成量与分项守恒，五语、断线重连通过。该端不依赖 Game Core。

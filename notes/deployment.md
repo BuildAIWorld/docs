@@ -1,5 +1,9 @@
 # 本机世界部署与切换
 
+## 全地形出生与随机定位
+
+2027-01-02 · [BC-0640](../development/blockchain/contract-domains.md#bc-0640) 规则、分区查询与完整接入已确认并单独授权。按顺序在现有 9944 上用公开 DEV 账户部署隔离回归实例测试出生、移动和探索，再用原本机创始人与转发账户部署独立九中心 solo-45。保留旧实例，居民资产不迁移。推送 blockchain/main 合约改动并发布 vara-contracts-v45-solo，随后适配 SDK，CI 和只读演练通过后推送 vara-sdk-v11.0.0，npm 正式回读后本机更新 Web、Council、world-node 和 4177、4178、3001。首轮仅本地接入三端。用户追加授权更新至最新 SDK 并提交推送后，核对 npm 最新版和三个锁文件，提交推送 Web、Council、world-node 与 docs，按 [OPS-0023](../development/devops/README.md#ops-0023) 更新主仓联合清单。保留旧世界、历史 game.json 和独立论文仓，不新建项目目录。
+
 [讨论目录](README.md) · [玩家端接入](../development/web/integration.md#玩家入口迁移) · [已验证范围](../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
 ## 地表 8 正式分发与联合版本

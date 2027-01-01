@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## BC-0640
+
+2027-01-02 · [已发布合约及 SDK，三端已推送待验收](../verification/integration/sdk.md#bc-0640)。[玩法](../requirements/functional/world/continent.md#首次出生与等待确认)由只可在平地出生、优先就近，改为已揭示地块均可出生、每次点击随机切换，避免全水创世无法进入。[协议](../requirements/technical/protocol-foundations.md#bc-0640)取消可出生平地数，增加按分区权重定位的只读查询。ABI 45 与 SDK 11.0.0 独立切换，原实例与历史资料保留，旧居民和资产不跨世界。
+
 ## PKG-0014 · 正式分发
 
 2027-01-02 · 技术变更。[Game Core](../verification/packages/README.md#pkg-0014) 从公开版 0.8.0 直接升级至 0.10.0，跟随 ABI 44 移除总池输入与余额查询，改由中心列表初始化并按逐格初储累计。使用旧地表入口的调用方须迁移。Web 和 world-node 已更新锁并完成[联验](../verification/integration/sdk.md#地表-8-联合版本)，未更改世界规则。

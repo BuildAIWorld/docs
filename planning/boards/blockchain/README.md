@@ -1,5 +1,9 @@
 # 区块链看板
 
+## BC-0640
+
+**Testing** · [全地形出生与分区随机定位](../../../development/blockchain/contract-domains.md#bc-0640)完成[本轮验证](../../../verification/blockchain/releases.md#bc-0640)，待用户验收。
+
 ## BC-0639
 
 **Testing** · [地表 8 与累计供给](../../../development/blockchain/contract-domains.md#bc-0639)完成[ABI 44 独立部署和发布](../../../verification/blockchain/releases.md#bc-0639)与[SDK 10.0.0 正式发布和接入](../../../verification/integration/sdk.md#bc-0639)，待验收。[独立十轮取证](../../../verification/experiments/README.md#abi-44-全量重测)完成。应用仅本机更新。

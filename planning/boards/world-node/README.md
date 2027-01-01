@@ -1,5 +1,9 @@
 # 世界节点看板
 
+## WN-0028
+
+**Testing** · [全地形出生与分区随机定位](../../../development/blockchain/contract-domains.md#bc-0640)完成[本轮验证](../../../verification/world-node/README.md#wn-0028)，待用户验收。
+
 ## WN-0027
 
 **Testing** · [Vara 10.0.0 与 Game Core 0.10.0 联合接入](../../../development/world-node/README.md#wn-0027)已完成，[回归通过](../../../verification/world-node/README.md#wn-0027)，待验收。

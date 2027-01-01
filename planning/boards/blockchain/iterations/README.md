@@ -1,5 +1,7 @@
 # 区块链迭代
 
+2027-01-02 · [BC-0640](../README.md#bc-0640) 完成全地形出生[本轮验证](../../../../verification/blockchain/releases.md#bc-0640)。正式实例未签名注册，详见[联合记录](../../../../verification/integration/sdk.md#bc-0640)。
+
 2027-01-02 · [BC-0639](../README.md#bc-0639) 完成独立[交易回归](../../../../verification/blockchain/releases.md#abi-44-联合回归)及采集脚本推送。
 
 2027-01-02 · [BC-0639](../README.md#bc-0639) 完成 [Vara 10.0.0 正式发布](../../../../verification/blockchain/releases.md#vara-1000-正式发布) 和[三端本机联验](../../../../verification/integration/sdk.md#bc-0639)。

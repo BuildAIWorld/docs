@@ -1,5 +1,7 @@
 # 需求决策记录
 
+2027-01-02 · [BC-0640](../../development/blockchain/contract-domains.md#bc-0640) 取消出生地形门槛，[随机推荐](../functional/world/continent.md#首次出生与等待确认)覆盖全世界已揭示地块，点击切换时排除当前格。
+
 [四种地图模式](../functional/web.md#fe-0051)已确认。Web 与 [Assets](../functional/community-assets.md#ast-0026) 通过[地图绘制接口](../../architecture/protocols.md#地图绘制)解耦，隔离联验通过后[正式发布并在四端本地引入](../../notes/web-ui.md#地图素材发布与四端引入)。
 
 2027-01-01 · [BC-0639](../functional/world/continent.md#bc-0639) 确认取消木矿总池，按格生成并核算供给。采用[ABI 44 与地表 8](../../development/blockchain/contract-domains.md#bc-0639)，仅本机实现及复测。

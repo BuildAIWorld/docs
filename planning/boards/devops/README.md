@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+2027-01-02 · [ABI 45 和 Vara 11.0.0 三端联验](../../../verification/integration/sdk.md#bc-0640)通过，待验收。
+
 2027-01-02 · [地表 8 分发与联合验证](../../../verification/integration/sdk.md#地表-8-联合版本)通过，待验收。
 
 **Testing** · [单 DEV 联合版本](../../../development/devops/README.md#ops-0023) · [验证](../../../verification/devops/builds.md#ops-0023)。待联合体验验收。

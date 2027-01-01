@@ -1,5 +1,9 @@
 # 大陆基础协议与实施计划
 
+## BC-0640
+
+[出生资格](../functional/world/continent.md#首次出生与等待确认)按同一世界的永久揭示状态验证。地形和占用不进入准入条件。全局随机推荐只读固定最终块，权重按已揭示格数，排除当前格。不将抽取序位写入交易、坐标编码、居民资料或 STDiff 种子。分区查询可重试，禁止从未揭示区域兜底。见[实现](../../development/blockchain/contract-domains.md#bc-0640)。
+
 [需求目录](../README.md) · [大陆规则](../functional/world/continent.md) · [Vara 实施记录](../../development/blockchain/vara/vara-contracts.md)
 
 [M004 DEV 重构](world-contracts.md)沿用下列永久事实和权益约束。新创世允许重新划分部署、接口与存储，既有章程和订单在各自世界内的效力不变。

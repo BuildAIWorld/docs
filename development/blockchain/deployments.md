@@ -1,5 +1,11 @@
 # Vara SDK 多网络与世界地址簿
 
+## BC-0640
+
+[solo-45 实测和合约发布](../../verification/blockchain/releases.md#bc-0640)。
+
+[已授权范围](../../notes/deployment.md#全地形出生与随机定位)。九中心布局、创世取样与原 4、4、8 窗口不变。验证独立公开账户出生、移动和探索，核对 TileRegion 和 TileAt 双向覆盖已揭示集合。单钱包独立部署并归档证据、公开清单、源码和 ABI 后才更新 /game 与 /council 查询。地址簿修订 11，全端同步精确锁版。回退须恢复旧 SDK 与旧业务代码，不能复用新世界签名或缓存。
+
 ## BC-0639
 
 2027-01-02 · [SDK 10.0.0 发布及三端接入](../../notes/deployment.md#abi-44-sdk-发布与三端接入)获单独授权。仅发布 52d0ad8。npm 回读通过后，[Web](../web/README.md#fe-0054)、[Council](../council/README.md#co-0037) 和 [world-node](../world-node/README.md#wn-0027) 分别更新依赖与锁，复用现有单链和正式九中心实例。旧居民和资产留在原世界，回退需恢复各自依赖、调用和构建，禁止跨世界复用报价。

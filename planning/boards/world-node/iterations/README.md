@@ -1,5 +1,7 @@
 # 世界节点迭代
 
+2027-01-02 · [WN-0028](../README.md#wn-0028) 完成全地形出生[本轮验证](../../../../verification/world-node/README.md#wn-0028)。正式实例未签名注册，详见[联合记录](../../../../verification/integration/sdk.md#bc-0640)。
+
 2027-01-02 · [WN-0027](../README.md#wn-0027) 完成[联合版本推送与回归](../../../../verification/world-node/README.md#wn-0027)，待验收。
 
 2027-01-02 · [WN-0027](../README.md#wn-0027) 完成 [Vara 10.0.0 本机接入与回归](../../../../verification/world-node/README.md#wn-0027)。

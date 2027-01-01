@@ -8,6 +8,7 @@
 
 | 主题 | 快照 |
 | --- | --- |
+| ABI 45 · 全地形出生 | [修订 11](../deployments.md#bc-0640) · [三端联验](../../../verification/integration/sdk.md#bc-0640) |
 | ABI 38 · 全地形首售 | [修订 7](../deployments.md#bc-0630) · [三端联验](../../../verification/integration/sdk.md#bc-0630) |
 | ABI 37 · 地表 6 | [修订 6](../deployments.md#bc-0628) · [生成与回放](../frontier.md#bc-0626) |
 | ABI 32 · 地表 5 | [修订 5](../deployments.md#bc-0621) · [信标与水系](../frontier.md#bc-0621) · [同链新世界](../../../verification/blockchain/releases.md#bc-0621) |

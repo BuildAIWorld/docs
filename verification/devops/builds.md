@@ -2,6 +2,8 @@
 
 ## OPS-0023
 
+2027-01-02 · [全地形出生与三端发布](../integration/sdk.md#bc-0640)。主仓 15 项测试、目录核对和 check:game 通过，Assets 35、节点 17、Web 175 项。Council 另测 55 项。联合清单沿用原基础包、素材和实验提交，更新 blockchain、三端与 docs。历史 game.json 不变。
+
 2027-01-02 · [地表 8 联合版本](../integration/sdk.md#地表-8-联合版本)采用已推送的八仓提交。主仓 15 项、目录检查和 check:game 通过。联合清单仅更新 repositories.json。
 
 2026-12-27 · 主仓 15 项测试和目录检查通过。check:game 通过，Assets 17 项、节点 17 项、Web 145 项。直连预检、Web 与 Council 联合浏览器回归通过。Web 与节点共用 Assets 1.1.0、Protocol 0.2.1、Vara 4.0.0、Game Core 0.5.0。见[联合验收](../integration/capacity.md#bc-0616)。

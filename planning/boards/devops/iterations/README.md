@@ -1,5 +1,7 @@
 # 工程运维迭代
 
+2027-01-02 · [OPS-0023](../README.md#ops-0023) 三端推送与 [Vara 11.0.0 验证](../../../../verification/integration/sdk.md#bc-0640)完成，正式 DEV 实例未签名注册。
+
 2027-01-02 · [OPS-0020](../README.md#ops-0020) 与 [OPS-0023](../README.md#ops-0023) 完成[地表 8 联验](../../../../verification/integration/sdk.md#地表-8-联合版本)，待验收。
 
 2027-01-02 · [OPS-0020](../README.md#ops-0020) 完成 [Assets 1.3.1 自动发布与四端升级](../../../../verification/integration/sdk.md#ast-0027)，追加授权后已推送并部署三个应用站点。

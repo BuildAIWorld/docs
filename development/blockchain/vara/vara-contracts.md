@@ -1,5 +1,7 @@
 # Vara 合约重构与交付顺序
 
+> 本页记录早期 Genesis 合约设计。现行 [ABI 45 出生与随机定位](../contract-domains.md#bc-0640) 接受所有已揭示地块，旧版平地门槛不适用于新部署。
+
 2026-12-19 · [需求目录](../../../requirements/README.md) · [合约源码目录](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/README.md) · [当前接口](https://github.com/BuildAIWorld/blockchain/blob/main/vara/contracts/genesis/README.md) · [开发链操作](vara.md)
 
 **先交付一个没有国家也能完整运行的大陆。** 玩家在已探索的平地出生，探索、决定是否买地、采集和开荒。居民随后可以共同建国。建国仅改变获准纳入的格子的行政管辖，不重新创世、不重发资源、不替换私人产权人。

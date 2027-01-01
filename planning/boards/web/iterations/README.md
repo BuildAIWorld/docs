@@ -1,5 +1,7 @@
 # Web 前端迭代
 
+2027-01-02 · [FE-0056](../README.md#fe-0056) 完成全地形出生[本轮验证](../../../../verification/web/README.md#fe-0056)。正式实例未签名注册，详见[联合记录](../../../../verification/integration/sdk.md#bc-0640)。
+
 2027-01-02 · [FE-0055](../README.md#fe-0055) 预览按真实角高拼接坡面与河岸，修正水平拖动。[本机回归](../../../../verification/web/README.md#fe-0055)通过，待用户验收。
 
 2027-01-02 · [FE-0054](../README.md#fe-0054) 完成[联合版本推送与回归](../../../../verification/web/README.md#fe-0054)，待验收。

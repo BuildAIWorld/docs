@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0056
+
+**Testing** · [全地形出生与分区随机定位](../../../development/blockchain/contract-domains.md#bc-0640)完成[本轮验证](../../../verification/web/README.md#fe-0056)，待用户验收。
+
 ## FE-0055
 
 **Testing** · [地图右侧三维地形与拖动](../../../development/web/map.md#fe-0055)已接入 Web，[本机回归](../../../verification/web/README.md#fe-0055)通过，待用户验收。

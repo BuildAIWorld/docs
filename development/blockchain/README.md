@@ -1,5 +1,7 @@
 # 区块链开发指南
 
+[BC-0640 · 全地形出生与随机定位](contract-domains.md#bc-0640) · [地址簿修订 11](deployments.md#bc-0640)
+
 [BC-0639 · 地块初储与累计生成量](contract-domains.md#bc-0639) · [地址簿修订 10](deployments.md#bc-0639)
 
 [BC-0638 · STDiff 多人自主揭晓](frontier.md#bc-0638) · [部署与 SDK 9.0.0](deployments.md#bc-0638)

@@ -1,5 +1,9 @@
 # 世界议事厅开发方案
 
+## CO-0038
+
+[BC-0640](../blockchain/contract-domains.md#bc-0640) 经 npm 回读后锁定 Vara 11.0.0。移除平地出生统计，核对版号、地理查询输出和多语标签。
+
 ## CO-0037
 
 按 [BC-0639](../blockchain/deployments.md#bc-0639) 在 npm 正式回读后精确锁定 @myaiworld/vara 10.0.0。用 /council 对齐累计生成、库存与供应查询，核对多语言、同一最终块、规则窗口与分区。运行普通构建、只读检查和 4178 直连浏览器验证。
