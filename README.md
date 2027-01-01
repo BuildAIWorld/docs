@@ -67,6 +67,7 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 | 主题 | 规则与设计 | 验证 |
 | --- | --- | --- |
+| STDiff 两项生成原则 | [EXP-0009 实验重设计（待确认）](experiments/simulation/stdiff.md) | [ABI 44 既有记录](verification/experiments/README.md#abi-44-全量重测) |
 | Vara 世界、地权与资源职责 | [BC-0635](development/blockchain/contract-domains.md#bc-0635) | [验证](verification/blockchain/releases.md#bc-0635) |
 | Vara 多中心创世 | [BC-0634](development/blockchain/frontier.md#bc-0634) · [PKG-0013](development/packages/README.md#pkg-0013) | [验证](verification/blockchain/releases.md#bc-0634) |
 | Vara 地块坐标 | [BC-0633](development/blockchain/frontier.md#bc-0633) | [验证](verification/blockchain/releases.md#bc-0633) |

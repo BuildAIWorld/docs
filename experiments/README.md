@@ -6,7 +6,7 @@
 
 | 编号 | 研究问题 | 复现入口 |
 | --- | --- | --- |
-| [EXP-0009](simulation/activity.md#exp-0009) | 时序干预与空间约束如何共同作用？ | 独立 DEV 取证与平行世界配对 |
+| [EXP-0009](simulation/activity.md#exp-0009) | 时序干预与空间约束如何共同作用？ | 独立 DEV 取证与平行世界配对 · [实验重设计（待确认）](simulation/stdiff.md) |
 | [EXP-0001](simulation/world-evolution.md) | 多个聚落如何连成片，填满创世区域后大陆边缘如何形成？ | `npm run world` |
 | [EXP-0002](infrastructure/neighborhood.md) | 房主离线后，邻居能否提供当前版本并拒绝旧副本？ | `npm run neighborhood` |
 | [EXP-0003](infrastructure/blueprint.md) | 用模块引用能否复用家具定义并还原房间？ | `npm run blueprint` |

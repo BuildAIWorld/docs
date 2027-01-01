@@ -1,6 +1,6 @@
 # 世界模拟
 
-[EXP-0009 平行世界与独立 DEV 取证](activity.md#exp-0009)
+[EXP-0009 平行世界与独立 DEV 取证](activity.md#exp-0009) · [STDiff 两项原则的实验重设计（待确认）](stdiff.md)
 
 [EXP-0008 多人完整扩散](activity.md#exp-0008)
 
