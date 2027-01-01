@@ -16,6 +16,8 @@
 
 ## OPS-0020
 
+2027-01-02 · [Assets 1.3.1 发布、官网和四端本机回归](../../../verification/devops/builds.md#ops-0020)通过。
+
 2026-12-27 · [素材 1.1.1 发布与应用复验](../../../verification/devops/builds.md#ops-0020)通过。
 
 2026-12-27 · [素材 1.1.0 发布复验](../../../verification/devops/builds.md#ops-0020)通过。

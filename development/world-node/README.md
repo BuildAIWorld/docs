@@ -1,5 +1,9 @@
 # 世界节点开发指南
 
+## WN-0026
+
+按[本轮正式分发](../devops/README.md#ops-0020)在公开回读通过后精确锁定 Assets 1.3.1，核对清装文件与正式包，移除素材带入的旧游戏库。保留 Game Core 0.8.0、Protocol 0.3.0 与 Vara 9.0.0。复验资源校验、网络读取、登录与存储隔离。
+
 ## WN-0022
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · world-node 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证 3001 健康、网络、会话隔离和 RPC 状态。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

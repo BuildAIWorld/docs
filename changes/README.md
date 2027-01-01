@@ -1,5 +1,9 @@
 # 需求与技术变更记录
 
+## AST-0027
+
+2027-01-02 · 技术变更，已确认。[素材 SDK](../requirements/technical/resource-packs.md#ast-0027)从沿用 Game Core 0.3.1、Protocol 0.2.1 改为[独立的绘制输入](../development/assets/README.md#ast-0027)，避免安装素材时引入旧游戏库。保留原有绘制和蓝图接口，应用无数据迁移。[1.3.1 正式发布](../verification/assets/README.md#解耦正式发布)与[四端本地升级](../verification/integration/sdk.md#ast-0027)通过。
+
 ## BC-0633
 
 2026-12-29 · [功能](../requirements/functional/land/exploration.md#地块坐标)明确按坐标操作，游戏规则不变。[协议](../development/blockchain/frontier.md#bc-0633)从 ABI 39 单整数地块参数改为 ABI 40 有符号坐标，消除内部索引和展示编号混用。无数据迁移，旧客户端留在原世界。[独立 DEV 修正版](../verification/blockchain/releases.md#bc-0633) 待验收，尚未发布。

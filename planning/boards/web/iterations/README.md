@@ -1,5 +1,7 @@
 # Web 前端迭代
 
+2027-01-02 · [FE-0053](../README.md#fe-0053) 已引入 Assets 1.3.1，[本机回归](../../../../verification/web/README.md#fe-0053)通过。
+
 2026-12-29 · [FE-0044](../README.md#fe-0044) ABI 38 正式 DEV 换版与[验证](../../../../verification/web/README.md#fe-0044)完成，待用户验收。
 
 2026-12-29 · [FE-0043](../README.md#fe-0043) 地图与地块详情首售及采集入口，[本地验证](../../../../verification/web/README.md#fe-0043)通过。保留现有 DEV 与正式依赖。

@@ -1,5 +1,7 @@
 # 世界节点迭代
 
+2027-01-02 · [WN-0026](../README.md#wn-0026) 已引入 Assets 1.3.1，[本机回归](../../../../verification/world-node/README.md#wn-0026)通过。
+
 2026-12-29 · [WN-0022](../README.md#wn-0022) ABI 38 正式 DEV 换版与[验证](../../../../verification/world-node/README.md#wn-0022)完成，待用户验收。
 
 2026-12-29 · [WN-0021](../README.md#wn-0021) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/world-node/README.md#wn-0021)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。

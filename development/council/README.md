@@ -1,5 +1,9 @@
 # 世界议事厅开发方案
 
+## CO-0036
+
+按[本轮正式分发](../devops/README.md#ops-0020)在公开回读通过后精确锁定 Assets 1.3.1，核对清装文件与正式包，移除素材带入的旧游戏库。保留 Vara 9.0.0 和其 Protocol 依赖。复验普通与治理构建、浏览器入口、查询及权限隔离。
+
 ## CO-0032
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Council 锁定 Vara 7.0.0，验证七字段地块、地表批读、治理权限与 4178 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

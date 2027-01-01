@@ -1,5 +1,7 @@
 # 跨模块联合验收
 
+[AST-0027 · Assets 1.3.1 正式发布与四端接入](sdk.md#ast-0027)
+
 [BC-0630 ABI 38 正式 DEV 换版](sdk.md#bc-0630)
 
 [BC-0629 ABI 38 隔离候选联验](sdk.md#bc-0629)

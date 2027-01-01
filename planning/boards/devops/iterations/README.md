@@ -1,5 +1,7 @@
 # 工程运维迭代
 
+2027-01-02 · [OPS-0020](../README.md#ops-0020) 完成 [Assets 1.3.1 自动发布与四端升级](../../../../verification/integration/sdk.md#ast-0027)，追加授权后已推送并部署三个应用站点。
+
 2026-12-27 · [OPS-0023](../README.md#ops-0023) 单 DEV 联合版本通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
 
 2026-12-27 · [OPS-0022](../README.md#ops-0022) 单节点与游戏治理联合启用，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。

@@ -10,6 +10,8 @@
 
 ## OPS-0020
 
+2027-01-02 · [本轮授权](../../notes/assets.md#assets-131-发布与四端更新)仅提交推送资产仓 AST-0027。以[1.3.1 本机候选](../../verification/assets/README.md#ast-0027)为基准，main 同提交 CI、只读演练和归档核对通过后推送 assets-sdk-v1.3.1。Actions 发布并验证，npm 正式包核对通过后再逐仓精确锁定、干净安装、比对文件和回归。官网复测门户与多语浏览器入口。保留原应用仓分支，仅本机更新，无 Pages 部署。
+
 2026-12-27 · [BC-0620](../blockchain/README.md#bc-0620) 获单独授权。本地测试、审包、隔离安装和 DEV 只读验证通过后仅提交推送 blockchain 本轮改动，同一 main 提交通过 CI 与只读演练后创建并推送 vara-sdk-v4.4.0，由 GitHub Actions 发布 @myaiworld/vara 4.4.0。正式回读后仅本地接入 Council，不推送应用，不部署合约。
 
 2026-12-27 · [BC-0619](../blockchain/README.md#bc-0619) 已单独授权仅提交推送链仓本轮修改，同一 main 提交通过 CI 和演练后创建并推送 vara-sdk-v4.3.0，由 GitHub Actions 发布 @myaiworld/vara 4.3.0。正式回读通过后本地接入 Council，无应用推送或合约部署。

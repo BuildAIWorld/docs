@@ -1,5 +1,9 @@
 # 游戏素材看板
 
+## AST-0027
+
+**Done** · [素材 SDK 移除游戏库依赖](../../../development/assets/README.md#ast-0027)。[1.3.1 发布回读](../../../verification/assets/README.md#解耦正式发布)和[四端本机接入](../../../verification/integration/sdk.md#ast-0027)完成。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/assets/README.md) · [验证](../../../verification/assets/README.md)
 
 [素材 SDK](#ast-0019)与[动态资源包](../../../verification/assets/resource-packs.md)分别跟踪。系统模型和资源校验归本模块，通用渲染与交互归 Web。

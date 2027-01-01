@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0053
+
+**Done** · [Assets 1.3.1 本机接入](../../../development/web/README.md#fe-0053)与[回归](../../../verification/web/README.md#fe-0053)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。
+
 ## FE-0044
 
 2026-12-29 · [正式换版](../../../development/web/README.md#fe-0044)已[本机验证通过](../../../verification/web/README.md#fe-0044)，待用户验收。Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。

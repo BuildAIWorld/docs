@@ -1,5 +1,28 @@
 # 链与素材 SDK 联验
 
+## AST-0027
+
+### 解耦正式包四端接入
+
+2027-01-02 · 按[追加授权](../../notes/assets.md#assets-131-发布与四端更新)推送 [Web 0a51e7d](https://github.com/BuildAIWorld/web/actions/runs/53166145962)、[Council d90ed4c](https://github.com/BuildAIWorld/council/actions/runs/53166147116)、[官网 2986f09](https://github.com/BuildAIWorld/buildaiworld.github.io/actions/runs/53166146548) 和 [world-node 1b8afdf](https://github.com/BuildAIWorld/world-node/actions/runs/53166149795)。前三端 Pages 部署成功，节点检查通过。本次文档推送只包含解耦和接入记录。
+
+2027-01-02 · [正式归档回读](../assets/README.md#解耦正式发布)通过后，Web、Council、world-node 与官网按下列同一基线升级本机 README.md、package.json 和 package-lock.json。各仓 npm ci --ignore-scripts 后 209 份安装文件与已验正式包逐字节相同，npm run check 共 247 项测试通过。锁文件只改 Assets 及其引用，删除随包带入的 Game Core 0.3.1 与 Protocol 0.2.1。保留下表应用自用版本与 Vara 9.0.0，官网仅使用素材。浏览器构建有分块大小提示。本机验证阶段未推送或部署。未重启服务、签名或写链。回退可恢复 1.3.0 和原锁后重建。
+
+[Web](../web/README.md#fe-0053) · [Council](../council/README.md#co-0036) · [world-node](../world-node/README.md#wn-0026) · [官网](../devops/builds.md#ops-0020)
+
+### 解耦候选四端回归
+
+2027-01-02 · [Assets 1.3.1 本机候选](../assets/README.md#ast-0027)。Node 24.18.0、npm 11.16.0。各应用用 git archive 导出下列提交至临时工作区，保留原源码，离线安装候选并禁用安装脚本，运行 npm run typecheck 和 npm run check。均通过，浏览器构建有分块大小提醒。
+
+| 隔离副本 | 测试通过 | 安装树中的游戏基础库 |
+| --- | --- | --- |
+| Web 6c4a3b2 | 169 | Game Core 0.8.0、Protocol 0.3.0 |
+| Council 5420a88 | 55 | Protocol 0.3.0 |
+| world-node f8e9be0 | 17 | Game Core 0.8.0、Protocol 0.3.0 |
+| 官网 f1e900b | 6 | 无 |
+
+四端均已消除素材引入的 Game Core 0.3.1 与 Protocol 0.2.1 副本。Web 的岛屿绘制、蓝图回调和节点的房屋校验继续使用原调用。真实工作树保持 Assets 1.3.0，未发布、未部署、未签名。
+
 ## BC-0630
 
 2026-12-29 · [正式部署与兼容性](../../development/blockchain/deployments.md#bc-0630) · [合约核验](../blockchain/releases.md#bc-0630) · [Game Core](../packages/README.md#pkg-0012)。创始人签署单钱包世界创建、部署与启用。管理员按授权创建两个受保护发布标签，GitHub 提示创建规则的管理员例外，未修改规则或覆盖旧标签。应用只在本机升级，不提交或推送站点。

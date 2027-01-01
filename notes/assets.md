@@ -1,5 +1,21 @@
 # 资源包与外观讨论
 
+## Assets 1.3.1 发布与四端更新
+
+2027-01-02 · 追加授权覆盖下述本机限制。提交并推送四端及本轮相关文档至各自 main，确认 Web、Council、官网和文档站自动部署 Pages。其他仓库不动。见[交付记录](../verification/integration/sdk.md#解耦正式包四端接入)。
+
+2027-01-02 · 已确认发布[解耦候选](../verification/assets/README.md#ast-0027)并更新所有引用端。仅提交推送 AST-0027 的素材改动至 assets/main，核对同提交 CI、[只读演练](../development/devops/README.md#ops-0020)和候选摘要，通过后推送新标签 assets-sdk-v1.3.1，由 Actions 发布 @myaiworld/assets 1.3.1 并回读。已有正式版本不得重写。
+
+verify、npm SHA-512 与独立安装通过后，Web、Council、官网、world-node 本地精确锁 1.3.1，核对依赖树、归档内容、说明、干净安装和各端检查。旧 1.3.0 保留回退。仅移除素材所带的两项游戏库，应用自用版本保持原锁。不提交或推送应用与文档，不部署 Pages，不发其他包，不改联合版本清单。
+
+## Assets 与游戏基础库解耦
+
+2027-01-02 · 本地实施与验收范围已确认，采纳至 [AST-0027](../requirements/technical/resource-packs.md#ast-0027)。1.3.0 沿用[首次打包](../development/assets/README.md#ast-0019)的 Game Core 0.3.1 与 Protocol 0.2.1。目标是 Assets 自身和独立安装的 SDK 均不需要这两个包，包括运行、类型和构建。
+
+- 岛屿和资源图共用素材内部的坐标索引，保持原有 x,z 字符串与负坐标行为。按调用只接收坐标、私产标记与海拔或木矿数值。保持 tiers/1 蓝图的只读八元组、房屋预览和绘制回调结构兼容。保留 earcut 和既有可选 UI 依赖。游戏规则、数据格式、公开入口、外观与应用调用不变。
+- 仅改素材仓现有目录内的源码、声明、依赖与锁、输入摘要、测试、SDK 打包检查和对应文档。按兼容修复准备 1.3.1 本地候选，核对 1.3.0 导出与旧调用、绘制结果、独立安装树、严格类型和浏览器构建。禁止把两包改挂为开发或对等依赖。
+- 沿用[分发约束](../requirements/technical/resource-packs.md#业务-sdk-分发)。本次不发布、不推送、不提交、不替换应用的正式包。独立候选与正式迁移分开。
+
 [返回历史评审清单](open-questions.md) · 对照[正式约束](../requirements/technical/resource-packs.md)与[分项验证](../verification/assets/resource-packs.md)。
 
 ## 系统素材与建模全面优化计划

@@ -1,5 +1,9 @@
 # 游戏素材迭代
 
+2027-01-02 · [AST-0027](../README.md#ast-0027) [1.3.1 正式版](../../../../verification/assets/README.md#解耦正式发布)及四端本机升级完成。
+
+2027-01-02 · [AST-0027](../README.md#ast-0027) 素材 SDK 移除 Game Core 和 Protocol 依赖。[1.3.1 候选与绘制对照](../../../../verification/assets/README.md#ast-0027)通过，未发布，应用保留 1.3.0。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/assets/README.md)
 
 [AST-0001](../README.md#ast-0001) · A1 已确认[六项设计边界](../../../../development/assets/README.md#按任务阅读)，补齐[升级与安全流程](../../../../development/assets/resource-lifecycle.md)及[验收计划](../../../../verification/assets/resource-packs.md)。仅完成文档，未实施 A2 至 A6。

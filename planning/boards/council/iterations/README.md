@@ -1,5 +1,7 @@
 # 世界议事厅迭代
 
+2027-01-02 · [CO-0036](../README.md#co-0036) 已引入 Assets 1.3.1，[本机回归](../../../../verification/council/README.md#co-0036)通过。
+
 2026-12-29 · [CO-0032](../README.md#co-0032) ABI 38 正式 DEV 换版与[验证](../../../../verification/council/README.md#co-0032)完成，待用户验收。
 
 2026-12-29 · [CO-0031](../README.md#co-0031) 治理查询地块字段，[本地验证](../../../../verification/council/README.md#co-0031)通过。保留现有 DEV 与正式依赖。

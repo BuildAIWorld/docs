@@ -1,5 +1,9 @@
 # 世界节点看板
 
+## WN-0026
+
+**Done** · [Assets 1.3.1 本机接入](../../../development/world-node/README.md#wn-0026)与[回归](../../../verification/world-node/README.md#wn-0026)通过，[已推送 main](../../../verification/integration/sdk.md#解耦正式包四端接入)。
+
 ## WN-0022
 
 2026-12-29 · [正式换版](../../../development/world-node/README.md#wn-0022)已[本机验证通过](../../../verification/world-node/README.md#wn-0022)，待用户验收。world-node 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证 3001 健康、网络、会话隔离和 RPC 状态。

@@ -1,5 +1,9 @@
 # 公共资源包与声明式创作接口
 
+## AST-0027
+
+[素材 SDK 解耦](../../development/assets/README.md#ast-0027)后，素材工作区和独立安装的 SDK 在构建、运行及类型检查时均不依赖 Game Core 或 Protocol。清单各依赖组、锁文件、归档脚本与声明、独立安装树均须核对。保留 earcut、可选 React、1.3.0 公开入口和绘制行为，旧调用可直接编译。宿主可以独立使用游戏库。[分发规则](#业务-sdk-分发)不变。
+
 [产品与授权](../functional/community-assets.md) · [世界类型、素材与实例](world-registry.md#类型素材与实例) · [接口设计与样例](../../development/assets/resource-packs.md) · [验证边界](../../verification/assets/assets.md#资源包验收)
 
 2026-12-21 确认创作和执行边界。下列约束适用于官方动态资源、组织投稿、第三方导入、预览与缓存恢复。私人创作可复用同一数据接口，存储和访问仍按私人授权隔离。A1.1 至 A1.6 是设计要求。具体字段、编码、性能数值与上线条件仍需实现和实测。见[运行与安全方案](../../development/assets/resource-lifecycle.md)和[分项验收](../../verification/assets/resource-packs.md)。

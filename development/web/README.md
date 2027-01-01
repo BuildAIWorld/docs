@@ -1,5 +1,9 @@
 # Web 前端开发指南
 
+## FE-0053
+
+按[本轮正式分发](../devops/README.md#ops-0020)在公开回读通过后精确锁定 Assets 1.3.1，核对清装文件与正式包，移除素材带入的旧游戏库。保留 Game Core 0.8.0、Protocol 0.3.0 与 Vara 9.0.0。验证普通、Pages、直连构建和玩家入口，沿用现有地形和地图样式。
+
 ## FE-0044
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。
