@@ -1,5 +1,9 @@
 # Web 前端看板
 
+## FE-0055
+
+**Testing** · [地图右侧三维地形与拖动](../../../development/web/map.md#fe-0055)已接入 Web，[本机回归](../../../verification/web/README.md#fe-0055)通过，待用户验收。
+
 ## FE-0054
 
 **Testing** · [Vara 10.0.0 与 Game Core 0.10.0 联合接入](../../../development/web/README.md#fe-0054)已完成，[回归通过](../../../verification/web/README.md#fe-0054)，待验收。
