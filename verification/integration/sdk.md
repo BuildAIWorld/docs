@@ -1,5 +1,79 @@
 # 链与素材 SDK 联验
 
+## AST-0026
+
+### 四端引入正式版
+
+2027-01-01 · [授权范围](../../notes/web-ui.md#地图素材发布与四端引入)内完成 [Assets 1.3.0 发布和回读](../assets/README.md#地图素材正式发布)后，四端本机分别更新 package.json、package-lock.json、README.md。Node 24.18.0、npm 11.16.0。对照各仓操作前工作树，锁文件只改根依赖与素材包条目，各仓 npm ci --ignore-scripts、npm run check 通过，各 207 份安装文件与正式归档逐字节相同。
+
+| 本地工作树基线 | 回归结果 |
+| --- | --- |
+| Web 804c87a | [166 项、普通、直连与 Pages 构建、地图与坡地](../web/README.md#fe-0051) |
+| Council 55e79ad | [55 项、双构建及浏览器](../council/README.md#co-0034) |
+| 官网 39166bb | [6 项、构建、五语和八个视口](../devops/builds.md#ops-0020) |
+| world-node 3763931 | [17 项、类型与构建](../world-node/README.md#wn-0024) |
+
+保留并行工作树、Vara 9.0.0 和原世界绑定。未推送应用或文档，未部署 Pages、服务或合约。部分前端构建有大分块提示。回退时恢复 1.2.0 和配套锁文件并重建，Web 自动隐藏样式切换并跳过旧坡地岩块。
+
+### 四模式隔离联验
+
+2027-01-01 · [Web 四模式地图](../web/README.md#fe-0051) × [Assets 候选](../assets/README.md#ast-0026)。Node 24.18.0。正式 Web 仍精确锁定 Assets 1.2.0 与 Vara 9.0.0，另在临时 Web 副本按原锁 npm ci，独立安装 1.3.0-rc.0 归档进行验证。归档完整性为 `sha512-lKTD3Abe1eLdQOK43SfGDvrBOZLRMX6tkPdJwC+KN7T79tpimHD7HvXo+uMY4N/vAPT+699gMdtNI0bl5FE2yw==`。初次联验发现旧 drawTile 的地类、积雪和树种三项回归。保留旧接口语义，四种画法只经新入口调用，原断言未更改。
+
+两套环境分别通过 npm run check（类型、默认构建、166 项测试）、build:static、指定官网地址的 build:pages 和静态入口检查。构建提示部分分块较大。使用 5173 隔离预览访问现有 9944 上的 SDK 9 绑定，无需启动或重置链。访客实测 02 发源地与河口，块 143526 附近。未替换 4177 服务、未发布候选、未修改应用依赖。联验不等于视觉验收。
+
+## BC-0639
+
+2027-01-01 · 本机离线验证。[World 与 Land](../blockchain/releases.md#bc-0639)和[Game Core](../packages/README.md#pkg-0014)通过 STDIFF_EXPORT=1 导出 autonomous_full_round，survey.mjs --native 解码后由隔离安装包执行 partition-audit.mjs。九中心 81 格与一轮 64 格合计 145 格，逐格原文一致，木材 550、矿石 816。[平行世界结果](../experiments/README.md#地表-8-对照)。本轮目录检查覆盖 189 个指南和 9 个继承目录。四仓 git diff --check、脚本语法与本地文档链接检查通过。未在节点部署，也未更改 SDK、应用或论文。正式世界与发布顺序不变。
+
+### Vara 10.0.0 本机候选
+
+2027-01-01 · [ABI 44 发布](../blockchain/releases.md#abi-44-独立部署与合约发布)和附件回读后，完成[地址簿修订 10](../../development/blockchain/deployments.md#bc-0639)。链仓本地提交 52d0ad8。未推送 SDK、未发布 npm、未改三端依赖。应用仍锁 9.0.0 与 ABI 43。下次升级 Web 须复核 travel.ts、visitSurface.ts、LandVisit.tsx 对地表 7 的判断。
+
+- 工作树 npm test 198 项，隔离提交 197 项，均通过，差异来自未纳入的另一项历史脚本测试。两处 check:docs 通过。sdk-bindings.mjs 和 sdk-pins.mjs 对齐 Release、代码、创始人、程序与独立部署凭据。单测覆盖旧绑定拒绝、交付中、累计冲突、产量越界与资源列序。
+- Node 24.18.0。本机运行 .github/release.mjs pack vara-sdk-v10.0.0，仅演练打包、清单、导出和空项目安装。严格 NodeNext ES2023 编译通过，普通及 DEV 条件均可运行，9.0.0 旧类型样例通过编译与普通入口运行。新增类型用例确认旧预算键不可用。增量构建曾产生 wallet.d.ts 联合类型顺序差异。两端 tsc -b --force 后，工作树和独立提交的 43 文件归档逐字节一致。SHA-512 为 `sha512-EXIoXQbcPGfXEXPGj7UIcyCDTyWSpo5aYN78yMx7mAIvcj6E8qunuhT/21aTpbLvIgMgLyyO/c6aNveLx2mneg==`。
+- 空项目运行 node --conditions=myaiworld-vara-dev sdk-smoke.mjs。现有 9944，Gear 143520，块 `0x811171b51b374ba23b3cc035ac42a96db5621b81104ee70db866025ed21d5d46`。节点、游戏、治理、网络四个入口通过。九中心 81 格、4/4/8、地表 8、取样 6、规则与单钱包权限一致。地块初储合计、游戏累计生成量、治理端 World 与 Land 两端读数一致，分别为 320 和 455。五列资源定义与七列供应守恒通过。SDK 此次仅只读，签名玩法由独立测试实例验证。
+
+## BC-0638
+
+2027-01-01 · [Vara 9.0.0 正式回读](../blockchain/releases.md#vara-900-正式发布)通过后，按[授权范围](../../notes/deployment.md#abi-43-sdk-发布与三端接入)更新三个本机应用。Node 24.18.0、npm 11.16.0。各仓 package.json、package-lock.json 和实际安装精确为 9.0.0。锁文件仅根依赖和 Vara 条目改变。各 43 份文件和正式 SHA-512 对应的干净归档逐字节一致。Protocol 0.3.0、Game Core 0.8.0 和 Assets 1.2.0 原锁保留。
+
+- [Web FE-0050](../web/README.md#fe-0050) 基线 804c87a，4177 本机静态直连。 [Council CO-0035](../council/README.md#co-0035) 基线 55e79ad，4178 直连。正式 SDK 烟测在 #137201 同块读到目录 0x605c5955…6a23、81 格、九中心、上限 400,000,000、生效规则版本 1。两个端口的首页及绑定脚本与磁盘一致。按九份历代清单扫描，两个直连构建只包含 solo-43，普通 Web、Web Pages、普通 Council 与节点构建未检出世界绑定。
+- [world-node WN-0025](../world-node/README.md#wn-0025) 基线 3763931，3001 网络和身份服务与两端共用原 9944。节点服务没有世界选择权限。
+- 单元、浏览器模拟与 DEV 只读验证分开。本轮无玩家签名、链上写入、部署或数据迁移，未修改旧转发进程，未推送应用或上线公网。回退需在各自基线恢复 8.0.0 与对应调用并重建，旧世界由原绑定读取，不复用报价、地块缓存或角色记录。
+
+## AST-0025
+
+2026-12-31 · [Assets 1.2.0 正式归档](../assets/README.md#自然环境精修与正式归档)回读后，将 Web 的工作树复制到仓外临时区。取样基线 7614042，包含并行开发的 Vara 8.0.0、地图和测试改动。仅在副本将依赖精确锁定为公共 npm 的 @myaiworld/assets 1.2.0，核验完整性，锁文件只有根和素材包两项变化。Node 24.18.0 下 npm ci --ignore-scripts、npm run check 通过，涵盖类型检查、生产构建和 158 项测试。
+
+上述隔离检查只验证旧接口兼容。应用引入单独记录。
+
+### 引用层升级
+
+2026-12-31 · 用户确认更新引用层，按[业务 SDK 分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)和[正式回读](../assets/README.md#自然环境精修与正式归档)完成四仓本地接入。Node 24.18.0、npm 11.16.0。各仓从注册表精确安装 @myaiworld/assets 1.2.0，更新各自 package.json、package-lock.json 与 README，执行 npm ci --ignore-scripts 和 npm run check。逐仓比对操作前工作树，锁文件仅根依赖和素材包条目变化。正式 SHA-512 与发布记录一致，四仓各 203 个文件全部逐字节核对通过。
+
+| 应用与工作树基线 | 验证 |
+| --- | --- |
+| Web 7614042 | [160 项与漫游回归](../web/README.md#fe-0048)，4177 本机预览已刷新 |
+| Council e19f229 | [54 项、治理构建与查询](../council/README.md#co-0034) |
+| 官网 576462f | 6 项、类型与构建通过。test:browser 覆盖五语、八个视口、触屏、跳转、河谷、暂停与上下文丢失恢复 |
+| world-node 835da1b | [17 项及服务检查](../world-node/README.md#wn-0024) |
+
+包含各工作树既有并行改动，保留 Vara 8.0.0。未提交或推送应用、未部署公网、未修改链与签名数据。回退时恢复各应用原调用、1.1.1 及其锁，Web 与节点保持一致。
+
+## BC-0637
+
+2026-12-30 · [旧世界转发退出](../blockchain/releases.md#bc-0637)后复核三端。Web、Council、world-node 的依赖、锁和实际安装均为 Vara 8.0.0，完整性与[发布记录](../blockchain/releases.md#sdk-正式发布)一致。按历次公开部署的注册表和世界标识扫描，4177 与 4178 的入口和含绑定的脚本字节与磁盘相同，仅命中 solo-42。两端普通公开构建和 world-node 服务构建未命中世界绑定。两端正式包分别在 #110079、#110080 读到同一 ABI 42、修订 8、81 格与相同世界和注册表。3001 网络接口返回相同 Development 创世哈希，服务端只识别网络。
+
+本机三仓 HEAD 和本地 origin/main 引用仍锁 Vara 7.0.0。此前按授权仅本机改应用，重新检出旧提交可能恢复旧绑定。未检查外部客户端或其他已打开页面。以下记录按当时状态保留。
+
+## BC-0636
+
+2026-12-30 · [SDK 发布与回读](../blockchain/releases.md#sdk-正式发布)通过后，Web、Council、world-node 从 npm 精确锁定 8.0.0。每份锁只更新根直接依赖和对应 Vara 条目。Web 与 world-node 保留 Game Core 0.8.0、Protocol 0.3.0、Assets 1.1.1。应用不做地貌复算。链与合约未重启或重置，当时两个世界的转发器保留，后续见 [BC-0637](#bc-0637)。仅本机重建、刷新应用。未提交或推送三端和文档，未部署站点、未签玩家或治理交易。
+
+[Web](../web/README.md#fe-0045) 与 [Council](../council/README.md#co-0033) 用正式包的 /game 和 /council 在 #100430，`0xa373abe28be2d9e5295446a0386dd7f8980ba8a5a98eacb5bddd50d18e369e42`，按同一最终块核验位置、九个中心和 81 格。半径 86 时 81 格均无主、优先截止为零，库存与初储逐格相等，木材 472，矿石 415。按顺序九宫格可出生格数为 1、1、9、1、1、1、0、7、0，合计 21。第 7 和第 9 处当前不可出生，按[全世界判定](../../development/blockchain/frontier.md#bc-0634)不重抽。对已揭示集应用 SDK 共边边界和 Game Core 选格，得到 108 个第一步候选。每个中心向东两格均在集合内，纯对角和孤立远点均不在集合内。该集合不代表单个玩家可一次提交的数量。
+
+[world-node](../world-node/README.md#wn-0023) 读取相同网络创世哈希，匿名会话为空。现有端点复用 12 秒内的链读取，首次 6.6 秒采样未见高度变化，按缓存周期复查，从 100427 增至 100434。保留旧世界及独立客户端记录。验证只覆盖本机回环 DEV，未测试线上站点与真实钱包交互。
+
 ## BC-0630
 
 2026-12-29 · [正式部署与兼容性](../../development/blockchain/deployments.md#bc-0630) · [合约核验](../blockchain/releases.md#bc-0630) · [Game Core](../packages/README.md#pkg-0012)。创始人签署单钱包世界创建、部署与启用。管理员按授权创建两个受保护发布标签，GitHub 提示创建规则的管理员例外，未修改规则或覆盖旧标签。应用只在本机升级，不提交或推送站点。

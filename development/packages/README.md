@@ -1,5 +1,15 @@
 # 共享包开发指南
 
+## PKG-0014
+
+[BC-0639](../blockchain/contract-domains.md#bc-0639) 的本地 Game Core 0.10.0 候选。以 replayTerrain8(centers) 代替带预算的旧入口。batch 对失败输入原子拒绝，generated() 返回累计生成量副本。旧类型、旧文件、剩余池接口删除。隔离安装核对类型和 Rust 样本，保持 Protocol 0.3.0。
+
+## PKG-0013
+
+配合 [BC-0634](../blockchain/frontier.md#bc-0634)，Game Core 独立复算地表 7。按中心槽和共边两层接收样本，复用普通推进与资源计算。校验批次、坐标边界、空锚点、共边和库存。替换地表 6 公开入口，破坏性变更，候选 0.9.0。测试逐字段对照 Rust。
+
+离线回归固定各槽样本，改变九个中心的坐标及外围样本，逐项比较中心返回值。与合约测试使用同一组相邻和隔列坐标，验证拒绝断开集合不消耗资源且不影响随后合法扩散。样本由测试提供，包内不引入链上取样或验签。
+
 ## PKG-0012
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Game Core 0.8.0，核对公开类型变动、地表复算、独立安装和 npm 回读，沿用 Protocol 0.3.0。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

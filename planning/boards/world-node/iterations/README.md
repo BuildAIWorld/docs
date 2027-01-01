@@ -1,5 +1,13 @@
 # 世界节点迭代
 
+2027-01-01 · [WN-0024](../README.md#wn-0024) 1.3.0 本机安装与节点回归完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。
+
+2027-01-01 · [WN-0025](../README.md#wn-0025) 接入 Vara 9.0.0，完成[本机回归](../../../../verification/world-node/README.md#wn-0025)，待用户验收。
+
+2026-12-31 · [WN-0024](../README.md#wn-0024) Assets 1.2.0 接入完成。[本机回归](../../../../verification/world-node/README.md#wn-0024)通过。
+
+2026-12-30 · [WN-0023](../README.md#wn-0023) 锁定正式 SDK 8.0.0，完成[本机应用回归](../../../../verification/world-node/README.md#wn-0023)。
+
 2026-12-29 · [WN-0022](../README.md#wn-0022) ABI 38 正式 DEV 换版与[验证](../../../../verification/world-node/README.md#wn-0022)完成，待用户验收。
 
 2026-12-29 · [WN-0021](../README.md#wn-0021) 完成 ABI 37 正式 DEV 换版相关[验证](../../../../verification/world-node/README.md#wn-0021)。[真机验收](../../../../verification/integration/sdk.md#bc-0628)待用户执行。

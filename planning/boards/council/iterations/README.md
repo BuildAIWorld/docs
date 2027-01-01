@@ -1,5 +1,13 @@
 # 世界议事厅迭代
 
+2027-01-01 · [CO-0034](../README.md#co-0034) 1.3.0 本机双构建与浏览器回归完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。
+
+2027-01-01 · [CO-0035](../README.md#co-0035) 接入 Vara 9.0.0，完成[本机回归](../../../../verification/council/README.md#co-0035)，待用户验收。
+
+2026-12-31 · [CO-0034](../README.md#co-0034) Assets 1.2.0 接入完成。[本机回归](../../../../verification/council/README.md#co-0034)通过。
+
+2026-12-30 · [CO-0033](../README.md#co-0033) 锁定正式 SDK 8.0.0，完成[本机应用回归](../../../../verification/council/README.md#co-0033)。
+
 2026-12-29 · [CO-0032](../README.md#co-0032) ABI 38 正式 DEV 换版与[验证](../../../../verification/council/README.md#co-0032)完成，待用户验收。
 
 2026-12-29 · [CO-0031](../README.md#co-0031) 治理查询地块字段，[本地验证](../../../../verification/council/README.md#co-0031)通过。保留现有 DEV 与正式依赖。

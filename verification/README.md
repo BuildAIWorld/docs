@@ -1,5 +1,9 @@
 # 交付与验证
 
+[ABI 43 自主结算与 Vara 9.0.0](blockchain/releases.md#vara-900-正式发布) · [本机三端联验](integration/sdk.md#bc-0638)
+
+[ABI 42 九中心正式 DEV 与 SDK 8.0.0](blockchain/releases.md#bc-0636) · [三端本机联验](integration/sdk.md#bc-0636)
+
 [ABI 38 正式 DEV 发布](blockchain/releases.md#bc-0630) · [三端本机联验](integration/sdk.md#bc-0630)
 
 [ABI 37 正式 DEV 发布](blockchain/releases.md#bc-0628) · [三端重启与真机入口](integration/sdk.md#bc-0628)

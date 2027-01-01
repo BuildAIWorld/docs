@@ -2,6 +2,14 @@
 
 ## EXP-0009
 
+[地表 8 对照](../../experiments/simulation/activity.md#地表-8-对照)复用 PW43 输入，使用隔离安装的 Game Core 0.10.0，按批校验累计初储。论文实验包直接读取 A0 的 ABI 43 观测记录绘图。用[验证记录](../../verification/experiments/README.md#地表-8-对照)核对模拟输入与输出。
+
+PW43 沿用九中心和中央 64 × 64 统计窗口。独立 DEV 的 diffusion43-run.mjs 从同块分区核对数据，diffusion43-audit.mjs 在隔离套件内验证历史。第四块观察结束后再结算。论文的时间参数 w、ℓ、g 对应合约 r、k、d。复算步骤与限制见[验证](../../verification/experiments/README.md#exp-0009)。
+
+[ABI 43 复测](../../experiments/simulation/activity.md#abi-43-自主揭晓复测)在 simulation 的 parallel-worlds.mjs、parallel-stats.py、parallel-plots.py 中使用新时间域，统计口径延续原研究。链上签名和独立取证归 blockchain/vara/scripts 的 diffusion43 工具。paper-stdiff 仅同步受影响的正文、图、复现实验和补充说明。部署演练不混入正式 A0。
+
+ABI 42 使用九中心全量初始化和中央窗口统计。按 PW42 固定组号，在隔离依赖下依次生成组、种子交叉、替代未来、统计和中位组单笔分支。按条件编号读取，跳过历史 W22。图 5–9 和图册由实测输出重绘。用[复核记录](../../verification/experiments/README.md#exp-0009)检查两次运行和 Rust 检查点。
+
 [平行世界](../../experiments/simulation/activity.md#exp-0009)按编号分层，固定未来向量对比活动，用相同抽样消融空间步骤，按共同历史留组评估。链仓负责[独立世界与验签](../blockchain/README.md#bc-0631)。离线结果不能替代链上证据。
 
 ## EXP-0008

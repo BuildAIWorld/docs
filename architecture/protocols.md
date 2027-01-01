@@ -1,5 +1,31 @@
 # 跨模块协议与版本
 
+## 地图绘制
+
+[FE-0051](../development/web/map.md#fe-0051) 由 Web 管理可见快照、四角高程缓存、投影、反算、叠加层和偏好。[AST-0026](../development/assets/README.md#ast-0026) 只从 mapArt.js 提供无网络的 Canvas 绘制。模式共用同一套地块、角点与水口。样式不改变坐标、世界状态或合约类型。四端从 npm 精确锁定 [Assets 1.3.0](../verification/integration/sdk.md#ast-0026)，隔离包只供隔离验证。
+
+## BC-0639
+
+[地表 8 与资源账本](../development/blockchain/contract-domains.md#bc-0639)保留不可变地理行和 World → Land 的累计投递格式。Land 仅认可绑定 World 的检查点，校验累计值与增量可达性，按揭晓数单调前进。同一最终块的在途量等于 World 生成量减 Land 确认量，后者等于地块余量、手持、托管、安装与消耗之和。累计确认格数相同时在途量应为零。Game Core 只复算初储与生成量，不推算产权或采后余量。
+
+## BC-0638
+
+ABI 43 在 Spec 末尾追加三个 u32 块数，纳入全体程序共同派生的世界地址。规则窗口在原五字段后追加观察与宽限，第二字段仍为报名长度。Rounds.RoundTerms 返回锁定的规则号、三个长度和待生效高度。撤销 Rounds.Witness 与 Submit。保留 Inputs 和 WorldActivity 的原始证据，归档按新版本解码。[时间表与种子](../development/blockchain/frontier.md#bc-0638)。ABI 42 旧链和 SDK 保留原绑定。先验收合约并经授权部署、发布 GitHub，再适配 SDK、评估 Game Core，发包回读后才切换三端。
+
+## 世界与土地账本
+
+[BC-0635](../development/blockchain/contract-domains.md#bc-0635) 规定 World 产出地理、揭晓和空间事实，Partition 保管原文，Land 管理地权和首售，资源模块管理地上余量及流转。跨程序事实须绑定同一世界和坐标，读取失败与明确未揭晓分开，重放不能延长期限或改变已结结果。跨程序换版与部署按[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)另行验证。
+
+[分片候选](../development/blockchain/contract-domains.md#分片候选的消息与预算)按地理和主体划分独立存储，待确认变更与分区合成当前读视图。决定者保留唯一结算权。新增分区定位、待交付查询与无值重送，不允许外部指定写入地址或数据。
+
+ABI 42 的 [World 与 Land 分区](../development/blockchain/contract-domains.md#abi-42-分片实现)分别校验创建方和世界承诺。查历史时以同一最终块、相同的原始业务键组合活动表和归档。分片不可用时不能将缺失回包解释为无主、无存量或从未支付。
+
+[BC-0636 地址簿修订 8](../development/blockchain/deployments.md#bc-0636) 绑定有序中心、程序代码及分区代码。玩家业务沿用 Grid 2 的本地编号，链上地块参数为有符号坐标对。SDK 的同块业务查询合并分区事实，原始查询按合约签名解析。与修订 7 分世界隔离，公开应用升级以独立 npm 回读为准。
+
+## 创世配置
+
+[ABI 41](../development/blockchain/frontier.md#bc-0634) 在统一世界配置中绑定有序中心，时间证据与中心位置分离。World 决定地理与交付，Resident 按有效中心数记录人口。Game Core 按同序输入独立复算，公开业务沿用坐标。历史世界不得以新格式解释。
+
 ## 地块坐标
 
 [BC-0633](../development/blockchain/frontier.md#bc-0633) · Vara ABI 40 对业务方使用 (x,y)。第二轴对应原网格 z。共享算法与归档仍使用原网格 2 编码，展示码仅在 SDK 层转换。两种 SCALE 值虽同宽，解码必须按 ABI 版本隔离。

@@ -1,5 +1,28 @@
 # 游戏素材验证
 
+## AST-0026
+
+### 地图素材正式发布
+
+2027-01-01 · 按 [OPS-0020](../../development/devops/README.md#ops-0020) 发布 [@myaiworld/assets 1.3.0](https://www.npmjs.com/package/@myaiworld/assets/v/1.3.0)。[提交 ea7ed78](https://github.com/BuildAIWorld/assets/commit/ea7ed7831a1f59799de8ef540ce9a75bcfce8fc5) 通过 [main 检查](https://github.com/BuildAIWorld/assets/actions/runs/53153193732)和[只读演练](https://github.com/BuildAIWorld/assets/actions/runs/53153203236)，演练只运行 build。管理员在同一提交创建 assets-sdk-v1.3.0。[标签检查](https://github.com/BuildAIWorld/assets/actions/runs/53153536325)、[发布与独立回读](https://github.com/BuildAIWorld/assets/actions/runs/53153536382)均通过，已生成[来源证明](https://search.sigstore.dev/?logIndex=4694962846)。
+
+- 本机 34 项测试、sdk:check、正式 npm 独立安装、类型及浏览器构建通过。与 1.2.0 保持公开入口和原 drawTile 调用，增加可选地图绘制能力，按兼容新增升次版本。与 1.3.0-rc.0 相比，仅 README.md 和 package.json 不同。
+- 本机、演练、标签及 npm 四份归档均为 472,957 字节、207 文件，逐字节相同。SHA-512 为 `sha512-TR9MWm2cXHcM+KBwyQp/HVgnWZ1hGsRYpQP5ldXtR1iQXnYOpS1n3u6jamIwSw1G7INT5qIedW/2MqY7/R5AFw==`。注册表同步期间短暂返回 404，随后 latest、指定版本与独立缓存下载均通过，无重发。应用接入与回退见[四端联验](../integration/sdk.md#ast-0026)。
+
+### 隔离候选记录
+
+2027-01-01 · [四种地图画法](../../development/assets/README.md#ast-0026) 已在 1.3.0-rc.0 验证，待视觉验收。mapArt.js 新增 drawAtlasTile、AtlasLayer、AtlasStyle，原 drawTile 继续兼容旧版坡地与雪色。原二维坡纹候选淘汰，保留三维贴地碎石。system/maps 的 atlas、canopy 和 tiles 分管光照与水陆、树冠、公共符号，system/terrain/appearance 复用地表材质与连续干湿色带。
+
+- 仅使用已有系统素材和原创 Canvas 绘制。核对 sdk-inputs.json 与 sdk-package.mjs，npm run check 通过 34 项，含坡地木矿、权属、耗尽、整地、定向水流、负高程和鞍部跨边。npm run sdk:check 完成隔离安装、类型与浏览器构建。sdk:pack 复打 SHA-512 与审包相同，见[联合验证](../integration/sdk.md#ast-0026)。未发布，未升级正式消费端。
+
+## 坡地隔离候选
+
+2027-01-01 · AST-0025 重开。[坡地表达](../../requirements/functional/community-assets.md#坡地表达)在 @myaiworld/assets 1.2.1-rc.0 验证，未发布或接入应用。[Web 临时通行方案](../web/README.md#坡地通行与控件复测)使用 1.2.0。
+
+- system/maps/tiles.ts 在 17 像素以上含阈值使用两道与三道坡纹，相邻同类坡地横向衔接。system/terrain/mountains.ts 移除原二维峰形内部绘制。cover.ts 按原坐标在一个三角面内绘制碎石，近景每格最多 28 个，远景为子集。保留贴地岩纹。仅使用已有系统素材。sdk-inputs.json 核对三个源码摘要。sdk-package.mjs 仅标隔离候选，沿用现有签名和调用。对照正式版的包入口、models.js 的 75 项运行时导出及 models.d.ts 一致。
+- assets.test.mjs 覆盖阈值、雪色、权属、整备、坡纹数、碎石高度、复现和远近。npm run check 通过 33 项，sdk:check 通过审包、空项目安装、声明、浏览器构建与回退，sdk:pack 复打摘要一致。SHA-512 为 `sha512-a97vHNjgrh2126NQKGZQzaTvafPxgaAYWbk9RU3LkJR07NSbUp1jK2FkL4PyScjZLRa+bQSeRNKsklGzqhL6cw==`。
+- 以最终归档独立安装，在 Chrome 绘制 DEV 区块 142509 的已揭晓局部地块和单颗碎石放大图。示意图只展示素材，不含应用叠加的河道连线、迷雾、交易和选区。区块 142574 全部 342 格回放，269 块未平整坡地共检查 97860 个碎石面顶点（含重复），最大离地约 10.50 厘米。待用户目视验收，未替换线上素材或验证正式消费端。
+
 [验收索引](../README.md) · [看板](../../planning/boards/assets/README.md) · [实现边界](../../development/assets/README.md) · 源码说明（`assets/README.md`）
 
 在 `assets/` 运行 `npm run check`。各次复测的版本、环境和未覆盖项见对应记录。
@@ -177,3 +200,34 @@ Node 24.18.0，npm run check 17 项通过，npm run sdk:check 审包、隔离安
 `npm run check` 通过 21 项，包括新增的双轴远近抽样、内置矿石与命中分离、地图阈值与耗尽、冻融及承雪。执行 `npm run sdk:pack`、`npm run sdk:check`，临时空项目安装、类型、浏览器构建、内容更新和回退通过。
 
 正式提交 72fdb02 再跑 21 项测试、审包与安装，内容与本地验收包相同。见 [1.1.1 发布及四仓升级](../integration/sdk.md#ast-0024)。目视验收保留上述对照与限制。
+
+## AST-0025
+
+2026-12-30 · [连续地形与定向水流](../../development/assets/README.md#ast-0025)，本机隔离候选，待目视验收。素材仓 models.ts、system/terrain/{channel,survey}.ts、system/effects/current.ts 和 system/resources/parcel.ts。新增绘制与着色代码由项目制作，沿用已收录的系统色板、树矿和测试几何。没有新增第三方美术或投稿输入。sdk-inputs.json 复核 122 项，更新 2 项、新增 3 项。
+
+- Node 24.18.0 下 npm run check 通过类型、构建和 28 项测试。assets.test.mjs 覆盖四向共口、连续高地、整备、涉水采样、转向、双入汇流、无中心池、三种蓄水、入海、深海边界、冰态、树矿与命中高度。缺上游和矛盾共边拒绝。独立于旧场景调用。
+- npm run sdk:check 与隔离安装的 @myaiworld/assets 1.2.0 候选一致，完整性为 `sha512-8gR42y+tbdiqk7x7/jbbEVLRHQuzLm9b4FpChsXZZn4YtmO0NV+jnpIV1dmAZVGd7hCzxtUq7DpE/qYuR5y+0A==`。归档清单、错误摘要拒绝、旧入口和新入口、NodeNext 严格类型、Vite 浏览器构建通过。未上传、未发布。
+- 独立离线抽查用工作树 replayTerrain7 单中心 (0,0)，每组从 3 × 3 扩到 13 × 13，每次加一圈。组号 n 为 0 至 59，以逗号连接 x、z、n 的十进制文本取 SHA-256，字节 12 小于 40 时改为 0 以增加水源覆盖。仅作合成回归。候选包每 0.25 米比较共边两侧的地面、水深、流速向量，18,720 边全部一致，最大绝对差小于 1e−12。早期海岸交点和入海干侧误差已修正。
+- Chrome WebGL2、Babylon.js 9.40.0 隔离渲染。四向测试每次两个平顶格，角高 600 分米，中心 600、599，出口 599、598。512 方形视口垂直俯视共边，镜头距水面 7.5 米，视场角 0.78 弧度。8 对帧间隔 60 毫秒，中心 72 × 72 像素比较红通道平移 6 像素的绝对差总和。顺流误差与逆流误差之比，西、东、北、南分别为 0.237、0.379、0.262、0.374。仅为方向检查。
+- 7 × 7 合成坡地、两支汇流转弯，含模拟树矿。静态网格 183,045 三角形、13 个网格。10 次混合视角绘制共 86 次绘制调用。每视口预热 8 帧后各取 60 帧，960 × 540 与 390 × 844 窗口的帧间隔 P95 分别为 17.6、17.4 毫秒。销毁后场景网格和材质均为零。0、50%、100% 冰分别在 0.42 与 1.38 秒对照，只有满冰完全静止，解冻同相位复原。隔离预览 highland-river.mp4 为 1280 × 720、30 帧每秒、15 秒，SHA-256 为 `e54eff920a2cdbbeb2afde283709816815d1b5f8b2c9940180278b94ee40e001`，视频保留在交付附件中。
+- 上述浏览器和大样本检查为一次性隔离验证。未接正式 Web、未做链上漫游、真机或旧版整场景性能对测。跟随镜头、人物跨格与入水、实际采集、资源刷新、网络失败和换区回归待 [FE-0048](../../planning/boards/web/README.md#fe-0048)。不把素材测试视为客户端验收。
+
+### 自然环境精修与正式归档
+
+2026-12-31 · [七轮精修](../../development/assets/README.md#自然环境七轮精修)在上一候选上继续制作。下列归档取代 12 月 30 日未发布的隔离包。保留 1.1.1 正式包和旧路径。
+
+- 在原有模块加入 system/terrain/cover.ts，细化地表色带、草花、湿岸、山石和雪层。system/resources 的树冠、树根、晶簇与矿脉使用原槽位。system/effects 调整风动、浅滩碎石、泡沫和雾色。源码均由项目制作，无外部图像、投稿或私有预览输入。复核 sdk-inputs.json 的 123 项，相对 1.1.1 更新 6 项、新增 4 项。
+- Node 24.18.0 下工作区和仅含暂存树的干净副本均通过 npm run check、npm run sdk:check，31 项测试通过。新增近远景抽稀、地表覆盖、坡向和雪、整备、稳定槽位、零晶体、拾取与顺序无关性检查。隔离安装通过归档检查、错误摘要拒绝、严格 NodeNext 和 Vite 构建。
+- 对照 npm 1.1.1 的包导出映射和 models.js 的 73 个运行时导出，保留旧接口，新增 surveyedSurface 和 currentShader，故升次版本。x 取 −4 至 3，z 为 1，槽位 0 至 7，木矿各三种细节级别，旧调用的 384 组绘制参数完全一致。沿用上面的 60 组合成输入，18,720 条共边中地面、水深及两个流速分量的最大误差为 3.56 × 10⁻¹⁵ 以内。
+- 同上 WebGL2 方向测试，西、东、北、南误差比分别为 0.238、0.379、0.262、0.373。复核无冰、半冰、满冰和释放。新版 7 × 7 合成场景共 178,977 个三角形、13 个网格，10 帧共 86 次绘制调用。960 × 540 和 390 × 844 各 60 帧 P95 均为 17.2 毫秒。释放后网格和材质计数为零。这是本机浏览器隔离测量，未在手机上实测。
+- 复核河口、岸边、草地、矿石、树林和雪坡近远景。附件 highland-nature.mp4 为 1280 × 720、30 帧每秒、23 秒，SHA-256 为 `e37277fec9446b434743ea41b738e8f9008c1279964b3cb29a984ed20e1bce2e`。用户目视验收另记。真实链上数据与人物交互归 [FE-0048](../../planning/boards/web/README.md#fe-0048)。
+
+#### 1.2.0 发布与回退
+
+依据 [OPS-0020](../../development/devops/README.md#ops-0020) 只发布 @myaiworld/assets。[提交 b997a7c](https://github.com/BuildAIWorld/assets/commit/b997a7cba38e7d35a2023f822449a3b0432d94ea) 的 [main 检查](https://github.com/BuildAIWorld/assets/actions/runs/52791625912)和[只读演练](https://github.com/BuildAIWorld/assets/actions/runs/52791634620)通过，下载演练归档确认字节一致。管理员创建受保护标签 assets-sdk-v1.2.0，GitHub 记录了管理员创建标签的规则例外。[标签检查](https://github.com/BuildAIWorld/assets/actions/runs/52791820106)和 [OIDC 发布及回读](https://github.com/BuildAIWorld/assets/actions/runs/52791820078)全部通过。
+
+公共注册表的 latest 和[精确版本](https://www.npmjs.com/package/@myaiworld/assets/v/1.2.0)均为 1.2.0。本地、演练、标签、npm 下载的四份归档各 467,792 字节、203 项，逐字节相同。SHA-512 为 `sha512-LUDF00y04AFIKrhmZpT6t2zUkW0d1nlrjOVL0blMjw+MmUodEMDs0ZgtKdKa3BUPK9sdFdsfmWDw0od8bz1CKQ==`。[npm 来源证明](https://registry.npmjs.org/-/npm/v1/attestations/@myaiworld%2fassets@1.2.0)中的提交、标签、工作流和 SHA-512 一致。发布后注册表起初返回 404，等待同步，无重复发布。
+
+GitHub verify 独立安装成功。本机第一次安装因元数据仍未更新返回 ETARGET。切换全新临时 npm 缓存，执行 sdk-check.mjs verify，安装、摘要、类型与 Vite 构建全部通过。另见 [Web 旧接口隔离复验](../integration/sdk.md#ast-0025)。
+
+消费端仍可使用 1.1.1 及其原锁。迁移须从公共 npm 精确安装 1.2.0，将带邻域的共享角高与水口传入 surveyedSurface，绑定 currentShader 并共用采样。只更新依赖不会切换绘制路径。回退时恢复旧调用、旧版本和对应锁文件，不修改已发布内容。

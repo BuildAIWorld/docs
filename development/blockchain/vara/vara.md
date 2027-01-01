@@ -13,11 +13,11 @@
 [本地只运行一套 DEV](../../../requirements/technical/README.md#本地只运行一套-dev)。以下步骤优先于本页及历史演练中的节点启动说明。
 
 1. 在共同工作目录检查 `pgrep -x gear` 与 `lsof -nP -iTCP:9944 -sTCP:LISTEN`，按进程核对实际数据目录和 RPC。一个进程同时监听 IPv4、IPv6 仍是一套节点。已运行时直接复用，不重复启动。端口占用或身份不符时先查明原因。
-2. 现有节点监听 9944，直连默认 [BC-0630 单钱包世界](../deployments.md#bc-0630)。旧部署按地址区分并保留历史状态。重启应使用原数据目录，勿按目录名猜端口或切换到空数据库。原独立治理节点已停，原数据库保留，不作为备用 RPC。Web 与 [Council 直连构建](../../council/README.md#co-0013)使用 [Vara 7.0.0](../deployments.md#bc-0630) 内置的同一绑定，world-node 使用 `VARA_NETWORK=dev`。
+2. 现有节点监听 9944，三端本机使用 SDK 8.0.0，直连构建指向 [BC-0636 九中心世界](../deployments.md#bc-0636)，7.0.0 直连使用 [BC-0630 单钱包世界](../deployments.md#bc-0630)。旧部署按地址区分并保留历史状态。重启应使用原数据目录，勿按目录名猜端口或切换到空数据库。原独立治理节点已停，原数据库保留，不作为备用 RPC。Web 与 [Council 直连构建](../../council/README.md#co-0013)使用 [Vara 7.0.0](../deployments.md#bc-0630) 内置的同一绑定，world-node 使用 `VARA_NETWORK=dev`。
 3. 仅需验证调用方时，使用现有部署或离线记录。旧双节点工具不可用于单节点联调。已审的 `contract-release.mjs` 用于同链新世界发布，日常预览不执行部署、治理调参或容量压测。需要部署新合约时先核对脚本的端点、签名和作用范围，在获授权后按同链发布流程执行。
 4. 合约换版时保留旧地址和区块证据，核验新绑定后再切换。只有用户明确要求重置时才停止并备份当前库、重建唯一节点和重验部署。停服、重启、重新发布合约均不自动清库。
 
-新世界探索依赖公开信标。在链仓 `vara/` 检查 `pgrep -fl 'scripts/relay.mjs --solo'`。进程已在运行则复用，未运行时在原部署环境执行 `node scripts/relay.mjs --solo`，需保留本机部署记录和已充值的隔离 DEV 传递账户。它使用现有 9944，不启动链。进程未配置开机自启。无证明到期后按超时流程退款，不能自动改抽其他轮。只读复核用 `node scripts/round-audit.mjs --solo`。参见[验收记录](../../../verification/blockchain/releases.md#bc-0621)。
+新世界探索依赖公开信标。[BC-0637](../deployments.md#bc-0637) 后只保留正式 ABI 42 转发器。在链仓 `vara/` 检查 `pgrep -fl 'scripts/relay.mjs --solo'` 并核对日志中 DEV relay 的 World 程序地址。已运行则复用。仅在授权启动且 SDK 已构建时使用 `node scripts/relay.mjs --solo`，须保留已验证的本机部署记录和已充值的隔离 DEV 转发账户。复用 9944，无开机自启。无证明到期后按超时流程退款，不能改抽其他轮。现行只读检查用 `node scripts/partition-dev.mjs --inspect-solo`。历史审计只在显式选择旧世界时使用 `node scripts/round-audit.mjs --historical-solo-38` 或 `--historical-check-37`。见[核验记录](../../../verification/blockchain/releases.md#bc-0637)。
 
 ## 1. 首次准备
 

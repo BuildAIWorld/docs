@@ -1,5 +1,35 @@
 # 区块链迭代
 
+2027-01-01 · [BC-0639](../README.md#bc-0639) 完成[ABI 44 独立部署与合约发布](../../../../verification/blockchain/releases.md#abi-44-独立部署与合约发布)和[SDK 10.0.0 本机提交与验证](../../../../verification/integration/sdk.md#vara-1000-本机候选)。三端仍用 9.0.0。
+
+2027-01-01 · [BC-0639](../README.md#bc-0639) 完成[ABI 44 初储入账和满片回读](../../../../verification/blockchain/releases.md#bc-0639)，仅本机，待验收。
+
+2027-01-01 · [BC-0638](../README.md#bc-0638) [正式发布 Vara 9.0.0](../../../../verification/blockchain/releases.md#vara-900-正式发布)，完成 npm 独立回读及[三端接入](../../../../verification/integration/sdk.md#bc-0638)。
+
+2027-01-01 · [BC-0638](../README.md#bc-0638) [ABI 43 独立部署与合约发布](../../../../verification/blockchain/releases.md#bc-0638)完成。SDK 9.0.0 本地验包通过，未发 npm。
+
+2027-01-01 · [BC-0638](../README.md#bc-0638) 去除新世界的外部信标，完成[自主结算本地复算](../../../../verification/blockchain/releases.md#bc-0638)。实链联验未开展。
+
+2026-12-30 · [BC-0637](../README.md#bc-0637) 停止旧转发、清理正式工具入口，[核验当前世界](../../../../verification/blockchain/releases.md#bc-0637)。旧激活块状态已裁剪，留存原证据。
+
+2026-12-30 · [BC-0631](../README.md#bc-0631) 在同链独立世界重做十轮，确认归档恢复、超时退款及下一轮揭晓。[验证记录](../../../../verification/blockchain/releases.md#bc-0631)已归档，待用户验收。
+
+2026-12-30 · [BC-0636](../README.md#bc-0636) 完成 [Vara 8.0.0 正式发布](../../../../verification/blockchain/releases.md#sdk-正式发布)与[三端联验](../../../../verification/integration/sdk.md#bc-0636)。
+
+2026-12-30 · [BC-0636](../README.md#bc-0636) 同链创世，合约 Release 回读，SDK 8.0.0 本机候选与旧调用及隔离安装[验证通过](../../../../verification/blockchain/releases.md#bc-0636)。待用户验收，未发 npm。
+
+2026-12-30 · [BC-0635](../README.md#bc-0635) 移除旧分段模拟，退款回收与损坏检查移至实际账本。三组交叉、重载边界、满片与两类百万笔[复核通过](../../../../verification/blockchain/releases.md#清理与正交复核)。
+
+2026-12-30 · [BC-0635](../README.md#bc-0635) 完成权益、余量、背包、位置与历史分片。两端百万笔原生回读，独立 DEV 两片一单购地，封存后[103 格与 17 条交易历史复算](../../../../verification/blockchain/releases.md#abi-42-分片候选实链)。待验收，长期容量与吞吐继续按 [BC-0632](../README.md#bc-0632) 评估。
+
+2026-12-29 · [BC-0635](../README.md#bc-0635) 已取消 Land 地貌常驻副本，满片原文不变。[百万笔与目标布局](../../../../verification/blockchain/releases.md#abi-42-职责与容量)显示单笔购地历史先于产权触及规划预算。长期分区单独验收。
+
+2026-12-29 · [BC-0632](../README.md#bc-0632) 原生满片和百万笔分段[验证通过](../../../../verification/blockchain/releases.md#百万笔账本分段与满片)。Land 集中原始记录、行程序号和永久去重仍会增长。四亿格仅做[资源与时间预算](../../../../verification/blockchain/releases.md#四亿格时间与存储预算)，未动链。
+
+2026-12-29 · [BC-0634](../README.md#bc-0634) 修正[正交测试的探索边界](../../../../verification/blockchain/releases.md#创世与正交回归)。[BC-0632](../README.md#bc-0632) 补充分区依赖及[百万笔通勤实测](../../../../verification/blockchain/releases.md#分量与长期账本复验)。真实分区账本和链上并行仍待实施。
+
+2026-12-29 · [BC-0634](../README.md#bc-0634) ABI 41 多中心创世与分区交付完成[本地验证](../../../../verification/blockchain/releases.md#bc-0634)，待验收，未发布。
+
 2026-12-29 · [BC-0633](../README.md#bc-0633) 完成坐标 ABI 40 独立 DEV [部署、恢复及复算](../../../../verification/blockchain/releases.md#bc-0633)，待验收。修正版复验自动封轮与跨片交付。合约未发布，SDK 保留原锁。
 
 2026-12-29 · [BC-0632](../README.md#bc-0632) 独立新世界完成 4 个地理分区和 1 个历史段的[部署与回读](../../../../verification/blockchain/releases.md#bc-0632)。原客户端保持 ABI 38。剩余长期账本和全量容量验证。

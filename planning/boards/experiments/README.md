@@ -2,7 +2,11 @@
 
 ## EXP-0009
 
-**Testing** · [平行世界配对、地图和统计](../../../experiments/simulation/activity.md#exp-0009)完成 64 组与 A0。[独立复算](../../../verification/experiments/README.md#exp-0009)通过，待用户验收。链上部分见 [BC-0631](../blockchain/README.md#bc-0631)。
+**Testing** · [地表 8 配对复测与论文同步](../../../verification/experiments/README.md#地表-8-对照)完成，待验收。论文保留 ABI 44 模拟和 ABI 43 链上观测，已移除历史重建实验。
+
+**Testing** · [ABI 43 复测](../../../experiments/simulation/activity.md#abi-43-自主揭晓复测)与论文同步完成，[核验](../../../verification/experiments/README.md#exp-0009)通过，待验收。下列为历史轮次。
+
+**Testing** · [平行世界配对、地图和统计](../../../experiments/simulation/activity.md#exp-0009)已按 ABI 42 重测 64 组、1,856 条轨迹与 A0。[独立复算](../../../verification/experiments/README.md#exp-0009)通过，待用户验收。链上部分见 [BC-0631](../blockchain/README.md#bc-0631)。
 
 ## EXP-0008
 

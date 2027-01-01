@@ -1,5 +1,13 @@
 # 共享包看板
 
+## PKG-0014
+
+[地表 8 复算](../../../development/packages/README.md#pkg-0014)已实现，[本机验证](../../../verification/packages/README.md#pkg-0014)通过，待验收。0.10.0 未发布。
+
+## PKG-0013
+
+**Testing** · [地表 7](../../../development/packages/README.md#pkg-0013) · 已补齐九槽平移与断开列拒绝后的复算，待验收。[验证](../../../verification/packages/README.md#pkg-0013)
+
 ## PKG-0012
 
 2026-12-29 · [正式换版](../../../development/packages/README.md#pkg-0012)已[发布并回读](../../../verification/packages/README.md#pkg-0012)，待验收。Game Core 0.8.0，核对公开类型变动、地表复算、独立安装和 npm 回读，沿用 Protocol 0.3.0。

@@ -1,6 +1,28 @@
 # 探索、购地与交易反馈
 
+## FE-0052
+
+[探索报价恢复](../../requirements/technical/web.md#fe-0052)由 useGenesis 协调最终块与手动刷新，atlasData 合并并发、等待当前窗口完成并处理取消。Wilderness 将签名前的探索报价失败与交易状态分开，依据最新可报数、目标和位置显示五语反馈，用户主动重试。沿用已有断线和回执流程。web/test 注入延迟、失败及额度变化，复测并发、切换、选区、重试与签名边界。
+
+## FE-0051
+
+按[技术边界](../../requirements/technical/web.md#fe-0051)，src/features/genesis 将选择器与偏好、地表请求、投影、绘制适配分开。Wilderness 仅转交模式，atlasMap 保留相机和操作生命周期。近景按视口用 naturalSurface 读四角与水口，切换外观复用数据。沙盘使用有界高度位移与固定斜投影，以共边反求落点。远景保留分片缓存，按模式失效。旧素材缺少入口时保留原图。web/test 验证地表调度、投影往返、各样式切换及原有交互。正式回读后精确锁定 Assets 1.3.0，src/engine/survey 对已支持新版素材的坡面恢复近远景细节，复测通行、资源与三维返回。
+
 [返回 Web 前端开发指南](README.md) · 从行程、逐格成交到回执复查。
+
+## FE-0049
+
+[暮蓝云海](../../requirements/functional/web.md#fe-0049) · [约束](../../requirements/technical/web.md#fe-0049) · [看板](../../planning/boards/web/README.md#fe-0049)。web/src/features/genesis 复用 atlasFog 云图，atlasData 在快照范围内判断共边，atlasMap 按已有 64 格块缓存边缘。先画雾和柔光，再画地形与原有操作层。远景按真实地貌和产权着色，创世环避开九格，近景复用素材包图符与已核验水口。无额外请求，不涉及三维漫游。web/test 检查负坐标跨片、走廊、局部窗口及标记布局，4177 复核桌面、窄屏、缩放回弹、点击和底栏。
+
+概览缩绘同一素材包的地块底色，地表更新时同步失效，避免远近景山地色调跳变。延续 [FE-0047 的窄屏避让](../../verification/web/README.md#fe-0047)，atlas.css 在竖屏预览旁收窄工具栏，复核 05 上排地块可见及可点。
+
+用 web/test/ui.browser.tsx 的 atlas 夹具补齐模拟读取窗口、累计揭晓数与四亿配额，核对产权、共边入口与局部揭晓后的轮廓变化，无需签名。
+
+## FE-0047
+
+2026-12-31 · [居民首屏回归](../../verification/web/README.md#居民首屏快速缩小)。按[原定回弹](../../notes/web-ui.md#建议交互与实施边界)，缩小下限始终取当前已知探索范围的 atlasFit，包含所有创世九格和本会话已核验地块。不得用整个坐标域替代。局部快照下拉到极限后恢复概览位置及比例，近景仍可跨出当前范围平移和定位。概览补读以已知范围中心为准，保留单窗限制。用 web/test/atlasData.test.ts 与 ui.browser.tsx 的居民局部快照覆盖先定位再急缩、偏心输入、未收齐、扩大边界和窄屏，4177 只读复测。
+
+[功能](../../requirements/functional/web.md#fe-0047) · [技术](../../requirements/technical/web.md#fe-0047) · [原稿](../../notes/web-ui.md#开放世界地图取景与渐进加载)。web/src/features/genesis 的 atlasFog、atlasMap 只画云雾和真实地貌，删除 chart 与视口遮罩。atlasData 根据中心九宫格、当前地块和已核验边界计算取景，完整时保持外框，局部缺失时不硬锁。atlasMap 处理手势锚点、约一成弹性余量和约 250 毫秒回弹。Wilderness 管理返回取景，useGenesis 复用快照请求，先近后远，静止才刷新视口。保留地址和交易路径。web/test 覆盖负坐标、单点和多点、局部未知、拓展、回弹及旧响应。核对 4177 桌面、窄屏及双指，复测既有交易边界。
 
 ## FE-0037
 

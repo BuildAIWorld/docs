@@ -4,13 +4,24 @@
 
 收纳有价值的闲聊想法、未确定的功能或技术方案、取舍和实验构想。可运行的项目见[实验目录](../experiments/README.md)。注明问题、候选方案、风险与待确认项。草稿不授权开发或上线。部分确认时只提取确定的规则，原稿标明采纳范围和正式链接。放弃或被替代的方案注明原因，保留为历史参考。
 
+- [探索报价异常后主动刷新](web-ui.md#探索报价异常后主动刷新) · [FE-0052](../requirements/functional/web.md#fe-0052) 已确认签名前重读快照和保留选区
+- [ABI 44 与 SDK 对齐](deployment.md#abi-44-与-sdk-对齐) · 已确认合约发布和 SDK 本地提交
+- [地图素材发布与四端引入](web-ui.md#地图素材发布与四端引入) · 1.3.0 素材仓推送、发布与四仓本地接入范围
+- [大陆地图四种渲染模式](web-ui.md#大陆地图四种渲染模式) · 地貌与起伏分层，地图下拉切换，已确认隔离实施
+- [坡地辨识、漫游通行与按钮反馈](web-ui.md#坡地辨识漫游通行与按钮反馈) · Web 通行与控件已复测，二维坡纹未采纳
+- [ABI 43 SDK 发布与三端接入](deployment.md#abi-43-sdk-发布与三端接入) · 已确认，[实施与验证](../development/blockchain/deployments.md#bc-0638)
+- [漫游连续地形与定向水流](assets.md#漫游连续地形与定向水流) · 已采纳，[AST-0025](../development/assets/README.md#ast-0025)
 - [系统素材与建模全面优化计划](assets.md#系统素材与建模全面优化计划) · 七轮已实施，1.1.1 已发布，见 [AST-0024](../planning/boards/assets/README.md#ast-0024)。[技能调研](assets.md#三维建模与渲染技能选型)
 - [轻快步态与连贯衣装](assets.md#轻快步态与连贯衣装) · 提速、关节联动与连续袖裤，已采纳
 - [可爱居民与平稳步态](assets.md#可爱居民与平稳步态) · 发型和表情、走跑速度、头部稳定与动作过渡，已采纳
 - [居民动作与分层地貌](assets.md#居民动作与分层地貌) · 全身关节、侧面步态、跳跃与游泳，草甸、沙漠、山体和水体分层，已采纳
 - [系统素材精修与物理表现](assets.md#系统素材精修与物理表现) · 从基础材质到全景，含动态水面、漫游坡面与角色贴地，已采纳
+- [ABI 42 旧世界退出与清理](deployment.md#abi-42-旧世界退出与清理) · 已确认 [BC-0637](../development/blockchain/deployments.md#bc-0637)
+- [ABI 42 SDK 发布与三端接入](deployment.md#abi-42-sdk-发布与三端接入)
+- [ABI 42 世界重建与 SDK](deployment.md#abi-42-世界重建与-sdk) · 已确认正式单钱包，见 [BC-0636](../development/blockchain/deployments.md#bc-0636)
 - [ABI 38 正式 DEV 换版](deployment.md#abi-38-正式-dev-换版) · 已确认，见 [BC-0630](../development/blockchain/deployments.md#bc-0630)
 - [单钱包创世与各端同步启用](deployment.md#单钱包创世与各端同步启用) · 本机 DEV 已确认。[游戏运行时切换部署](deployment.md#游戏运行时切换部署)单独待评审，构建时绑定继续有效
+- [开放世界地图取景与渐进加载](web-ui.md#开放世界地图取景与渐进加载) · [Web 阶段已确认](../development/web/map.md#fe-0047)，全局索引待评审 · [暮蓝云海](web-ui.md#迷雾与已探索地形的视觉分层)已采纳为 [FE-0049](../development/web/map.md#fe-0049)
 - [Web 游戏公共组件专项](web-ui.md) · [钱包组件组](web-ui.md#钱包组件组)、弹窗、移动面板、反馈与控件复用，三阶段已采纳
 - [游戏首页 · 旋转地球与大陆状态](world-home.md) · 世界时间与区块高度、焦点联动与候选大陆预览已采纳。[星空与地球入场](world-home.md#星空与地球入场)已采纳。[按钮与表单反馈](world-home.md#按钮与表单反馈)已采纳
 - [全地形首售与大陆容量](M005.md#全地形首售与大陆容量) · 已采纳 4 亿格和优先期后开放采集
@@ -22,6 +33,8 @@
 - [Vara 统一世界的分区存储与探索结算](vara-world.md) · ABI 38 审计、4 亿格容量、跨片一致性与[验证计划](vara-world.md#验证计划)，[部分采纳](../development/blockchain/frontier.md#bc-0632)
 - [Vara 探索与购地容量实验](vara-capacity.md) · [购地实验](../experiments/infrastructure/purchase.md)已立项，万人探索吞吐方案待评估
 - [Vara 地形与首次揭晓](vara-terrain.md) · [ABI 37 最终精简](vara-terrain.md#abi-37-最终精简)已确认 · [跨块随机与交易参与](vara-terrain.md#跨块随机与交易参与)目标已采纳，[扩大合格交易范围](vara-terrain.md#扩大合格交易范围)部分采纳，[渐进地形对照实验](../experiments/simulation/terrain.md)已立项，[第三轮水位与取样时序](vara-terrain.md#第三轮水位与取样时序)已确认离线实验
+  - [STDiff 附录候选：多人探索的边界形态](vara-terrain.md#stdiff-附录候选多人探索的边界形态) · 仅备忘，未立项
+  - [STDiff 多人世界去除 drand](vara-terrain.md#stdiff-多人世界去除-drand) · [A 已确认](../development/blockchain/frontier.md#bc-0638)
   - [ABI 33 独立世界提案](vara-terrain.md#abi-33-独立世界提案) · [验收与实验](vara-terrain.md#abi-33-验收与实验提案)已确认，保留现有 ABI 32 绑定
   - [时间与空间变量审查](vara-terrain.md#时间与空间变量审查) · [同块次序与自增编号](vara-terrain.md#同块次序与自增编号) · [候选公式校核](vara-terrain.md#候选公式校核)
   - [坐标与 Geohash 扩区提案](vara-terrain.md#坐标与-geohash-扩区提案) · 链下展示码、大陆容量和分区读取，已采纳

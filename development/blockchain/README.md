@@ -1,10 +1,28 @@
 # 区块链开发指南
 
+[BC-0639 · 地块初储与累计生成量](contract-domains.md#bc-0639) · [地址簿修订 10](deployments.md#bc-0639)
+
+[BC-0638 · STDiff 多人自主揭晓](frontier.md#bc-0638) · [部署与 SDK 9.0.0](deployments.md#bc-0638)
+
+[BC-0637 · 旧世界退出与工具清理](deployments.md#bc-0637)
+
+[BC-0636 · ABI 42 正式 DEV 与 SDK](deployments.md#bc-0636)
+
+[BC-0635 · 世界、地权与资源职责](contract-domains.md#bc-0635)
+
+[BC-0634 · 多中心创世](frontier.md#bc-0634)
+
 [BC-0633 · 合约坐标边界](frontier.md#bc-0633)
 
 [BC-0632 · 统一世界分区重构](frontier.md#bc-0632) · [协议](../../architecture/protocols.md#分区世界)
 
 ## BC-0631
+
+### ABI 42 取证
+
+按[九中心清单](deployments.md#bc-0636)用公开测试账户在原链隔离部署 check-42-positions。由 vara/scripts/diffusion42-run.mjs 记录轮次与分区快照，activity-evidence.mjs 限定测试环境。在最终块从分区读取封存的地理与轮次。热查询为空时先核对封存记录、回执与历史头，再继续下一轮。用 diffusion42-audit.mjs 离线复核及比对后续回读。见[十轮实测](../../verification/blockchain/releases.md#bc-0631)。
+
+### ABI 38 原记录
 
 为 [EXP-0009](../../experiments/simulation/activity.md#exp-0009) 在唯一 9944 Development 链上用已有 ABI 38 锁与公开开发账户签名部署独立 check-38，复用已核验信标程序，拒绝控制钱包、正式地址簿和其他清单。隔离日志按世界和运行号排他创建。首轮单格，随后多人同环扩张至满批，穿插出生、独立行程，另设单格续推、无证明超时与恢复。取最终块、采样、指定信标、回执、费用、地形与存量快照，逐字段复算。超时保留，不复用签名重试。不发布、不切换正式绑定。
 

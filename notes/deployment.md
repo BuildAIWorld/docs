@@ -2,6 +2,45 @@
 
 [讨论目录](README.md) · [玩家端接入](../development/web/integration.md#玩家入口迁移) · [已验证范围](../verification/integration/sdk.md#共享-sdk-分阶段验收)
 
+## ABI 44 与 SDK 对齐
+
+已按确认范围执行。[合约发布](../verification/blockchain/releases.md#abi-44-独立部署与合约发布) · [SDK 本机验包](../verification/integration/sdk.md#vara-1000-本机候选)。论文只提交既有内容。
+
+2027-01-01 · [BC-0639 本机验证](../verification/integration/sdk.md#bc-0639)完成。已要求对齐 SDK 并本地提交。已确认独立部署、合约推送和 GitHub 发布，SDK 只做本地提交。见[后续实施](../development/blockchain/deployments.md#bc-0639)。
+
+1. 仅提交本轮合约与配套工具。使用已有 9944、原九中心和 4/4/8 窗口，以公开 DEV 账户验证独立实例，原本机创始人及转发账户完成独立单钱包部署和取证。保留原世界，不迁移、不重置。仅将已核验的合约提交推送至 blockchain/main 并发布 vara-contracts-v44-solo。不能核验的部署不发布。
+2. 链上与 GitHub 证据齐全后再适配 blockchain/vara SDK。修订 10 替换绑定、地表 8、Generated、Resources 和 Supply，去除旧池查询。公开查询不兼容，建议 @myaiworld/vara 10.0.0。覆盖游戏、治理、节点、网络、错误绑定、类型、独立安装和读链复核。SDK 仅本地提交，不推送、不发 npm、不切换应用。
+3. 论文只提交现有图文、PDF 与复现包，保留原文和数据，等另行指令再修改。Game Core 和实验脚本不提交。
+
+## ABI 43 SDK 发布与三端接入
+
+2027-01-01 · 用户已确认并授权本次链仓提交、推送、标签发布和三端本机切换。承接 [BC-0638](../development/blockchain/deployments.md#bc-0638) 的独立 DEV 世界和[候选验证](../verification/blockchain/releases.md#bc-0638)。按 [OPS-0020](../development/devops/README.md#ops-0020) 发布 @myaiworld/vara 9.0.0。复核链仓 SDK、配套测试、校验脚本和说明，隔离旧合约清理和实验，限定本次提交和推送至 blockchain main。同一提交通过 CI 和 publish.yml 演练后推送新标签 vara-sdk-v9.0.0。等待 GitHub Actions 发布及 verify，核对 npm 精确版本、SHA-512、独立安装和 DEV 绑定。
+
+回读通过后三端在现有目录精确锁版并更新锁文件。Web 使用 /game 显示报名、观察和宽限的实际区块，移除旧信标提示。Council 使用 /council 对齐七项规则窗口、轮次证据和查询。world-node 使用 /node 核验网络和身份，不选择世界。游戏的旧报价与缓存不得跨世界复用。各自测试、类型检查、构建并刷新本机 4177、4178、3001，验证两端直连同一个 ABI 43 世界，节点服务连接同一 DEV 网络。保留 8.0.0 历史重建路径，回退需恢复原锁和原绑定并分别重建。无资产或身份迁移，无链上签名、重新部署、节点重置、停用旧转发器、应用推送或新增项目目录。
+
+## ABI 42 旧世界退出与清理
+
+2026-12-30 · 已确认，按 [BC-0637](../development/blockchain/deployments.md#bc-0637) 执行。原[三端联验](../verification/integration/sdk.md#bc-0636)保留两份转发器。#109878 同一最终块读到 ABI 38、42 均未开轮，旧 World 仍有独立转发进程。清理目标为日常入口、后台转发和默认工具只使用正式 ABI 42。排除显式选用的离线历史核验和隔离实验。
+
+1. 再次核对旧进程、日志目标、终局和轮次。仅对未开轮的 ABI 38 转发器发送正常终止信号。保留 ABI 42 转发器、三个应用、原单链、所有链上数据和私有日志。核对 9944 连接、当前程序地址及产物中无旧绑定。不要删除数据库、改签名或重置链。
+2. 复用 blockchain/vara/scripts、test 和现有 README。正式转发入口取消 ABI 32 的 --check 旧签名分支，仅读取并校验正式单钱包绑定，核对世界和程序。部署、核验和分区脚本解除对旧世界清单的运行依赖，旧核验入口显式区分，误用拒绝。旧标签上的历史审计、独立实验、兼容性拒绝测试、地址拒绝清单和重建资料保留。对照发布归档、三端 npm 锁与实际构建，运行链仓测试、无签名核验及文档检查。
+3. 不处理其他会话在做的 legacy 删除、实验脚本和复算工作。不改合约、已发布 SDK、钱包和应用业务逻辑。不新增目录、不提交推送、不发包。旧世界仍在同一链上，持有原客户端的用户可显式访问，不能宣称链上停用。
+
+## ABI 42 SDK 发布与三端接入
+
+2026-12-30 · 用户已授权本轮提交、推送、新标签、发布及应用层本机重建与三个服务刷新。发布上轮已验的 @myaiworld/vara 8.0.0 并修改应用层。承接 [BC-0636](../development/blockchain/deployments.md#bc-0636)。按 [OPS-0020](../development/devops/README.md#ops-0020) 只提交本轮 SDK、测试、打包脚本和相关说明。推送 blockchain main，同提交 CI 和演练通过后推送新标签 vara-sdk-v8.0.0，经 GitHub Actions 发布。核对 npm 版本、SHA-512、干净安装和实际绑定。其他工作区清理与 Game Core 0.9.0 候选独立，均不随本次发布。
+
+回读后本机 Web、Council、world-node 精确锁定新 SDK。三个入口与世界绑定由 SDK 提供。Web 复核地形版本 7、九中心和共边探索、首售、库存、缓存隔离与直连预检。Council 核对原生坐标、分区及历史查询、权限和五语展示。world-node 检查网络、会话和健康接口。保留 Protocol 0.3.0、Game Core 0.8.0 和素材原锁，应用不执行地貌复算。复用 9944 和转发器，运行各仓检查以及公开构建隔离验证。本机重建和刷新原 4177、4178、3001 服务后联验，保留原线上站点和所有旧世界，不签玩家交易。三端源码和 docs 本机保留，不提交推送，不建项目目录。
+
+## ABI 42 世界重建与 SDK
+
+2026-12-30 · 已确认正式单钱包部署、合约 GitHub 发布和随后本地 SDK 适配，见 [BC-0636](../development/blockchain/deployments.md#bc-0636)。选择九中心方阵。依据 [BC-0634](../development/blockchain/frontier.md#bc-0634)、[BC-0635](../development/blockchain/contract-domains.md#bc-0635) 和 [发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)。只用现有 9944，不重置、不导入旧资产，保留 ABI 38 供原客户端使用。
+
+1. 部署时指定有序 1–9 个中心，单点固定 (0,0)，默认单点。创世直接使用含初始格在内的四亿格累计额度，首轮只揭示每处九格。保留有符号坐标域，不设 256 格开图门槛。仅创世中心允许无邻格，后续逐层共边。无出生地时不改地形或出生资格，换独立实例。检查签名、原文、资源、分区、出生及第 1 轮准入。
+2. 正式 DEV 沿用单创始人延迟 Pure 和空席治理，适配 scripts 的独立 solo-42 日志、分区资金、信标、核验及清单。签名与 GitHub 合约推送、标签和 Release 各需授权。另一种范围为公开 DEV 账户独立多账户测试世界，只用于验收，不能覆盖正式单钱包绑定。两者均核对十一程序、独立分区与验签器。
+3. blockchain/vara 现有 sdk、scripts、test 按部署和代码锁对齐。/game 保留业务方法和编号映射，链上用有符号坐标对，按需同块拼接地貌、权益、位置、活动及历史。/council、/node、/networks 核对权限、方法头、网络和世界隔离，更新受影响类型，旧世界不得误签。对照 7.0.0 核验创角、通勤、探索竞争与退款、全地形优先购买、采集、资源和支付、消息、工坊、治理及查询，覆盖负坐标、跨片、分区故障、重复提交、历史回读。执行全套测试、构建、类型、审包和隔离安装，列明未实测范围。
+4. 默认先发 GitHub 合约版本再改 SDK。若用户明确特批本机适配，可对已核验部署先做本机 SDK 与隔离测试，保持已发布绑定和消费端不动。两种范围均不含 npm 发布、应用升级或外部部署。
+
 ## ABI 38 正式 DEV 换版
 
 2026-12-29 · 已确认部署及两包发布授权。[BC-0630](../development/blockchain/deployments.md#bc-0630)。沿用 [ABI 37 正式 DEV 换版](#abi-37-正式-dev-换版)单钱包、[发布顺序](../requirements/technical/README.md#合约与客户端发布顺序)和[全地形首售](../development/blockchain/frontier.md#bc-0629)。仅现有目录，不重置链，不迁移旧世界居民、地块、资产和订单。保留原部署、实验与证据。新世界从 108 格创世开始。

@@ -1,10 +1,16 @@
 # My AI World · Documentation
 
+[BC-0639 · 地表 8 本机候选](development/blockchain/contract-domains.md#bc-0639) · [本机验证](verification/integration/sdk.md#bc-0639) · [已发布 ABI 43 与 SDK 9.0.0](verification/blockchain/releases.md#vara-900-正式发布)
+
 [在线阅读](https://buildaiworld.github.io/docs/) · [世界规则](requirements/README.md) · [架构](architecture/README.md) · [进度](planning/README.md) · [验收](verification/README.md) · [变更](changes/README.md)
 
 My AI World is a blockchain simulation of exploration, ownership and governance. The specifications and development records are in Simplified Chinese.
 
 ## Quick start
+
+[ABI 43 自主探索](verification/blockchain/releases.md#bc-0638)已部署并发布合约。Vara 9.0.0 已发布，[三端本机接入](verification/integration/sdk.md#bc-0638)通过。[十轮与平行世界复测](verification/experiments/README.md#exp-0009)已完成。
+
+[ABI 42 九中心新世界](verification/blockchain/releases.md#bc-0636)已在同链部署。SDK 8.0.0 已发布，[三端本机联验](verification/integration/sdk.md#bc-0636)通过。
 
 [4 亿格与全地形首售](requirements/functional/land/exploration.md#全地形首售)已在 [ABI 38 正式 DEV](verification/integration/sdk.md#bc-0630) 启用。保留[本地对照](verification/integration/sdk.md#bc-0629)与 [ABI 37 原部署](verification/integration/sdk.md#bc-0628)。
 
@@ -17,7 +23,9 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 | 要核对的版本 | 入口 |
 | --- | --- |
 | 本地唯一 DEV（9944） | [开发约束](requirements/technical/README.md#本地只运行一套-dev) · [操作](development/blockchain/vara/vara.md#本地单节点操作) · [单节点核对](verification/integration/sdk.md#本地单节点复核) |
-| 本机单钱包创世 · ABI 38 十一程序及独立验签器 · Vara 7.0.0 · Game Core 0.8.0 · Protocol 0.3.0 | [地址簿修订 7](development/blockchain/deployments.md#bc-0630) · [合约与 SDK](verification/blockchain/releases.md#bc-0630) · [三端联验](verification/integration/sdk.md#bc-0630) |
+| 当前 DEV 单钱包世界 · ABI 43 · 9 中心 · Vara 9.0.0 | [地址簿修订 9](development/blockchain/deployments.md#bc-0638) · [实测](verification/blockchain/releases.md#bc-0638) |
+| 历史应用绑定 · ABI 42 · 9 中心 · Vara 8.0.0 | [地址簿修订 8](development/blockchain/deployments.md#bc-0636) · [实测](verification/blockchain/releases.md#bc-0636) |
+| 历史单钱包创世 · ABI 38 十一程序及独立验签器 · Vara 7.0.0 · Game Core 0.8.0 · Protocol 0.3.0 | [地址簿修订 7](development/blockchain/deployments.md#bc-0630) · [合约与 SDK](verification/blockchain/releases.md#bc-0630) · [三端联验](verification/integration/sdk.md#bc-0630) |
 | 历史单钱包创世 · ABI 37 十一程序及独立验签器 · Vara 6.0.0 · Game Core 0.7.0 · Protocol 0.3.0 | [地址簿修订 6](development/blockchain/deployments.md#bc-0628) · [合约与 SDK](verification/blockchain/releases.md#bc-0628) · [三端联验](verification/integration/sdk.md#bc-0628) |
 | 历史单钱包创世 · ABI 31 十一程序 · Vara 4.1.0 | [地址接口](development/blockchain/README.md#bc-0617) · [发布](verification/blockchain/releases.md#bc-0617) · [三端本地验收](verification/integration/sdk.md#bc-0617) |
 | 同一部署初版 · ABI 31 十一程序 · Vara 4.0.0 · Game Core 0.5.0 | [地址簿修订 4](development/blockchain/deployments.md#bc-0616) · [合约与 SDK](verification/blockchain/releases.md#bc-0616) · [三端联验](verification/integration/capacity.md#bc-0616) |
@@ -56,6 +64,8 @@ My AI World is a blockchain simulation of exploration, ownership and governance.
 
 | 主题 | 规则与设计 | 验证 |
 | --- | --- | --- |
+| Vara 世界、地权与资源职责 | [BC-0635](development/blockchain/contract-domains.md#bc-0635) | [验证](verification/blockchain/releases.md#bc-0635) |
+| Vara 多中心创世 | [BC-0634](development/blockchain/frontier.md#bc-0634) · [PKG-0013](development/packages/README.md#pkg-0013) | [验证](verification/blockchain/releases.md#bc-0634) |
 | Vara 地块坐标 | [BC-0633](development/blockchain/frontier.md#bc-0633) | [验证](verification/blockchain/releases.md#bc-0633) |
 | Vara 统一世界与 4 亿格容量 | [BC-0632](development/blockchain/frontier.md#bc-0632) · [设计取舍](notes/vara-world.md) | [现状审计](notes/vara-world.md#现状审计) · [验证计划](notes/vara-world.md#验证计划) · [ABI 39 部署与验证](verification/blockchain/releases.md#bc-0632) |
 | ABI 37 新世界 | [BC-0626](development/blockchain/frontier.md#bc-0626) · [离线对照](experiments/simulation/activity.md#exp-0007) | [进度](planning/boards/blockchain/README.md#bc-0626) |

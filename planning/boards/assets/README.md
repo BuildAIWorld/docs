@@ -1,5 +1,9 @@
 # 游戏素材看板
 
+## AST-0026
+
+**Testing** · [连续地表与四种画法](../../../development/assets/README.md#ast-0026)已[发布 1.3.0 并完成回读](../../../verification/assets/README.md#ast-0026)，待视觉验收。
+
 [全部看板](../../README.md) · [待办池](backlog.md) · [迭代](iterations/README.md) · [技术说明](../../../development/assets/README.md) · [验证](../../../verification/assets/README.md)
 
 [素材 SDK](#ast-0019)与[动态资源包](../../../verification/assets/resource-packs.md)分别跟踪。系统模型和资源校验归本模块，通用渲染与交互归 Web。
@@ -128,3 +132,9 @@
 ## AST-0024
 
 **Testing · 系统素材与建模全面优化**　[七轮本地复验](../../../verification/assets/README.md#ast-0024)与[正式发布与四仓引入](../../../verification/integration/sdk.md#ast-0024)通过。1.1.1 已发布，用户目视验收待记录。　[七轮计划](../../../notes/assets.md#制作顺序) · [开发方案](../../../development/assets/README.md#ast-0024)。
+
+## AST-0025
+
+2027-01-01 · Reopened → Testing · 坡地纹理与低矮碎石候选 1.2.1-rc.0 已隔离验证，未发布。[复测记录](../../../verification/assets/README.md#坡地隔离候选)，待用户验收。
+
+**Testing** · [连续地形与定向水流](../../../development/assets/README.md#ast-0025)及[自然环境七轮精修](../../../development/assets/README.md#自然环境七轮精修)完成。2026-12-31 · [1.2.0 正式发布与回读](../../../verification/assets/README.md#自然环境精修与正式归档)通过，待用户目视验收。[引用层升级](../../../verification/integration/sdk.md#引用层升级)与 [FE-0048](../web/README.md#fe-0048) 本机通过。

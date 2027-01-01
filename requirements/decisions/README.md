@@ -1,5 +1,19 @@
 # 需求决策记录
 
+[四种地图模式](../functional/web.md#fe-0051)已确认。Web 与 [Assets](../functional/community-assets.md#ast-0026) 通过[地图绘制接口](../../architecture/protocols.md#地图绘制)解耦，隔离联验通过后[正式发布并在四端本地引入](../../notes/web-ui.md#地图素材发布与四端引入)。
+
+2027-01-01 · [BC-0639](../functional/world/continent.md#bc-0639) 确认取消木矿总池，按格生成并核算供给。采用[ABI 44 与地表 8](../../development/blockchain/contract-domains.md#bc-0639)，仅本机实现及复测。
+
+2027-01-01 · [坡地辨识、漫游通行与按钮反馈](../../notes/web-ui.md#坡地辨识漫游通行与按钮反馈)确认 Web 先行，素材单独验证，保留合约地形与当前应用锁版。
+
+2027-01-01 · [BC-0638](../../development/blockchain/frontier.md#bc-0638) 选择 A，Vara 合约仅依赖原生取样和游戏活动，保留多人独立行动假设。
+
+2026-12-30 · [AST-0025](../../development/assets/README.md#ast-0025) 采用已揭晓共享角高和定向水口，素材生成外观，Web 提供同块记录与交互，链上协议保持不变。
+
+2026-12-29 · [BC-0635](../../development/blockchain/contract-domains.md#bc-0635) 先拆分世界、地权及资源资产的写入权，保持功能规则，再重算容量，最后分片。
+
+[BC-0634](../../development/blockchain/frontier.md#bc-0634) · 采用部署配置的多中心创世、中心时间取样与共边扩散，放弃创世保底和旧合约兼容。
+
 2026-12-29 · [BC-0633](../../development/blockchain/frontier.md#bc-0633) 确认坐标接口、合约内部可逆键与 SDK 展示映射分层。另授权公开 DEV 账户在现有 9944 独立部署 ABI 40、匹配验签器并测试。
 
 2026-12-29 · [BC-0632](../../development/blockchain/frontier.md#bc-0632) 按区域重构统一世界，不兼容旧合约。授权现有 DEV 上的独立创世部署及公开开发账户测试。保留原绑定，不迁移、不发布。

@@ -1,5 +1,17 @@
 # 世界节点开发指南
 
+## WN-0025
+
+按 [BC-0638](../blockchain/deployments.md#bc-0638) 与[发布范围](../../notes/deployment.md#abi-43-sdk-发布与三端接入)，正式回读通过后精确锁定 Vara 9.0.0。保持与 Web 四项依赖一致。只通过 /node 核对 DEV 网络、地址和身份，不选择世界。回归会话、存储、资源隔离以及 3001 健康和网络接口。
+
+## WN-0024
+
+按[素材分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)精确锁定[已回读的 Assets 1.3.0](../../verification/integration/sdk.md#ast-0026)。与 Web 对齐四个公开依赖，保留 /schemas 校验和数据隔离。检查网络、身份、存储和素材。
+
+## WN-0023
+
+[ABI 42 接入](../blockchain/deployments.md#sdk-正式发布与消费) · 正式回读后精确锁定 Vara 8.0.0。仅使用 /node，四个公开依赖与 Web 同版。检查 3001 健康、网络状态、匿名会话隔离和 RPC 终局推进。保留原数据和身份接口。
+
 ## WN-0022
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · world-node 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证 3001 健康、网络、会话隔离和 RPC 状态。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

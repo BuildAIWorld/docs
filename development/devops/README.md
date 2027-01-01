@@ -10,6 +10,8 @@
 
 ## OPS-0020
 
+2027-01-01 · 按[本轮授权](../../notes/web-ui.md#地图素材发布与四端引入)提交推送 assets/main 的 AST-0026。正式版 1.3.0 与已验收候选对照，核对本机审包和独立安装，通过同提交 CI 与只读演练后，推送 assets-sdk-v1.3.0。仅 Actions 发布并核对 verify。通过后在 Web、Council、官网和 world-node 精确锁版、干净安装、逐文件核对与回归。仅本机接入，不推送应用或部署。
+
 2026-12-27 · [BC-0620](../blockchain/README.md#bc-0620) 获单独授权。本地测试、审包、隔离安装和 DEV 只读验证通过后仅提交推送 blockchain 本轮改动，同一 main 提交通过 CI 与只读演练后创建并推送 vara-sdk-v4.4.0，由 GitHub Actions 发布 @myaiworld/vara 4.4.0。正式回读后仅本地接入 Council，不推送应用，不部署合约。
 
 2026-12-27 · [BC-0619](../blockchain/README.md#bc-0619) 已单独授权仅提交推送链仓本轮修改，同一 main 提交通过 CI 和演练后创建并推送 vara-sdk-v4.3.0，由 GitHub Actions 发布 @myaiworld/vara 4.3.0。正式回读通过后本地接入 Council，无应用推送或合约部署。

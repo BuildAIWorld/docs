@@ -1,5 +1,17 @@
 # 世界议事厅看板
 
+## CO-0035
+
+**Testing** · [Vara 9.0.0 本机接入](../../../development/council/README.md#co-0035)已完成，[回归通过](../../../verification/council/README.md#co-0035)，待验收。
+
+## CO-0034
+
+**Testing** · [Assets 1.3.0 接入](../../../development/council/README.md#co-0034)完成，[本机验证](../../../verification/council/README.md#co-0034)通过，待用户验收。
+
+## CO-0033
+
+**Testing** · [SDK 8.0.0 接入](../../../development/council/README.md#co-0033) · [本机验证](../../../verification/council/README.md#co-0033)通过，待用户验收。
+
 ## CO-0032
 
 2026-12-29 · [正式换版](../../../development/council/README.md#co-0032)已[本机验证通过](../../../verification/council/README.md#co-0032)，待用户验收。Council 锁定 Vara 7.0.0，验证七字段地块、地表批读、治理权限与 4178 直连。

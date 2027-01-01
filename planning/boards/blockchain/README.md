@@ -1,16 +1,40 @@
 # 区块链看板
 
+## BC-0639
+
+**Testing** · [地表 8 与累计供给](../../../development/blockchain/contract-domains.md#bc-0639)完成[ABI 44 独立部署和发布](../../../verification/blockchain/releases.md#bc-0639)与[SDK 10.0.0 本机验证](../../../verification/integration/sdk.md#vara-1000-本机候选)，待验收。未推送 SDK、发布 npm 或迁移三端。
+
+## BC-0638
+
+**Testing** · [自主结算与可配置窗口](../../../development/blockchain/frontier.md#bc-0638)完成[合约发布、DEV 实测及 SDK 9.0.0 发布](../../../verification/blockchain/releases.md#bc-0638)，[三端本机回归](../../../verification/integration/sdk.md#bc-0638)通过，待验收。
+
+## BC-0637
+
+**Testing** · [旧世界退出与工具清理](../../../development/blockchain/deployments.md#bc-0637) 已完成，本机[核验结果与限制](../../../verification/blockchain/releases.md#bc-0637)待验收。
+
+## BC-0636
+
+**Testing** · [九中心重建与 SDK](../../../development/blockchain/deployments.md#bc-0636) 已完成合约发布、创世复算和 SDK 本机回归。[本机证据](../../../verification/blockchain/releases.md#bc-0636)已完成。[正式发布与应用接入](../../../development/blockchain/deployments.md#sdk-正式发布与消费)已经[同块联验](../../../verification/integration/sdk.md#bc-0636)，待用户验收。
+
+## BC-0635
+
+**Testing** · [职责拆分与容量重算](../../../development/blockchain/contract-domains.md#bc-0635) · ABI 42 已部署独立 DEV，完成地权、余量、背包、位置及长期账本分片。满片、百万笔、跨片购地和[双方回收复核](../../../verification/blockchain/releases.md#abi-42-分片候选实链)通过。已移除旧模拟账本并[复核 STDiff 正交性](../../../verification/blockchain/releases.md#清理与正交复核)，待用户验收。SDK 和正式绑定保持原样。
+
+## BC-0634
+
+**Testing** · [ABI 41 创世](../../../development/blockchain/frontier.md#bc-0634) · 已补齐九槽平移、合法登记及正交回归，待验收。[验证](../../../verification/blockchain/releases.md#创世与正交回归)
+
 ## BC-0633
 
 **Testing** · [坐标接口与内部键](../../../development/blockchain/frontier.md#bc-0633)。ABI 40 修正版独立 DEV 完成 119 格复算、自动分区交付与封轮，待用户验收。[证据](../../../verification/blockchain/releases.md#bc-0633)。容量工作仍由 BC-0632 跟进，SDK 保持 ABI 38。
 
 ## BC-0632
 
-**In Progress** · [统一世界分区重构](../../../development/blockchain/frontier.md#bc-0632)。ABI 39 独立 DEV 已部署，分区地理、延迟产权、分段封轮、跨片揭晓与退款已验证。116 格链上复算通过。百万格为本机负载。继续核实开户预算、长期账本分区、并行处理和目标规模容量。[验证](../../../verification/blockchain/releases.md#bc-0632)
+**In Progress** · [统一世界分区重构](../../../development/blockchain/frontier.md#bc-0632)。ABI 39 [116 格链上复算](../../../verification/blockchain/releases.md#bc-0632)通过。ABI 41 已补[分量对照](../../../verification/blockchain/releases.md#分量与长期账本复验)及本机[百万笔账本分段与满片](../../../verification/blockchain/releases.md#百万笔账本分段与满片)。ABI 42 已取消 Land 原始记录并分区行程和去重索引，见 [BC-0635](#bc-0635)。待核实长历史查重、多主体索引、满片链上页峰值、并行和[全量容量](../../../verification/blockchain/releases.md#四亿格时间与存储预算)。
 
 ## BC-0631
 
-**Testing** · [独立测试世界取证](../../../development/blockchain/README.md#bc-0631)完成 10 轮。[回放与回读](../../../verification/blockchain/releases.md#bc-0631)通过，待用户验收。生产合约与 SDK 保持原样。
+**Testing** · [独立测试世界取证](../../../development/blockchain/README.md#bc-0631)已按 ABI 42 九中心清单重测 10 轮。[回放与回读](../../../verification/blockchain/releases.md#bc-0631)通过，待用户验收。生产合约与 SDK 保持原样。
 
 ## BC-0630
 

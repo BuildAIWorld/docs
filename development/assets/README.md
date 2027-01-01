@@ -1,5 +1,9 @@
 # 游戏素材开发指南
 
+## AST-0026
+
+[绘图接口](../../requirements/technical/resource-packs.md#ast-0026)在 system/maps 组合底色、角高光照、等高线、河口与资源符号，system/terrain 提供独立地表配色。新增 mapArt.js 导出，保留 drawTile 签名。assets.test.mjs 回放已知和缺失高程、库存、整备、坡地与水流。更新 sdk-inputs.json 和 sdk-package.mjs，以 1.3.0-rc.0 做隔离审包和联验。[正式阶段](../devops/README.md#ops-0020)保留旧入口、声明与使用方，新增地图接口按次版本 1.3.0 发布。
+
 [技术方案](../README.md) · 源码说明（`assets/README.md`） · [看板](../../planning/boards/assets/README.md) · [验证](../../verification/assets/README.md)
 
 仅发布获准公开的素材。场景渲染归前端，玩家原件由世界节点隔离。不得执行投稿脚本。
@@ -95,3 +99,25 @@
 当前系统图元、材质、插画、动作与细节分级已按上述方案接入 1.1.1。姿势和光点在已有时钟内变化，客户端继续控制采集、出生、淡出和拾取。见[七轮交付](../../verification/assets/README.md#ast-0024)及[跨仓验证](../../verification/integration/sdk.md#ast-0024)。
 
 2026-12-27 · 按后续授权完成 [1.1.1 正式发布与应用引入](../devops/README.md#ops-0020)。保持验收包内容与公开接口。测试说明放在 system 指南，避免根 README 进入归档后改变已核验摘要。
+
+## AST-0025
+
+2027-01-01 · [坡地表达](../../requirements/technical/resource-packs.md#坡地表达)在 system/maps/tiles 按地类区分底色与坡纹，system/terrain/cover 按坐标稳定取样、沿坡附着。assets.test.mjs 验证绘制、起伏上界、远近和稳定性。更新 sdk-inputs.json 与 sdk-package.mjs，以兼容视觉修复 1.2.1-rc.0 隔离审包及预览。不发布。
+
+[需求](../../requirements/functional/community-assets.md#ast-0025) · [约束](../../requirements/technical/resource-packs.md#ast-0025) · [看板](../../planning/boards/assets/README.md#ast-0025)
+
+在 models.js 增加可选 surveyedSurface 入口，输入坐标、整备状态、四角、流向和邻域查询。terrain 以统一米制网格构建地表和水位，按水深裁切岸线，输出与三角面一致的采样及共享法线。effects 提供沿流场平移的 GLSL，沿用 Web 的 Babylon.js WebGL 渲染路径，宿主管理时钟、网格、材质与释放。详见[衔接约定](../../notes/assets.md#高度和水口如何衔接)。保留旧地块和官网接口。根测试覆盖几何与水文，校验 sdk-inputs.json，运行 npm run check、npm run sdk:check 和隔离预览。相对 1.1.1 兼容新增。[1.2.0 已发布并回读](../../verification/assets/README.md#自然环境精修与正式归档)。
+
+### 自然环境七轮精修
+
+2026-12-31 · [已确认画面](../../requirements/functional/community-assets.md#连续地形自然环境精修)沿用 [AST-0025 技术边界](../../requirements/technical/resource-packs.md#ast-0025)。复用 system/terrain、resources 和 effects。按以下次序验收。
+
+1. 地表根据原坐标连续分区，草甸有成片的草丛、灌木、花和露土。沙地有风纹与砂砾，雪盖和泥土抑制草花。整备保留平整核心。
+2. 树木用现有稳定槽位变化枝干和冠幅，保留官方树种与冬季挂雪。树根、树冠有接触阴影和风动层次。
+3. 山体依坡度、实际海拔、雪线与公开积雪做岩层、断面、山脊、碎石和背光。共边顶点、法线、颜色一致。
+4. 岩矿沿断面显露矿脉，晶簇有不同朝向和高光，零晶体品种不长晶体。采集和远景仍复用原槽位。
+5. 河岸与湖海边缘按岸距分布湿石、砂砾和芦苇。浅水保留水底层次，急段强化落水和泡沫。复测四向水纹及冻融。
+6. 受信材质保留固定树根和分层风动，日照、环境遮蔽和远处雾色与现有天气输入协作。保持减弱动态和旧调用。
+7. 相同输入对照近远景，远景裁减细节并保持地形、水位和采样一致。以 1.1.1 对比导出、旧调用和旧路径，候选按实际近景、全景、窄屏对照测试与独立安装。SDK 限定 @myaiworld/assets 1.2.0。本轮授权测试后提交、推送 Assets，按 [OPS-0020](../devops/README.md#ops-0020) 在 main 同一提交通过 CI 和只读演练后推送 assets-sdk-v1.2.0，检查正式归档、来源、独立安装和 npm latest。保留旧包，应用不随发布部署。
+
+2026-12-31 · 按用户确认更新引用层。四仓在核对正式摘要和独立安装后从 npm 锁定 1.2.0。[Web](../web/README.md#fe-0048) 接入漫游，[Council](../council/README.md#co-0034)、[world-node](../world-node/README.md#wn-0024) 与官网保留原公开入口，分别跑完整检查，官网另测浏览器。按[联验记录](../../verification/integration/sdk.md#ast-0025)归档，回退时还原各自调用和原锁。

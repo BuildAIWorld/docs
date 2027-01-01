@@ -1,5 +1,19 @@
 # 世界节点验证
 
+## WN-0025
+
+2027-01-01 · [Vara 9.0.0](../../development/world-node/README.md#wn-0025) · [三端联验](../integration/sdk.md#bc-0638)。npm ci --ignore-scripts 和 npm run check（17 项）通过，覆盖类型、构建、登录、会话、玩家数据和资源隔离。原服务正常退出后在 3001 重新运行 dist/index.js。/api/health 正常，/api/networks/vara 返回 Development、TVARA、#137174 和与两端一致的网络创世哈希。未执行世界迁移。
+
+## WN-0024
+
+2027-01-01 · [Assets 1.3.0 四端回归](../integration/sdk.md#ast-0026)。npm ci --ignore-scripts、npm run check 通过，含类型、构建与 17 项测试。继续通过 /schemas 读取校验器，保留身份与资源隔离，未部署服务。
+
+2026-12-31 · [Assets 1.2.0](../../development/world-node/README.md#wn-0024) 与[四仓引入验证](../integration/sdk.md#引用层升级)通过。npm run check 的类型、构建、17 项测试通过，包含身份、网络、资源与存储隔离。3001 现有服务健康，网络接口返回 Development 和最终高度 112931。原进程未重启，运行中接口检查只反映原服务状态。
+
+## WN-0023
+
+2026-12-30 · [三端联合回读](../integration/sdk.md#bc-0636) · npm ci、check 17 项通过。按原目录刷新 3001。[健康](http://127.0.0.1:3001/api/health) 正常，[网络](http://127.0.0.1:3001/api/networks/vara) 为 Development、TVARA，终局推进，[匿名会话](http://127.0.0.1:3001/api/auth/session) 返回空玩家。未变更数据库或钱包接口。
+
 ## WN-0022
 
 2026-12-29 · [同链联验](../integration/sdk.md#bc-0630) · 正式锁 npm ci、check 与构建通过，17 项测试通过。重启后 [健康](http://127.0.0.1:3001/api/health)、[网络](http://127.0.0.1:3001/api/networks/vara)、匿名会话均通过。Development、TVARA、创世哈希正确，终局高度从 72245 增至 72253。未改变身份和存储接口。

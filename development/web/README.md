@@ -1,5 +1,31 @@
 # Web 前端开发指南
 
+## FE-0050
+
+按 [BC-0638](../blockchain/deployments.md#bc-0638) 与[发布范围](../../notes/deployment.md#abi-43-sdk-发布与三端接入)，正式回读通过后精确锁定 Vara 9.0.0。直连地图使用 /game 的 surveyTiming 读取本轮取样、自动揭晓和到期块。未开轮或无时间证据时不推算超时。五语同步提示。验证可配置窗口、到期前一块与到期块、清退入口、购买与探索、公开构建隔离及 4177 预览。
+
+## FE-0048
+
+2027-01-01 · [坡地与操作条](../../requirements/technical/web.md#坡地与操作条)取代下方历史岩石碰撞方案。engine/survey 统一跳过坡地 details，parcelScene 移除岩面入场、滑移与相机检测，保留原树矿与地表检测。FE-0019 复用 ui/controls、genesis 的 LandVisit 与样式，区分键盘、触摸和链接。用 test/parcel.test.ts 与浏览器验证跨格、资源、焦点、收起和 320 像素宽操作条。
+
+2026-12-31 · 修复 (86,85) 陡坡穿模。按[漫游动作](../../requirements/functional/web.md#漫游动作)保留碰撞和采集优先，Web 依据已渲染的坡面大块岩石检查入场、行走、点地和跟随视线。格心被占时在同格就近找落脚点。石屑不封路，保持地块边界、共享角高和采集槽位。按[漫游面板与色系](../../requirements/functional/web.md#漫游面板与色系)复测收起时状态和地块编号各占一行，保留展开布局和五种语言。
+
+[连续地形与定向水流](../assets/README.md#ast-0025)已按 [1.2.0 正式包](../../verification/integration/sdk.md#引用层升级)接入。genesis 在同一最终块取已揭晓窗口与相邻记录，按世界和版本缓存，独立于气候请求。过期响应丢弃，缺失时保留有效窗口或加载提示。app 传递只读地表，engine 按场景共用基准绑定网格、材质和采样，重定位时保持相位。核对脚底、相机、射线、树矿、冰面和涉水，按[验收表](../../notes/assets.md#验收与分阶段交付)做浏览器回归。
+
+地形 7 的 visitSurface 将 5 × 5 与外围一圈分开。只按已揭晓格、世界、客户端、地形版本和整备状态更新几何输入，库存另行刷新。survey 按窗口与外观共享 surveyedSurface，海平面为零点。地表法线、树矿、水面、步态与碰撞共用 SDK 几何，镜头和脚底跟随实际高度，满冰或减弱动态时停浪。见[本机验证](../../verification/web/README.md#fe-0048)。
+
+## FE-0047
+
+[开放世界地图取景与按视口加载](map.md#fe-0047) · 首屏、跨片和弹性边界。
+
+## FE-0046
+
+[创世发源地自适应网格](../../requirements/functional/web.md#创世发源地自适应网格) · OriginDialog 根据 centers.length 计算列数。除单中心外，依次比较 2 至 4 列中可整除的行列差，无解时取中心数平方根向上取整，最多 4 列。origins.css 在宽度大于 765 像素时使用该列数并等分隐式行，含矮屏。沿用 centers 与人口数组的索引关系，保留窄屏规则。在 web/test/ui.html 核对五语、单中心、方阵、矩形与末行空位。
+
+## FE-0045
+
+[ABI 42 接入](../blockchain/deployments.md#sdk-正式发布与消费) · 正式回读后精确锁定 Vara 8.0.0。使用 /game，预检修订 8、ABI 42、地形 7、Grid 2 和四亿配额。核对九处出生点、地图与库存、共边探索、购买规则、旧报价隔离和公开构建。重建 4177 直连。
+
 ## FE-0044
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

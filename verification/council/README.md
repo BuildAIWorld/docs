@@ -1,5 +1,19 @@
 # 世界议事厅验收计划
 
+## CO-0035
+
+2027-01-01 · [Vara 9.0.0](../../development/council/README.md#co-0035) · [三端联验](../integration/sdk.md#bc-0638)。npm ci --ignore-scripts、npm run check（55 项）、build:council、test:dev、test:browser 通过。4178 实链核对七项窗口 200、4、600、5、120、4、8，创世两次取样 #127450 和 #127453、活动摘要版本 3 与地形种子。规则页展示 17 项，消息只比较两项。模拟表单、五语十视口、权限、旧预览拒绝、断线和重连通过。未签署治理请求。
+
+## CO-0034
+
+2027-01-01 · [Assets 1.3.0 四端回归](../integration/sdk.md#ast-0026)。npm ci --ignore-scripts、npm run check 的 55 项测试、类型和普通构建、build:council、test:browser 通过。覆盖五语十视口、WebGL 降级、模拟钱包、回执与导航，未发起真实签名。
+
+2026-12-31 · [Assets 1.2.0](../../development/council/README.md#co-0034) 与[四仓引入验证](../integration/sdk.md#引用层升级)通过。npm run check 的 54 项测试与普通构建、build:council 通过。使用本机 4178 和共享 DEV 运行 npm run test:dev，固定块、六个分区、公开地块、订单、治理、五语、断线和恢复通过。未签名或部署。
+
+## CO-0033
+
+2026-12-30 · [三端联合回读](../integration/sdk.md#bc-0636) · [项目厅](http://127.0.0.1:4178/#/project) · npm ci、check 54 项、build:council、test:browser、test:dev 通过。五语十档视口、模拟钱包、区块固定、九中心定位、分区路由、地权与库存覆盖、历史待处理项、创世信标、权限和断线恢复均已检查。公共构建无 DEV 绑定。
+
 ## CO-0032
 
 2026-12-29 · [同链联验](../integration/sdk.md#bc-0630) · [议事厅](http://127.0.0.1:4178/#/project) · 正式锁 npm ci、check 53 项、专用构建、test:browser、test:dev 通过。覆盖五语十档视口、模拟钱包、故障恢复、同一终局块下的七字段创世地块、首储、六个治理区和断线重连。未签署治理操作。

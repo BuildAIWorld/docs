@@ -1,5 +1,15 @@
 # 实验迭代
 
+2027-01-01 · [EXP-0009](../README.md#exp-0009) 移除论文历史重建实验及专用附件，完成[模拟包与绘图复测](../../../../verification/experiments/README.md#地表-8-对照)。
+
+2027-01-01 · [EXP-0009](../README.md#exp-0009) 更新论文和两个复现包，完成[地表 8 全量复算、原生检查点与 A0 历史复核](../../../../verification/experiments/README.md#地表-8-对照)。
+
+2027-01-01 · [EXP-0009](../README.md#exp-0009) 完成[地表 8 与 PW43 共 64 组配对复测](../../../../verification/experiments/README.md#地表-8-对照)，仅本机，待验收。
+
+2027-01-01 · [EXP-0009](../README.md#exp-0009) 完成 ABI 43 自主揭晓十轮与 PW43 重测，更新论文和两份复现包。[证据与限制](../../../../verification/experiments/README.md#exp-0009)。
+
+2026-12-30 · [EXP-0009](../README.md#exp-0009) 按 ABI 42 重做配对、未来、交叉、单笔回放、图表及复现包。[验证记录](../../../../verification/experiments/README.md#exp-0009)已归档，待用户验收。
+
 2026-12-29 · [EXP-0009](../README.md#exp-0009) 完成 64 组离线配对与独立链上取证。[复算与限制](../../../../verification/experiments/README.md#exp-0009)保留退化对照、全部编号与失败范围。
 
 2026-12-28 · [EXP-0008](../README.md#exp-0008) 单中心同路线和十二中心实测续推各 65,536 格。[离线复测](../../../../verification/experiments/README.md#全幅地貌复测)保留旧图、交互图、逐格历史和实测范围，无新增链交易。

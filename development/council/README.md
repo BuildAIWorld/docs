@@ -1,5 +1,17 @@
 # 世界议事厅开发方案
 
+## CO-0035
+
+按 [BC-0638](../blockchain/deployments.md#bc-0638) 与[发布范围](../../notes/deployment.md#abi-43-sdk-发布与三端接入)，正式回读通过后精确锁定 Vara 9.0.0。使用 /council 提供的七项窗口，按原序追加观察和宽限，展示、编辑、差异、校验和五语文案一致。消息窗口仍只用第 4 和第 5 项。核对轮次查询、历史版本、权限、公开构建隔离及 4178 预览。
+
+## CO-0034
+
+按[素材分发](../../requirements/technical/resource-packs.md#业务-sdk-分发)精确锁定[已回读的 Assets 1.3.0](../../verification/integration/sdk.md#ast-0026)。沿用 /council 和品牌入口。检查公共与治理构建、只读查询和权限隔离。
+
+## CO-0033
+
+[ABI 42 接入](../blockchain/deployments.md#sdk-正式发布与消费) · 正式回读后精确锁定 Vara 8.0.0。使用 /council 的地块视图、坐标与新只读目录核验同块分区和地权，移除旧 WorldTiles 方法假设。保持查询权限、五语展示和普通站点隔离。重建 4178 项目厅。
+
 ## CO-0032
 
 [ABI 38 正式换版](../blockchain/deployments.md#bc-0630) · Council 锁定 Vara 7.0.0，验证七字段地块、地表批读、治理权限与 4178 直连。按[发布顺序](../../requirements/technical/README.md#合约与客户端发布顺序)执行。

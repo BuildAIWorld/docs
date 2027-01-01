@@ -1,5 +1,19 @@
 # 区块链验证
 
+[BC-0639 · ABI 44 逐格生成、满片回读与独立发布](releases.md#bc-0639)
+
+[BC-0638 · ABI 43 正式 DEV、自主结算、SDK 9.0.0 发布与回放](releases.md#bc-0638)
+
+[BC-0637 · 旧世界转发退出和入口检查](releases.md#bc-0637)
+
+[BC-0636 · ABI 42 九中心部署与 SDK 正式发布](releases.md#bc-0636)
+
+[BC-0635 · 职责拆分及重算](releases.md#bc-0635) · [百万笔购地](releases.md#百万笔购地和活动归档) · [百万笔行程](releases.md#百万笔行程归档) · [位置与分区目录](releases.md#位置满片与目录压力) · [ABI 42 独立分片 DEV](releases.md#abi-42-分片候选实链) · [清理及正交复核](releases.md#清理与正交复核)
+
+[BC-0632 · 百万笔账本分段与满片](releases.md#百万笔账本分段与满片) · [四亿格时间与存储预算](releases.md#四亿格时间与存储预算)
+
+[BC-0634 · 多中心创世](releases.md#bc-0634)
+
 [BC-0633 · 坐标接口](releases.md#bc-0633)
 
 [BC-0632 统一世界重构基线与验证](releases.md#bc-0632)

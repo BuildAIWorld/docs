@@ -1,5 +1,11 @@
 # 共享包迭代
 
+2027-01-01 · [PKG-0014](../README.md#pkg-0014) 完成[Game Core 0.10.0 无总池入口与隔离验证](../../../../verification/packages/README.md#pkg-0014)，仅本机，待验收。
+
+2026-12-29 · [PKG-0013](../README.md#pkg-0013) 增加九槽完整地貌平移和八格边界[离线回归](../../../../verification/packages/README.md#pkg-0013)。未变更公开接口。
+
+2026-12-29 · [PKG-0013](../README.md#pkg-0013) Game Core 0.9.0 地表 7 复算完成[本地验证](../../../../verification/packages/README.md#pkg-0013)，待验收，未发布。
+
 2026-12-29 · [PKG-0012](../README.md#pkg-0012) Game Core 0.8.0 [发布回读通过](../../../../verification/packages/README.md#pkg-0012)，沿用原 Protocol。
 
 2026-12-29 · [PKG-0011](../README.md#pkg-0011) 全地形复算与权属显示，[本地验证](../../../../verification/packages/README.md#pkg-0011)通过。保留现有 DEV 与正式依赖。

@@ -1,5 +1,71 @@
 # 需求与技术变更记录
 
+## FE-0052
+
+2027-01-01 · 已确认。[探索报价失败](../requirements/functional/web.md#fe-0052)由笼统的未确认提示改为主动刷新和重试反馈，避免误判已发交易。[技术](../requirements/technical/web.md#fe-0052)复用当前会话快照队列，不变更签名、合约、SDK 或存储格式。已通过[本机回归](../verification/web/README.md#fe-0052)。
+
+## FE-0051 与 AST-0026
+
+2027-01-01 · 已确认。按[功能](../requirements/functional/web.md#fe-0051)用可切换的四种连续地形表现替代逐格峰形和坡纹，避免将坡度误读成地表类别。[技术](../requirements/technical/web.md#fe-0051)由河口补读扩展为可见近景地表复用，新增[素材能力](../requirements/technical/resource-packs.md#ast-0026)与投影反算。兼容原锁，按[授权](../notes/web-ui.md#地图素材发布与四端引入)完成 [1.3.0 正式发布与四端本地引入](../verification/integration/sdk.md#ast-0026)，不迁移数据，不部署应用。
+
+## BC-0639
+
+2027-01-01 · [EXP-0009 论文及复现包](../verification/experiments/README.md#地表-8-对照)已改用地表 8 逐格初储及累计生成量，保留 A0 原环境和历史证据。复算仅作核验，样本量和主要结论不变。
+
+2027-01-01 · 第二阶段按[部署与绑定方案](../development/blockchain/deployments.md#bc-0639)完成[合约发布](../verification/blockchain/releases.md#abi-44-独立部署与合约发布)。原 9.0.0 固定 ABI 43。10.0.0 本地候选切换独立世界、删除旧预算字段，改查累计生成量。对旧调用不兼容。未发布 npm、迁移数据或更换应用依赖。
+
+2027-01-01 · 已确认，本机候选待验收。功能上取消创世固定木矿预算和末端截断，使同格原始产量不受远端累计开采或分配影响。[初储规则](../requirements/functional/world/continent.md#bc-0639)与[采集算例](../requirements/functional/land/phase-a-world.md#采集权限与资源守恒)同步更新。技术上以累计生成量做[账本核对](../architecture/protocols.md#bc-0639)，World、Land 和 Game Core 的旧查询及预算入参移除。独立新世界，不迁移数据。发布前继续使用已部署 ABI 43 与 SDK 9。[本机交叉验证](../verification/integration/sdk.md#bc-0639)。
+
+## 坡地与漫游控件
+
+2027-01-01 · 已确认。[功能](../requirements/functional/web.md#坡地通行与按钮反馈)取消装饰岩块导致的阻路和遮挡，按钮从焦点划线改为明暗反馈。[地图与素材](../requirements/functional/community-assets.md#坡地表达)以坡纹取代逐格山峰，碎石贴地。[Web 技术](../requirements/technical/web.md#坡地与操作条)暂不绘制旧坡地装饰，[素材技术](../requirements/technical/resource-packs.md#坡地表达)限高并隔离验证。无数据迁移，待验收与独立发布授权。
+
+## BC-0638
+
+2027-01-01 · [Vara 9.0.0 已发布](../verification/blockchain/releases.md#vara-900-正式发布)，[本机三端联验通过](../verification/integration/sdk.md#bc-0638)，待验收。旧应用按报名长度和固定两块推断等待与超时。Web 改读每轮的取样、结算和到期块，Council 由五项改为七项窗口，移除旧外部证明读取。节点沿用网络身份接口。新世界与原绑定隔离，保留历史数据和客户端重建路径。
+
+2027-01-01 · [ABI 43 已部署发布、SDK 9.0.0 候选通过，待验收](../verification/blockchain/releases.md#bc-0638)。[探索](../requirements/functional/land/exploration.md#bc-0638)从封单前活动和外部签名改为封单后观察和自主结算，消除转发中断依赖。[协议](../architecture/protocols.md#bc-0638)变更时间配置、随机输入与历史证据。ABI 43 独立新世界，不兼容旧实例，不迁移或改写旧历史。
+
+## FE-0049
+
+2026-12-30 · [地图视觉](../requirements/functional/web.md#fe-0049)由实心菱形改为空心定位环，让小尺度下的九格可见，加入深蓝雾与探索边缘微光。[绘制约束](../requirements/technical/web.md#fe-0049)限制在已核验相邻格，避免误标读取窗口。仅 Web，合约、SDK、素材和数据无需迁移。[进度](../planning/boards/web/README.md#fe-0049)
+
+## AST-0025
+
+2026-12-31 · [四仓已引入 1.2.0](../verification/integration/sdk.md#引用层升级)。[FE-0048](../verification/web/README.md#fe-0048) 将漫游和同场景俯瞰从逐格造型切换为共享地表。旧协议、二维地图、官网河谷、治理和节点校验接口保持兼容。
+
+2026-12-30 · [隔离候选已验证](../verification/assets/README.md#ast-0025)，待验收。[功能](../requirements/functional/community-assets.md#ast-0025)从单格山体和局部水纹改为按地形连续走坡、沿实际水口流动，解决逐格归零和逆流。[技术](../requirements/technical/resource-packs.md#ast-0025)新增只读地表网格、统一采样和流场材质。旧调用和链上数据不迁移，正式回读后由 [Web](../development/web/README.md#fe-0048) 选择新入口。
+
+2026-12-31 · [自然环境精修](../requirements/functional/community-assets.md#连续地形自然环境精修)将基础草石与单一岩色细化为按坡度、岸距、冷暖和远近区分的分层环境。沿用既有地表和库存，无数据迁移。[1.2.0 已发布并回读](../verification/assets/README.md#自然环境精修与正式归档)，[漫游接入](../development/web/README.md#fe-0048)单独记录。
+
+## FE-0047
+
+2026-12-30 · Web 地图改为按已探索区域取景，移除固定图案和查询窗口遮罩，保留 X、Z 与短码。按需渐进读图，缩小越界回弹。无协议和地址变化。[方案](../development/web/map.md#fe-0047) · [本机验证](../verification/web/README.md#fe-0047)通过，待验收。
+
+## FE-0046
+
+2026-12-30 · 界面调整。PC 端创世发源地由固定四列改为[按中心数量排版](../requirements/functional/web.md#创世发源地自适应网格)，避免九中心换行与地图错位。保留手机布局和数据顺序，无接口或数据迁移。[方案](../development/web/README.md#fe-0046) · [进度](../planning/boards/web/README.md#fe-0046)
+
+## BC-0637
+
+2026-12-30 · 本机运维与工具。[退出旧世界](../development/blockchain/deployments.md#bc-0637)后由双转发改为只保留 ABI 42，避免误用旧签名或核验目标。转发和取证仅接受 --solo，历史审计需显式指定版本。旧实例状态和独立实验保留，无合约、SDK 或游戏规则变化。[验证及局限](../verification/blockchain/releases.md#bc-0637)。
+
+## BC-0636
+
+2026-12-30 · [正式 DEV 与 SDK](../development/blockchain/deployments.md#bc-0636) 从 ABI 38 固定 12 处改为 ABI 42 新实例配置九处。保留旧部署，不导入旧数据。[合约发布与本机适配](../verification/blockchain/releases.md#bc-0636)分步核验通过。地址簿修订 8 和 ABI 42 要求新版清单、原始坐标对及地形版本 7。[Vara 8.0.0 正式发布与应用换版](../verification/integration/sdk.md#bc-0636)通过。本机三端升级，旧版 7.0.0 仍对应修订 7。
+
+## BC-0635
+
+2026-12-29 · 技术调整。由 Land 同时保存地理交付副本、地权和资源，改为[分开写入职责](../development/blockchain/contract-domains.md#bc-0635)。保留[业务行为](../requirements/functional/land/exploration.md#世界与土地业务边界)，目标是消除重复事实与混合写入，实测后再分片。旧世界和正式绑定保持原样，跨程序候选尚未发布。[进度](../planning/boards/blockchain/README.md#bc-0635)。
+
+2026-12-29 · [分片候选](../development/blockchain/contract-domains.md#分片候选的消息与预算)确认。新增只读定位和无值重送，待交付预算耗尽时保留原号并在扣款或移动前退回，避免故障导致中心持续积压。分区与决定者隔离，新世界独立部署。
+
+2026-12-30 · 上述候选已在独立 DEV 完成[分片验证](../verification/blockchain/releases.md#abi-42-分片候选实链)。历史回收后需在同一最终块组合查询，旧头及旧数据不迁入。尚未发布。
+
+## BC-0634
+
+2026-12-29 · [功能](../requirements/functional/land/exploration.md#多中心创世)由固定 12 个平地起点改为部署指定 1 到 9 个自然九宫格。[技术](../development/blockchain/frontier.md#bc-0634)改为先锁配置、未来取样、三层共用地表生成，移除旧版分支。全新世界，无存量迁移。原出生条件不变，缺乏合格地块时必须另建实例。移除旧合并合约、配套构建入口和 World 临时地图分页。已部署独立 DEV，见[验证](../verification/blockchain/releases.md#bc-0634)。
+
 ## BC-0633
 
 2026-12-29 · [功能](../requirements/functional/land/exploration.md#地块坐标)明确按坐标操作，游戏规则不变。[协议](../development/blockchain/frontier.md#bc-0633)从 ABI 39 单整数地块参数改为 ABI 40 有符号坐标，消除内部索引和展示编号混用。无数据迁移，旧客户端留在原世界。[独立 DEV 修正版](../verification/blockchain/releases.md#bc-0633) 待验收，尚未发布。
@@ -9,6 +75,8 @@
 2026-12-29 · [功能](../requirements/functional/land/exploration.md#统一世界分区探索)保留统一开放世界与全局限额。[技术](../development/blockchain/frontier.md#bc-0632)从单程序全量地理和首揭即分配完整权益行转向分区存储、延迟权益与分段历史。因单程序内存不足，独立新 ABI 和创世，不兼容或迁移旧合约。[ABI 39 DEV 已验证](../verification/blockchain/releases.md#bc-0632)，未替换正式绑定。中心地图查询迁至分区，报价需要异步取回路径。既有业务规则保留。完整容量目标仍在实施。
 
 ## EXP-0009 与 BC-0631
+
+2026-12-30 · [论文实验](../experiments/simulation/activity.md#exp-0009)跟随 ABI 42 改用九中心创世、地表 7 和分片回读。原单原点模拟和 ABI 38 实测保留为历史。停用跨版本 W22，空间主比较改为同版 W25 与 W8。复现时使用新包按编号读取，不混接旧轨迹。[离线](../verification/experiments/README.md#exp-0009)与[链上](../verification/blockchain/releases.md#bc-0631)均通过。仅更新研究工具及材料，不迁移产品数据。
 
 2026-12-29 · 为[平行世界研究](../experiments/simulation/activity.md#exp-0009)增加分组复算、统计制图和[ABI 38 测试清单](../development/blockchain/README.md#bc-0631)。保留 ABI 37 归档入口，隔离历史依赖。现行合约、SDK、正式绑定、产品规则和用户数据均不变，无迁移。见[实验验证](../verification/experiments/README.md#exp-0009)。
 

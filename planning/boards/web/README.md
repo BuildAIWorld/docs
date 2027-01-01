@@ -1,5 +1,43 @@
 # Web 前端看板
 
+## FE-0052
+
+**Testing** · [探索报价异常刷新](../../../development/web/map.md#fe-0052)已实现，[本机与模拟测试](../../../verification/web/README.md#fe-0052)通过，待用户验收。
+
+## FE-0051
+
+**Testing** · [大陆地图模式切换](../../../development/web/map.md#fe-0051)，已接入 [Assets 1.3.0](../assets/README.md#ast-0026) 并恢复贴地碎石。[本机复测](../../../verification/web/README.md#fe-0051)和[选择器回归](../../../verification/web/README.md#地图样式选择器回归)通过，待用户验收。
+
+## FE-0050
+
+**Testing** · [Vara 9.0.0 本机接入](../../../development/web/README.md#fe-0050)已完成，[回归通过](../../../verification/web/README.md#fe-0050)，待验收。
+
+## FE-0049
+
+**Testing** · [暮蓝云海](../../../development/web/map.md#fe-0049) 二维地图已完成[本机与 4177 验证](../../../verification/web/README.md#fe-0049)，待用户验收。
+
+## FE-0048
+
+2027-01-01 · Reopened → Testing · 坡地取消旧装饰和阻挡，保留连续地表。[复测记录](../../../verification/web/README.md#坡地通行与控件复测)，待用户验收。
+
+2027-01-01 · Testing · 陡坡入场和移动穿过岩石已修复，[本机复测通过](../../../verification/web/README.md#岩石穿模与折叠标签)，待用户验收。
+
+2026-12-31 · Reopened · 陡坡入场和移动穿过岩石，[修复范围](../../../development/web/README.md#fe-0048)。
+
+**Testing** · [连续地形与定向水流](../../../development/web/README.md#fe-0048)完成，[本机验证](../../../verification/web/README.md#fe-0048)通过，待用户验收。
+
+## FE-0047
+
+**Testing** · [开放世界地图取景与按视口加载](../../../development/web/map.md#fe-0047) 已按居民反馈复开。[首轮访客验证](../../../verification/web/README.md#首次验收范围)未覆盖局部首屏，[快速缩小回归](../../../verification/web/README.md#居民首屏快速缩小)本机通过，待用户验收。
+
+## FE-0046
+
+**Testing** · [创世发源地 PC 网格](../../../development/web/README.md#fe-0046)已完成[专项验证](../../../verification/web/README.md#fe-0046)，待用户验收。
+
+## FE-0045
+
+**Testing** · [SDK 8.0.0 接入](../../../development/web/README.md#fe-0045) · [本机验证](../../../verification/web/README.md#fe-0045)通过，待用户验收。
+
 ## FE-0044
 
 2026-12-29 · [正式换版](../../../development/web/README.md#fe-0044)已[本机验证通过](../../../verification/web/README.md#fe-0044)，待用户验收。Web 锁定 Game Core 0.8.0 和 Vara 7.0.0，验证首售状态、创世地块读取、五语图例、静态构建和 4177 直连。
@@ -149,6 +187,12 @@
 **Testing · Web 共享控件**　[组件与页面接入](../../../development/web/interface.md#fe-0018) · [本地验证，待验收](../../../verification/web/interface.md#fe-0018)。
 
 ## FE-0019
+
+2027-01-01 · Reopened → Testing · 按钮聚焦和漫游操作条已统一。[复测记录](../../../verification/web/README.md#坡地通行与控件复测)，待用户验收。
+
+2027-01-01 · Testing · 收起状态与长地块号换行已修复，[本机复测通过](../../../verification/web/README.md#岩石穿模与折叠标签)，待用户验收。
+
+2026-12-31 · Reopened · 收起状态与长地块号换行，[修复范围](../../../development/web/README.md#fe-0048)。
 
 2026-12-23 · Testing · [大陆地块操作卡](../../../development/web/interface.md#大陆地块操作卡)统一关闭键和信息分组，[本地复测通过](../../../verification/web/map.md#大陆地块操作卡)，待用户验收。
 

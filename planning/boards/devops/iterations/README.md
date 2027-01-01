@@ -1,5 +1,7 @@
 # 工程运维迭代
 
+2027-01-01 · [OPS-0020](../README.md#ops-0020) 素材 1.3.0 发布及四端本机接入完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。
+
 2026-12-27 · [OPS-0023](../README.md#ops-0023) 单 DEV 联合版本通过[联验](../../../../verification/integration/capacity.md#bc-0616)，待用户确认。
 
 2026-12-27 · [OPS-0022](../README.md#ops-0022) 单节点与游戏治理联合启用，[联合验证](../../../../verification/integration/sdk.md#单钱包联合启用)通过，待用户验收。

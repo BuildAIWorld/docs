@@ -1,5 +1,15 @@
 # 共享包验证
 
+## PKG-0014
+
+2027-01-01 · [Game Core 0.10.0 本机候选](../../development/packages/README.md#pkg-0014)。Node 24.18.0，npm test 构建 Protocol 后构建 Game Core，35 项测试和隔离安装的 ESM、类型检查通过。旧 terrain7 源码与构建产物移除。新入口 replayTerrain8(centers) 的类型只接受中心列表，generated() 返回数值副本。在独立项目用 tsc --strict --noEmit 和 Node 检查新入口与初值，旧导出、余额查询和传入预算的调用均未通过类型检查。无预算参数和剩余池查询。覆盖失败批次不入账、逆序、九中心与总量核对。归档 SHA-256 为 `a42d173bdb494f79f4fca569b20371e1d6c127a12379f364d6ae33d3f3b43adf`。未发布。[与 Rust 比对](../integration/sdk.md#bc-0639)。
+
+## PKG-0013
+
+2026-12-29 · [地表 7](../../development/packages/README.md#pkg-0013) Game Core 0.9.0 本机候选。移除 replayTerrain6 和 Terrain6，公开 replayTerrain7 和 Terrain7，Protocol 未改。packages 根 `npm test` 通过 33 项、构建、独立安装和类型验证。固定时间平移、非法中心、批内乱序、对角断开、共享边、水位和双池覆盖。离线审计使用本机候选产物与链仓已安装的 @noble/curves 1.9.7 运行，未引入跨仓依赖。单中心 9 格、九中心 81 格、首轮 84 格及跨分区后 102 格与对应 Quicknet 签名逐项通过，见[实测](../blockchain/releases.md#bc-0634)。未发布。
+
+2026-12-29 · 补充[创世与正交回归](../blockchain/releases.md#创世与正交回归)。packages 下 `npm ci --offline --no-audit --no-fund`、`npm test` 通过，35 项测试、两包构建、类型检查、独立安装及导出验证通过。game-core/test/terrain7.test.ts 用独立合成样本做九槽、三种输入、八次平移共 216 次中心全字段比较，换输入后角点改变。三组断开列均返回 TERRAIN_ANCHOR，双池未动，随后合法八格与逆序全新复算逐格相同。未改生产代码和依赖。
+
 ## PKG-0012
 
 2026-12-29 · [Game Core 0.8.0](https://www.npmjs.com/package/@myaiworld/game-core/v/0.8.0) · [提交](https://github.com/BuildAIWorld/packages/commit/1bb5f15fda110f7d7ed30270ec4b0bf08ee24a53) · [CI](https://github.com/BuildAIWorld/packages/actions/runs/52353135957) · [演练](https://github.com/BuildAIWorld/packages/actions/runs/52353150705) · [发布及验证](https://github.com/BuildAIWorld/packages/actions/runs/52353398078)。[上版对照](#pkg-0011)已覆盖生成与权属变化。Protocol 仍为 0.3.0。干净安装后 32 项测试通过，包声明与独立安装通过。演练和本地 tarball 完全一致。管理员创建受保护标签，GitHub 记录了创建限制的管理员例外。发布作业完成后最初仍返回 404，未重复推送。最终 Actions 回读、本地 npm 下载逐字节对照、空项目安装均通过。SHA-512 为 `sha512-HF5CKt29XFi4L4DeUvpjyPB95i98YS8zh0KBKXpa5xe0DvEcxDMBl4YZe8J8gXER4KyMG0fvlVK0c2+7tRod0Q==`。

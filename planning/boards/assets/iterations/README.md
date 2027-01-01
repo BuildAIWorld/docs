@@ -1,5 +1,11 @@
 # 游戏素材迭代
 
+2027-01-01 · [AST-0026](../README.md#ast-0026) 素材 1.3.0 正式发布并回读完成。[联合验证](../../../../verification/integration/sdk.md#ast-0026)通过，待用户验收。
+
+2027-01-01 · [AST-0026](../README.md#ast-0026) 四种地形画法取代二维坡纹，保留旧绘制接口。[隔离验证](../../../../verification/assets/README.md#ast-0026)通过，未发布。
+
+2027-01-01 · [AST-0025](../README.md#ast-0025) 重开，坡地纹理与低矮碎石候选 1.2.1-rc.0 已隔离验证，未发布。[复测记录](../../../../verification/assets/README.md#坡地隔离候选)。
+
 [模块看板](../README.md) · [验收记录](../../../../verification/assets/README.md)
 
 [AST-0001](../README.md#ast-0001) · A1 已确认[六项设计边界](../../../../development/assets/README.md#按任务阅读)，补齐[升级与安全流程](../../../../development/assets/resource-lifecycle.md)及[验收计划](../../../../verification/assets/resource-packs.md)。仅完成文档，未实施 A2 至 A6。
@@ -69,3 +75,7 @@
 2026-12-27 · [AST-0023](../README.md#ast-0023) 发布 Assets 1.1.0，CI、演练、标签和 npm 回读通过。[四仓联验](../../../../verification/integration/sdk.md#素材正式版与四仓升级)。
 
 2026-12-27 · [AST-0024](../README.md#ast-0024) 以 1.1.0 为基线，完成林岸样板、地貌、天气、居民、动物、建筑、场景和跨视图精修。[几何与七轮结果](../../../../verification/assets/README.md#ast-0024) · [性能、发布和应用回归](../../../../verification/integration/sdk.md#ast-0024)。1.1.1 已发布，四仓已锁定正式包。
+
+2026-12-30 · [AST-0025](../README.md#ast-0025) 完成连续坡地、水口和定向水纹的[隔离候选验证](../../../../verification/assets/README.md#ast-0025)。待目视验收、独立授权发布和消费端回归。
+
+2026-12-31 · [AST-0025](../README.md#ast-0025) 七轮自然环境精修完成。[1.2.0 归档、隔离复验与 npm 正式发布](../../../../verification/assets/README.md#自然环境精修与正式归档)通过。待用户目视验收，漫游接入单独跟踪。
